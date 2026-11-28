@@ -324,3 +324,34 @@ PR #767 exact head `60243c6da2403163d071aa6c41f8aa373ce39591` now has Full Verif
 **Verification state:** The repair is committed to the same PR branch. New exact-head Founder Protocol Gate, Full Verify, Browser, Genesis, and Android results are pending; no pass is transferred from the failed prior head.
 
 **Next handoff:** Inspect the new exact-head workflow logs. Require all six PR-gate unit tests to execute and pass, then inspect the remaining exact-head checks. If discovery still fails, repair only the reproduced import/test-runner issue and preserve another dated record.
+
+### Relay v2.3 — 2026-11-28 — Current-main integration and enforcement gate repair
+
+**Founder direction:** Install steering mechanisms in GitHub that enforce the operating standards already defined, rather than merely documenting them or generating progress paperwork.
+
+**Candidate and integration:** Continued the existing Founder Protocol Gate stack (#762 → #769 → #770 → #771), rather than creating a competing branch. Synchronized the candidate with current `main` commit `edbdc933d92270cac145f5172f044b470ef93d34`; the integration commit was `19048193de6880ab5ac1bcd83ec08b9191a12ec0`. Retargeted PR #771 to `main`. The current PR remains a draft and is not merged.
+
+**Steering changes in the candidate:**
+- Added the Featherstonian Paradox to the mandatory bootstrap after the Institutional Charter and before the continuity relay.
+- Made the Paradox a fingerprinted, marker-checked portable-preflight input. Missing or weakened Paradox text blocks preflight.
+- Added regression cases for missing and weakened Paradox text, updated the CI target manifest, and made the Founder Protocol Gate rerun when a PR description is edited or moved to ready-for-review.
+- Preserved the existing Founder Protocol Gate protections for empty/placeholder sections, fenced-code examples, and append-only continuity history.
+- Repaired a real gate defect: Git reports exit code 128 when a valid base commit lacks the relay file. The gate now validates the base tree separately and treats an absent relay path as an initial-creation case; an invalid base tree still fails closed. Added tests for both cases.
+
+**Exact-head verification on `725f60618e4e52212117a170c96762d22df6dba3`:**
+- Founder Protocol Gate: **PASS**, run [46173838941](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46173838941).
+- Full Verify: **PASS**, run [46173838939](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46173838939).
+- Live Source Archive: **PASS**, run [46173838954](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46173838954).
+- Playable-world/browser acceptance: **FAIL**, run [46173838934](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46173838934). The failure is not caused by the governance-only changes; exact cause remains to be inspected.
+- World Projection and Android emulator acceptance were still IN PROGRESS at the last observation. Do not infer outcomes.
+- An earlier exact-head failure was preserved: the first Paradox integration omitted the new marker from a test fixture; a second fixture then exposed the same missing marker in the remote-pinned-protocol case. Both fixtures were corrected. A separate gate failure exposed the missing-base-relay exit-code handling described above.
+
+**Current state:** The subsequent relay append creates a new exact head, so the preceding passes do not transfer to it. New hosted checks must run. No local test execution occurred in this session.
+
+**Merge enforcement limitation:** GitHub reports the `main` branch as unprotected (`protected: false`, required checks disabled/empty). The available integration has no branch-protection or ruleset write operation; the protection endpoint returns 403. Therefore the new checks run, but they are not yet mandatory merge blockers. No branch-protection setting was changed. Issue #768 tracks the required owner-side acceptance/configuration work.
+
+**Founder-facing result:** This is governance work only. No new playable capability was delivered. It reduces opportunities for agents to bypass the operating contract or present empty reports as work, but it cannot automatically judge the quality of reasoning or substitute for demonstrated player value.
+
+**Next handoff:** Recheck the new exact head and all checks. Inspect the Playable-world failure and the still-running Android/World Projection jobs without changing unrelated game paths. A repository owner must require `Founder Protocol Gate / founder-protocol`, `verify / world-projection`, and `Genesis Evidence Invariant` on `main`, then perform the deliberately failing and passing PR acceptance tests in Issue #768. Do not merge this draft until reviewed and the hard merge gate is confirmed.
+
+**Authority and cost:** No merge, release, deployment, external publication, spending, key or credential operation, permission change, Founder trust enrollment, XP/world-state mutation, or authority transition. Additional spend: $0.
