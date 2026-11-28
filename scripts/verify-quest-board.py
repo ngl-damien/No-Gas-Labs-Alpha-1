@@ -20,6 +20,8 @@ import json
 import select
 import subprocess
 import tempfile
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -2986,34 +2988,49 @@ def run_commons_transport_loss_recovery(browser, url, out):
             route.continue_()
             return
         try:
-            # Forward the intercepted request once through this browser context's
-            # cookie jar, then discard the browser-facing response. route.fetch()
-            # cannot be followed by route.abort() in this Playwright version.
+            # Forward the exact intercepted action outside Playwright's event
+            # loop. APIRequestContext can mark a page route handled while the
+            # route callback is synchronously waiting on that same context.
             original_headers = route.request.all_headers()
             forward_headers = {
-                name: value for name, value in original_headers.items()
-                if name in ('accept', 'content-type', 'cookie', 'origin', 'referer')
+                name.lower(): value for name, value in original_headers.items()
+                if name.lower() in ('accept', 'content-type', 'cookie', 'referer')
             }
-            response = page.context.request.post(
+            forward_headers['origin'] = origin
+            forward_headers.setdefault('content-type', 'application/json')
+            request = urllib.request.Request(
                 route.request.url,
-                data=action,
-                headers={**forward_headers, 'origin': origin},
-                timeout=15000
+                data=json.dumps(action, separators=(',', ':')).encode('utf-8'),
+                headers=forward_headers,
+                method='POST'
             )
-            payload = response.json()
+            try:
+                with urllib.request.urlopen(request, timeout=15) as response:
+                    status = response.status
+                    payload = json.loads(response.read().decode('utf-8'))
+            except urllib.error.HTTPError as response:
+                status = response.code
+                try:
+                    payload = json.loads(response.read().decode('utf-8'))
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    payload = {}
+            response_error = payload.get('error', {}) if isinstance(payload, dict) else {}
             lost_attempt.update({
-                'status': response.status,
+                'status': status,
                 'request': action,
                 'payload': payload,
-                'messageId': payload.get('result', {}).get('messageId'),
-                'forwardedThroughSameContext': True
+                'messageId': payload.get('result', {}).get('messageId') if isinstance(payload, dict) else None,
+                'responseErrorCode': response_error.get('code'),
+                'forwardedThroughIndependentHttpClient': True
             })
-            # The server has committed the exact intercepted action, but the
-            # browser's original fetch receives no status, headers, or body.
-            route.abort('failed')
         except Exception as error:
             lost_attempt['interceptionError'] = str(error)
+        # Attempt to abort the browser-facing request exactly once. Keep any
+        # abort failure as diagnostic evidence; never retry a handled route.
+        try:
             route.abort('failed')
+        except Exception as error:
+            lost_attempt['routeAbortError'] = str(error)
 
     def capture_exact_retry(route):
         try:
