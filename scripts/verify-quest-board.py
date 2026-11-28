@@ -2956,6 +2956,213 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
         witness_context.close()
 
 
+
+def run_commons_transport_loss_recovery(browser, url, out):
+    # Exercise the actual browser receipt path: the server commits a Commons
+    # message, but the browser receives no HTTP response. The player then
+    # recovers from TownSquare with the same actor, action, and request ID.
+    context = browser.new_context(
+        viewport={'width': 390, 'height': 844},
+        is_mobile=True,
+        has_touch=True,
+        service_workers='block'
+    )
+    page = context.new_page()
+    errors = []
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    message_text = 'NGL acceptance: TownSquare recovers one committed Commons message after total response loss.'
+    lost_attempt = {}
+    retry_attempts = []
+    route_pattern = '**/api/action'
+
+    def lose_first_commons_response(route):
+        try:
+            action = json.loads(route.request.post_data or '{}')
+        except (TypeError, ValueError):
+            route.continue_()
+            return
+        if action.get('type') != 'post-message' or action.get('text') != message_text or lost_attempt:
+            route.continue_()
+            return
+        try:
+            response = route.fetch()
+            payload = response.json()
+            lost_attempt.update({
+                'status': response.status,
+                'request': action,
+                'payload': payload,
+                'messageId': payload.get('result', {}).get('messageId')
+            })
+            # The upstream server has answered, but the page receives a network
+            # failure instead of status/headers/body. This models an ambiguous
+            # mobile outcome after commit, not a server-side rejection.
+            route.abort('failed')
+        except Exception as error:
+            lost_attempt['interceptionError'] = str(error)
+            route.abort('failed')
+
+    def capture_exact_retry(route):
+        try:
+            action = json.loads(route.request.post_data or '{}')
+        except (TypeError, ValueError):
+            route.continue_()
+            return
+        if action.get('type') == 'post-message' and action.get('text') == message_text:
+            retry_attempts.append(action)
+        route.continue_()
+
+    def read_message_state():
+        return page.evaluate("""async text => {
+          const response = await fetch('/api/state', {
+            cache: 'no-store',
+            credentials: 'same-origin'
+          });
+          if (!response.ok) throw new Error('Commons recovery state read failed: ' + response.status);
+          const dto = await response.json();
+          if (!dto?.world || !Array.isArray(dto.world.events)) {
+            throw new Error('Commons recovery did not receive a complete retained world.');
+          }
+          const matches = dto.world.events.filter(event =>
+            event.type === 'message-posted' && event.text === text
+          );
+          return {
+            revision: dto.world.revision,
+            xp: dto.world.xp,
+            matches: matches.map(event => ({
+              eventId: event.id,
+              messageId: event.messageId,
+              actorId: event.actor?.id,
+              actorRole: event.actor?.role
+            }))
+          };
+        }""", message_text)
+
+    try:
+        page.goto(url, wait_until='networkidle')
+        page.locator('#start-shared').tap()
+        page.locator('#world').wait_for(state='visible')
+        page.wait_for_function(
+            "() => document.querySelector('#mode-label')?.textContent.includes('Shared world')"
+        )
+        page.locator('#login-button').tap()
+        page.locator('#founder-name').fill('Damien')
+        page.locator('#founder-key').fill('fake-browser-fixture-key-not-a-secret')
+        page.locator('#verify-founder').tap()
+        page.wait_for_function(
+            "() => document.querySelector('#mode-label')?.textContent.includes('Founder')"
+        )
+        actor_before = authoritative_snapshot(page)
+        assert actor_before['viewerRole'] == 'founder'
+
+        approach_town_square(page)
+        enter_nearby_institution(
+            page, 'town-square', 'TownSquare · Institution Records', 'The Commons at TownSquare'
+        )
+        before = authoritative_snapshot(page)
+        page.route(route_pattern, lose_first_commons_response)
+        page.locator('#commons-message').fill(message_text)
+        page.locator('[data-commons-post]').tap()
+        page.wait_for_function("""expected => {
+          try {
+            const pending = JSON.parse(localStorage.getItem('ngl.common-ground.pending-shared-action.v1'));
+            return pending?.action?.type === 'post-message' && pending.action.text === expected &&
+              typeof pending.requestId === 'string' && pending.requestId.length > 0;
+          } catch { return false; }
+        }""", message_text, timeout=15000)
+        page.unroute(route_pattern, lose_first_commons_response)
+
+        assert lost_attempt.get('status') == 200, (
+            'The fault proxy must observe a successful upstream response before dropping it: ' +
+            json.dumps({key: value for key, value in lost_attempt.items() if key != 'payload'})
+        )
+        request_id = lost_attempt.get('request', {}).get('requestId')
+        message_id = lost_attempt.get('messageId')
+        assert isinstance(request_id, str) and request_id
+        assert isinstance(message_id, str) and message_id
+        assert lost_attempt.get('payload', {}).get('idempotentReplay') is not True, (
+            'The first upstream action must be a new commit, not an earlier replay.'
+        )
+
+        after_loss = authoritative_snapshot(page)
+        committed = read_message_state()
+        assert committed['revision'] == before['revision'] + 1, (
+            'The lost response must conceal exactly one already-committed canonical action.'
+        )
+        assert committed['xp'] == before['xp'], 'A Commons message must not award XP.'
+        assert len(committed['matches']) == 1, 'The server must retain exactly one matching message.'
+        assert committed['matches'][0]['messageId'] == message_id
+        assert committed['matches'][0]['actorId'] == actor_before['viewerId']
+        assert committed['matches'][0]['actorRole'] == 'founder'
+
+        panel = page.locator('#sheet-content #relay-pending-action')
+        expect(panel).to_have_count(1)
+        expect(panel).to_contain_text('LOCAL RECEIPT · OUTCOME MAY BE UNKNOWN')
+        expect(panel).to_contain_text('POST-MESSAGE')
+        expect(panel).to_contain_text(request_id)
+        retry = panel.locator('#relay-retry-pending-shared-action')
+        expect(retry).to_be_visible()
+        screenshot = out / 'commons-total-response-loss-recovery-390.png'
+        page.screenshot(path=str(screenshot), full_page=True)
+
+        page.route(route_pattern, capture_exact_retry)
+        retry.tap()
+        page.wait_for_function(
+            "() => localStorage.getItem('ngl.common-ground.pending-shared-action.v1') === null",
+            timeout=15000
+        )
+        page.unroute(route_pattern, capture_exact_retry)
+        assert len(retry_attempts) == 1, (
+            'TownSquare must submit exactly one retry for the visible receipt.'
+        )
+        assert retry_attempts[0] == lost_attempt['request'], (
+            'Recovery must replay the byte-equivalent action and original request ID.'
+        )
+
+        after_retry = authoritative_snapshot(page)
+        retained_after_retry = read_message_state()
+        assert retained_after_retry['revision'] == committed['revision'], (
+            'Idempotent recovery must not append a second world event.'
+        )
+        assert retained_after_retry['xp'] == committed['xp'] == before['xp']
+        assert retained_after_retry['matches'] == committed['matches'], (
+            'The retry must return the original retained message identity, not create another.'
+        )
+        assert shared_world_snapshot(after_retry) == shared_world_snapshot(after_loss), (
+            'Recovering an already-committed action must not change canonical world state.'
+        )
+        assert after_retry['xp'] == before['xp']
+        assert page.evaluate(
+            "() => localStorage.getItem('ngl.common-ground.pending-shared-action.v1') === null"
+        ), 'The local receipt should clear only after the server confirms the exact replay.'
+
+        result = {
+            'viewportWidth': page.evaluate('window.innerWidth'),
+            'serverCommittedBeforeClientRecovery': True,
+            'browserReceivedNoHttpResponse': True,
+            'sameActorAndRole': retained_after_retry['matches'][0]['actorId'] == actor_before['viewerId'] and
+                                retained_after_retry['matches'][0]['actorRole'] == 'founder',
+            'sameRequestIdAndActionReplayed': retry_attempts[0] == lost_attempt['request'],
+            'singleCanonicalMessageAfterRetry': len(retained_after_retry['matches']) == 1,
+            'sameEventAndMessageIdsAfterRetry': retained_after_retry['matches'] == committed['matches'],
+            'revisionDeltaFromCommitOnly': retained_after_retry['revision'] - before['revision'],
+            'xpDelta': after_retry['xp'] - before['xp'],
+            'receiptClearedAfterServerReplay': True,
+            'pageErrors': errors,
+            'screenshot': screenshot.name
+        }
+        assert not errors, 'The complete response-loss recovery journey must not emit page errors: ' + json.dumps(errors)
+        return result
+    finally:
+        try:
+            page.unroute(route_pattern, lose_first_commons_response)
+            page.unroute(route_pattern, capture_exact_retry)
+            if page.locator('#sheet').is_visible():
+                page.locator('#sheet-close').tap()
+            page.evaluate("localStorage.removeItem('ngl.common-ground.pending-shared-action.v1')")
+        except Exception:
+            pass
+        context.close()
+
 def open_source_analyst_workbench(page, baseline, expected_progress='0/2'):
     control = page.locator('[data-guild-npc-control="source-analyst"]')
     expect(control).to_have_count(1)
@@ -4864,6 +5071,10 @@ def main():
                             observatory_fixture = result['observatoryPublication']
                         (out / 'results.json').write_text(json.dumps(results, indent=2))
                         print(json.dumps(result), flush=True)
+                    commons_loss_result = run_commons_transport_loss_recovery(browser, url, out)
+                    results.append(commons_loss_result)
+                    (out / 'results.json').write_text(json.dumps(results, indent=2))
+                    print(json.dumps(commons_loss_result), flush=True)
                     retry_result = run_source_archive_mobile_retry(
                         browser, url, out, observatory_fixture, source_archive_fixture, retry_attempts_path
                     )
