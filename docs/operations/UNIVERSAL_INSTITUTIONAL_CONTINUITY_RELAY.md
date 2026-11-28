@@ -3,7 +3,7 @@
 **Status:** Proposed canonical operating record and handoff mechanism  
 **Proposed canonical path:** `docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md`  
 **Initial record:** Relay v1 · 2026-11-27
-**Latest revision:** Relay v2.4 · 2026-11-28  
+**Latest revision:** Relay v2.5 · 2026-11-28  
 **Authority:** Neophyte Founder  
 **Purpose:** Preserve transferable institutional state between agents, assistants, sessions, and execution cycles.
 
@@ -145,12 +145,12 @@ The current state is a concise index to the latest verified facts. The log prese
 
 ### Current relay state
 
-**Latest execution overlay — 2026-11-28:** PR #772 exact commit `eb53b5bbd0340e56f801a36c0c42a3ce45acd67b` now supplies the complete downstream response-loss simulation identified in Relay v2.3. Full Verify `46096952199`, Genesis `46096952244`, and Browser `46096952220` completed successfully on that exact commit. See Relay v2.4 below. The test remains a single-process technical subgate; no Founder-facing capability or complete G3 acceptance is established. This relay update is committed to the existing #762 branch at `a9740aebcddbd9fcb760394c74c92ab0b8fd1c71`; PR #762 remains proposed/unmerged. No MMORPG runtime source changed.
+**Latest execution overlay — 2026-11-28 (Run 13):** Fresh GitHub comparison confirms canonical `main` remains `edbdc933d92270cac145f5172f044b470ef93d34`. PR #755 head `1c3cdeeaa888fac2bead8863b1e4eff4b8c6c64e` is 23 commits ahead and 2 behind current main; its embedded ancestry statement (23 ahead / 0 behind at base `21677d88`) is stale. PR #772 exact head `eb53b5bbd0340e56f801a36c0c42a3ce45acd67b` has Full Verify `46096952199`, Genesis `46096952244`, and Browser `46096952220` all terminal PASS; the Browser result is now verified and supersedes the pending status in the earlier #773 checkpoint. PR #773 remains a proposed two-file documentation child at `4a0aa42316dd24b7f7ae4bfd538cd3ecdacd6008`; its checkpoint needs an append-only correction. No game runtime source changed. The continuity relay remains proposed in #762 and is not canonical until merged.
 
 
-- **Relay version:** 2.4
+- **Relay version:** 2.5
 - **Last updated:** 2026-11-28
-- **Last agent:** ChatGPT daily institutional cycle — mandatory bootstrap, current Worker B response-loss test source/hosted-check review, fluency/publication synthesis, and Relay v2.4 handoff.
+- **Last agent:** ChatGPT scheduled MMORPG execution cycle — revalidated exact #772 response-loss checks, current-main ancestry, #755 integration scope, and durable Worker B handoff.
 - **Objective:** Founder-controlled, visual Android Decision Chamber → assistant continuity → explicit authorization → real GitHub state change → independent verification → close/reopen persistence.
 - **Latest multiplayer response-loss acceptance — VERIFIED OBSERVATION:** PR [#772](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/772), exact commit `eb53b5bbd0340e56f801a36c0c42a3ce45acd67b`, adds `test/game-multiplayer-total-response-loss.test.mjs`. The test's fault-injection proxy receives the upstream HTTP 200, consumes the complete response, and destroys the downstream connection before forwarding headers/body; the simulated client observes a transport error. A separate `/api/state` read confirms exactly one committed event, then a server restart and same-cookie retry return the original event identity without another revision/event/XP. Altered payload reuse returns HTTP 409 and leaves state unchanged. Exact-commit hosted Full Verify run `46096952199`, Genesis `46096952244`, and Browser `46096952220` all completed successfully. Full Verify's world-projection job and all steps completed successfully. This is a single-process, one-data-directory server test; no multi-instance, Android device, two-human, or full G3 claim follows. PR #772 remains proposed; no merge or runtime change is claimed.
 - **Current blocker:** The live Founder decision route remains fail-closed; Founder trust is NOT_ENROLLED; the in-game GitHub gate remains read-only and no in-game write adapter/credential flow is evidenced. Physical-device Founder acceptance remains absent. Android diagnostic PR #763's exact-head emulator workflow now reports PASS, but that does not establish physical-device acceptance or explain every separate Android failure on other branches.
@@ -368,3 +368,24 @@ PR #767 exact head `60243c6da2403163d071aa6c41f8aa373ce39591` now has Full Verif
 **Six-standard self-audit:** Relevance—directly advances mobile resilience and multiplayer durability. Initiative—challenged the prior lost-response claim against source and identified the exact coverage distinction. Execution—no code changes made because Worker B owns the path; current relay updated to preserve the finding. Verification—test source, commit, and exact hosted runs inspected. Leverage—gives the next worker a concrete, already-tested response-loss subgate. Continuity—records exact refs, boundaries, missing Android evidence, and next action.
 
 **No consequential action:** No merge, release, deployment, spending, external publication, Founder approval, key/credential/permission change, trust enrollment, or authority transition. Additional cash cost: $0.
+
+
+### Relay v2.5 — 2026-11-28 — Reconcile response-loss acceptance and integration ancestry
+
+**VERIFIED OBSERVATION — exact #772 checks:** Re-fetched PR #772 metadata and source patch. Its exact head `eb53b5bbd0340e56f801a36c0c42a3ce45acd67b` adds only `test/game-multiplayer-total-response-loss.test.mjs` (160 lines). The test proxy consumes the upstream response then destroys the downstream socket before returning HTTP headers; an independent state read proves the server committed one event; restart plus same-cookie retry returns the original event identity without changing revision, event IDs, or XP; altered same-ID content returns HTTP 409. Exact-head Full Verify `46096952199`, Genesis `46096952244`, and Browser `46096952220` each have terminal successful jobs. This is one server process / one durable directory, not multi-instance acceptance or G3 completion.
+
+**VERIFIED OBSERVATION — #755 ancestry correction:** Canonical `main` still resolves to `edbdc933d92270cac145f5172f044b470ef93d34`. Fresh compare `main...1c3cdeeaa888fac2bead8863b1e4eff4b8c6c64e` reports 23 ahead, 2 behind, merge base `21677d88cb027f3d16adacf92dbdd0ec08e96dbd`, 13 changed paths. The #755 body still states 23 ahead / 0 behind; that statement is stale. The two missing commits are the mainline Featherstonian Paradox instructions/doctrine already present on current main. No retarget, rebase, or merge was performed.
+
+**VERIFIED OBSERVATION — #773 checkpoint correction needed:** PR #773 remains open/draft at `4a0aa42316dd24b7f7ae4bfd538cd3ecdacd6008`, based on #758. Its latest checkpoint still describes #772 Browser as running; the terminal Browser PASS above supersedes that pending status. The next durable correction should be append-only and must preserve the earlier pending observation as historical.
+
+**Coordination / scope:** Worker B's current integration and transport-recovery work is already represented by #755/#767/#772. The existing `game/client.mjs` Relay recovery UI displays the exact pending shared-action receipt and safe retry control when the player opens The Relay guide; reconnect recovery is also automatic. This run found no source-backed defect warranting a competing edit to that owned flow. No gameplay runtime or test code was changed.
+
+**Unknown / not established:** no physical Moto G Play acceptance; no multi-instance server/storage consistency; no two-distinct-human proof; no complete integrated player loop; no live LLM provider invocation; Founder trust remains NOT_ENROLLED and the live signed decision route remains fail-closed. Hosted emulator evidence must not be promoted to physical-device acceptance.
+
+**Next highest-value action:** reconcile #755's two-commit ancestry drift on a dedicated reviewable integration candidate, then run exact-head Full Verify, Browser, Android and mobile acceptance on the reconciled source. Separately pursue a shared-storage/locking design before claiming multi-instance G3. Do not modify the Founder trust boundary or GitHub write permissions.
+
+**Compliance / performance:** mandatory root instructions, scheduler protocol, Charter, Featherstonian Paradox, proposed relay, and Above-and-Beyond protocol were read; current source, PR lineage, and exact hosted checks were revalidated. Local checkout/preflight/test execution were unavailable; hosted evidence only. Performance this run: closed a stale verification claim and corrected integration ancestry evidence; no Founder-facing game capability delivered.
+
+**Six-standard self-audit:** Relevance—focused on the live MMORPG integration and mobile reliability. Initiative—challenged the stale #755 ancestry claim and completed the pending Browser check. Execution—no runtime edit was justified because the relevant recovery code is already owned and the verified path is present. Verification—exact PR head, source patch, compare result, and terminal workflow jobs inspected. Leverage—prevents false integration readiness and false pending CI status. Continuity—records the exact next integration action and limits.
+
+No merge, release, deployment, spending, external publication, credential/permission change, Founder approval, trust enrollment, authority transition, or canonical world-state/XP mutation occurred. Additional cost: $0.
