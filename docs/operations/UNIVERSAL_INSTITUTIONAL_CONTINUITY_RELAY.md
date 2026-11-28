@@ -355,3 +355,24 @@ PR #767 exact head `60243c6da2403163d071aa6c41f8aa373ce39591` now has Full Verif
 **Next handoff:** Recheck the new exact head and all checks. Inspect the Playable-world failure and the still-running Android/World Projection jobs without changing unrelated game paths. A repository owner must require `Founder Protocol Gate / founder-protocol`, `verify / world-projection`, and `Genesis Evidence Invariant` on `main`, then perform the deliberately failing and passing PR acceptance tests in Issue #768. Do not merge this draft until reviewed and the hard merge gate is confirmed.
 
 **Authority and cost:** No merge, release, deployment, external publication, spending, key or credential operation, permission change, Founder trust enrollment, XP/world-state mutation, or authority transition. Additional spend: $0.
+
+
+### Relay v2.4 — 2026-11-28 — Live Founder Gate acceptance on the consolidated PR
+
+**Repairs after v2.3:** Hosted CI exposed two genuine integration defects. First, the preflight test fixture for an NGL repository using a remote protocol link also needed the mandatory Featherstonian Paradox reference; that fixture was corrected. Second, Git's `cat-file -e <valid-base>:<missing-relay-path>` returned exit code 128, not 1. The Founder Protocol Gate now validates the base commit tree separately and treats an absent relay path as initial creation only when the base tree itself is valid. Added explicit tests for both initial creation and invalid base trees.
+
+**Live PR event validation:** Changed the Founder Protocol Gate effective date to 2026-11-27 UTC so consolidated PR #771 (created 2026-11-27) exercises the real PR event/diff/relay path rather than being grandfathered. The current PR description contains all six required Founder-facing sections and the PR adds a nonempty continuity relay. The actual hosted workflow fetched the base and PR head, evaluated the new PR record, validated relay creation, and reported: “Founder-facing PR record and continuity relay update are present.”
+
+**Exact-head verification on `bc496a1283a7937fc118a0dea3c726ed0e240f75`:**
+- Founder Protocol Gate: **PASS**, run [46174230569](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46174230569). Its log confirms the live PR path ran (not grandfathered), 25 Python unit tests passed, and the PR record/relay check passed.
+- Full Verify: **PASS**, run [46174230564](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46174230564); portable preflight regression suite 42/42 passed.
+- World Projection: **PASS**, run [46174230568](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46174230568).
+- Live Source Archive: **PASS**, run [46174230584](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46174230584).
+- Playable-world/browser acceptance: **FAIL**, run [46174230570](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46174230570). The browser verifier cannot find `#contradiction-clerk-npc` while expecting the text `BOUNDED ADVERSARY`; no game files were changed in this governance work.
+- Android emulator acceptance remained IN PROGRESS at the last observation. Do not infer a result.
+
+**Current state and limits:** These results apply to the exact head above. Appending this entry creates a new head and triggers new checks. The PR remains draft/unmerged. GitHub reports `main.protected = false` and no required status-check contexts; the available integration cannot write branch protection/rulesets. The workflow therefore detects and fails bad PRs, but it is not yet a hard merge blocker.
+
+**Next handoff:** Recheck exact-head Founder Protocol Gate, Full Verify, World Projection, and Android results after this append. Keep the Browser failure separate and repair it only under the game/runtime owner's scope. A repository owner must require the Founder Protocol Gate, World Projection, and Genesis checks on `main` and verify that a failing check blocks merge. Do not merge this draft before review and actual merge-block acceptance.
+
+**Founder-facing result:** The gate has now been exercised against a real, eligible PR event and passed. This is enforceable PR-quality and continuity control in the candidate, not a new game feature and not yet a protected-main guarantee.
