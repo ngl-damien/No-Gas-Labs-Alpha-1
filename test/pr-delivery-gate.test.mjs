@@ -108,3 +108,14 @@ test('PR template and mandatory hosted preflight include the steering contract',
     assert.ok(manifest.includes('--path ' + target), 'missing mandatory preflight target: ' + target);
   }
 });
+
+
+test('trusted PR gate reads policy from the base commit rather than proposed code', async () => {
+  const workflow = await readFile(new URL('../.github/workflows/ngl-trusted-pr-delivery-gate.yml', import.meta.url), 'utf8');
+  assert.match(workflow, /pull_request_target:/);
+  assert.match(workflow, /ref: \$\{\{ github\.event\.pull_request\.base\.sha \}\}/);
+  assert.match(workflow, /verify-pr-delivery-gate\.mjs/);
+  assert.match(workflow, /pulls\.listFiles/);
+  const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.ok(packageJson.scripts['agent:preflight:ci'].includes('--path .github/workflows/ngl-trusted-pr-delivery-gate.yml'));
+});
