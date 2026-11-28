@@ -3082,7 +3082,7 @@ def run_commons_transport_loss_recovery(browser, url, out):
             return pending?.action?.type === 'post-message' && pending.action.text === expected &&
               typeof pending.requestId === 'string' && pending.requestId.length > 0;
           } catch { return false; }
-        }""", message_text, timeout=15000)
+        }""", arg=message_text, timeout=15000)
         page.unroute(route_pattern, lose_first_commons_response)
 
         assert lost_attempt.get('status') == 200, (
