@@ -1518,6 +1518,7 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
           )""", {'id': founder_before['viewerId'], 'role': 'founder'})
         try:
             open_town_square(founder_page)
+            commons_before_recovery_panel = authoritative_snapshot(founder_page)
             recovery_panel = founder_page.locator('#sheet-content #relay-pending-action')
             expect(recovery_panel).to_have_count(1)
             expect(recovery_panel).to_contain_text('LOCAL RECEIPT · OUTCOME MAY BE UNKNOWN')
@@ -1526,10 +1527,10 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
             expect(retry_control).to_have_count(1)
             expect(retry_control).to_be_visible()
             after_recovery_discovery = authoritative_snapshot(founder_page)
-            assert shared_world_snapshot(after_recovery_discovery) == shared_world_snapshot(founder_before), (
+            assert shared_world_snapshot(after_recovery_discovery) == shared_world_snapshot(commons_before_recovery_panel), (
                 'Displaying the pending Relay receipt in TownSquare must not mutate the shared world.'
             )
-            assert after_recovery_discovery['xp'] == founder_before['xp'], (
+            assert after_recovery_discovery['xp'] == commons_before_recovery_panel['xp'], (
                 'Discovering the retry control must not award XP.'
             )
         finally:
