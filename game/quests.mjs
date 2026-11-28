@@ -355,6 +355,53 @@ function hasCompleteRetainedEventIdentity(world) {
 }
 const trailUnique = values => [...new Set(values.filter(value => typeof value === 'string' && value.length > 0))];
 
+function readQuestEventHistory(world) {
+  try {
+    if (!world || typeof world !== 'object') return { valid: true, events: [] };
+    const collection = Object.getOwnPropertyDescriptor(world, 'events');
+    if (!collection) return { valid: true, events: [] };
+    if (!Object.hasOwn(collection, 'value')) return { valid: false, events: [] };
+    const events = collection.value;
+    if (events === undefined || events === null) return { valid: true, events: [] };
+    if (!Array.isArray(events) || Object.getPrototypeOf(events) !== Array.prototype) {
+      return { valid: false, events: [] };
+    }
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(events, 'length');
+    const length = lengthDescriptor?.value;
+    if (!Number.isSafeInteger(length) || length < 0) return { valid: false, events: [] };
+    const keys = Reflect.ownKeys(events);
+    if (keys.length !== length + 1 || !keys.every(key =>
+      key === 'length' ||
+      (typeof key === 'string' && /^(0|[1-9]\\d*)$/.test(key) && Number(key) < length)
+    )) return { valid: false, events: [] };
+
+    const retained = [];
+    for (let index = 0; index < length; index += 1) {
+      const slot = Object.getOwnPropertyDescriptor(events, String(index));
+      if (!slot || !Object.hasOwn(slot, 'value') || !slot.enumerable) {
+        return { valid: false, events: [] };
+      }
+      const event = slot.value;
+      if (!event || typeof event !== 'object' || Array.isArray(event)) {
+        return { valid: false, events: [] };
+      }
+      const prototype = Object.getPrototypeOf(event);
+      if (prototype !== Object.prototype && prototype !== null) {
+        return { valid: false, events: [] };
+      }
+      const identity = Object.getOwnPropertyDescriptor(event, 'id');
+      if (!identity || !Object.hasOwn(identity, 'value') || !identity.enumerable ||
+          typeof identity.value !== 'string' || identity.value.length === 0) {
+        return { valid: false, events: [] };
+      }
+      retained.push(event);
+    }
+    return { valid: true, events: retained };
+  } catch {
+    return { valid: false, events: [] };
+  }
+}
+
 function uniqueEventIds(events) {
   const counts = new Map();
   for (const event of trailRows(events)) {
@@ -391,7 +438,18 @@ function matchingTrailRecords(type, records, events, fields, actorId, actorRole)
 }
 
 function retainedPublicationEvents(world, actorId = null, actorRole = null) {
-  const events = trailRows(world?.events);
+  const history = readQuestEventHistory(world);
+  if (!history.valid) return Object.freeze([trailMilestone(
+    'world-history-integrity',
+    'Inspect incomplete world history',
+    1,
+    [],
+    [],
+    { type: 'location', id: 'evidence_archive' },
+    'Quest progress is withheld because retained event history contains sparse, malformed, missing, or accessor-backed event identity. Inspect the Evidence Archive; this projection does not repair or infer an event.',
+    'Read-only integrity warning. Existing history remains available for inspection; no getter is invoked and no XP, evidence, approval or authority is created.'
+  )]);
+  const events = history.events;
   const validIds = uniqueEventIds(events);
   const creations = trailRows(world?.creations);
   const versions = creations.flatMap(creation => [...trailRows(creation?.versions), creation]);
