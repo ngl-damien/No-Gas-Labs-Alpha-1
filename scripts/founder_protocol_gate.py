@@ -8,8 +8,12 @@ REQUIRED_SECTIONS = (
     "## Founder-facing outcome", "## Evidence and verification",
     "## What remains / limitations", "## Next action",
     "## Above-and-Beyond self-audit", "## Preflight and continuity",
+    "## Work classification",
 )
 RELAY_PATH = "docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md"
+CLASSIFICATIONS = ("USER-CAPABILITY", "RUNTIME", "TEST", "GOVERNANCE-ONLY", "DOCUMENTATION-ONLY", "BLOCKED")
+SELF_AUDIT_STANDARDS = ("relevance", "initiative", "execution", "verification", "leverage", "continuity")
+PRODUCT_PATH_PREFIXES = ("game/", "src/", "android/", "app/", "server/")
 PLACEHOLDER_ONLY_LINE = re.compile(
     r"^(?:todo|tbd|n/?a|none|pending|placeholder|fill(?:\s+in)?(?:\s+this)?|to\s+be\s+(?:completed|filled\s+in|determined)|not\s+yet\s+available)(?:\s*[:—-].*)?$",
     re.IGNORECASE,
@@ -81,6 +85,16 @@ def missing_or_empty_sections(body):
             failures.append(heading)
     return failures
 
+def section_content(markdown, heading):
+    body = strip_fenced_code_blocks(markdown if isinstance(markdown, str) else "")
+    match = re.search(r"(?m)^" + re.escape(heading) + r"[ \\t]*$", body)
+    if match is None:
+        return ""
+    next_heading = re.search(r"(?m)^##\\s+", body[match.end():])
+    end = match.end() + next_heading.start() if next_heading else len(body)
+    return body[match.end():end].strip()
+
+
 def relay_history_is_append_only(base_content, head_content):
     if base_content is None:
         return isinstance(head_content, bytes) and len(head_content) > 0
@@ -115,16 +129,75 @@ def evaluate_pull_request(pull, changed_paths, relay_history_valid=None):
         return {"status": "fail", "failures": [str(error)]}
     if created_at < EFFECTIVE_AT:
         return {"status": "grandfathered", "failures": []}
-    missing_sections = missing_or_empty_sections(pull.get("body") or "")
+
+    body = strip_fenced_code_blocks(pull.get("body") or "")
+    missing_sections = missing_or_empty_sections(body)
+    sections = {heading: section_content(body, heading) for heading in REQUIRED_SECTIONS}
     failures = []
     if missing_sections:
         failures.append("missing or empty required Founder-facing sections: " + ", ".join(missing_sections))
-    relay_updated = RELAY_PATH in set(changed_paths)
+
+    classification_text = sections["## Work classification"].upper()
+    classification = next((item for item in CLASSIFICATIONS if item in classification_text), None)
+    if classification is None:
+        failures.append("work classification must explicitly identify USER-CAPABILITY, RUNTIME, TEST, GOVERNANCE-ONLY, DOCUMENTATION-ONLY, or BLOCKED")
+
+    outcome = sections["## Founder-facing outcome"]
+    changed = set(changed_paths)
+    has_product_code = any(path.startswith(PRODUCT_PATH_PREFIXES) for path in changed)
+    has_tests = any(path.startswith(("test/", "tests/")) or ".test." in path or path.endswith("_test.py") for path in changed)
+
+    if classification in ("GOVERNANCE-ONLY", "DOCUMENTATION-ONLY", "BLOCKED"):
+        if not re.search(r"no new (?:user-facing |playable |game |runtime )?(?:game )?capability", outcome, re.IGNORECASE):
+            failures.append("governance/documentation/blocked work must state plainly that no user-facing capability was delivered")
+    elif classification in ("USER-CAPABILITY", "RUNTIME"):
+        if not re.search(r"\\b(can now|can use|can open|can install|can play|can see|now supports)\\b", outcome, re.IGNORECASE):
+            failures.append("Founder-facing outcome must state what the Founder/player can now do")
+        if not has_product_code:
+            failures.append("USER-CAPABILITY/RUNTIME classification requires a changed product/runtime path")
+        if not has_tests:
+            failures.append("USER-CAPABILITY/RUNTIME classification requires a changed test path")
+    elif classification == "TEST":
+        if not has_tests:
+            failures.append("TEST classification requires a changed test path")
+        if not re.search(r"no new (?:user-facing )?(?:game )?capability", outcome, re.IGNORECASE):
+            failures.append("TEST-only work must disclose that it delivers no new user-facing capability")
+
+    evidence = sections["## Evidence and verification"]
+    exact_evidence = bool(re.search(
+        r"https://github\\.com/[^/\\s]+/[^/\\s]+/(?:actions/runs/\\d+|commit/[0-9a-f]{40}|pull/\\d+)",
+        evidence,
+        re.IGNORECASE,
+    ))
+    honest_nonexecution = bool(re.search(r"\\bNOT RUN\\b.{20,}", evidence, re.IGNORECASE | re.DOTALL))
+    if not (exact_evidence or honest_nonexecution):
+        failures.append("Evidence and verification must contain an exact GitHub evidence link or an explicit NOT RUN reason")
+
+    self_audit = sections["## Above-and-Beyond self-audit"].lower()
+    for standard in SELF_AUDIT_STANDARDS:
+        if standard not in self_audit:
+            failures.append("self-audit is missing the standard: " + standard)
+
+    continuity = sections["## Preflight and continuity"].lower()
+    if RELAY_PATH.lower() not in continuity:
+        failures.append("preflight and continuity section must identify the canonical relay path")
+    if not re.search(r"\\b(ready|blocked|not run)\\b", continuity):
+        failures.append("preflight and continuity section must state ready, blocked, or not run")
+
+    relay_updated = RELAY_PATH in changed
     if not relay_updated:
         failures.append("the append-only continuity relay was not updated in this pull request")
     elif relay_history_valid is not True:
         failures.append("the continuity relay must preserve all base bytes and append new content")
-    return {"status": "fail" if failures else "pass", "failures": failures, "missing_sections": missing_sections, "relay_updated": relay_updated}
+    return {
+        "status": "fail" if failures else "pass",
+        "failures": failures,
+        "missing_sections": missing_sections,
+        "relay_updated": relay_updated,
+        "classification": classification,
+        "has_product_code": has_product_code,
+        "has_tests": has_tests,
+    }
 
 def changed_pull_request_paths(pull):
     base_sha, head_sha, number = pull["base"]["sha"], pull["head"]["sha"], str(pull["number"])
