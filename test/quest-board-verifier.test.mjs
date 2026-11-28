@@ -33,3 +33,16 @@ test('Quest Board response-loss proxy forwards outside Playwright and aborts onc
   assert.doesNotMatch(handler, /page\.context\.request\.post/, 'do not re-enter Playwright routing from its route callback');
   assert.equal([...handler.matchAll(/route\.abort\('failed'\)/g)].length, 1, 'the original route may be aborted only once');
 });
+
+test('Quest Board response-loss proxy captures the real page origin after navigation', async () => {
+  const source = await verifierSource();
+  const journeyStart = source.indexOf('def run_commons_transport_loss_recovery');
+  assert.notEqual(journeyStart, -1, 'transport-loss recovery journey must exist');
+
+  const journey = source.slice(journeyStart);
+  const navigation = journey.indexOf("page.goto(url, wait_until='networkidle')");
+  const originCapture = journey.indexOf("origin = page.evaluate('location.origin')");
+  assert.ok(navigation >= 0, 'recovery journey must navigate before sending requests');
+  assert.ok(originCapture > navigation,
+    'do not capture location.origin from about:blank; the forwarded POST must use the loaded app origin');
+});
