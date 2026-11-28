@@ -13,6 +13,6 @@ test('Quest Board transport-loss wait uses Playwright keyword-only arg', async (
   assert.notEqual(callEnd, -1, 'pending-action wait must end before route cleanup');
 
   const call = source.slice(callStart, callEnd);
-  assert.match(call, /arg\\s*=\\s*message_text/, 'Playwright expects the function argument as the keyword-only arg parameter');
-  assert.doesNotMatch(call, /""",\\s*message_text\\s*,/, 'do not pass the wait argument positionally');
+  assert.match(call, /arg\s*=\s*message_text/, 'Playwright expects the function argument as the keyword-only arg parameter');
+  assert.doesNotMatch(call, /""",\s*message_text\s*,/, 'do not pass the wait argument positionally');
 });
