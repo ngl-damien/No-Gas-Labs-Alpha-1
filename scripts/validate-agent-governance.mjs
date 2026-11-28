@@ -6,11 +6,13 @@ import { pathToFileURL } from 'node:url';
 
 const VENDOR_POINTERS = ['CLAUDE.md', 'GEMINI.md', 'CODEX.md', '.github/copilot-instructions.md'];
 const CHARTER_PATH = 'docs/institution/INSTITUTIONAL-CHARTER.md';
+const PARADOX_PATH = 'docs/institution/FEATHERSTONIAN-PARADOX.md';
 const RELAY_PATH = 'docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md';
 const FOUNDER_PROTOCOL_PATH = 'docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md';
-const ENTRY_MARKERS = ['RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md', 'INSTITUTIONAL-CHARTER.md', 'UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md', 'NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md', 'First repository operation:', 'Second repository operation:', 'Discard any pre-read observations'];
-const PROTOCOL_MARKERS = ['Required loop on every run', 'Shared work coordination rules', 'Evidence and state rules', 'Founder authority remains with Damien', 'MMORPG completion gates and delivery priority', 'INSTITUTIONAL-CHARTER.md', 'UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md', 'NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md'];
+const ENTRY_MARKERS = ['RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md', 'INSTITUTIONAL-CHARTER.md', 'FEATHERSTONIAN-PARADOX.md', 'UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md', 'NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md', 'First repository operation:', 'Second repository operation:', 'Discard any pre-read observations'];
+const PROTOCOL_MARKERS = ['Required loop on every run', 'Shared work coordination rules', 'Evidence and state rules', 'Founder authority remains with Damien', 'MMORPG completion gates and delivery priority', 'INSTITUTIONAL-CHARTER.md', 'FEATHERSTONIAN-PARADOX.md', 'UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md', 'NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md'];
 const CHARTER_MARKERS = ['AOTA is the scope rule; chronology is the execution rule', 'Universal chronological invention lifecycle', "A model's assertion is never sufficient evidence that the state it describes is correct"];
+const PARADOX_MARKERS = ['Humor-Compatible Scientific Inquiry', 'Read the room', 'Preserve the joke', 'Detect the inquiry', 'Preserve the wit. Test the claim. Report the evidence. Know the difference.'];
 const RELAY_MARKERS = ['mandatory institutional infrastructure', 'Mandatory agent sequence', 'Evidence and authority vocabulary', 'Current relay state', 'Append-only relay log'];
 const FOUNDER_PROTOCOL_MARKERS = ["Mandatory pre-execution responsibilities","Beyond-the-request reasoning","Mandatory execution cycle","Six mandatory performance standards","Mandatory Founder-facing self-audit","Required execution record and handoff","Founder-facing communication standard","Prohibited substitutions and anti-gaming rules","Founder authority and protected boundaries","Enforcement and honest limits","Governing commitment"];
 
@@ -234,8 +236,8 @@ export async function runPreflight({ root = process.cwd(), entry = 'AGENTS.md', 
     try {
       let trustedPathSnapshot = null;
       let trustedPathLabel = null;
-      if (['root-instructions', 'shared-protocol', 'institutional-charter', 'institutional-relay', 'founder-performance-protocol', 'nested-instructions', 'durable-checkpoint', 'vendor-pointer'].includes(kind)) {
-        trustedPathLabel = kind === 'durable-checkpoint' ? 'durable checkpoint' : kind === 'vendor-pointer' ? 'vendor pointer' : kind === 'institutional-charter' ? 'Institutional Charter' : kind === 'institutional-relay' ? 'continuity relay' : kind === 'founder-performance-protocol' ? 'Founder Above-and-Beyond Protocol' : 'trusted instruction';
+      if (['root-instructions', 'shared-protocol', 'institutional-charter', 'institutional-paradox', 'institutional-relay', 'founder-performance-protocol', 'nested-instructions', 'durable-checkpoint', 'vendor-pointer'].includes(kind)) {
+        trustedPathLabel = kind === 'durable-checkpoint' ? 'durable checkpoint' : kind === 'vendor-pointer' ? 'vendor pointer' : kind === 'institutional-charter' ? 'Institutional Charter' : kind === 'institutional-paradox' ? 'Featherstonian Paradox' : kind === 'institutional-relay' ? 'continuity relay' : kind === 'founder-performance-protocol' ? 'Founder Above-and-Beyond Protocol' : 'trusted instruction';
         trustedPathSnapshot = [];
         const segments = relativePath.split('/');
         for (let index = 1; index <= segments.length; index += 1) {
@@ -436,6 +438,11 @@ export async function runPreflight({ root = process.cwd(), entry = 'AGENTS.md', 
   const charterText = await inspect(CHARTER_PATH, 'institutional-charter');
   if (charterText) for (const marker of CHARTER_MARKERS) {
     if (!charterText.includes(marker)) failures.push({ path: CHARTER_PATH, reason: 'missing mandatory Charter section: ' + marker });
+  }
+
+  const paradoxText = await inspect(PARADOX_PATH, 'institutional-paradox');
+  if (paradoxText) for (const marker of PARADOX_MARKERS) {
+    if (!paradoxText.includes(marker)) failures.push({ path: PARADOX_PATH, reason: 'missing mandatory Featherstonian Paradox section: ' + marker });
   }
 
   const relayText = await inspect(RELAY_PATH, 'institutional-relay');

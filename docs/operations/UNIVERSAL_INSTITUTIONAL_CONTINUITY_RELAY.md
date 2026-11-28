@@ -11,7 +11,7 @@
 
 This record is the continuation manual handed from the previous agent to the current agent and updated for the next agent.
 
-After completing the repository's mandatory bootstrap sequence (root `AGENTS.md`, shared scheduler protocol, and Institutional Charter), every agent MUST read this relay in full before any further review, research, inspection, proposal, or implementation.
+After completing the repository's mandatory bootstrap sequence (root `AGENTS.md`, shared scheduler protocol, Institutional Charter, and Featherstonian Paradox), every agent MUST read this relay in full before any further review, research, inspection, proposal, or implementation.
 
 Every agent MUST update the current relay and append a dated handoff entry before ending its execution cycle or handing work to another agent. A handoff that says only “continue” is insufficient.
 
@@ -22,8 +22,9 @@ The relay is shared institutional memory, not an authority source. It transfers 
 1. Read root `AGENTS.md` alone as the first repository operation.
 2. Read `docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md` alone as the second repository operation.
 3. Read `docs/institution/INSTITUTIONAL-CHARTER.md` in full.
-4. Read this complete relay record in full.
-5. Read the complete Neophyte Founder Above-and-Beyond Protocol in full and apply it before substantive work.
+4. Read `docs/institution/FEATHERSTONIAN-PARADOX.md` in full.
+5. Read this complete relay record in full.
+6. Read the complete Neophyte Founder Above-and-Beyond Protocol in full and apply it before substantive work.
 6. Read the latest durable checkpoint and the most recent relevant handoff from other active workers.
 7. Only then inspect current repository state, branches, PRs, issues, workflows, source, tests, environments, or artifacts.
 8. Revalidate inherited claims against current authoritative evidence before relying on them.

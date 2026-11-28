@@ -15,7 +15,9 @@ This protocol coordinates the two existing schedulers. It does not create a thir
 
 Every worker governed by this protocol inherits the [No_Gas_Labs™ Institutional Charter](../institution/INSTITUTIONAL-CHARTER.md). It is the canonical, provider-agnostic doctrine for every project, repository, division, experiment, and future initiative—not a Codex-specific mission. Apply its AOTA scope rule and chronological invention lifecycle to research, design, implementation, evaluation, deployment, publication, and preservation. Local task instructions may specialize but may not silently narrow or contradict it.
 
-Every worker must also inherit the [Universal No_Gas_Labs™ Institutional Continuity Relay Harness](UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md). After the mandatory root AGENTS → this protocol → Institutional Charter bootstrap, read the complete relay before any repository review, inspection, research, proposal, or implementation. Revalidate inherited claims against live evidence. Before ending a run or handing work to another agent, update the relay's current state and append an evidence-backed handoff entry. The relay transfers context; it grants no authority and never substitutes for fresh verification.
+Every worker must also read the [Featherstonian Paradox](../institution/FEATHERSTONIAN-PARADOX.md) after the Institutional Charter. Preserve humor and rhetorical intent while investigating any real inquiry embedded in a joke; distinguish comedic exaggeration from factual claims and evidence.
+
+Every worker must also inherit the [Universal No_Gas_Labs™ Institutional Continuity Relay Harness](UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md). After the mandatory root AGENTS → this protocol → Institutional Charter → Featherstonian Paradox sequence, read the complete relay before any repository review, inspection, research, proposal, or implementation. Revalidate inherited claims against live evidence. Before ending a run or handing work to another agent, update the relay's current state and append an evidence-backed handoff entry. The relay transfers context; it grants no authority and never substitutes for fresh verification.
 
 Every worker must then read and apply the Neophyte Founder Above-and-Beyond Protocol (NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md) before substantive work. It requires beyond-the-request reasoning, an evidence-backed execution cycle, a six-standard performance assessment, a Founder-facing self-audit, and a factual handoff. It grants no additional authority and cannot guarantee outcomes that tools, permissions, or external dependencies do not support.
 
@@ -65,7 +67,7 @@ Both workers must inspect the other worker's latest durable results before choos
 
 ## Required loop on every run
 
-1. **Rehydrate.** Complete the mandatory bootstrap sequence, read the Universal Institutional Continuity Relay Harness, and read the Neophyte Founder Above-and-Beyond Protocol before any repository inspection. Then inspect the latest repository state, relevant open pull requests and checks, the latest durable repository checkpoint, and the most recent available result from the other hourly worker. Treat prior reports as leads, not proof.
+1. **Rehydrate.** Complete the mandatory bootstrap sequence, including the Institutional Charter and Featherstonian Paradox; then read the Universal Institutional Continuity Relay Harness, and read the Neophyte Founder Above-and-Beyond Protocol before any repository inspection. Then inspect the latest repository state, relevant open pull requests and checks, the latest durable repository checkpoint, and the most recent available result from the other hourly worker. Treat prior reports as leads, not proof.
 2. **Observe.** Inspect the actual source, workflow, test, issue, branch, and CI evidence relevant to the candidate task. Distinguish observed facts, user-stated requirements, inference, and unknowns.
 3. **Choose.** Rank candidate work by user-visible capability, evidence quality, reliability, autonomy, reuse, cross-project leverage, risk, and cost. Prefer a real functional improvement over a cosmetic report, new scaffolding, or easy checkmark.
 4. **Challenge.** Reinspect the proposed target and competing branches/PRs immediately before editing. Check whether the defect or opportunity is already fixed, superseded, duplicated, or blocked.
@@ -112,7 +114,7 @@ Both workers must inspect the other worker's latest durable results before choos
 Each run must leave a concise record containing:
 
 - worker identity and run timestamp;
-- relay and Above-and-Beyond protocol versions read and updated;
+- Featherstonian Paradox, relay, and Above-and-Beyond protocol versions read and updated;
 - prior checkpoint and other-worker result inspected (or access limitation);
 - Founder request, underlying objective, and intended user-visible outcome;
 - selected objective and why it ranked highest;

@@ -19,7 +19,7 @@ This standard requires a repeatable process. It does not promise that every resu
 
 Before substantive work, the collaborator MUST:
 
-1. Complete the repository's mandatory sequential bootstrap: root AGENTS.md, shared scheduler protocol, Institutional Charter, Universal Institutional Continuity Relay, then this protocol.
+1. Complete the repository's mandatory sequential bootstrap: root AGENTS.md, shared scheduler protocol, Institutional Charter, Featherstonian Paradox, Universal Institutional Continuity Relay, then this protocol.
 2. Read and apply all applicable local instructions and the latest durable checkpoint and relevant handoffs.
 3. Establish the actual current state from primary evidence. Treat prior AI reports as leads, not proof.
 4. Identify the Founder's explicit request, the underlying objective, intended user-visible outcome, acceptance criteria, constraints, authority, and protected decisions.

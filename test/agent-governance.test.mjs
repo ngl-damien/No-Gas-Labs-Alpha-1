@@ -17,10 +17,12 @@ test('receipt descriptor paths use procfs only on Linux and fall back elsewhere'
 
 const protocolPath = 'docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md';
 const charterPath = 'docs/institution/INSTITUTIONAL-CHARTER.md';
+const paradoxPath = 'docs/institution/FEATHERSTONIAN-PARADOX.md';
 const relayPath = 'docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md';
 const founderProtocolPath = 'docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md';
 const protocolText = ['Required loop on every run', 'Shared work coordination rules', 'Evidence and state rules', 'Founder authority remains with Damien', 'MMORPG completion gates and delivery priority', 'INSTITUTIONAL-CHARTER.md', 'UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md', 'NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md'].join('\n');
 const charterText = ['AOTA is the scope rule; chronology is the execution rule', 'Universal chronological invention lifecycle', "A model's assertion is never sufficient evidence that the state it describes is correct"].join('\n');
+const paradoxText = ['Humor-Compatible Scientific Inquiry', 'Read the room', 'Preserve the joke', 'Detect the inquiry', 'Preserve the wit. Test the claim. Report the evidence. Know the difference.'].join('\\n');
 const relayText = ['mandatory institutional infrastructure', 'Mandatory agent sequence', 'Evidence and authority vocabulary', 'Current relay state', 'Append-only relay log'].join('\n');
 const founderProtocolText = ["Mandatory pre-execution responsibilities","Beyond-the-request reasoning","Mandatory execution cycle","Six mandatory performance standards","Mandatory Founder-facing self-audit","Required execution record and handoff","Founder-facing communication standard","Prohibited substitutions and anti-gaming rules","Founder authority and protected boundaries","Enforcement and honest limits","Governing commitment"].join('\n');
 
@@ -40,9 +42,10 @@ async function fixture() {
   await mkdir(join(root, 'docs/operations'), { recursive: true });
   await mkdir(join(root, 'docs/institution'), { recursive: true });
   await mkdir(join(root, '.github'), { recursive: true });
-  await writeFile(join(root, 'AGENTS.md'), 'STOP: Read this file before repository work.\nFirst repository operation: read root AGENTS.md alone.\nSecond repository operation: read the complete shared protocol alone.\nRead docs/institution/INSTITUTIONAL-CHARTER.md.\nRead docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md.\nRead docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md.\nDiscard any pre-read observations and restart the baseline.\n[Shared protocol](docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md)\nPreflight command: npm run agent:preflight -- --path docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md --path scripts/worker.mjs --checkpoint CHECKPOINT.md\nLeave a durable, factual record.\n');
+  await writeFile(join(root, 'AGENTS.md'), 'STOP: Read this file before repository work.\nFirst repository operation: read root AGENTS.md alone.\nSecond repository operation: read the complete shared protocol alone.\nRead docs/institution/INSTITUTIONAL-CHARTER.md.\nRead docs/institution/FEATHERSTONIAN-PARADOX.md.\nRead docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md.\nRead docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md.\nDiscard any pre-read observations and restart the baseline.\n[Shared protocol](docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md)\nPreflight command: npm run agent:preflight -- --path docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md --path scripts/worker.mjs --checkpoint CHECKPOINT.md\nLeave a durable, factual record.\n');
   await writeFile(join(root, protocolPath), protocolText);
   await writeFile(join(root, charterPath), charterText);
+  await writeFile(join(root, paradoxPath), paradoxText);
   await writeFile(join(root, relayPath), relayText);
   await writeFile(join(root, founderProtocolPath), founderProtocolText);
   for (const path of ['CLAUDE.md', 'GEMINI.md', 'CODEX.md', '.github/copilot-instructions.md']) {
@@ -87,6 +90,7 @@ test('preflight hashes root contract, protocol, scoped nested instructions and c
     assert.equal(result.status, 'ready');
     assert.equal(result.protocol, protocolPath);
     assert.ok(result.files.some(file => file.path === charterPath && file.kind === 'institutional-charter'));
+    assert.ok(result.files.some(file => file.path === paradoxPath && file.kind === 'institutional-paradox'));
     assert.ok(result.files.some(file => file.path === relayPath && file.kind === 'institutional-relay'));
     assert.ok(result.files.some(file => file.path === founderProtocolPath && file.kind === 'founder-performance-protocol'));
     assert.ok(result.files.some(file => file.path === 'scripts/AGENTS.md' && file.kind === 'nested-instructions'));
@@ -330,6 +334,26 @@ test('preflight fails closed when the canonical Institutional Charter is missing
     const result = await runPreflight({ root });
     assert.equal(result.status, 'blocked');
     assert.ok(result.failures.some(item => item.path === charterPath));
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('preflight fails closed when the Featherstonian Paradox is missing', async () => {
+  const root = await fixture();
+  try {
+    await rm(join(root, paradoxPath));
+    const result = await runPreflight({ root });
+    assert.equal(result.status, 'blocked');
+    assert.ok(result.failures.some(item => item.path === paradoxPath));
+  } finally { await rm(root, { recursive: true, force: true }); }
+});
+
+test('preflight rejects the Featherstonian Paradox when humor-compatible inquiry is weakened', async () => {
+  const root = await fixture();
+  try {
+    await writeFile(join(root, paradoxPath), paradoxText.replace('Preserve the joke', 'Ignore the joke'));
+    const result = await runPreflight({ root });
+    assert.equal(result.status, 'blocked');
+    assert.ok(result.failures.some(item => item.path === paradoxPath && item.reason.includes('Preserve the joke')));
   } finally { await rm(root, { recursive: true, force: true }); }
 });
 
@@ -892,6 +916,7 @@ test('hosted CI preflight uses a unique receipt runner and declares current trus
   for (const target of [
     'docs/operations/LATEST_CHECKPOINT.md',
     'docs/institution/INSTITUTIONAL-CHARTER.md',
+    'docs/institution/FEATHERSTONIAN-PARADOX.md',
     'docs/operations/hourly-agents/REGISTRY.json',
     'docs/authority/founder.pub.json',
     'scripts/founder-enroll-ceremony.mjs',

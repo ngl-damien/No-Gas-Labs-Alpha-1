@@ -6,6 +6,7 @@ on:
       - main
       - docs/universal-institutional-continuity-relay-20261127
   pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
   workflow_dispatch:
 
 permissions:
@@ -25,7 +26,7 @@ jobs:
         with:
           node-version: 24
       - name: Require and fingerprint all governing documents and gate implementation
-        run: npm run agent:preflight:ci -- --path docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md --path docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md --path scripts/founder_protocol_gate.py --path test/test_founder_protocol_gate.py
+        run: npm run agent:preflight:ci -- --path docs/institution/FEATHERSTONIAN-PARADOX.md --path docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md --path docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md --path scripts/founder_protocol_gate.py --path test/test_founder_protocol_gate.py
       - name: Run governance preflight regression tests
         run: node --test test/agent-governance.test.mjs
       - name: Test Founder-facing pull request gate, including rejection cases
