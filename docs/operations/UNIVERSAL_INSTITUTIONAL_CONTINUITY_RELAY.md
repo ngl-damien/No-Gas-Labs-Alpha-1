@@ -3,7 +3,7 @@
 **Status:** Proposed canonical operating record and handoff mechanism  
 **Proposed canonical path:** `docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md`  
 **Initial record:** Relay v1 · 2026-11-27
-**Latest revision:** Relay v2.6 · 2026-11-28  
+**Latest revision:** Relay v2.7 · 2026-11-28  
 **Authority:** Neophyte Founder  
 **Purpose:** Preserve transferable institutional state between agents, assistants, sessions, and execution cycles.
 
@@ -145,12 +145,12 @@ The current state is a concise index to the latest verified facts. The log prese
 
 ### Current relay state
 
-**Latest execution overlay — 2026-11-28 (Run 14):** Current `main` remains `edbdc933d92270cac145f5172f044b470ef93d34`. Worker B's PR #755 is now at `c78b6fc0392e1eeab008e7ee42dba41a2f5a86a3` (26 commits ahead / 2 behind current main, merge base `21677d88cb027f3d16adacf92dbdd0ec08e96dbd`). New gameplay change: shared-mode Commons now displays the existing local pending-action receipt and exact retry control, and the Quest Board mobile journey asserts the panel is visible and read-only after arrival at TownSquare. Exact-head Genesis is PASS; Quest Board, Synthesis, Browser, Android, Full Verify, and other mobile checks were still in progress/queued at the latest observation. PR #772's prior exact-head Full Verify/Genesis/Browser all remain PASS. #773's docs checkpoint at `0bb268d359b4c6203a3f2ae3cfce87c4c0c1c82e` has its own checks still running. Relay remains proposed in #762 and is not canonical until merged.
+**Latest execution overlay — 2026-11-28 (Run 14):** Current `main` remains `edbdc933d92270cac145f5172f044b470ef93d34`. Worker B's PR #755 is at `5c7ec157fbc7c14d65b5c92b7b4639218424c1aa` (29 commits ahead / 2 behind current main, merge base `21677d88cb027f3d16adacf92dbdd0ec08e96dbd`). Shared-mode Commons now displays the existing local pending-action receipt and exact retry control; the Quest Board mobile journey asserts the panel is visible and read-only after TownSquare arrival, with an artifact screenshot receipt. Exact-head Full Verify, Genesis, PWA, Source Archive live, Council, Academy, and Combat Yard are PASS. Quest Board, Browser, Android, and Synthesis remained in progress at last observation; no pass is inferred. PR #772's separate exact-head Full Verify/Genesis/Browser all remain PASS. PR #773's docs correction is on head `0bb268d359b4c6203a3f2ae3cfce87c4c0c1c82e`; its own checks remain in progress. Relay remains proposed in #762 and is not canonical until merged.
 
 
-- **Relay version:** 2.6
+- **Relay version:** 2.7
 - **Last updated:** 2026-11-28
-- **Last agent:** ChatGPT scheduled MMORPG execution cycle — surfaced exact pending shared-action recovery in TownSquare and added 320/390 mobile acceptance.
+- **Last agent:** ChatGPT scheduled MMORPG execution cycle — revalidated exact-head TownSquare recovery implementation and partial hosted acceptance.
 - **Objective:** Founder-controlled, visual Android Decision Chamber → assistant continuity → explicit authorization → real GitHub state change → independent verification → close/reopen persistence.
 - **Latest multiplayer response-loss acceptance — VERIFIED OBSERVATION:** PR [#772](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/772), exact commit `eb53b5bbd0340e56f801a36c0c42a3ce45acd67b`, adds `test/game-multiplayer-total-response-loss.test.mjs`. The test's fault-injection proxy receives the upstream HTTP 200, consumes the complete response, and destroys the downstream connection before forwarding headers/body; the simulated client observes a transport error. A separate `/api/state` read confirms exactly one committed event, then a server restart and same-cookie retry return the original event identity without another revision/event/XP. Altered payload reuse returns HTTP 409 and leaves state unchanged. Exact-commit hosted Full Verify run `46096952199`, Genesis `46096952244`, and Browser `46096952220` all completed successfully. Full Verify's world-projection job and all steps completed successfully. This is a single-process, one-data-directory server test; no multi-instance, Android device, two-human, or full G3 claim follows. PR #772 remains proposed; no merge or runtime change is claimed.
 - **Current blocker:** The live Founder decision route remains fail-closed; Founder trust is NOT_ENROLLED; the in-game GitHub gate remains read-only and no in-game write adapter/credential flow is evidenced. Physical-device Founder acceptance remains absent. Android diagnostic PR #763's exact-head emulator workflow now reports PASS, but that does not establish physical-device acceptance or explain every separate Android failure on other branches.
@@ -408,5 +408,26 @@ No merge, release, deployment, spending, external publication, credential/permis
 **Compliance / performance:** sequential governing-document bootstrap completed, relay and Above-and-Beyond proposal read, current source and PR ownership inspected, and code/test change made on the existing Worker B branch rather than creating a competing implementation. Local preflight unavailable; hosted checks pending. Performance: player can now reach the existing safe retry affordance from a second high-traffic world location, subject to exact-head acceptance.
 
 **Six-standard self-audit:** Relevance—directly supports mobile action recovery. Initiative—moved recovery affordance into the player's current social space rather than requiring a guide hunt. Execution—runtime and browser acceptance code changed. Verification—source fetched back; exact-head Genesis, Source Archive, and PWA passes observed; key gameplay checks pending. Leverage—reduces user navigation burden after uncertain writes. Continuity—exact head, files, check IDs, test behavior, and next acceptance action preserved.
+
+No merge, release, deployment, spending, external publication, credential/permission change, Founder approval, trust enrollment, authority transition, or canonical world-state/XP mutation occurred. Additional cost: $0.
+
+
+### Relay v2.7 — 2026-11-28 — Exact-head TownSquare recovery acceptance in progress
+
+**VERIFIED OBSERVATION:** PR #755 current head is `5c7ec157fbc7c14d65b5c92b7b4639218424c1aa`. The production change is confined to `game/client.mjs`: `renderCommonsContent` appends the existing `appendRelayRecovery(content)` panel only in shared mode. This exposes a saved uncertain shared action and its same-actor/same-request-ID retry affordance in The Commons, not only in The Relay guide. Displaying the panel does not send or replay the action and does not create a world event, XP, or authority.
+
+**ACCEPTANCE SOURCE:** `scripts/verify-quest-board.py` now routes the Founder to TownSquare, seeds a fixture-only local receipt after arrival (so discovery is not blocked or misattributed), enters Commons, asserts the receipt warning and exact retry control, compares authoritative world snapshot/XP before and after rendering, and clears the fixture in `finally`. It preserves a screenshot `commons-pending-action-recovery-390.png` and includes a structured result with viewport, visibility, read-only status, XP delta, request ID, and screenshot name. The test does not click the retry button.
+
+**Exact-head hosted verification as of 2026-11-28:** Full Verify `46159783324` PASS; its log shows portable preflight `status: ready`, `warnings: []`, `failures: []`, Node tests exit 0, Python inspector exit 0, package build exit 0, bounded institutional exercise exit 0, and report `passed: true`. Genesis `46159783265` PASS; PWA `46159783306` PASS; Source Archive live `46159783280` PASS; Council `46159783386` PASS; Academy `46159783258` PASS; Combat Yard `46159783289` PASS. Quest Board `46159783271`, Browser `46159783481`, Android `46159783275`, and Synthesis `46159783302` were still running at the last poll. The Quest Board job had completed checkout/setup/dependency install/game build and was executing the 320px/390px journey; no terminal result for the new assertion is claimed.
+
+**Ancestry:** Current `main` `edbdc933d92270cac145f5172f044b470ef93d34`; #755 exact head is 29 ahead / 2 behind, merge base `21677d88cb027f3d16adacf92dbdd0ec08e96dbd`. The two mainline doctrine commits remain to be reconciled. PR #755 remains draft/unmerged. No rebase, retarget, or merge occurred.
+
+**Limitations:** Hosted CI is the only execution environment used; local checkout, portable preflight, Node, Playwright, Gradle, and physical Moto G Play were unavailable. The new UI assertion is a seeded browser fixture, not a physical transport-loss run. #772 separately proves complete response loss and idempotent replay on one server process/directory; multi-instance storage/locking remains unproven. No distinct-human proof or complete Founder vertical slice.
+
+**Next:** inspect the terminal Quest Board result first; if it fails, fetch the exact job log and repair only the reproducible cause. Then inspect Browser, Android, and Synthesis on this same exact head. Preserve the hosted/physical-device distinction and the two-commit ancestry drift.
+
+**Compliance / performance:** sequential governing docs, proposed relay and Above-and-Beyond protocol read; active PR ownership and source inspected; code and acceptance changed on the existing Worker B integration branch; exact hosted Full Verify and seven supporting checks inspected. Local preflight unavailable. Performance: player-facing recovery affordance added to a high-traffic institution, with full exact-head acceptance still pending.
+
+**Six-standard self-audit:** Relevance—improves recovery from uncertain shared writes. Initiative—moves the retry affordance into Commons, where the action may have occurred. Execution—runtime and mobile browser test changed. Verification—full verify and seven checks pass; critical Quest Board/Browser/Android/Synthesis remain pending. Leverage—less navigation and lower chance of abandoned uncertain writes. Continuity—exact head, paths, check IDs, screenshot, and next diagnostic recorded.
 
 No merge, release, deployment, spending, external publication, credential/permission change, Founder approval, trust enrollment, authority transition, or canonical world-state/XP mutation occurred. Additional cost: $0.
