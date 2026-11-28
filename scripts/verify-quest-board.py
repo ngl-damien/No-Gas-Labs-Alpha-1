@@ -664,6 +664,15 @@ def open_evidence_archive(page):
     enter_nearby_institution(page, 'evidence_archive', 'Evidence Archive', 'Evidence Archive')
 
 
+def open_town_square(page):
+    page.bring_to_front()
+    page.locator('#places-button').tap()
+    route = page.get_by_role('button', name='Walk to The Commons at TownSquare', exact=True)
+    expect(route).to_be_visible()
+    route.tap()
+    enter_nearby_institution(page, 'town-square', 'The Commons at TownSquare', 'The Commons at TownSquare')
+
+
 def assert_source_observation_queue_mobile(page, challenge_id, challenge_event_id, creation_id,
                                            expected_claim, expected_challenge_text, screenshot):
     # Wait until this client's accepted shared snapshot includes the server-retained challenge.
@@ -1495,6 +1504,38 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
         assert len({
             founder_before['viewerId'], witness_before['viewerId'], silent_before['viewerId']
         }) == 3, 'The circuit requires three independent session identities.'
+
+        # A transport-uncertain shared action must be recoverable from a common
+        # player-facing location, not only from the authored Relay guide.
+        # Seed a local receipt without submitting it; opening the panel is read-only.
+        founder_page.evaluate("""actor => localStorage.setItem(
+            'ngl.common-ground.pending-shared-action.v1', JSON.stringify({
+              requestId: 'quest-board-commons-pending-receipt',
+              actorId: actor.id,
+              actorRole: actor.role,
+              action: { type: 'post-message', text: 'Fixture only: do not submit.' }
+            })
+          )""", {'id': founder_before['viewerId'], 'role': 'founder'})
+        try:
+            open_town_square(founder_page)
+            recovery_panel = founder_page.locator('#sheet-content #relay-pending-action')
+            expect(recovery_panel).to_have_count(1)
+            expect(recovery_panel).to_contain_text('LOCAL RECEIPT · OUTCOME MAY BE UNKNOWN')
+            expect(recovery_panel).to_contain_text('POST-MESSAGE')
+            retry_control = recovery_panel.locator('#relay-retry-pending-shared-action')
+            expect(retry_control).to_have_count(1)
+            expect(retry_control).to_be_visible()
+            after_recovery_discovery = authoritative_snapshot(founder_page)
+            assert shared_world_snapshot(after_recovery_discovery) == shared_world_snapshot(founder_before), (
+                'Displaying the pending Relay receipt in TownSquare must not mutate the shared world.'
+            )
+            assert after_recovery_discovery['xp'] == founder_before['xp'], (
+                'Discovering the retry control must not award XP.'
+            )
+        finally:
+            if founder_page.locator('#sheet').is_visible():
+                founder_page.locator('#sheet-close').tap()
+            founder_page.evaluate("localStorage.removeItem('ngl.common-ground.pending-shared-action.v1')")
 
         guild_payload = post_action(founder_page, {
             'type': 'create-guild',
