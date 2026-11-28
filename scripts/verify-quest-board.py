@@ -1549,6 +1549,17 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
             assert after_recovery_discovery['xp'] == commons_before_recovery_panel['xp'], (
                 'Discovering the retry control must not award XP.'
             )
+            commons_recovery_screenshot = out / 'commons-pending-action-recovery-390.png'
+            founder_page.screenshot(path=str(commons_recovery_screenshot), full_page=True)
+            commons_pending_action_recovery = {
+                'viewportWidth': founder_page.evaluate('window.innerWidth'),
+                'localReceiptVisible': True,
+                'exactRetryControlVisible': True,
+                'readOnly': shared_world_snapshot(after_recovery_discovery) == shared_world_snapshot(commons_before_recovery_panel),
+                'xpDelta': after_recovery_discovery['xp'] - commons_before_recovery_panel['xp'],
+                'requestId': 'quest-board-commons-pending-receipt',
+                'screenshot': commons_recovery_screenshot.name
+            }
         finally:
             if founder_page.locator('#sheet').is_visible():
                 founder_page.locator('#sheet-close').tap()
@@ -2921,6 +2932,7 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
             'itemHistoryChronicleNavigation320': item_history_chronicle_navigation_320,
             'evidenceArchiveRefusalRegister320': evidence_archive_refusal_register_320,
             'evidenceArchiveRefusalRegister390': evidence_archive_refusal_register_390,
+            'commonsPendingActionRecovery': commons_pending_action_recovery,
             'eventChainNavigation': {
                 'declinedEventKinds': chain_navigation_results,
                 'declinedChainComplete': chain_navigation_results == ['source', 'forge', 'offer', 'declined'],
@@ -2935,7 +2947,7 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
                 founder_screenshot.name, witness_screenshot.name, silent_screenshot.name,
                 ward_dossier['screenshot'], founder_transfer_dossier['screenshot'],
                 founder_character['screenshot'], witness_character['screenshot'],
-                silent_character['screenshot'], handoff_history_screenshot.name,
+                silent_character['screenshot'], commons_recovery_screenshot.name, handoff_history_screenshot.name,
                 item_history_chronicle_screenshot.name
             ]
         }
