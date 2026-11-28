@@ -372,7 +372,7 @@ function readQuestEventHistory(world) {
     const keys = Reflect.ownKeys(events);
     if (keys.length !== length + 1 || !keys.every(key =>
       key === 'length' ||
-      (typeof key === 'string' && /^(0|[1-9]\\d*)$/.test(key) && Number(key) < length)
+      (typeof key === 'string' && /^(0|[1-9]\d*)$/.test(key) && Number(key) < length)
     )) return { valid: false, events: [] };
 
     const retained = [];
