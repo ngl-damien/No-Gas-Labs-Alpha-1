@@ -3,7 +3,7 @@
 **Status:** Proposed canonical operating record and handoff mechanism  
 **Proposed canonical path:** `docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md`  
 **Initial record:** Relay v1 · 2026-11-27
-**Latest revision:** Relay v2.7 · 2026-11-28  
+**Latest revision:** Relay v2.8 · 2026-11-28  
 **Authority:** Neophyte Founder  
 **Purpose:** Preserve transferable institutional state between agents, assistants, sessions, and execution cycles.
 
@@ -145,12 +145,12 @@ The current state is a concise index to the latest verified facts. The log prese
 
 ### Current relay state
 
-**Latest execution overlay — 2026-11-28 (Run 14):** Current `main` remains `edbdc933d92270cac145f5172f044b470ef93d34`. Worker B's PR #755 is at `5c7ec157fbc7c14d65b5c92b7b4639218424c1aa` (29 commits ahead / 2 behind current main, merge base `21677d88cb027f3d16adacf92dbdd0ec08e96dbd`). Shared-mode Commons now displays the existing local pending-action receipt and exact retry control; the Quest Board mobile journey asserts the panel is visible and read-only after TownSquare arrival, with an artifact screenshot receipt. Exact-head Full Verify, Genesis, PWA, Source Archive live, Council, Academy, and Combat Yard are PASS. Quest Board, Browser, Android, and Synthesis remained in progress at last observation; no pass is inferred. PR #772's separate exact-head Full Verify/Genesis/Browser all remain PASS. PR #773's docs correction is on head `0bb268d359b4c6203a3f2ae3cfce87c4c0c1c82e`; its own checks remain in progress. Relay remains proposed in #762 and is not canonical until merged.
+**Latest execution overlay — 2026-11-28 (Run 14):** Current `main` remains `edbdc933d92270cac145f5172f044b470ef93d34`. Worker B's PR #755 is now at `1ef70b4adcc6537323b71395add434a5ed3203b5` (30 commits ahead / 2 behind current main, merge base `21677d88cb027f3d16adacf92dbdd0ec08e96dbd`). Shared-mode Commons now displays the existing local pending-action receipt and exact retry control. The first Quest Board run on predecessor head `5c7ec157fbc7c14d65b5c92b7b4639218424c1aa` failed because the test expected the wrong TownSquare button label; the diagnostic proved the actual visible label was `Enter TownSquare · Institution Records`. Test-only repair is at current head `1ef70b4...`. Current exact-head Genesis, Source Archive live, and PWA are PASS; Quest Board, Browser, Android, Full Verify, Synthesis, and other mobile checks are running/queued. No result is transferred from the failing predecessor head. Relay remains proposed in #762 and is not canonical until merged.
 
 
-- **Relay version:** 2.7
+- **Relay version:** 2.8
 - **Last updated:** 2026-11-28
-- **Last agent:** ChatGPT scheduled MMORPG execution cycle — revalidated exact-head TownSquare recovery implementation and partial hosted acceptance.
+- **Last agent:** ChatGPT scheduled MMORPG execution cycle — preserved Quest Board locator failure and corrected test against observed TownSquare accessible label.
 - **Objective:** Founder-controlled, visual Android Decision Chamber → assistant continuity → explicit authorization → real GitHub state change → independent verification → close/reopen persistence.
 - **Latest multiplayer response-loss acceptance — VERIFIED OBSERVATION:** PR [#772](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/772), exact commit `eb53b5bbd0340e56f801a36c0c42a3ce45acd67b`, adds `test/game-multiplayer-total-response-loss.test.mjs`. The test's fault-injection proxy receives the upstream HTTP 200, consumes the complete response, and destroys the downstream connection before forwarding headers/body; the simulated client observes a transport error. A separate `/api/state` read confirms exactly one committed event, then a server restart and same-cookie retry return the original event identity without another revision/event/XP. Altered payload reuse returns HTTP 409 and leaves state unchanged. Exact-commit hosted Full Verify run `46096952199`, Genesis `46096952244`, and Browser `46096952220` all completed successfully. Full Verify's world-projection job and all steps completed successfully. This is a single-process, one-data-directory server test; no multi-instance, Android device, two-human, or full G3 claim follows. PR #772 remains proposed; no merge or runtime change is claimed.
 - **Current blocker:** The live Founder decision route remains fail-closed; Founder trust is NOT_ENROLLED; the in-game GitHub gate remains read-only and no in-game write adapter/credential flow is evidenced. Physical-device Founder acceptance remains absent. Android diagnostic PR #763's exact-head emulator workflow now reports PASS, but that does not establish physical-device acceptance or explain every separate Android failure on other branches.
@@ -429,5 +429,24 @@ No merge, release, deployment, spending, external publication, credential/permis
 **Compliance / performance:** sequential governing docs, proposed relay and Above-and-Beyond protocol read; active PR ownership and source inspected; code and acceptance changed on the existing Worker B integration branch; exact hosted Full Verify and seven supporting checks inspected. Local preflight unavailable. Performance: player-facing recovery affordance added to a high-traffic institution, with full exact-head acceptance still pending.
 
 **Six-standard self-audit:** Relevance—improves recovery from uncertain shared writes. Initiative—moves the retry affordance into Commons, where the action may have occurred. Execution—runtime and mobile browser test changed. Verification—full verify and seven checks pass; critical Quest Board/Browser/Android/Synthesis remain pending. Leverage—less navigation and lower chance of abandoned uncertain writes. Continuity—exact head, paths, check IDs, screenshot, and next diagnostic recorded.
+
+No merge, release, deployment, spending, external publication, credential/permission change, Founder approval, trust enrollment, authority transition, or canonical world-state/XP mutation occurred. Additional cost: $0.
+
+
+### Relay v2.8 — 2026-11-28 — Preserve and repair TownSquare acceptance locator failure
+
+**Observed failure — exact predecessor head:** On #755 head `5c7ec157fbc7c14d65b5c92b7b4639218424c1aa`, Quest Board workflow `46159783271`, job `141024308312`, failed at `enter_nearby_institution()` after 30 seconds. The captured diagnostics showed `nearbyInstitutionId: town-square`, `navigationState: arrived`, and a visible primary button with accessible label `Enter TownSquare · Institution Records`; the test expected `Enter The Commons at TownSquare`. The world navigation succeeded. The failure was an acceptance-harness locator mismatch, not evidence of a runtime navigation defect. The original failed job log and artifact `15269132268` remain preserved.
+
+**Repair — current exact head:** Test-only commit `1ef70b4adcc6537323b71395add434a5ed3203b5` changes the TownSquare entry helper to use the source-observed accessible name `TownSquare · Institution Records`. No production UI label or runtime behavior was altered to satisfy the test. The pending receipt remains seeded only after arrival, so the test cannot block the location-discovery action. The fixture is removed in `finally`.
+
+**Current exact-head verification:** Genesis `46160055904` PASS; Source Archive live `46160055789` PASS; PWA `46160055812` PASS. Full Verify `46160055863`, Quest Board `46160055857`, Browser `46160055892`, Android `46160055956`, Synthesis `46160057070`, Council `46160055764`, Academy `46160055938`, and Combat Yard `46160055877` were in progress/queued at the latest observation. No terminal result is inferred. Predecessor-head passes are not transferred.
+
+**Next:** inspect the new Quest Board result and exact logs. If the corrected label succeeds, verify the new `commons-pending-action-recovery-390.png` screenshot and structured receipt; then inspect all remaining exact-head checks. If it fails elsewhere, preserve the new failure and repair only the demonstrated issue.
+
+**Product significance:** A player with an uncertain shared write can inspect the same local receipt and exact retry affordance while in TownSquare. Rendering remains read-only and does not create canonical state, XP, or authority. The retry itself still uses the existing actor/role/request-ID safeguards.
+
+**Compliance / performance:** the initial failed acceptance was not hidden or relabelled. The diagnostic drove a test-only correction. Exact-head CI for the repaired commit remains pending; local execution and physical Moto acceptance are unavailable. The relay remains proposed/unmerged.
+
+**Six-standard self-audit:** Relevance—connects recovery to the primary social location. Initiative—noticed the player-facing navigation burden. Execution—runtime and acceptance code changed. Verification—failure diagnosis is exact and source-backed; repaired head has initial supporting passes but key acceptance is pending. Leverage—reduces steps to recover uncertain actions. Continuity—failed head, actual button label, repair commit, and pending run IDs preserved.
 
 No merge, release, deployment, spending, external publication, credential/permission change, Founder approval, trust enrollment, authority transition, or canonical world-state/XP mutation occurred. Additional cost: $0.
