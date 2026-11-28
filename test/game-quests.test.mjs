@@ -4409,3 +4409,44 @@ test('Armor Bearer quest prioritizes an actionable owned item over a pending rec
   assert.deepEqual(secondForge.world, beforeProjection,
     'selecting the next actionable chain is a read-only projection');
 });
+
+
+test('quest trail blocks all progress on accessor-backed event identity without invoking the getter', () => {
+  const world = createWorld({
+    id: 'quest-trail-accessor-event-identity',
+    founderName: 'Chronicle Founder',
+    now: '2026-11-28T12:00:00.000Z'
+  });
+  let identityReads = 0;
+  const malformed = {
+    type: 'discover',
+    actor: founder,
+    at: '2026-11-28T12:01:00.000Z',
+    locationId: 'relay'
+  };
+  Object.defineProperty(malformed, 'id', {
+    enumerable: true,
+    get() {
+      identityReads += 1;
+      throw new Error('event identity getter must not execute');
+    }
+  });
+  world.events.push(malformed);
+  world.discoveries.push({
+    id: 'discovery-accessor-1',
+    locationId: 'relay',
+    actor: founder,
+    at: malformed.at
+  });
+
+  const trail = getQuestTrail(world, founder);
+  assert.equal(identityReads, 0);
+  assert.equal(trail.length, 1);
+  assert.equal(trail[0].id, 'world-history-integrity');
+  assert.equal(trail[0].complete, false);
+  assert.equal(trail[0].progress, 0);
+  assert.equal(trail[0].action?.type, 'location');
+  assert.equal(trail[0].action?.id, 'evidence_archive');
+  assert.match(trail[0].blockedReason, /accessor-backed|incomplete|malformed/i);
+  assert.equal(world.xp, 0);
+});
