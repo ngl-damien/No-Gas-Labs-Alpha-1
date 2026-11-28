@@ -2974,6 +2974,7 @@ def run_commons_transport_loss_recovery(browser, url, out):
     lost_attempt = {}
     retry_attempts = []
     route_pattern = '**/api/action'
+    origin = page.evaluate('location.origin')
 
     def lose_first_commons_response(route):
         try:
@@ -2985,17 +2986,30 @@ def run_commons_transport_loss_recovery(browser, url, out):
             route.continue_()
             return
         try:
-            response = route.fetch()
+            # Forward the intercepted request once through this browser context's
+            # cookie jar, then discard the browser-facing response. route.fetch()
+            # cannot be followed by route.abort() in this Playwright version.
+            original_headers = route.request.all_headers()
+            forward_headers = {
+                name: value for name, value in original_headers.items()
+                if name in ('accept', 'content-type', 'cookie', 'origin', 'referer')
+            }
+            response = page.context.request.post(
+                route.request.url,
+                data=action,
+                headers={**forward_headers, 'origin': origin},
+                timeout=15000
+            )
             payload = response.json()
             lost_attempt.update({
                 'status': response.status,
                 'request': action,
                 'payload': payload,
-                'messageId': payload.get('result', {}).get('messageId')
+                'messageId': payload.get('result', {}).get('messageId'),
+                'forwardedThroughSameContext': True
             })
-            # The upstream server has answered, but the page receives a network
-            # failure instead of status/headers/body. This models an ambiguous
-            # mobile outcome after commit, not a server-side rejection.
+            # The server has committed the exact intercepted action, but the
+            # browser's original fetch receives no status, headers, or body.
             route.abort('failed')
         except Exception as error:
             lost_attempt['interceptionError'] = str(error)
