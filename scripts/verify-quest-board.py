@@ -664,12 +664,21 @@ def open_evidence_archive(page):
     enter_nearby_institution(page, 'evidence_archive', 'Evidence Archive', 'Evidence Archive')
 
 
-def open_town_square(page):
+def approach_town_square(page):
     page.bring_to_front()
     page.locator('#places-button').tap()
     route = page.get_by_role('button', name='Walk to The Commons at TownSquare', exact=True)
     expect(route).to_be_visible()
     route.tap()
+    page.wait_for_function(
+        "() => document.querySelector('#world')?.dataset.nearbyInstitutionId === 'town-square' && " +
+        "['idle', 'arrived'].includes(document.querySelector('#world')?.dataset.navigationState) && " +
+        "document.querySelector('#sheet')?.hidden === true"
+    )
+
+
+def open_town_square(page):
+    approach_town_square(page)
     enter_nearby_institution(page, 'town-square', 'The Commons at TownSquare', 'The Commons at TownSquare')
 
 
@@ -1508,16 +1517,21 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
         # A transport-uncertain shared action must be recoverable from a common
         # player-facing location, not only from the authored Relay guide.
         # Seed a local receipt without submitting it; opening the panel is read-only.
-        founder_page.evaluate("""actor => localStorage.setItem(
-            'ngl.common-ground.pending-shared-action.v1', JSON.stringify({
-              requestId: 'quest-board-commons-pending-receipt',
-              actorId: actor.id,
-              actorRole: actor.role,
-              action: { type: 'post-message', text: 'Fixture only: do not submit.' }
-            })
-          )""", {'id': founder_before['viewerId'], 'role': 'founder'})
         try:
-            open_town_square(founder_page)
+            # Finish walking first: discovery itself may be a legitimate action.
+            # Only seed the pending receipt after arrival, before opening Commons.
+            approach_town_square(founder_page)
+            founder_page.evaluate("""actor => localStorage.setItem(
+                'ngl.common-ground.pending-shared-action.v1', JSON.stringify({
+                  requestId: 'quest-board-commons-pending-receipt',
+                  actorId: actor.id,
+                  actorRole: actor.role,
+                  action: { type: 'post-message', text: 'Fixture only: do not submit.' }
+                })
+              )""", {'id': founder_before['viewerId'], 'role': 'founder'})
+            enter_nearby_institution(
+                founder_page, 'town-square', 'The Commons at TownSquare', 'The Commons at TownSquare'
+            )
             commons_before_recovery_panel = authoritative_snapshot(founder_page)
             recovery_panel = founder_page.locator('#sheet-content #relay-pending-action')
             expect(recovery_panel).to_have_count(1)
