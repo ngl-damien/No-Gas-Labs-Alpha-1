@@ -83,7 +83,7 @@ class FounderPullRequestGateTests(unittest.TestCase):
         self.assertEqual(len(result["failures"]), 2)
 
     def test_existing_pr_before_effective_date_is_grandfathered(self):
-        pull = dict(self.pull, created_at="2026-11-27T23:59:59Z", body="")
+        pull = dict(self.pull, created_at="2026-11-26T23:59:59Z", body="")
         result = evaluate_pull_request(pull, [])
         self.assertEqual(result["status"], "grandfathered")
 
@@ -95,8 +95,8 @@ class FounderPullRequestGateTests(unittest.TestCase):
 
     def test_effective_date_boundary_uses_utc_instant_not_local_date(self):
         cases = (
-            ("2026-11-27T17:59:59-06:00", "grandfathered"),
-            ("2026-11-27T18:00:00-06:00", "fail"),
+            ("2026-11-26T17:59:59-06:00", "grandfathered"),
+            ("2026-11-26T18:00:00-06:00", "fail"),
             ("2026-11-28T00:00:01Z", "fail"),
         )
         for created_at, expected in cases:
