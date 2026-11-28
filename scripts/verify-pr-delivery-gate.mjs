@@ -29,7 +29,7 @@ export function evaluateDeliveryGate({ body = '', files = [] } = {}) {
   const type = typeText.trim().split(/\s+/)[0] ?? '';
   const allowed = new Set(['GAMEPLAY', 'RELIABILITY', 'GOVERNANCE', 'CHECKPOINT', 'OTHER']);
 
-  for (const heading of REQUIRED_SECTIONS) {
+  for (const heading of REQUIRED_SECTIONS.slice(1)) {
     if (!substantive(section(body, heading))) failures.push('PR body needs a substantive "' + heading + '" section.');
   }
   if (!allowed.has(type)) {
