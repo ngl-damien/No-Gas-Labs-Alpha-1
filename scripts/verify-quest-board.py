@@ -666,6 +666,8 @@ def open_evidence_archive(page):
 
 def approach_town_square(page):
     page.bring_to_front()
+    if page.locator('#sheet').is_visible():
+        page.locator('#sheet-close').tap()
     page.locator('#places-button').tap()
     route = page.get_by_role('button', name='Walk to The Commons at TownSquare', exact=True)
     expect(route).to_be_visible()
