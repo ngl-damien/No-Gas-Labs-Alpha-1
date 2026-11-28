@@ -681,7 +681,7 @@ def approach_town_square(page):
 
 def open_town_square(page):
     approach_town_square(page)
-    enter_nearby_institution(page, 'town-square', 'The Commons at TownSquare', 'The Commons at TownSquare')
+    enter_nearby_institution(page, 'town-square', 'TownSquare · Institution Records', 'The Commons at TownSquare')
 
 
 def assert_source_observation_queue_mobile(page, challenge_id, challenge_event_id, creation_id,
@@ -1532,7 +1532,7 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
                 })
               )""", {'id': founder_before['viewerId'], 'role': 'founder'})
             enter_nearby_institution(
-                founder_page, 'town-square', 'The Commons at TownSquare', 'The Commons at TownSquare'
+                founder_page, 'town-square', 'TownSquare · Institution Records', 'The Commons at TownSquare'
             )
             commons_before_recovery_panel = authoritative_snapshot(founder_page)
             recovery_panel = founder_page.locator('#sheet-content #relay-pending-action')
