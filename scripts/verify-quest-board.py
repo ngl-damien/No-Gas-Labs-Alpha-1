@@ -2976,7 +2976,7 @@ def run_commons_transport_loss_recovery(browser, url, out):
     lost_attempt = {}
     retry_attempts = []
     route_pattern = '**/api/action'
-    origin = page.evaluate('location.origin')
+    origin = None  # Set only after the page has navigated away from about:blank.
 
     def lose_first_commons_response(route):
         try:
@@ -3070,6 +3070,7 @@ def run_commons_transport_loss_recovery(browser, url, out):
 
     try:
         page.goto(url, wait_until='networkidle')
+        origin = page.evaluate('location.origin')
         page.locator('#start-shared').tap()
         page.locator('#world').wait_for(state='visible')
         page.wait_for_function(
