@@ -376,3 +376,22 @@ PR #767 exact head `60243c6da2403163d071aa6c41f8aa373ce39591` now has Full Verif
 **Next handoff:** Recheck exact-head Founder Protocol Gate, Full Verify, World Projection, and Android results after this append. Keep the Browser failure separate and repair it only under the game/runtime owner's scope. A repository owner must require the Founder Protocol Gate, World Projection, and Genesis checks on `main` and verify that a failing check blocks merge. Do not merge this draft before review and actual merge-block acceptance.
 
 **Founder-facing result:** The gate has now been exercised against a real, eligible PR event and passed. This is enforceable PR-quality and continuity control in the candidate, not a new game feature and not yet a protected-main guarantee.
+
+
+### Relay v2.5 — 2026-11-28 — Review handoff after live Founder Gate pass
+
+**Exact-head results on `c392bef398c5af6d6a09eff83c555b223134cf47`:**
+- Founder Protocol Gate: **PASS**, run [46174469466](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46174469466). The live PR event/diff/relay path executed successfully.
+- Full Verify: **PASS**, run [46174469354](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46174469354).
+- World Projection: **PASS**, run [46174469456](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46174469456).
+- Live Source Archive: **PASS**, run [46174469523](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46174469523).
+- Playable-world/browser acceptance: **FAIL**, run [46174469488](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46174469488), because `#contradiction-clerk-npc` is absent while the verifier expects `BOUNDED ADVERSARY`.
+- Android emulator acceptance: IN PROGRESS at the last observation; run [46174469383](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46174469383).
+
+**PR state:** PR #771 has been marked READY FOR REVIEW and retargeted to `main`. It is still unmerged. The PR description now states the governance-only scope, current exact-head evidence, the unrelated browser failure, and the required repository-owner action. Issue #768 has been updated to the current candidate.
+
+**Merge gate remains absent:** GitHub's branch metadata still reports `main.protected = false` and no required check contexts. The integration cannot write branch protection or rulesets. The Founder Protocol Gate is now proven to execute and pass on a real PR, but it is not yet a mandatory merge blocker.
+
+**Next handoff:** Appending this entry creates a new exact head; rerun Founder Protocol Gate, Full Verify, and all applicable checks. Inspect the Android result if it completes. Keep the browser NPC failure separate from this governance change. Repository owner: configure the required checks and verify a failing check actually blocks merge before this PR is merged.
+
+**Authority and product limits:** No game feature, canonical game state, XP, Founder authority, credential, trust, permission, release, deployment, or external publication was changed. No merge occurred. Additional spend: $0.
