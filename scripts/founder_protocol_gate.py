@@ -87,12 +87,25 @@ def relay_history_is_append_only(base_content, head_content):
     return isinstance(head_content, bytes) and len(head_content) > len(base_content) and head_content.startswith(base_content)
 
 def git_file_at_revision(revision):
+    # Validate the commit/tree separately. A missing path can make cat-file -e
+    # return 128, which is a valid "new relay" case, not a corrupt revision.
+    tree = subprocess.run(
+        ["git", "cat-file", "-e", revision + "^{tree}"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
+    if tree.returncode != 0:
+        raise subprocess.CalledProcessError(tree.returncode, tree.args)
     pathspec = revision + ":" + RELAY_PATH
-    exists = subprocess.run(["git", "cat-file", "-e", pathspec], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
-    if exists.returncode == 1:
-        return None
+    exists = subprocess.run(
+        ["git", "cat-file", "-e", pathspec],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=False,
+    )
     if exists.returncode != 0:
-        raise subprocess.CalledProcessError(exists.returncode, exists.args)
+        return None
     return subprocess.check_output(["git", "show", pathspec])
 
 def evaluate_pull_request(pull, changed_paths, relay_history_valid=None):
