@@ -1,13 +1,15 @@
 import sys
 import unittest
 from pathlib import Path
+from subprocess import CalledProcessError, CompletedProcess
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from scripts.founder_protocol_gate import (
     RELAY_PATH, REQUIRED_SECTIONS, evaluate_pull_request,
-    missing_or_empty_sections, relay_history_is_append_only,
+    git_file_at_revision, missing_or_empty_sections, relay_history_is_append_only,
 )
 
 
@@ -101,6 +103,22 @@ class FounderPullRequestGateTests(unittest.TestCase):
             with self.subTest(created_at=created_at):
                 result = evaluate_pull_request(dict(self.pull, created_at=created_at), self.paths)
                 self.assertEqual(result["status"], expected)
+
+    @patch("scripts.founder_protocol_gate.subprocess.check_output")
+    @patch("scripts.founder_protocol_gate.subprocess.run")
+    def test_missing_relay_path_on_valid_base_is_treated_as_initial_creation(self, run, show):
+        run.side_effect = [
+            CompletedProcess(["git", "cat-file", "-e"], 0),
+            CompletedProcess(["git", "cat-file", "-e"], 128),
+        ]
+        self.assertIsNone(git_file_at_revision("a" * 40))
+        show.assert_not_called()
+
+    @patch("scripts.founder_protocol_gate.subprocess.run")
+    def test_invalid_base_tree_fails_closed(self, run):
+        run.return_value = CompletedProcess(["git", "cat-file", "-e"], 128)
+        with self.assertRaises(CalledProcessError):
+            git_file_at_revision("not-a-valid-commit")
 
     def test_relay_initial_creation_requires_nonempty_content(self):
         self.assertTrue(relay_history_is_append_only(None, b"initial relay\n"))
