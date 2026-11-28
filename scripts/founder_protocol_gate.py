@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 import json, os, re, subprocess, sys
 
-EFFECTIVE_AT = datetime(2026, 11, 28, tzinfo=timezone.utc)
+EFFECTIVE_AT = datetime(2026, 11, 27, tzinfo=timezone.utc)
 REQUIRED_SECTIONS = (
     "## Founder-facing outcome", "## Evidence and verification",
     "## What remains / limitations", "## Next action",
