@@ -96,6 +96,7 @@ test('PR template and mandatory hosted preflight include the steering contract',
   const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
   for (const heading of ['NGL delivery type', 'Player or operator outcome', 'Evidence and verification', 'Remaining limitations']) {
     assert.ok(template.includes(heading), 'missing PR template heading: ' + heading);
+  assert.match(template, /CHOOSE ONE: GAMEPLAY \\| RELIABILITY \\| GOVERNANCE \\| CHECKPOINT \\| OTHER/);
   }
   const manifest = packageJson.scripts['agent:preflight:ci'];
   for (const target of [
