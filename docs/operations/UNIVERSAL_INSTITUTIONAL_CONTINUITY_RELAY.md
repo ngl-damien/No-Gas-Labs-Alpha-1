@@ -3,7 +3,7 @@
 **Status:** Proposed canonical operating record and handoff mechanism  
 **Proposed canonical path:** `docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md`  
 **Initial record:** Relay v1 · 2026-11-27
-**Latest revision:** Relay v2.5 · 2026-11-28  
+**Latest revision:** Relay v2.6 · 2026-11-28  
 **Authority:** Neophyte Founder  
 **Purpose:** Preserve transferable institutional state between agents, assistants, sessions, and execution cycles.
 
@@ -145,12 +145,12 @@ The current state is a concise index to the latest verified facts. The log prese
 
 ### Current relay state
 
-**Latest execution overlay — 2026-11-28 (Run 13):** Fresh GitHub comparison confirms canonical `main` remains `edbdc933d92270cac145f5172f044b470ef93d34`. PR #755 head `1c3cdeeaa888fac2bead8863b1e4eff4b8c6c64e` is 23 commits ahead and 2 behind current main; its embedded ancestry statement (23 ahead / 0 behind at base `21677d88`) is stale. PR #772 exact head `eb53b5bbd0340e56f801a36c0c42a3ce45acd67b` has Full Verify `46096952199`, Genesis `46096952244`, and Browser `46096952220` all terminal PASS; the Browser result is now verified and supersedes the pending status in the earlier #773 checkpoint. PR #773 remains a proposed two-file documentation child at `4a0aa42316dd24b7f7ae4bfd538cd3ecdacd6008`; its checkpoint needs an append-only correction. No game runtime source changed. The continuity relay remains proposed in #762 and is not canonical until merged.
+**Latest execution overlay — 2026-11-28 (Run 14):** Current `main` remains `edbdc933d92270cac145f5172f044b470ef93d34`. Worker B's PR #755 is now at `c78b6fc0392e1eeab008e7ee42dba41a2f5a86a3` (26 commits ahead / 2 behind current main, merge base `21677d88cb027f3d16adacf92dbdd0ec08e96dbd`). New gameplay change: shared-mode Commons now displays the existing local pending-action receipt and exact retry control, and the Quest Board mobile journey asserts the panel is visible and read-only after arrival at TownSquare. Exact-head Genesis is PASS; Quest Board, Synthesis, Browser, Android, Full Verify, and other mobile checks were still in progress/queued at the latest observation. PR #772's prior exact-head Full Verify/Genesis/Browser all remain PASS. #773's docs checkpoint at `0bb268d359b4c6203a3f2ae3cfce87c4c0c1c82e` has its own checks still running. Relay remains proposed in #762 and is not canonical until merged.
 
 
-- **Relay version:** 2.5
+- **Relay version:** 2.6
 - **Last updated:** 2026-11-28
-- **Last agent:** ChatGPT scheduled MMORPG execution cycle — revalidated exact #772 response-loss checks, current-main ancestry, #755 integration scope, and durable Worker B handoff.
+- **Last agent:** ChatGPT scheduled MMORPG execution cycle — surfaced exact pending shared-action recovery in TownSquare and added 320/390 mobile acceptance.
 - **Objective:** Founder-controlled, visual Android Decision Chamber → assistant continuity → explicit authorization → real GitHub state change → independent verification → close/reopen persistence.
 - **Latest multiplayer response-loss acceptance — VERIFIED OBSERVATION:** PR [#772](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/772), exact commit `eb53b5bbd0340e56f801a36c0c42a3ce45acd67b`, adds `test/game-multiplayer-total-response-loss.test.mjs`. The test's fault-injection proxy receives the upstream HTTP 200, consumes the complete response, and destroys the downstream connection before forwarding headers/body; the simulated client observes a transport error. A separate `/api/state` read confirms exactly one committed event, then a server restart and same-cookie retry return the original event identity without another revision/event/XP. Altered payload reuse returns HTTP 409 and leaves state unchanged. Exact-commit hosted Full Verify run `46096952199`, Genesis `46096952244`, and Browser `46096952220` all completed successfully. Full Verify's world-projection job and all steps completed successfully. This is a single-process, one-data-directory server test; no multi-instance, Android device, two-human, or full G3 claim follows. PR #772 remains proposed; no merge or runtime change is claimed.
 - **Current blocker:** The live Founder decision route remains fail-closed; Founder trust is NOT_ENROLLED; the in-game GitHub gate remains read-only and no in-game write adapter/credential flow is evidenced. Physical-device Founder acceptance remains absent. Android diagnostic PR #763's exact-head emulator workflow now reports PASS, but that does not establish physical-device acceptance or explain every separate Android failure on other branches.
@@ -387,5 +387,26 @@ PR #767 exact head `60243c6da2403163d071aa6c41f8aa373ce39591` now has Full Verif
 **Compliance / performance:** mandatory root instructions, scheduler protocol, Charter, Featherstonian Paradox, proposed relay, and Above-and-Beyond protocol were read; current source, PR lineage, and exact hosted checks were revalidated. Local checkout/preflight/test execution were unavailable; hosted evidence only. Performance this run: closed a stale verification claim and corrected integration ancestry evidence; no Founder-facing game capability delivered.
 
 **Six-standard self-audit:** Relevance—focused on the live MMORPG integration and mobile reliability. Initiative—challenged the stale #755 ancestry claim and completed the pending Browser check. Execution—no runtime edit was justified because the relevant recovery code is already owned and the verified path is present. Verification—exact PR head, source patch, compare result, and terminal workflow jobs inspected. Leverage—prevents false integration readiness and false pending CI status. Continuity—records the exact next integration action and limits.
+
+No merge, release, deployment, spending, external publication, credential/permission change, Founder approval, trust enrollment, authority transition, or canonical world-state/XP mutation occurred. Additional cost: $0.
+
+
+### Relay v2.6 — 2026-11-28 — Surface uncertain shared-action recovery in TownSquare
+
+**FOUNDER REQUIREMENT:** The MMORPG must remain usable on Android and recover safely from unreliable connectivity. A player should not have to know which authored guide contains a retry control after an uncertain action.
+
+**VERIFIED SOURCE CHANGE — PR #755:** On branch `fix/quest-inherited-event-identity-accessor-20261126-run11`, exact current head `c78b6fc0392e1eeab008e7ee42dba41a2f5a86a3`, `game/client.mjs` now appends the existing `appendRelayRecovery(content)` panel after rendering Commons content when in shared mode. The existing receipt remains device-local; the panel does not send or replay an action simply by being displayed. The existing retry remains bound to the same actor ID/role and exact request ID. No new server route, event type, XP rule, authority, or credential behavior was added.
+
+**VERIFICATION ADDITION:** `scripts/verify-quest-board.py` adds `approach_town_square()` and a 320/390 circuit assertion. The test finishes walking first (so any legitimate discovery event is already retained), seeds a fixture-only pending action receipt for the original Founder actor, enters TownSquare, verifies `#relay-pending-action`, the `LOCAL RECEIPT · OUTCOME MAY BE UNKNOWN` label, the action type, and the exact retry control. It compares authoritative world snapshot and XP before/after the panel inspection and removes the fixture receipt in `finally`; it does not click retry or create a canonical event.
+
+**Exact-head checks at last observation:** commit `c78b6fc0392e1eeab008e7ee42dba41a2f5a86a3` Genesis Evidence Invariant `46159394636` PASS; Source Archive live `46159394626` PASS; PWA package `46159394706` PASS. Quest Board `46159394643`, Synthesis `46159394648`, Browser `46159394683`, Android `46159394629`, Full Verify `46159394701`, and other mobile checks remained running/queued. No result is inferred from a running job. The PR remains draft/unmerged and 26 ahead / 2 behind current main; merge base remains `21677d88cb027f3d16adacf92dbdd0ec08e96dbd`.
+
+**Risks / limitations:** No local Python/Node/Playwright/Gradle execution was available. Hosted exact-head checks are the available verification path. The new acceptance is a seeded local receipt in a browser automation session, not a physical Moto G Play test. It demonstrates visibility and read-only projection, not real-world transport-loss on-device. The server recovery/idempotency test remains the separate #772 one-process test; multi-instance consistency is not established.
+
+**Next:** inspect the exact Quest Board mobile result first because it exercises the new assertion; then inspect Full Verify and Browser/Android terminal outcomes on the same #755 head. If a failure is attributable to the new test, repair only that failure and rerun exact-head checks. Keep #755's two-commit current-main ancestry drift visible; do not merge or silently rebase.
+
+**Compliance / performance:** sequential governing-document bootstrap completed, relay and Above-and-Beyond proposal read, current source and PR ownership inspected, and code/test change made on the existing Worker B branch rather than creating a competing implementation. Local preflight unavailable; hosted checks pending. Performance: player can now reach the existing safe retry affordance from a second high-traffic world location, subject to exact-head acceptance.
+
+**Six-standard self-audit:** Relevance—directly supports mobile action recovery. Initiative—moved recovery affordance into the player's current social space rather than requiring a guide hunt. Execution—runtime and browser acceptance code changed. Verification—source fetched back; exact-head Genesis, Source Archive, and PWA passes observed; key gameplay checks pending. Leverage—reduces user navigation burden after uncertain writes. Continuity—exact head, files, check IDs, test behavior, and next acceptance action preserved.
 
 No merge, release, deployment, spending, external publication, credential/permission change, Founder approval, trust enrollment, authority transition, or canonical world-state/XP mutation occurred. Additional cost: $0.
