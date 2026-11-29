@@ -46,3 +46,23 @@ test('Quest Board response-loss proxy captures the real page origin after naviga
   assert.ok(originCapture > navigation,
     'do not capture location.origin from about:blank; the forwarded POST must use the loaded app origin');
 });
+
+test('Quest Board response-loss journey classifies only the exact opaque artifact-frame sandbox denial', async () => {
+  const source = await verifierSource();
+  const start = source.indexOf('def run_commons_transport_loss_recovery');
+  const end = source.indexOf('\\ndef open_source_analyst_workbench', start);
+  assert.ok(start >= 0 && end > start, 'complete response-loss journey must exist');
+  const journey = source.slice(start, end);
+
+  assert.match(journey, /new_cdp_session\\(page\\)/, 'capture browser frame identity independently');
+  assert.match(journey, /Runtime\\.exceptionThrown/, 'retain the actual exception execution context');
+  assert.match(journey, /artifact_frame_ids/, 'identify the exact artifact frame');
+  assert.match(journey, /frameParentId/, 'bind the expected exception to the page child frame');
+  assert.match(journey, /allow-same-origin/, 'recognize only the exact sandbox denial');
+  assert.match(journey, /unexpected_cdp_errors/, 'fail on errors outside the isolated artifact frame');
+  assert.match(journey, /artifact_sandbox_probe == \\{'origin': 'null', 'serviceWorkerAccess': 'SecurityError'\\}/,
+    'prove the artifact remains opaque rather than weakening its sandbox');
+  assert.match(journey, /result\\['pageErrors'\\] = unexpected_page_errors/,
+    'report unexpected page errors separately from retained sandbox-boundary events');
+  assert.doesNotMatch(journey, /assert not errors,/, 'do not treat the expected sandbox denial as an unclassified app failure');
+});

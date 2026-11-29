@@ -2970,8 +2970,91 @@ def run_commons_transport_loss_recovery(browser, url, out):
         service_workers='block'
     )
     page = context.new_page()
+    cdp = browser.new_cdp_session(page)
+    cdp_contexts = {}
+    cdp_frames = {}
+    cdp_exceptions = []
+
+    def capture_execution_context(event):
+        context_info = event.get('context') or {}
+        auxiliary = context_info.get('auxData') or {}
+        context_id = context_info.get('id')
+        if context_id is not None:
+            cdp_contexts[context_id] = {
+                'frameId': auxiliary.get('frameId'),
+                'isDefault': auxiliary.get('isDefault'),
+                'type': context_info.get('type'),
+                'name': context_info.get('name'),
+                'origin': context_info.get('origin')
+            }
+
+    def capture_frame_attached(event):
+        frame_id = event.get('frameId')
+        if frame_id:
+            current = cdp_frames.setdefault(frame_id, {'id': frame_id})
+            current['parentId'] = event.get('parentFrameId')
+
+    def capture_frame_navigated(event):
+        frame_info = event.get('frame') or {}
+        frame_id = frame_info.get('id')
+        if frame_id:
+            current = cdp_frames.setdefault(frame_id, {'id': frame_id})
+            current.update({
+                'parentId': frame_info.get('parentId'),
+                'name': frame_info.get('name') or '',
+                'url': frame_info.get('url') or '',
+                'securityOrigin': frame_info.get('securityOrigin') or ''
+            })
+
+    def capture_cdp_exception(event):
+        details = event.get('exceptionDetails') or {}
+        context_id = details.get('executionContextId')
+        context_info = cdp_contexts.get(context_id) or {}
+        frame_id = context_info.get('frameId')
+        frame_info = cdp_frames.get(frame_id) or {}
+        exception = details.get('exception') or {}
+        description = exception.get('description') or ''
+        first_line = description.splitlines()[0] if description else ''
+        if first_line.startswith('SecurityError: '):
+            exception_name = 'SecurityError'
+            exception_message = first_line[len('SecurityError: '):]
+        else:
+            exception_name = exception.get('className')
+            exception_message = first_line or details.get('text') or ''
+        cdp_exceptions.append({
+            'executionContextId': context_id,
+            'executionContextName': context_info.get('name'),
+            'executionContextType': context_info.get('type'),
+            'executionContextIsDefault': context_info.get('isDefault'),
+            'frameId': frame_id,
+            'frameNameAtException': frame_info.get('name'),
+            'frameUrlAtException': frame_info.get('url'),
+            'frameParentId': frame_info.get('parentId'),
+            'exceptionName': exception_name,
+            'message': exception_message,
+            'description': first_line,
+            'scriptUrl': details.get('url') or '',
+            'lineNumber': details.get('lineNumber'),
+            'columnNumber': details.get('columnNumber'),
+            'exceptionText': details.get('text') or ''
+        })
+
+    cdp.on('Runtime.executionContextCreated', capture_execution_context)
+    cdp.on('Page.frameAttached', capture_frame_attached)
+    cdp.on('Page.frameNavigated', capture_frame_navigated)
+    cdp.on('Runtime.exceptionThrown', capture_cdp_exception)
+    cdp.send('Page.enable')
+    cdp.send('Runtime.enable')
     errors = []
-    page.on('pageerror', lambda error: errors.append(str(error)))
+
+    def capture_page_error(error):
+        errors.append({
+            'name': getattr(error, 'name', None),
+            'message': str(error),
+            'stack': getattr(error, 'stack', None)
+        })
+
+    page.on('pageerror', capture_page_error)
     message_text = 'NGL acceptance: TownSquare recovers one committed Commons message after total response loss.'
     lost_attempt = {}
     retry_attempts = []
@@ -3182,7 +3265,74 @@ def run_commons_transport_loss_recovery(browser, url, out):
             'pageErrors': errors,
             'screenshot': screenshot.name
         }
-        assert not errors, 'The complete response-loss recovery journey must not emit page errors: ' + json.dumps(errors)
+        main_frame_id = cdp.send('Page.getFrameTree')['frameTree']['frame']['id']
+        artifact_frame_ids = [
+            frame_id for frame_id, frame in cdp_frames.items()
+            if frame.get('parentId') == main_frame_id
+            and (frame.get('name') == 'artifact-frame' or frame.get('url') in ('about:blank', 'about:srcdoc'))
+        ]
+        artifact_frames = [frame for frame in page.frames if frame != page.main_frame]
+        assert len(artifact_frames) == 1 and page.locator('#artifact-frame').count() == 1, (
+            'The recovery journey must retain exactly one isolated artifact iframe; observed=' +
+            json.dumps([{'name': frame.name, 'url': frame.url} for frame in artifact_frames])
+        )
+        artifact_sandbox_probe = artifact_frames[0].evaluate("""() => {
+          let serviceWorkerAccess = 'accessible';
+          try {
+            void navigator.serviceWorker;
+          } catch (error) {
+            serviceWorkerAccess = error.name;
+          }
+          return { origin: self.origin, serviceWorkerAccess };
+        }""")
+        frame_runtime_errors = {
+            'mainFrameId': main_frame_id,
+            'artifactFrameIds': artifact_frame_ids,
+            'frames': list(cdp_frames.values()),
+            'exceptions': cdp_exceptions
+        }
+        expected_sandbox_denial = (
+            "Failed to read the 'serviceWorker' property from 'Navigator': "
+            "Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag."
+        )
+        artifact_frame_id_set = set(artifact_frame_ids)
+        unexpected_page_errors = [
+            error for error in errors
+            if error.get('name') != 'SecurityError' or error.get('message') != expected_sandbox_denial
+        ]
+        unexpected_cdp_errors = [
+            error for error in cdp_exceptions
+            if error.get('frameId') not in artifact_frame_id_set
+            or (error.get('frameParentId') or error.get('frameParentIdAtEnd')) != main_frame_id
+            or error.get('exceptionName') != 'SecurityError'
+            or error.get('message') != expected_sandbox_denial
+            or (error.get('frameUrlAtException') or error.get('frameUrlAtEnd')) not in ('about:blank', 'about:srcdoc')
+        ]
+        assert len(artifact_frame_ids) == 1, (
+            'The recovery journey must identify exactly one opaque artifact frame: ' +
+            json.dumps(frame_runtime_errors, sort_keys=True)
+        )
+        assert artifact_sandbox_probe == {'origin': 'null', 'serviceWorkerAccess': 'SecurityError'}, (
+            'The artifact must retain its opaque origin and deny service-worker access: ' +
+            json.dumps(artifact_sandbox_probe, sort_keys=True)
+        )
+        assert not unexpected_page_errors and not unexpected_cdp_errors, (
+            'Only the exact service-worker denial from the opaque artifact frame may be classified as a sandbox boundary event: ' +
+            json.dumps({
+                'pageErrors': errors,
+                'cdpExceptions': cdp_exceptions,
+                'unexpectedPageErrors': unexpected_page_errors,
+                'unexpectedCdpErrors': unexpected_cdp_errors
+            }, sort_keys=True)
+        )
+        assert len(errors) == len(cdp_exceptions), (
+            'Every Playwright pageerror must map to one CDP exception with an execution-context/frame identity: ' +
+            json.dumps({'pageErrors': errors, 'frameRuntimeErrors': frame_runtime_errors}, sort_keys=True)
+        )
+        result['pageErrors'] = unexpected_page_errors
+        result['sandboxBoundaryEvents'] = cdp_exceptions
+        result['artifactSandboxProbe'] = artifact_sandbox_probe
+        result['frameRuntimeErrors'] = frame_runtime_errors
         return result
     finally:
         try:
