@@ -188,17 +188,24 @@ const LOCAL_NPC_ROLE_CATALOGUE = Object.freeze([
     id: 'source-analyst',
     name: 'The Source Analyst',
     objective: 'Route the player to a same-version, same-literal, opposite-operator contrast against server-rechecked Source Archive bytes; the guide does not fetch, evaluate, adjudicate, or award progress.'
+  }),
+  Object.freeze({
+    id: 'armor-bearer',
+    name: 'The Armor Bearer',
+    objective: 'Guide the four-step handoff: forge a source-bound field item, equip it as bearer, obtain the named recipient’s acceptance of that exact offer, then have the recipient equip it. Refusals and failed attempts remain in Chronicle; this guide cannot forge, transfer, accept, equip, award XP, or certify ownership.'
   })
 ]);
 const LOCAL_NPC_POSITIONS = Object.freeze([
   { roleId: 'contradiction-clerk', x: 1000, y: 300, accent: '#8f4d3b', sigil: '?', routeLocation: 'evidence_archive', interactionRadius: 72 },
   { roleId: 'combat-marshal', x: 620, y: 870, accent: '#8f4d3b', sigil: 'M', routeLocation: 'combat_yard', interactionRadius: 72 },
-  { roleId: 'source-analyst', x: 1510, y: 560, accent: '#536b68', sigil: 'S', routeLocation: 'moonshot_field', interactionRadius: 72 }
+  { roleId: 'source-analyst', x: 1510, y: 560, accent: '#536b68', sigil: 'S', routeLocation: 'moonshot_field', interactionRadius: 72 },
+  { roleId: 'armor-bearer', x: 450, y: 600, accent: '#9aa39a', sigil: 'B', routeLocation: 'forge', interactionRadius: 72 }
 ]);
 const LOCAL_NPC_SHORT_NAMES = Object.freeze({
   'contradiction-clerk': 'CLERK',
   'combat-marshal': 'MARSHAL',
-  'source-analyst': 'SOURCE'
+  'source-analyst': 'SOURCE',
+  'armor-bearer': 'BEARER'
 });
 export const LOCAL_NPCS = Object.freeze(LOCAL_NPC_POSITIONS.flatMap(position => {
   const role = LOCAL_NPC_ROLE_CATALOGUE.find(candidate => candidate.id === position.roleId);
@@ -1035,6 +1042,18 @@ export const PIXEL_SPRITES = Object.freeze({
     '.SSWLLLLWSS.',
     '...SSLLSS...',
     '...SSSSSS...',
+    '...BBBBBB...',
+    '..BB....BB..'
+  ]),
+  'armor-bearer': Object.freeze([
+    '....TTTT....',
+    '...TTTTTT...',
+    '..TTFFFFTT..',
+    '..TFFFFFFT..',
+    '..TTWWLLTT..',
+    '.TTWLLLLWTT.',
+    '...TTLLTT...',
+    '...TTTTTT...',
     '...BBBBBB...',
     '..BB....BB..'
   ])
