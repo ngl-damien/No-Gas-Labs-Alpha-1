@@ -1079,7 +1079,8 @@ const SPRITE_COLORS = Object.freeze({
   response: Object.freeze({S:'#9aa39a',W:'#e8e6dc'}),
   'contradiction-clerk': Object.freeze({R:'#8f4d3b',W:'#e8e6dc',S:'#9aa39a',B:'#343e39'}),
   'combat-marshal': Object.freeze({R:'#8f4d3b',W:'#e8e6dc',S:'#c6b78d',B:'#343e39'}),
-  'source-analyst': Object.freeze({S:'#536b68',F:'#e0bd96',W:'#e8e6dc',L:'#c4d1a0',T:'#765d40',B:'#343e39'})
+  'source-analyst': Object.freeze({S:'#536b68',F:'#e0bd96',W:'#e8e6dc',L:'#c4d1a0',T:'#765d40',B:'#343e39'}),
+  'armor-bearer': Object.freeze({T:'#765d40',F:'#e0bd96',W:'#e8e6dc',L:'#c4d1a0',B:'#343e39'})
 });
 
 function drawSprite(context, rows, colors, x, bottom, pixelSize) {
