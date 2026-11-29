@@ -11,7 +11,7 @@ import {
 test('collaborator NPCs resolve only to their exact owning institutions', () => {
   assert.equal(GUILD_NPCS.length, 4);
   assert.deepEqual(GUILD_NPCS.map(npc => npc.roleId), COLLABORATOR_ROLES.map(role => role.id));
-  assert.equal(LOCAL_NPCS.length, 3);
+  assert.equal(LOCAL_NPCS.length, 4);
   assert.equal(WORLD_NPCS.length, GUILD_NPCS.length + LOCAL_NPCS.length);
   for (const npc of GUILD_NPCS) {
     assert.deepEqual(resolveGuildNpcWorkbench({
@@ -176,4 +176,27 @@ test('local NPC focus fails closed when the card query or focus operation is una
     }
   };
   assert.equal(focusLocalNpcWorkbench(root, 'contradiction-clerk'), false);
+});
+
+
+test('the Armor Bearer is a fixed Forge guide for the source-bound four-step handoff', () => {
+  const bearer = LOCAL_NPCS.find(npc => npc.roleId === 'armor-bearer');
+  assert.ok(bearer);
+  assert.deepEqual(resolveGuildNpcWorkbench({ id: 'forge', npcRoleId: 'armor-bearer' }), {
+    npcId: bearer.id,
+    roleId: 'armor-bearer',
+    institutionId: 'forge',
+    name: 'The Armor Bearer',
+    npcKind: 'fixed-local'
+  });
+  assert.equal(bearer.authority, 'advisory-only');
+  assert.equal(bearer.invokesModel, false);
+  assert.equal(bearer.mayWriteCanonicalState, false);
+  assert.equal(bearer.mayGrantAuthority, false);
+  assert.equal(bearer.mayAwardProgress, false);
+  assert.equal(bearer.mayCertifyTruthOrExecution, false);
+  assert.match(bearer.objective, /forge a source-bound field item/i);
+  assert.match(bearer.objective, /named recipient’s acceptance/i);
+  assert.match(bearer.objective, /Refusals and failed attempts remain in Chronicle/i);
+  assert.equal(resolveGuildNpcWorkbench({ id: 'guild_hall', npcRoleId: 'armor-bearer' }), null);
 });
