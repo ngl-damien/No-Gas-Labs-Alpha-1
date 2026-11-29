@@ -54,7 +54,7 @@ test('Quest Board response-loss journey classifies only the exact opaque artifac
   assert.ok(start >= 0 && end > start, 'complete response-loss journey must exist');
   const journey = source.slice(start, end);
 
-  assert.ok(journey.includes('new_cdp_session(page)'), 'capture browser frame identity independently');
+  assert.ok(journey.includes('context.new_cdp_session(page)'), 'capture browser frame identity independently');
   assert.ok(journey.includes('Runtime.exceptionThrown'), 'retain the actual exception execution context');
   assert.ok(journey.includes('artifact_frame_ids'), 'identify the exact artifact frame');
   assert.ok(journey.includes('frameParentId'), 'bind the expected exception to the page child frame');

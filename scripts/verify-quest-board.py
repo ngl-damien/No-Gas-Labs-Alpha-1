@@ -2970,7 +2970,7 @@ def run_commons_transport_loss_recovery(browser, url, out):
         service_workers='block'
     )
     page = context.new_page()
-    cdp = browser.new_cdp_session(page)
+    cdp = context.new_cdp_session(page)
     cdp_contexts = {}
     cdp_frames = {}
     cdp_exceptions = []
