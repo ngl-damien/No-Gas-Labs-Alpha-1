@@ -3058,18 +3058,56 @@ def run_commons_transport_loss_recovery(browser, url, out):
     message_text = 'NGL acceptance: TownSquare recovers one committed Commons message after total response loss.'
     lost_attempt = {}
     retry_attempts = []
+    resolved_routes = []
+    route_resolution_attempts = []
+    route_resolution_errors = []
+    deliberately_dropped_request = None
     route_pattern = '**/api/action'
     origin = None  # Set only after the page has navigated away from about:blank.
 
+    def resolve_route_once(route, resolution):
+        if any(route is resolved for resolved in resolved_routes):
+            error = AssertionError('A Playwright Route must be resolved exactly once.')
+            route_resolution_errors.append({
+                'routeId': id(route),
+                'resolution': resolution,
+                'error': str(error)
+            })
+            raise error
+        if resolution not in ('abort', 'continue'):
+            raise ValueError('Unsupported one-shot route resolution: ' + str(resolution))
+        resolved_routes.append(route)
+        attempt = {'routeId': id(route), 'resolution': resolution}
+        route_resolution_attempts.append(attempt)
+        try:
+            if resolution == 'abort':
+                route.abort('failed')
+            else:
+                route.continue_()
+        except Exception as error:
+            route_resolution_errors.append({**attempt, 'error': str(error)})
+            raise
+
     def lose_first_commons_response(route):
+        nonlocal deliberately_dropped_request
         try:
             action = json.loads(route.request.post_data or '{}')
         except (TypeError, ValueError):
-            route.continue_()
+            resolve_route_once(route, 'continue')
             return
-        if action.get('type') != 'post-message' or action.get('text') != message_text or lost_attempt:
-            route.continue_()
+        if (
+            action.get('type') != 'post-message' or
+            action.get('text') != message_text or
+            deliberately_dropped_request is not None
+        ):
+            resolve_route_once(route, 'continue')
             return
+        deliberately_dropped_request = {
+            'requestId': action.get('requestId'),
+            'action': action,
+            'routeId': id(route),
+            'resolution': 'pending'
+        }
         try:
             # Forward the exact intercepted action outside Playwright's event
             # loop. APIRequestContext can mark a page route handled while the
@@ -3108,22 +3146,24 @@ def run_commons_transport_loss_recovery(browser, url, out):
             })
         except Exception as error:
             lost_attempt['interceptionError'] = str(error)
-        # Attempt to abort the browser-facing request exactly once. Keep any
-        # abort failure as diagnostic evidence; never retry a handled route.
+        # This is the one and only resolution attempt for the selected Route.
+        # A failed abort is diagnostic evidence; never try a second resolution.
         try:
-            route.abort('failed')
+            resolve_route_once(route, 'abort')
+            deliberately_dropped_request['resolution'] = 'abort'
         except Exception as error:
             lost_attempt['routeAbortError'] = str(error)
+            deliberately_dropped_request['resolution'] = 'abort-error'
 
     def capture_exact_retry(route):
         try:
             action = json.loads(route.request.post_data or '{}')
         except (TypeError, ValueError):
-            route.continue_()
+            resolve_route_once(route, 'continue')
             return
         if action.get('type') == 'post-message' and action.get('text') == message_text:
             retry_attempts.append(action)
-        route.continue_()
+        resolve_route_once(route, 'continue')
 
     def read_message_state():
         return page.evaluate("""async text => {
@@ -3192,6 +3232,15 @@ def run_commons_transport_loss_recovery(browser, url, out):
         )
         request_id = lost_attempt.get('request', {}).get('requestId')
         message_id = lost_attempt.get('messageId')
+        assert deliberately_dropped_request is not None, (
+            'Exactly one Commons request must be selected for deliberate response loss.'
+        )
+        assert deliberately_dropped_request.get('requestId') == request_id, (
+            'The explicitly dropped request must retain the original request ID.'
+        )
+        assert deliberately_dropped_request.get('action') == lost_attempt.get('request'), (
+            'The dropped-request record must identify the exact server-committed action.'
+        )
         assert isinstance(request_id, str) and request_id
         assert isinstance(message_id, str) and message_id
         assert lost_attempt.get('payload', {}).get('idempotentReplay') is not True, (
@@ -3220,7 +3269,24 @@ def run_commons_transport_loss_recovery(browser, url, out):
         page.screenshot(path=str(screenshot), full_page=True)
 
         page.route(route_pattern, capture_exact_retry)
-        retry.tap()
+
+        def is_exact_retry_response(response):
+            if not response.url.endswith('/api/action'):
+                return False
+            try:
+                response_action = json.loads(response.request.post_data or '{}')
+            except (TypeError, ValueError):
+                return False
+            return (
+                response_action.get('type') == 'post-message' and
+                response_action.get('requestId') == request_id
+            )
+
+        with page.expect_response(is_exact_retry_response, timeout=15000) as retry_response_info:
+            retry.tap()
+        retry_response = retry_response_info.value
+        retry_response_payload = retry_response.json()
+        retry_response_action = json.loads(retry_response.request.post_data or '{}')
         page.wait_for_function(
             "() => localStorage.getItem('ngl.common-ground.pending-shared-action.v1') === null",
             timeout=15000
@@ -3231,6 +3297,38 @@ def run_commons_transport_loss_recovery(browser, url, out):
         )
         assert retry_attempts[0] == lost_attempt['request'], (
             'Recovery must replay the byte-equivalent action and original request ID.'
+        )
+        assert retry_response.status == 200, (
+            'The same-request retry must receive the existing successful result.'
+        )
+        assert retry_response_action == lost_attempt['request'], (
+            'The successful response must correspond to the exact original request ID and action.'
+        )
+        assert retry_response_payload.get('idempotentReplay') is True, (
+            'The server must explicitly identify the same-request retry as an idempotent replay.'
+        )
+        assert retry_response_payload.get('result', {}).get('messageId') == message_id, (
+            'The idempotent replay must return the original committed message result.'
+        )
+        assert deliberately_dropped_request.get('resolution') == 'abort', (
+            'The one deliberately dropped browser request must be resolved by one abort.'
+        )
+        abort_attempts = [
+            attempt for attempt in route_resolution_attempts
+            if attempt['resolution'] == 'abort'
+        ]
+        assert len(abort_attempts) == 1 and abort_attempts[0]['routeId'] == deliberately_dropped_request['routeId'], (
+            'Exactly the explicitly selected request may be aborted; all other intercepted Routes must continue.'
+        )
+        assert len(route_resolution_attempts) == len(resolved_routes), (
+            'Every intercepted Route must have exactly one recorded resolution attempt.'
+        )
+        assert len({attempt['routeId'] for attempt in route_resolution_attempts}) == len(route_resolution_attempts), (
+            'No Playwright Route may receive more than one resolution attempt.'
+        )
+        assert not route_resolution_errors, (
+            'Every intercepted Route must resolve successfully exactly once: ' +
+            json.dumps(route_resolution_errors, sort_keys=True)
         )
 
         after_retry = authoritative_snapshot(page)
@@ -3257,6 +3355,11 @@ def run_commons_transport_loss_recovery(browser, url, out):
             'sameActorAndRole': retained_after_retry['matches'][0]['actorId'] == actor_before['viewerId'] and
                                 retained_after_retry['matches'][0]['actorRole'] == 'founder',
             'sameRequestIdAndActionReplayed': retry_attempts[0] == lost_attempt['request'],
+            'retryResponseWasIdempotentReplay': retry_response_payload.get('idempotentReplay') is True,
+            'retryResponseMessageId': retry_response_payload.get('result', {}).get('messageId'),
+            'deliberatelyDroppedRequestId': deliberately_dropped_request.get('requestId'),
+            'routeResolutionAttempts': len(route_resolution_attempts),
+            'routeResolutionErrors': route_resolution_errors,
             'singleCanonicalMessageAfterRetry': len(retained_after_retry['matches']) == 1,
             'sameEventAndMessageIdsAfterRetry': retained_after_retry['matches'] == committed['matches'],
             'revisionDeltaFromCommitOnly': retained_after_retry['revision'] - before['revision'],

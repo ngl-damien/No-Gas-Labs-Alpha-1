@@ -21,17 +21,43 @@ test('Quest Board transport-loss wait uses Playwright keyword-only arg', async (
   assert.doesNotMatch(call, /""",\s*message_text\s*,/, 'do not pass the wait argument positionally');
 });
 
-test('Quest Board response-loss proxy forwards outside Playwright and aborts once', async () => {
+test('Quest Board response-loss proxy forwards independently and resolves each Route exactly once', async () => {
   const source = await verifierSource();
-  const start = source.indexOf('    def lose_first_commons_response(route):');
-  const end = source.indexOf('    def capture_exact_retry(route):', start);
-  assert.ok(start >= 0 && end > start, 'response-loss route handler must exist');
-  const handler = source.slice(start, end);
+  const resolverStart = source.indexOf('    def resolve_route_once(route, resolution):');
+  const handlerStart = source.indexOf('    def lose_first_commons_response(route):');
+  const retryStart = source.indexOf('    def capture_exact_retry(route):', handlerStart);
+  assert.ok(resolverStart >= 0 && handlerStart > resolverStart && retryStart > handlerStart,
+    'one shared route resolver and both route handlers must exist');
+  const resolver = source.slice(resolverStart, handlerStart);
+  const handler = source.slice(handlerStart, retryStart);
 
   assert.match(handler, /urllib\.request\.Request/, 'forward the committed action with an independent HTTP client');
   assert.match(handler, /urllib\.error\.HTTPError/, 'retain non-2xx response details');
   assert.doesNotMatch(handler, /page\.context\.request\.post/, 'do not re-enter Playwright routing from its route callback');
-  assert.equal([...handler.matchAll(/route\.abort\('failed'\)/g)].length, 1, 'the original route may be aborted only once');
+  assert.match(handler, /nonlocal deliberately_dropped_request/, 'track the one deliberately dropped request explicitly');
+  assert.match(handler, /deliberately_dropped_request is not None/, 'later matching requests must continue rather than be dropped');
+  assert.doesNotMatch(handler, /route\.(?:abort|continue_)\(/, 'route handlers must use the one-shot resolver');
+  assert.equal([...resolver.matchAll(/route\.abort\('failed'\)/g)].length, 1, 'the resolver has one abort path');
+  assert.equal([...resolver.matchAll(/route\.continue_\(\)/g)].length, 1, 'the resolver has one continue path');
+  assert.match(resolver, /any\(route is resolved for resolved in resolved_routes\)/,
+    'the same Route object cannot be resolved twice');
+  assert.match(source, /assert len\(\{attempt\['routeId'\] for attempt in route_resolution_attempts\}\)/,
+    'the hosted journey asserts unique per-Route resolution');
+});
+
+test('Quest Board same-request recovery returns the existing idempotent result', async () => {
+  const source = await verifierSource();
+  const start = source.indexOf('def run_commons_transport_loss_recovery');
+  const end = source.indexOf('def open_source_analyst_workbench', start);
+  assert.ok(start >= 0 && end > start, 'complete Commons response-loss journey must exist');
+  const journey = source.slice(start, end);
+  assert.match(journey, /page\.expect_response\(is_exact_retry_response/);
+  assert.match(journey, /retry_response_payload\.get\('idempotentReplay'\) is True/);
+  assert.match(journey, /retry_response_payload\.get\('result', \{\}\)\.get\('messageId'\) == message_id/);
+  assert.match(journey, /assert retained_after_retry\['revision'\] == committed\['revision'\]/,
+    'retry must not append a duplicate event');
+  assert.match(journey, /assert retained_after_retry\['matches'\] == committed\['matches'\]/,
+    'retry must preserve the original event and message identities');
 });
 
 test('Quest Board response-loss proxy captures the real page origin after navigation', async () => {
