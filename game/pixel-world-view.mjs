@@ -1047,16 +1047,16 @@ export const PIXEL_SPRITES = Object.freeze({
     '..BB....BB..'
   ]),
   'armor-bearer': Object.freeze([
-    '....TTTT....',
     '...TTTTTT...',
-    '..TTFFFFTT..',
-    '..TFFFFFFT..',
-    '..TTWWLLTT..',
-    '.TTWLLLLWTT.',
+    '..TTTTTTTT..',
+    '.TTFFFFFFTT.',
+    '.TFFFFFFFFT.',
+    'TTFFWWLLFFTT',
+    '.TTWWLLLLTT.',
+    '..TTLLLLTT..',
     '...TTLLTT...',
-    '...TTTTTT...',
-    '...BBBBBB...',
-    '..BB....BB..'
+    '..TTBBBBTT..',
+    '.TT......TT.'
   ])
 });
 
