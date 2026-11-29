@@ -80,7 +80,8 @@ class FounderPullRequestGateTests(unittest.TestCase):
     def test_missing_both_record_and_relay_reports_both_failures(self):
         result = evaluate_pull_request(dict(self.pull, body=""), [])
         self.assertEqual(result["status"], "fail")
-        self.assertEqual(len(result["failures"]), 2)
+        self.assertTrue(any("missing or empty required Founder-facing sections" in item for item in result["failures"]))
+        self.assertTrue(any("continuity relay was not updated" in item for item in result["failures"]))
 
     def test_existing_pr_before_effective_date_is_grandfathered(self):
         pull = dict(self.pull, created_at="2026-11-26T23:59:59Z", body="")
