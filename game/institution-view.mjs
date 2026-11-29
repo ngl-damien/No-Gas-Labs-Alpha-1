@@ -1289,6 +1289,7 @@ function renderTransferRefusalRegister(container, world, chronicle, onInspectEve
  const refusals=entries.filter(entry=>
   entry?.source==='world'&&entry.eventType==='field-item-transfer-declined'
  );
+ const identityCoverage=worldEventIdentityCoverage(world);
  const identityCounts=new Map();
  for(const entry of entries){
   if(typeof entry?.id==='string')identityCounts.set(entry.id,(identityCounts.get(entry.id)||0)+1);
