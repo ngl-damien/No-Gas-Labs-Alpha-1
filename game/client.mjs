@@ -278,6 +278,9 @@ function renderCommonsContent(content,{preserveInputs=true,clearReportMessageId=
     if(feed.omittedPendingReportCount)panel.append(paragraph(feed.omittedPendingReportCount+' older pending reports are omitted from this view.','form-help'));
     content.append(panel);
   }
+  // Make an uncertain shared write recoverable from the Commons, not only from The Relay guide.
+  // The receipt remains device-local and no world state is changed by displaying it.
+  if(mode==='shared')appendRelayRecovery(content);
   if(focusedId){
     const focused=Array.from(content.querySelectorAll('[id]')).find(field=>field.id===focusedId);
     if(focused){
@@ -3528,7 +3531,8 @@ const collaboratorResponses=events.filter(event=>event?.type==='collaborator-res
   const stillCurrent=()=>generation===evidenceArchiveGeneration&&mode==='shared'&&viewer.id===principalId&&viewer.role===principalRole&&!$('sheet').hidden&&content===$('sheet-content')&&$('sheet-kicker').textContent===kicker;
   const renderHistory=(kernel,kernelUnavailable=false)=>renderEvidenceArchive(history,{
     world,kernel,kernelUnavailable,shared:mode==='shared',
-    onOpenArtifact:(id,version)=>openCreation(id,version)
+    onOpenArtifact:(id,version)=>openCreation(id,version),
+    onInspectEvent:id=>openWorldChronicle(id)
   });
   if(mode!=='shared'){
     renderHistory(null,false);

@@ -1243,7 +1243,135 @@ function renderSourceObservationResponseQueue(container, world, onOpenArtifact) 
   container.append(more);
  }
 }
-export function renderEvidenceArchive(container,{world={},kernel=null,kernelUnavailable=false,shared=false,onOpenArtifact}={}){
+function worldEventIdentityCoverage(world) {
+ try {
+  const collection=world&&typeof world==='object'
+   ?Object.getOwnPropertyDescriptor(world,'events')
+   :undefined;
+  if(!collection||!Object.hasOwn(collection,'value')||!Array.isArray(collection.value))
+   return {complete:false,counts:new Map()};
+  const events=collection.value;
+  if(Object.getPrototypeOf(events)!==Array.prototype)
+   return {complete:false,counts:new Map()};
+  const lengthDescriptor=Object.getOwnPropertyDescriptor(events,'length');
+  const length=lengthDescriptor?.value;
+  if(!Number.isSafeInteger(length)||length<0)
+   return {complete:false,counts:new Map()};
+  const keys=Reflect.ownKeys(events);
+  if(keys.length!==length+1||!keys.every(key=>key==='length'||
+    (typeof key==='string'&&/^(0|[1-9]\d*)$/.test(key)&&Number(key)<length)))
+   return {complete:false,counts:new Map()};
+  const counts=new Map();
+  for(let index=0;index<length;index+=1){
+   const slot=Object.getOwnPropertyDescriptor(events,String(index));
+   if(!slot||!Object.hasOwn(slot,'value')||!slot.enumerable)
+    return {complete:false,counts:new Map()};
+   const event=slot.value;
+   if(!event||typeof event!=='object'||Array.isArray(event))
+    return {complete:false,counts:new Map()};
+   const prototype=Object.getPrototypeOf(event);
+   if(prototype!==Object.prototype&&prototype!==null)
+    return {complete:false,counts:new Map()};
+   const identity=Object.getOwnPropertyDescriptor(event,'id');
+   if(!identity||!Object.hasOwn(identity,'value')||!identity.enumerable||
+      typeof identity.value!=='string'||identity.value.length===0)
+    return {complete:false,counts:new Map()};
+   counts.set(identity.value,(counts.get(identity.value)||0)+1);
+  }
+  return {complete:true,counts};
+ }catch{
+  return {complete:false,counts:new Map()};
+ }
+}
+
+function renderTransferRefusalRegister(container, world, chronicle, onInspectEvent) {
+ const entries=Array.isArray(chronicle?.entries)?chronicle.entries:[];
+ const refusals=entries.filter(entry=>
+  entry?.source==='world'&&entry.eventType==='field-item-transfer-declined'
+ );
+ const identityCoverage=worldEventIdentityCoverage(world);
+ const identityCounts=new Map();
+ for(const entry of entries){
+  if(typeof entry?.id==='string')identityCounts.set(entry.id,(identityCounts.get(entry.id)||0)+1);
+ }
+ const section=el('section');
+ section.dataset.evidenceArchiveTransferRefusals='true';
+ section.append(el('h3','RETAINED TRANSFER REFUSALS'));
+ section.append(el('p','Explicit recipient refusals remain inspectable consent history. A refusal is not a completed transfer, ownership change, reward, punishment, factual verdict, or authority decision.'));
+ if(!refusals.length){
+  section.append(el('p',chronicle?.malformed>0
+   ?'No classifiable transfer refusal is visible in this snapshot; malformed retained history remains. Absence is not inferred.'
+   :'No retained field-item transfer refusal is recorded in this snapshot.'));
+  container.append(section);
+  return;
+ }
+ const visible=refusals.slice(0,20);
+ for(const entry of visible){
+  const match=/^world:([A-Za-z0-9][A-Za-z0-9._:-]{0,127})$/.exec(entry.id||'');
+  const eventId=match?.[1]||'';
+  const unique=identityCoverage.complete&&!!eventId&&identityCoverage.counts.get(eventId)===1&&identityCounts.get(entry.id)===1;
+  const card=el('article');
+  card.className='field-card';
+  card.dataset.evidenceArchiveTransferRefusal=eventId||'unidentified';
+  card.dataset.eventId=entry.id;
+  card.dataset.eventSource='world';
+  card.dataset.refusalStatus=entry.warning?'unvalidated':'retained';
+  card.append(el('h3',entry.title||'Retained transfer refusal'));
+  card.append(el('p',entry.summary||'The refusal is retained; no ownership change is inferred.'));
+  if(entry.detail)card.append(el('p',entry.detail));
+  const actor=entry.actorId&&entry.actorRole
+   ?'Recorded recipient: '+entry.actor+' · '+entry.actorId+' · '+entry.actorRole+' (pseudonymous session attribution, not proof of a distinct human).'
+   :'Recorded recipient attribution is incomplete; no identity or authority is inferred.';
+  card.append(el('small',actor));
+  card.append(el('small',Number.isSafeInteger(entry.streamPosition)&&entry.streamPosition>0
+   ?'WORLD STREAM · APPEND POSITION '+entry.streamPosition
+   :'WORLD STREAM · APPEND POSITION UNAVAILABLE'));
+  if(entry.warning){
+   const warning=el('p',entry.warning+' The retained claim remains visible, but its transfer linkage is not validated.');
+   warning.className='evidence-warning';
+   card.append(warning);
+  }
+  if(typeof onInspectEvent==='function'&&unique&&Number.isSafeInteger(entry.streamPosition)&&entry.streamPosition>0){
+   const inspect=el('button','Inspect exact refusal in World Chronicle →');
+   inspect.type='button';
+   inspect.className='secondary-button';
+   inspect.dataset.evidenceArchiveInspectRefusal=eventId;
+   inspect.dataset.eventId=eventId;
+   inspect.onclick=()=>onInspectEvent(eventId);
+   card.append(inspect);
+  }else{
+   const notice=el('small',!unique
+    ?'Exact Chronicle navigation withheld because the event identity is missing or ambiguous.'
+    :'Exact Chronicle navigation is unavailable for this snapshot; retained history remains visible.');
+   notice.dataset.evidenceArchiveRefusalNavigation='withheld';
+   card.append(notice);
+  }
+  section.append(card);
+ }
+ if(refusals.length>visible.length){
+  const next=refusals[visible.length];
+  const match=/^world:([A-Za-z0-9][A-Za-z0-9._:-]{0,127})$/.exec(next?.id||'');
+  const eventId=match?.[1]||'';
+  const unique=identityCoverage.complete&&!!eventId&&identityCoverage.counts.get(eventId)===1&&identityCounts.get(next.id)===1;
+  if(typeof onInspectEvent==='function'&&unique&&Number.isSafeInteger(next.streamPosition)&&next.streamPosition>0){
+   const older=el('button','Inspect next older retained refusal in World Chronicle →');
+   older.type='button';
+   older.className='secondary-button';
+   older.dataset.evidenceArchiveNextOlderRefusal=eventId;
+   older.dataset.eventId=eventId;
+   older.onclick=()=>onInspectEvent(eventId);
+   section.append(older);
+  }else{
+   const notice=el('p','The next older retained refusal remains in World Chronicle, but its exact navigation shortcut is withheld because identity or append position is incomplete.');
+   notice.dataset.evidenceArchiveNextOlderNavigation='withheld';
+   section.append(notice);
+  }
+  section.append(el('p',(refusals.length-visible.length)+' additional retained refusal(s) remain in the full World Chronicle.'));
+ }
+ container.append(section);
+}
+
+export function renderEvidenceArchive(container,{world={},kernel=null,kernelUnavailable=false,shared=false,onOpenArtifact,onInspectEvent}={}){
  if(shared&&kernelUnavailable){
   const warning=el('p','Canonical institutional history could not be loaded. The missing history is not being treated as empty; retry when the shared service is reachable.');
   warning.className='evidence-warning';container.append(warning);
@@ -1254,6 +1382,7 @@ export function renderEvidenceArchive(container,{world={},kernel=null,kernelUnav
  }
  renderSourceObservationResponseQueue(container,world,onOpenArtifact);
  const chronicle=projectChronicle({world,kernel});
+ renderTransferRefusalRegister(container,world,chronicle,onInspectEvent);
  const entries=chronicle.entries.filter(entry=>{
   if(entry.source==='kernel')return shared;
   return entry.source==='world'&&!['report','contribute'].includes(entry.eventType);

@@ -1914,3 +1914,215 @@ test('World Chronicle refreshes its open snapshot and freshness after reconnect 
   assert.deepEqual(world, beforeWorld, 'refreshing the Chronicle must not mutate the previous snapshot');
   assert.deepEqual(nextWorld, beforeNextWorld, 'refreshing the Chronicle must not mutate the newly accepted snapshot');
 }));
+
+
+test('Evidence Archive exposes a retained transfer refusal as an exact Chronicle-linked world object', () => withDocument(() => {
+  const world = createWorld({
+    id: 'evidence-archive-transfer-refusal-register',
+    founderName: 'Chronicle Founder',
+    now: '2026-11-25T08:00:00.000Z'
+  });
+  const eventId = 'refusal-register-event-1';
+  world.events.push({
+    id: eventId,
+    type: 'field-item-transfer-declined',
+    actor: { id: 'witness-refusal-1', name: 'Witness', role: 'witness' },
+    at: '2026-11-25T08:01:00.000Z',
+    offerId: 'offer-register-1',
+    itemId: 'item-register-1'
+  });
+  world.revision = world.events.length;
+  const before = structuredClone(world);
+  const inspected = [];
+  const root = element('main');
+
+  renderEvidenceArchive(root, {
+    world,
+    onInspectEvent: id => inspected.push(id)
+  });
+
+  const card = walk(root).find(node =>
+    node.dataset?.evidenceArchiveTransferRefusal === eventId
+  );
+  assert.ok(card, 'the Evidence Archive must surface the retained refusal as a first-class world object');
+  assert.equal(card.dataset.eventId, 'world:' + eventId);
+  assert.equal(card.dataset.eventSource, 'world');
+  assert.match(textOf(card), /refusal|declined/i);
+  assert.match(textOf(card), /no ownership change is inferred|did not transfer ownership/i);
+
+  const inspect = walk(card).find(node =>
+    node.dataset?.evidenceArchiveInspectRefusal === eventId
+  );
+  assert.ok(inspect, 'the refusal object must offer exact Chronicle navigation');
+  inspect.onclick();
+  assert.deepEqual(inspected, [eventId]);
+  assert.deepEqual(world, before, 'refusal discovery and Chronicle navigation remain read-only');
+}));
+
+test('Evidence Archive retains duplicate refusal identity but withholds ambiguous Chronicle navigation', () => withDocument(() => {
+  const world = createWorld({
+    id: 'evidence-archive-transfer-refusal-duplicate',
+    founderName: 'Chronicle Founder',
+    now: '2026-11-25T08:00:00.000Z'
+  });
+  const eventId = 'duplicate-refusal-event';
+  world.events.push(
+    {
+      id: eventId,
+      type: 'field-item-transfer-declined',
+      actor: { id: 'witness-refusal-2', name: 'Witness', role: 'witness' },
+      at: '2026-11-25T08:01:00.000Z',
+      offerId: 'offer-duplicate-1',
+      itemId: 'item-duplicate-1'
+    },
+    {
+      id: eventId,
+      type: 'contribute',
+      actor: { id: 'founder-duplicate', name: 'Founder', role: 'founder' },
+      at: '2026-11-25T08:02:00.000Z'
+    }
+  );
+  world.revision = world.events.length;
+  const before = structuredClone(world);
+  const root = element('main');
+
+  renderEvidenceArchive(root, {
+    world,
+    onInspectEvent: () => assert.fail('ambiguous event identity must not navigate')
+  });
+
+  const card = walk(root).find(node =>
+    node.dataset?.evidenceArchiveTransferRefusal === eventId
+  );
+  assert.ok(card, 'the retained refusal remains visible despite identity ambiguity');
+  assert.equal(card.dataset.refusalStatus, 'unvalidated');
+  assert.ok(!walk(card).some(node => node.dataset?.evidenceArchiveInspectRefusal),
+    'the exact Chronicle shortcut must be withheld for a duplicate world-event ID');
+  assert.ok(walk(card).some(node => node.dataset?.evidenceArchiveRefusalNavigation === 'withheld'));
+  assert.deepEqual(world, before, 'ambiguous refusal inspection remains read-only');
+}));
+
+
+test('Evidence Archive keeps the refusal register bounded and navigates to the exact next older event', () => withDocument(() => {
+  const world = createWorld({
+    id: 'evidence-archive-transfer-refusal-overflow',
+    founderName: 'Chronicle Founder',
+    now: '2026-11-25T08:00:00.000Z'
+  });
+  const actor = { id: 'witness-refusal-overflow', name: 'Witness', role: 'witness' };
+  const events = Array.from({ length: 21 }, (_, index) => ({
+    id: 'refusal-overflow-' + (index + 1),
+    type: 'field-item-transfer-declined',
+    actor,
+    at: '2026-11-25T08:' + String(index + 1).padStart(2, '0') + ':00.000Z',
+    offerId: 'offer-overflow-' + (index + 1),
+    itemId: 'item-overflow-' + (index + 1)
+  }));
+  world.events.push(...events);
+  world.revision = world.events.length;
+  const before = structuredClone(world);
+  const inspected = [];
+  const root = element('main');
+
+  renderEvidenceArchive(root, {
+    world,
+    onInspectEvent: id => inspected.push(id)
+  });
+
+  const cards = walk(root).filter(node => node.dataset?.evidenceArchiveTransferRefusal);
+  assert.equal(cards.length, 20, 'the mobile register must remain bounded to twenty visible refusal cards');
+  assert.equal(cards[0].dataset.evidenceArchiveTransferRefusal, 'refusal-overflow-21');
+  assert.equal(cards[19].dataset.evidenceArchiveTransferRefusal, 'refusal-overflow-2');
+
+  const continuation = walk(root).find(node =>
+    node.dataset?.evidenceArchiveNextOlderRefusal === 'refusal-overflow-1'
+  );
+  assert.ok(continuation, 'the first hidden older refusal must remain directly reachable');
+  continuation.onclick();
+  assert.deepEqual(inspected, ['refusal-overflow-1']);
+  assert.match(textOf(root), /1 additional retained refusal/);
+  assert.deepEqual(world, before, 'bounded browsing and continuation remain read-only');
+}));
+
+
+test('Evidence Archive withholds exact refusal navigation when malformed retained identity coverage could conceal a duplicate', () => withDocument(() => {
+  const world = createWorld({
+    id: 'evidence-archive-refusal-incomplete-identity',
+    founderName: 'Chronicle Founder',
+    now: '2026-11-25T08:00:00.000Z'
+  });
+  const eventId = 'refusal-hidden-duplicate';
+  world.events.push({
+    id: eventId,
+    type: 'field-item-transfer-declined',
+    actor: { id: 'witness-refusal-incomplete', name: 'Witness', role: 'witness' },
+    at: '2026-11-25T08:01:00.000Z',
+    offerId: 'offer-incomplete-1',
+    itemId: 'item-incomplete-1'
+  });
+  let hiddenIdentityReads = 0;
+  const malformed = { type: 'discover' };
+  Object.defineProperty(malformed, 'id', {
+    enumerable: true,
+    get() {
+      hiddenIdentityReads += 1;
+      return eventId;
+    }
+  });
+  world.events.push(malformed);
+  world.revision = world.events.length;
+  const beforeEvent = structuredClone(world.events[0]);
+  const beforeLength = world.events.length;
+  const beforeRevision = world.revision;
+  const root = element('main');
+
+  renderEvidenceArchive(root, {
+    world,
+    onInspectEvent: () => assert.fail('navigation must be withheld when retained identity coverage is incomplete')
+  });
+
+  const card = walk(root).find(node =>
+    node.dataset?.evidenceArchiveTransferRefusal === eventId
+  );
+  assert.ok(card, 'the valid refusal remains visible despite malformed neighboring history');
+  assert.ok(!walk(card).some(node => node.dataset?.evidenceArchiveInspectRefusal),
+    'a projected unique ID is insufficient when a malformed slot could conceal a duplicate');
+  assert.ok(walk(card).some(node => node.dataset?.evidenceArchiveRefusalNavigation === 'withheld'));
+  assert.equal(hiddenIdentityReads, 0, 'identity inspection must not invoke an accessor');
+  assert.equal(world.events.length, beforeLength, 'rendering must not add or remove retained events');
+  assert.equal(world.revision, beforeRevision, 'rendering must not advance the world revision');
+  assert.deepEqual(world.events[0], beforeEvent, 'rendering must not mutate the retained refusal');
+}));
+
+test('Evidence Archive withholds exact refusal navigation when a retained event has no identity', () => withDocument(() => {
+  const world = createWorld({
+    id: 'evidence-archive-refusal-sparse-identity',
+    founderName: 'Chronicle Founder',
+    now: '2026-11-25T08:00:00.000Z'
+  });
+  const eventId = 'refusal-with-sparse-neighbor';
+  world.events.push({
+    id: eventId,
+    type: 'field-item-transfer-declined',
+    actor: { id: 'witness-refusal-sparse', name: 'Witness', role: 'witness' },
+    at: '2026-11-25T08:01:00.000Z',
+    offerId: 'offer-sparse-1',
+    itemId: 'item-sparse-1'
+  });
+  world.events.push({
+    type: 'discover',
+    actor: { id: 'witness-refusal-sparse', name: 'Witness', role: 'witness' },
+    at: '2026-11-25T08:02:00.000Z'
+  });
+  world.revision = world.events.length;
+  const root = element('main');
+
+  renderEvidenceArchive(root, { world, onInspectEvent: () => assert.fail('missing identity cannot establish uniqueness') });
+
+  const card = walk(root).find(node =>
+    node.dataset?.evidenceArchiveTransferRefusal === eventId
+  );
+  assert.ok(card, 'the retained refusal remains visible');
+  assert.ok(!walk(card).some(node => node.dataset?.evidenceArchiveInspectRefusal));
+  assert.ok(walk(card).some(node => node.dataset?.evidenceArchiveRefusalNavigation === 'withheld'));
+}));
