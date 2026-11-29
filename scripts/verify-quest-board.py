@@ -20,6 +20,8 @@ import json
 import select
 import subprocess
 import tempfile
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -662,6 +664,26 @@ def open_evidence_archive(page):
     expect(route).to_be_visible()
     route.tap()
     enter_nearby_institution(page, 'evidence_archive', 'Evidence Archive', 'Evidence Archive')
+
+
+def approach_town_square(page):
+    page.bring_to_front()
+    if page.locator('#sheet').is_visible():
+        page.locator('#sheet-close').tap()
+    page.locator('#places-button').tap()
+    route = page.get_by_role('button', name='Walk to The Commons at TownSquare', exact=True)
+    expect(route).to_be_visible()
+    route.tap()
+    page.wait_for_function(
+        "() => document.querySelector('#world')?.dataset.nearbyInstitutionId === 'town-square' && " +
+        "['idle', 'arrived'].includes(document.querySelector('#world')?.dataset.navigationState) && " +
+        "document.querySelector('#sheet')?.hidden === true"
+    )
+
+
+def open_town_square(page):
+    approach_town_square(page)
+    enter_nearby_institution(page, 'town-square', 'TownSquare · Institution Records', 'The Commons at TownSquare')
 
 
 def assert_source_observation_queue_mobile(page, challenge_id, challenge_event_id, creation_id,
@@ -1495,6 +1517,55 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
         assert len({
             founder_before['viewerId'], witness_before['viewerId'], silent_before['viewerId']
         }) == 3, 'The circuit requires three independent session identities.'
+
+        # A transport-uncertain shared action must be recoverable from a common
+        # player-facing location, not only from the authored Relay guide.
+        # Seed a local receipt without submitting it; opening the panel is read-only.
+        try:
+            # Finish walking first: discovery itself may be a legitimate action.
+            # Only seed the pending receipt after arrival, before opening Commons.
+            approach_town_square(founder_page)
+            founder_page.evaluate("""actor => localStorage.setItem(
+                'ngl.common-ground.pending-shared-action.v1', JSON.stringify({
+                  requestId: 'quest-board-commons-pending-receipt',
+                  actorId: actor.id,
+                  actorRole: actor.role,
+                  action: { type: 'post-message', text: 'Fixture only: do not submit.' }
+                })
+              )""", {'id': founder_before['viewerId'], 'role': 'founder'})
+            enter_nearby_institution(
+                founder_page, 'town-square', 'TownSquare · Institution Records', 'The Commons at TownSquare'
+            )
+            commons_before_recovery_panel = authoritative_snapshot(founder_page)
+            recovery_panel = founder_page.locator('#sheet-content #relay-pending-action')
+            expect(recovery_panel).to_have_count(1)
+            expect(recovery_panel).to_contain_text('LOCAL RECEIPT · OUTCOME MAY BE UNKNOWN')
+            expect(recovery_panel).to_contain_text('POST-MESSAGE')
+            retry_control = recovery_panel.locator('#relay-retry-pending-shared-action')
+            expect(retry_control).to_have_count(1)
+            expect(retry_control).to_be_visible()
+            after_recovery_discovery = authoritative_snapshot(founder_page)
+            assert shared_world_snapshot(after_recovery_discovery) == shared_world_snapshot(commons_before_recovery_panel), (
+                'Displaying the pending Relay receipt in TownSquare must not mutate the shared world.'
+            )
+            assert after_recovery_discovery['xp'] == commons_before_recovery_panel['xp'], (
+                'Discovering the retry control must not award XP.'
+            )
+            commons_recovery_screenshot = out / 'commons-pending-action-recovery-390.png'
+            founder_page.screenshot(path=str(commons_recovery_screenshot), full_page=True)
+            commons_pending_action_recovery = {
+                'viewportWidth': founder_page.evaluate('window.innerWidth'),
+                'localReceiptVisible': True,
+                'exactRetryControlVisible': True,
+                'readOnly': shared_world_snapshot(after_recovery_discovery) == shared_world_snapshot(commons_before_recovery_panel),
+                'xpDelta': after_recovery_discovery['xp'] - commons_before_recovery_panel['xp'],
+                'requestId': 'quest-board-commons-pending-receipt',
+                'screenshot': commons_recovery_screenshot.name
+            }
+        finally:
+            if founder_page.locator('#sheet').is_visible():
+                founder_page.locator('#sheet-close').tap()
+            founder_page.evaluate("localStorage.removeItem('ngl.common-ground.pending-shared-action.v1')")
 
         guild_payload = post_action(founder_page, {
             'type': 'create-guild',
@@ -2863,6 +2934,7 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
             'itemHistoryChronicleNavigation320': item_history_chronicle_navigation_320,
             'evidenceArchiveRefusalRegister320': evidence_archive_refusal_register_320,
             'evidenceArchiveRefusalRegister390': evidence_archive_refusal_register_390,
+            'commonsPendingActionRecovery': commons_pending_action_recovery,
             'eventChainNavigation': {
                 'declinedEventKinds': chain_navigation_results,
                 'declinedChainComplete': chain_navigation_results == ['source', 'forge', 'offer', 'declined'],
@@ -2877,7 +2949,7 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
                 founder_screenshot.name, witness_screenshot.name, silent_screenshot.name,
                 ward_dossier['screenshot'], founder_transfer_dossier['screenshot'],
                 founder_character['screenshot'], witness_character['screenshot'],
-                silent_character['screenshot'], handoff_history_screenshot.name,
+                silent_character['screenshot'], commons_recovery_screenshot.name, handoff_history_screenshot.name,
                 item_history_chronicle_screenshot.name
             ]
         }
@@ -2885,6 +2957,496 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
         silent_context.close()
         witness_context.close()
 
+
+
+def run_commons_transport_loss_recovery(browser, url, out):
+    # Exercise the actual browser receipt path: the server commits a Commons
+    # message, but the browser receives no HTTP response. The player then
+    # recovers from TownSquare with the same actor, action, and request ID.
+    context = browser.new_context(
+        viewport={'width': 390, 'height': 844},
+        is_mobile=True,
+        has_touch=True,
+        service_workers='block'
+    )
+    page = context.new_page()
+    cdp = context.new_cdp_session(page)
+    cdp_contexts = {}
+    cdp_frames = {}
+    cdp_exceptions = []
+
+    def capture_execution_context(event):
+        context_info = event.get('context') or {}
+        auxiliary = context_info.get('auxData') or {}
+        context_id = context_info.get('id')
+        if context_id is not None:
+            cdp_contexts[context_id] = {
+                'frameId': auxiliary.get('frameId'),
+                'isDefault': auxiliary.get('isDefault'),
+                'type': context_info.get('type'),
+                'name': context_info.get('name'),
+                'origin': context_info.get('origin')
+            }
+
+    def capture_frame_attached(event):
+        frame_id = event.get('frameId')
+        if frame_id:
+            current = cdp_frames.setdefault(frame_id, {'id': frame_id})
+            current['parentId'] = event.get('parentFrameId')
+
+    def capture_frame_navigated(event):
+        frame_info = event.get('frame') or {}
+        frame_id = frame_info.get('id')
+        if frame_id:
+            current = cdp_frames.setdefault(frame_id, {'id': frame_id})
+            current.update({
+                'parentId': frame_info.get('parentId'),
+                'name': frame_info.get('name') or '',
+                'url': frame_info.get('url') or '',
+                'securityOrigin': frame_info.get('securityOrigin') or ''
+            })
+
+    def capture_cdp_exception(event):
+        details = event.get('exceptionDetails') or {}
+        context_id = details.get('executionContextId')
+        context_info = cdp_contexts.get(context_id) or {}
+        frame_id = context_info.get('frameId')
+        frame_info = cdp_frames.get(frame_id) or {}
+        exception = details.get('exception') or {}
+        description = exception.get('description') or ''
+        first_line = description.splitlines()[0] if description else ''
+        if first_line.startswith('SecurityError: '):
+            exception_name = 'SecurityError'
+            exception_message = first_line[len('SecurityError: '):]
+        else:
+            exception_name = exception.get('className')
+            exception_message = first_line or details.get('text') or ''
+        cdp_exceptions.append({
+            'executionContextId': context_id,
+            'executionContextName': context_info.get('name'),
+            'executionContextType': context_info.get('type'),
+            'executionContextIsDefault': context_info.get('isDefault'),
+            'frameId': frame_id,
+            'frameNameAtException': frame_info.get('name'),
+            'frameUrlAtException': frame_info.get('url'),
+            'frameParentId': frame_info.get('parentId'),
+            'exceptionName': exception_name,
+            'message': exception_message,
+            'description': first_line,
+            'scriptUrl': details.get('url') or '',
+            'lineNumber': details.get('lineNumber'),
+            'columnNumber': details.get('columnNumber'),
+            'exceptionText': details.get('text') or ''
+        })
+
+    cdp.on('Runtime.executionContextCreated', capture_execution_context)
+    cdp.on('Page.frameAttached', capture_frame_attached)
+    cdp.on('Page.frameNavigated', capture_frame_navigated)
+    cdp.on('Runtime.exceptionThrown', capture_cdp_exception)
+    cdp.send('Page.enable')
+    cdp.send('Runtime.enable')
+    errors = []
+
+    def capture_page_error(error):
+        errors.append({
+            'name': getattr(error, 'name', None),
+            'message': str(error),
+            'stack': getattr(error, 'stack', None)
+        })
+
+    page.on('pageerror', capture_page_error)
+    message_text = 'NGL acceptance: TownSquare recovers one committed Commons message after total response loss.'
+    lost_attempt = {}
+    retry_attempts = []
+    resolved_routes = []
+    route_resolution_attempts = []
+    route_resolution_errors = []
+    deliberately_dropped_request = None
+    route_pattern = '**/api/action'
+    origin = None  # Set only after the page has navigated away from about:blank.
+
+    def resolve_route_once(route, resolution):
+        if any(route is resolved for resolved in resolved_routes):
+            error = AssertionError('A Playwright Route must be resolved exactly once.')
+            route_resolution_errors.append({
+                'routeId': id(route),
+                'resolution': resolution,
+                'error': str(error)
+            })
+            raise error
+        if resolution not in ('abort', 'continue'):
+            raise ValueError('Unsupported one-shot route resolution: ' + str(resolution))
+        resolved_routes.append(route)
+        attempt = {'routeId': id(route), 'resolution': resolution}
+        route_resolution_attempts.append(attempt)
+        try:
+            if resolution == 'abort':
+                route.abort('failed')
+            else:
+                route.continue_()
+        except Exception as error:
+            route_resolution_errors.append({**attempt, 'error': str(error)})
+            raise
+
+    def lose_first_commons_response(route):
+        nonlocal deliberately_dropped_request
+        try:
+            action = json.loads(route.request.post_data or '{}')
+        except (TypeError, ValueError):
+            resolve_route_once(route, 'continue')
+            return
+        if (
+            action.get('type') != 'post-message' or
+            action.get('text') != message_text or
+            deliberately_dropped_request is not None
+        ):
+            resolve_route_once(route, 'continue')
+            return
+        deliberately_dropped_request = {
+            'requestId': action.get('requestId'),
+            'action': action,
+            'routeId': id(route),
+            'resolution': 'pending'
+        }
+        try:
+            # Forward the exact intercepted action outside Playwright's event
+            # loop. APIRequestContext can mark a page route handled while the
+            # route callback is synchronously waiting on that same context.
+            original_headers = route.request.all_headers()
+            forward_headers = {
+                name.lower(): value for name, value in original_headers.items()
+                if name.lower() in ('accept', 'content-type', 'cookie', 'referer')
+            }
+            forward_headers['origin'] = origin
+            forward_headers.setdefault('content-type', 'application/json')
+            request = urllib.request.Request(
+                route.request.url,
+                data=json.dumps(action, separators=(',', ':')).encode('utf-8'),
+                headers=forward_headers,
+                method='POST'
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=15) as response:
+                    status = response.status
+                    payload = json.loads(response.read().decode('utf-8'))
+            except urllib.error.HTTPError as response:
+                status = response.code
+                try:
+                    payload = json.loads(response.read().decode('utf-8'))
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    payload = {}
+            response_error = payload.get('error', {}) if isinstance(payload, dict) else {}
+            lost_attempt.update({
+                'status': status,
+                'request': action,
+                'payload': payload,
+                'messageId': payload.get('result', {}).get('messageId') if isinstance(payload, dict) else None,
+                'responseErrorCode': response_error.get('code'),
+                'forwardedThroughIndependentHttpClient': True
+            })
+        except Exception as error:
+            lost_attempt['interceptionError'] = str(error)
+        # This is the one and only resolution attempt for the selected Route.
+        # A failed abort is diagnostic evidence; never try a second resolution.
+        try:
+            resolve_route_once(route, 'abort')
+            deliberately_dropped_request['resolution'] = 'abort'
+        except Exception as error:
+            lost_attempt['routeAbortError'] = str(error)
+            deliberately_dropped_request['resolution'] = 'abort-error'
+
+    def capture_exact_retry(route):
+        try:
+            action = json.loads(route.request.post_data or '{}')
+        except (TypeError, ValueError):
+            resolve_route_once(route, 'continue')
+            return
+        if action.get('type') == 'post-message' and action.get('text') == message_text:
+            retry_attempts.append(action)
+        resolve_route_once(route, 'continue')
+
+    def read_message_state():
+        return page.evaluate("""async text => {
+          const response = await fetch('/api/state', {
+            cache: 'no-store',
+            credentials: 'same-origin'
+          });
+          if (!response.ok) throw new Error('Commons recovery state read failed: ' + response.status);
+          const dto = await response.json();
+          if (!dto?.world || !Array.isArray(dto.world.events)) {
+            throw new Error('Commons recovery did not receive a complete retained world.');
+          }
+          const matches = dto.world.events.filter(event =>
+            event.type === 'message-posted' && event.text === text
+          );
+          return {
+            revision: dto.world.revision,
+            xp: dto.world.xp,
+            matches: matches.map(event => ({
+              eventId: event.id,
+              messageId: event.messageId,
+              actorId: event.actor?.id,
+              actorRole: event.actor?.role
+            }))
+          };
+        }""", message_text)
+
+    try:
+        page.goto(url, wait_until='networkidle')
+        origin = page.evaluate('location.origin')
+        page.locator('#start-shared').tap()
+        page.locator('#world').wait_for(state='visible')
+        page.wait_for_function(
+            "() => document.querySelector('#mode-label')?.textContent.includes('Shared world')"
+        )
+        page.locator('#login-button').tap()
+        page.locator('#founder-name').fill('Damien')
+        page.locator('#founder-key').fill('fake-browser-fixture-key-not-a-secret')
+        page.locator('#verify-founder').tap()
+        page.wait_for_function(
+            "() => document.querySelector('#mode-label')?.textContent.includes('Founder')"
+        )
+        actor_before = authoritative_snapshot(page)
+        assert actor_before['viewerRole'] == 'founder'
+
+        approach_town_square(page)
+        enter_nearby_institution(
+            page, 'town-square', 'TownSquare · Institution Records', 'The Commons at TownSquare'
+        )
+        before = authoritative_snapshot(page)
+        page.route(route_pattern, lose_first_commons_response)
+        page.locator('#commons-message').fill(message_text)
+        page.locator('[data-commons-post]').tap()
+        page.wait_for_function("""expected => {
+          try {
+            const pending = JSON.parse(localStorage.getItem('ngl.common-ground.pending-shared-action.v1'));
+            return pending?.action?.type === 'post-message' && pending.action.text === expected &&
+              typeof pending.requestId === 'string' && pending.requestId.length > 0;
+          } catch { return false; }
+        }""", arg=message_text, timeout=15000)
+        page.unroute(route_pattern, lose_first_commons_response)
+
+        assert lost_attempt.get('status') == 200, (
+            'The fault proxy must observe a successful upstream response before dropping it: ' +
+            json.dumps({key: value for key, value in lost_attempt.items() if key != 'payload'})
+        )
+        request_id = lost_attempt.get('request', {}).get('requestId')
+        message_id = lost_attempt.get('messageId')
+        assert deliberately_dropped_request is not None, (
+            'Exactly one Commons request must be selected for deliberate response loss.'
+        )
+        assert deliberately_dropped_request.get('requestId') == request_id, (
+            'The explicitly dropped request must retain the original request ID.'
+        )
+        assert deliberately_dropped_request.get('action') == lost_attempt.get('request'), (
+            'The dropped-request record must identify the exact server-committed action.'
+        )
+        assert isinstance(request_id, str) and request_id
+        assert isinstance(message_id, str) and message_id
+        assert lost_attempt.get('payload', {}).get('idempotentReplay') is not True, (
+            'The first upstream action must be a new commit, not an earlier replay.'
+        )
+
+        after_loss = authoritative_snapshot(page)
+        committed = read_message_state()
+        assert committed['revision'] == before['revision'] + 1, (
+            'The lost response must conceal exactly one already-committed canonical action.'
+        )
+        assert committed['xp'] == before['xp'], 'A Commons message must not award XP.'
+        assert len(committed['matches']) == 1, 'The server must retain exactly one matching message.'
+        assert committed['matches'][0]['messageId'] == message_id
+        assert committed['matches'][0]['actorId'] == actor_before['viewerId']
+        assert committed['matches'][0]['actorRole'] == 'founder'
+
+        panel = page.locator('#sheet-content #relay-pending-action')
+        expect(panel).to_have_count(1)
+        expect(panel).to_contain_text('LOCAL RECEIPT · OUTCOME MAY BE UNKNOWN')
+        expect(panel).to_contain_text('POST-MESSAGE')
+        expect(panel).to_contain_text(request_id)
+        retry = panel.locator('#relay-retry-pending-shared-action')
+        expect(retry).to_be_visible()
+        screenshot = out / 'commons-total-response-loss-recovery-390.png'
+        page.screenshot(path=str(screenshot), full_page=True)
+
+        page.route(route_pattern, capture_exact_retry)
+
+        def is_exact_retry_response(response):
+            if not response.url.endswith('/api/action'):
+                return False
+            try:
+                response_action = json.loads(response.request.post_data or '{}')
+            except (TypeError, ValueError):
+                return False
+            return (
+                response_action.get('type') == 'post-message' and
+                response_action.get('requestId') == request_id
+            )
+
+        with page.expect_response(is_exact_retry_response, timeout=15000) as retry_response_info:
+            retry.tap()
+        retry_response = retry_response_info.value
+        retry_response_payload = retry_response.json()
+        retry_response_action = json.loads(retry_response.request.post_data or '{}')
+        page.wait_for_function(
+            "() => localStorage.getItem('ngl.common-ground.pending-shared-action.v1') === null",
+            timeout=15000
+        )
+        page.unroute(route_pattern, capture_exact_retry)
+        assert len(retry_attempts) == 1, (
+            'TownSquare must submit exactly one retry for the visible receipt.'
+        )
+        assert retry_attempts[0] == lost_attempt['request'], (
+            'Recovery must replay the byte-equivalent action and original request ID.'
+        )
+        assert retry_response.status == 200, (
+            'The same-request retry must receive the existing successful result.'
+        )
+        assert retry_response_action == lost_attempt['request'], (
+            'The successful response must correspond to the exact original request ID and action.'
+        )
+        assert retry_response_payload.get('idempotentReplay') is True, (
+            'The server must explicitly identify the same-request retry as an idempotent replay.'
+        )
+        assert retry_response_payload.get('result', {}).get('messageId') == message_id, (
+            'The idempotent replay must return the original committed message result.'
+        )
+        assert deliberately_dropped_request.get('resolution') == 'abort', (
+            'The one deliberately dropped browser request must be resolved by one abort.'
+        )
+        abort_attempts = [
+            attempt for attempt in route_resolution_attempts
+            if attempt['resolution'] == 'abort'
+        ]
+        assert len(abort_attempts) == 1 and abort_attempts[0]['routeId'] == deliberately_dropped_request['routeId'], (
+            'Exactly the explicitly selected request may be aborted; all other intercepted Routes must continue.'
+        )
+        assert len(route_resolution_attempts) == len(resolved_routes), (
+            'Every intercepted Route must have exactly one recorded resolution attempt.'
+        )
+        assert len({attempt['routeId'] for attempt in route_resolution_attempts}) == len(route_resolution_attempts), (
+            'No Playwright Route may receive more than one resolution attempt.'
+        )
+        assert not route_resolution_errors, (
+            'Every intercepted Route must resolve successfully exactly once: ' +
+            json.dumps(route_resolution_errors, sort_keys=True)
+        )
+
+        after_retry = authoritative_snapshot(page)
+        retained_after_retry = read_message_state()
+        assert retained_after_retry['revision'] == committed['revision'], (
+            'Idempotent recovery must not append a second world event.'
+        )
+        assert retained_after_retry['xp'] == committed['xp'] == before['xp']
+        assert retained_after_retry['matches'] == committed['matches'], (
+            'The retry must return the original retained message identity, not create another.'
+        )
+        assert shared_world_snapshot(after_retry) == shared_world_snapshot(after_loss), (
+            'Recovering an already-committed action must not change canonical world state.'
+        )
+        assert after_retry['xp'] == before['xp']
+        assert page.evaluate(
+            "() => localStorage.getItem('ngl.common-ground.pending-shared-action.v1') === null"
+        ), 'The local receipt should clear only after the server confirms the exact replay.'
+
+        result = {
+            'viewportWidth': page.evaluate('window.innerWidth'),
+            'serverCommittedBeforeClientRecovery': True,
+            'browserReceivedNoHttpResponse': True,
+            'sameActorAndRole': retained_after_retry['matches'][0]['actorId'] == actor_before['viewerId'] and
+                                retained_after_retry['matches'][0]['actorRole'] == 'founder',
+            'sameRequestIdAndActionReplayed': retry_attempts[0] == lost_attempt['request'],
+            'retryResponseWasIdempotentReplay': retry_response_payload.get('idempotentReplay') is True,
+            'retryResponseMessageId': retry_response_payload.get('result', {}).get('messageId'),
+            'deliberatelyDroppedRequestId': deliberately_dropped_request.get('requestId'),
+            'routeResolutionAttempts': len(route_resolution_attempts),
+            'routeResolutionErrors': route_resolution_errors,
+            'singleCanonicalMessageAfterRetry': len(retained_after_retry['matches']) == 1,
+            'sameEventAndMessageIdsAfterRetry': retained_after_retry['matches'] == committed['matches'],
+            'revisionDeltaFromCommitOnly': retained_after_retry['revision'] - before['revision'],
+            'xpDelta': after_retry['xp'] - before['xp'],
+            'receiptClearedAfterServerReplay': True,
+            'pageErrors': errors,
+            'screenshot': screenshot.name
+        }
+        main_frame_id = cdp.send('Page.getFrameTree')['frameTree']['frame']['id']
+        artifact_frame_ids = [
+            frame_id for frame_id, frame in cdp_frames.items()
+            if frame.get('parentId') == main_frame_id
+            and (frame.get('name') == 'artifact-frame' or frame.get('url') in ('about:blank', 'about:srcdoc'))
+        ]
+        artifact_frames = [frame for frame in page.frames if frame != page.main_frame]
+        assert len(artifact_frames) == 1 and page.locator('#artifact-frame').count() == 1, (
+            'The recovery journey must retain exactly one isolated artifact iframe; observed=' +
+            json.dumps([{'name': frame.name, 'url': frame.url} for frame in artifact_frames])
+        )
+        artifact_sandbox_probe = artifact_frames[0].evaluate("""() => {
+          let serviceWorkerAccess = 'accessible';
+          try {
+            void navigator.serviceWorker;
+          } catch (error) {
+            serviceWorkerAccess = error.name;
+          }
+          return { origin: self.origin, serviceWorkerAccess };
+        }""")
+        frame_runtime_errors = {
+            'mainFrameId': main_frame_id,
+            'artifactFrameIds': artifact_frame_ids,
+            'frames': list(cdp_frames.values()),
+            'exceptions': cdp_exceptions
+        }
+        expected_sandbox_denial = (
+            "Failed to read the 'serviceWorker' property from 'Navigator': "
+            "Service worker is disabled because the context is sandboxed and lacks the 'allow-same-origin' flag."
+        )
+        artifact_frame_id_set = set(artifact_frame_ids)
+        unexpected_page_errors = [
+            error for error in errors
+            if error.get('name') != 'SecurityError' or error.get('message') != expected_sandbox_denial
+        ]
+        unexpected_cdp_errors = [
+            error for error in cdp_exceptions
+            if error.get('frameId') not in artifact_frame_id_set
+            or (error.get('frameParentId') or error.get('frameParentIdAtEnd')) != main_frame_id
+            or error.get('exceptionName') != 'SecurityError'
+            or error.get('message') != expected_sandbox_denial
+            or (error.get('frameUrlAtException') or error.get('frameUrlAtEnd')) not in ('about:blank', 'about:srcdoc')
+        ]
+        assert len(artifact_frame_ids) == 1, (
+            'The recovery journey must identify exactly one opaque artifact frame: ' +
+            json.dumps(frame_runtime_errors, sort_keys=True)
+        )
+        assert artifact_sandbox_probe == {'origin': 'null', 'serviceWorkerAccess': 'SecurityError'}, (
+            'The artifact must retain its opaque origin and deny service-worker access: ' +
+            json.dumps(artifact_sandbox_probe, sort_keys=True)
+        )
+        assert not unexpected_page_errors and not unexpected_cdp_errors, (
+            'Only the exact service-worker denial from the opaque artifact frame may be classified as a sandbox boundary event: ' +
+            json.dumps({
+                'pageErrors': errors,
+                'cdpExceptions': cdp_exceptions,
+                'unexpectedPageErrors': unexpected_page_errors,
+                'unexpectedCdpErrors': unexpected_cdp_errors
+            }, sort_keys=True)
+        )
+        assert len(errors) == len(cdp_exceptions), (
+            'Every Playwright pageerror must map to one CDP exception with an execution-context/frame identity: ' +
+            json.dumps({'pageErrors': errors, 'frameRuntimeErrors': frame_runtime_errors}, sort_keys=True)
+        )
+        result['pageErrors'] = unexpected_page_errors
+        result['sandboxBoundaryEvents'] = cdp_exceptions
+        result['artifactSandboxProbe'] = artifact_sandbox_probe
+        result['frameRuntimeErrors'] = frame_runtime_errors
+        return result
+    finally:
+        try:
+            page.unroute(route_pattern, lose_first_commons_response)
+            page.unroute(route_pattern, capture_exact_retry)
+            if page.locator('#sheet').is_visible():
+                page.locator('#sheet-close').tap()
+            page.evaluate("localStorage.removeItem('ngl.common-ground.pending-shared-action.v1')")
+        except Exception:
+            pass
+        context.close()
 
 def open_source_analyst_workbench(page, baseline, expected_progress='0/2'):
     control = page.locator('[data-guild-npc-control="source-analyst"]')
@@ -4794,6 +5356,10 @@ def main():
                             observatory_fixture = result['observatoryPublication']
                         (out / 'results.json').write_text(json.dumps(results, indent=2))
                         print(json.dumps(result), flush=True)
+                    commons_loss_result = run_commons_transport_loss_recovery(browser, url, out)
+                    results.append(commons_loss_result)
+                    (out / 'results.json').write_text(json.dumps(results, indent=2))
+                    print(json.dumps(commons_loss_result), flush=True)
                     retry_result = run_source_archive_mobile_retry(
                         browser, url, out, observatory_fixture, source_archive_fixture, retry_attempts_path
                     )
