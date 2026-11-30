@@ -410,3 +410,6 @@ PR #767 exact head `60243c6da2403163d071aa6c41f8aa373ce39591` now has Full Verif
 **Limits and next action:** This is structural Markdown filtering, not semantic verification. Inspect the final diff and run the Founder Protocol Gate and Full Verify on the exact child head. Check both indented code examples and legitimate prose-plus-code sections. Preserve all earlier relay bytes; do not merge. The existing PR #771 is still unmerged and remains the parent governance proposal.
 
 **Authority/cost:** No branch protection, credentials, Founder trust, key custody, merge, release, deployment, external publication, or spending changes. Additional cost: $0.
+
+
+**Run 12 verification correction — 2026-11-30:** Final diff inspection caught that the newly added positive fixture still contained two double-escaped newline tokens. Corrected the fixture to use actual newline characters in commit `3a3a0aacdb74084677d6d9de803be0ebaba2d266`. The test file was fetched again after the correction; its two new cases now construct actual Markdown lines. This correction supersedes the earlier test-commit reference above for the final test-file state. Exact-head CI is still required.
