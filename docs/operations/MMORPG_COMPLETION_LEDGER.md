@@ -1,3 +1,17 @@
+## Founder device evidence — public playable world walkthrough — 2026-11-30
+
+- **Milestone:** Founder supplied a 160.682-second Android-browser screen recording of the deployed public Alpha-1 site. The recording shows the public Render hostname loading, the launch screen, entry through **Play your world**, a rendered top-down private world, movement/navigation controls, the Founder Quest 1 panel, and an opened Moonshot Field proposal interface. The Launchpad reports three playable creations in a local artifact check.
+- **Evidence record:** [Founder device walkthrough and acceptance boundaries](evidence/2026-11-30-founder-device-playable-world.md). Original recording filename `screen-20261130-105343.mp4`; SHA-256 `ead143b55c102edb53f5526bbc6a2d9198f69b59ef5673bf15830361fb3c288a`. Original 127 MB video remains in the Founder-supplied conversation attachment; it was not copied to the public repository.
+- **Deployment baseline:** public Render static service `no-gas-labs-alpha-1-public.onrender.com`, repository `main` commit `23f81a3758ddbf552106bdc8c580db0006e45d98`; Render reported its matching deployment `dep-dc6bcbutlv9c73a88gtg` as `live`. The recording independently shows the public hostname loading on the phone.
+- **Evidence classification:** external Founder-provided device observation. Supports **deployed-on-phone, playable private-world prototype / early vertical-slice surface**. It is materially stronger than a source-only or CI-only claim.
+- **Explicit limits:** the recording uses **Private world · saved on this device**, not shared-world entry. The quest remains open at 0 places / 0 world XP. No successful save/reload, cross-device restoration, two-human multiplayer, shared-server event propagation, native APK installation, or release acceptance is shown. “Three playable creations” is a local exhibition UI report, not proof of three released products.
+- **Storage warning:** the recording shows a failed save due to storage full/unavailable. Founder clarified the phone itself was full. Do not classify this as an application persistence defect without separate reproduction on a device with available storage.
+- **Gate effect:** strengthens G1/player-facing mobile prototype evidence; does not close G1's complete coherent loop or G6 persistence, G7 Android/native, G3 multiplayer, or G9 release acceptance. Preserve the current gate statuses; do not award XP or mark a quest complete from the recording.
+- **Next acceptance sequence:** safely free device storage while preserving local data → create one place → verify save success → reload and verify restoration → separately test shared-world entry and server-confirmed state.
+- **Authority/process:** documentation/evidence only; no runtime changes, canonical game-state changes, XP, merge, release, deployment, spending, credentials, permissions, or Founder authority transition. Original video not publicly uploaded. Manual governing-document bootstrap completed; local portable preflight/test execution unavailable in this connector-only session.
+
+---
+
 ## Run 271 — Evidence Archive Source Observation challenge chronology — 2026-11-20
 
 - **Capability advanced:** the Evidence Archive author-response queue now follows the canonical retained event order instead of wall-clock timestamps. A clock regression can no longer make a later appended challenge appear older than an earlier challenge.
