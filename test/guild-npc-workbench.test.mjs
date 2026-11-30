@@ -5,7 +5,8 @@ import { COLLABORATOR_ROLES } from '../game/collaborator-contracts.mjs';
 import {
   focusGuildCollaborator,
   focusLocalNpcWorkbench,
-  resolveGuildNpcWorkbench
+  resolveGuildNpcWorkbench,
+  resolveGuildNpcWorkbenchDestination
 } from '../game/guild-npc-workbench.mjs';
 
 test('collaborator NPCs resolve only to their exact owning institutions', () => {
@@ -176,6 +177,42 @@ test('local NPC focus fails closed when the card query or focus operation is una
     }
   };
   assert.equal(focusLocalNpcWorkbench(root, 'contradiction-clerk'), false);
+});
+
+
+test('registered NPCs resolve to their exact supported in-game workbench', () => {
+  for (const npc of WORLD_NPCS) {
+    const route = resolveGuildNpcWorkbenchDestination({
+      id: npc.routeLocation,
+      npcRoleId: npc.roleId
+    });
+    assert.ok(route, npc.name + ' must have a supported client destination');
+    assert.equal(route.npcId, npc.id);
+    assert.equal(route.roleId, npc.roleId);
+    assert.equal(route.institutionId, npc.routeLocation);
+    assert.equal(route.destination, npc.routeLocation);
+  }
+
+  const bearer = LOCAL_NPCS.find(npc => npc.roleId === 'armor-bearer');
+  assert.deepEqual(resolveGuildNpcWorkbenchDestination({
+    id: 'forge',
+    npcRoleId: 'armor-bearer'
+  }), {
+    npcId: bearer.id,
+    roleId: bearer.roleId,
+    institutionId: 'forge',
+    name: bearer.name,
+    npcKind: 'fixed-local',
+    destination: 'forge'
+  });
+  assert.equal(resolveGuildNpcWorkbenchDestination({
+    id: 'guild_hall',
+    npcRoleId: 'armor-bearer'
+  }), null);
+  assert.equal(resolveGuildNpcWorkbenchDestination({
+    id: 'unsupported-institution',
+    npcRoleId: 'armor-bearer'
+  }), null);
 });
 
 
