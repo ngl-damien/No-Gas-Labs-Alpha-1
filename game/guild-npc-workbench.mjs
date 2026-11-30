@@ -1,5 +1,34 @@
 import { GUILD_NPCS, LOCAL_NPCS, WORLD_NPCS } from './pixel-world-view.mjs';
 
+/**
+ * Fixed, read-only player guidance for the source-bound Armor Bearer chain.
+ * These labels describe the validated event sequence; they do not perform it.
+ */
+export const ARMOR_BEARER_HANDOFF_GUIDE = Object.freeze({
+  title: 'THE ARMOR BEARER · FOUR-STEP HANDOFF',
+  introduction: 'Carry one source-bound field item through the same four retained actions. The guide explains the sequence; players perform every action themselves.',
+  steps: Object.freeze([
+    Object.freeze({
+      title: 'Forge a source-bound field item',
+      detail: 'Choose an earlier retained activity as the source. The forged item must keep its exact source-event link.'
+    }),
+    Object.freeze({
+      title: 'Equip that exact item as bearer',
+      detail: 'Equip the same item while you own it. An equip from an earlier ownership period cannot satisfy a later handoff.'
+    }),
+    Object.freeze({
+      title: 'Offer it to the named recipient and obtain acceptance',
+      detail: 'Offer that exact item to one named session actor. Only the designated recipient accepting that exact offer records the transfer; refusals, cancellations and failed attempts remain in Chronicle and do not count.'
+    }),
+    Object.freeze({
+      title: 'Recipient equips the transferred item',
+      detail: 'After acceptance, the designated recipient must equip the same transferred item. The bearer cannot perform this step for them.'
+    })
+  ]),
+  boundary: 'Talking to this guide is read-only. It invokes no model and cannot forge, equip, offer, accept, transfer, award XP, certify ownership, or grant NGL authority. Actor IDs identify sessions, not distinct humans or legal title; source provenance is not proof of truth.'
+});
+
+
 function ownDataValue(object, key) {
   if (!object || (typeof object !== 'object' && typeof object !== 'function')) return undefined;
   try {
