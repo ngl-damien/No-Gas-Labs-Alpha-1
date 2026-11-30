@@ -172,5 +172,21 @@ class FounderPullRequestGateTests(unittest.TestCase):
         self.assertEqual(missing_or_empty_sections(body), [])
 
 
+    def test_indented_code_only_does_not_satisfy_required_sections(self):
+        body = "\\n\\n".join(
+            heading + "\\n    Example evidence, not an actual record."
+            for heading in REQUIRED_SECTIONS
+        )
+        self.assertEqual(missing_or_empty_sections(body), list(REQUIRED_SECTIONS))
+
+    def test_real_section_text_with_indented_code_example_remains_valid(self):
+        body = "\\n\\n".join(
+            heading + "\\nObserved exact-head result: PASS.\\n\\n"
+            + "    example = 'illustrative only'"
+            for heading in REQUIRED_SECTIONS
+        )
+        self.assertEqual(missing_or_empty_sections(body), [])
+
+
 if __name__ == "__main__":
     unittest.main()
