@@ -45,7 +45,7 @@ def strip_indented_code_blocks(markdown):
     """Remove Markdown indented code blocks before interpreting section evidence."""
     output, in_code = [], False
     for line in markdown.splitlines():
-        if line.startswith("    ") or line.startswith("\\t"):
+        if line.startswith("    ") or line.startswith("\t"):
             in_code = True
             output.append("")
             continue
@@ -54,7 +54,7 @@ def strip_indented_code_blocks(markdown):
             continue
         in_code = False
         output.append(line)
-    return "\\n".join(output)
+    return "\n".join(output)
 
 def section_has_substantive_content(section_text):
     without_comments = re.sub(r"(?s)<!--.*?-->", "", section_text)
