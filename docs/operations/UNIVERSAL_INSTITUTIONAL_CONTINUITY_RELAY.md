@@ -479,3 +479,30 @@ PR #767 exact head `60243c6da2403163d071aa6c41f8aa373ce39591` now has Full Verif
 **Changed this run:** This append-only relay update on the existing #778 branch, plus the cross-worker #777 handoff comment. No game/source/test implementation was changed. No local tests or portable preflight are claimed. No merge, rebase, release, deployment, external publication, spending, credential/permission change, Founder trust enrollment, or authority transition. Additional cash cost: $0.
 
 **Next ranked actions:** (1) Worker B / Project Manager inspect the #777 APK's instrumentation XML and logcat around the first failure; preserve the APK and assertions. (2) Project Manager reconcile #747 against current main; do not duplicate its Browser fix. (3) Obtain exact-head Founder Protocol Gate, Full Verify, and Genesis evidence for #778; diagnose the existing complete-record fixture failure rather than assuming the new source passed. (4) Reconcile #778's moving parent/base divergence without rewriting or merging. (5) Keep the live Founder decision route fail-closed until the signed-envelope integration is independently tested and Damien controls and explicitly enrolls the platform-backed key.
+
+
+### Repository Stutter-Step Run 15 — 2026-11-30 — indented-code evidence isolation
+
+**Role / coordination:** Worker A, repository reliability. Followed the Founder-designated Project Manager boundary: continued the existing draft PR #778 rather than creating a competing PR, changing its base, merging, or taking release/permission actions. Worker B's latest active integration and Android/multiplayer PRs were inspected; no game-owned paths were changed.
+
+**Rehydration and baseline:** Read root AGENTS, the complete shared hourly protocol, Institutional Charter, and Featherstonian Paradox sequentially. Current main at observation: `bbb71aedb823d89d139081480539f6b013c234ac` (unprotected; required status checks absent). Current open PR inventory included #755/#774 (Evidence Archive integration/identity coverage), #763 (Android diagnostics), #764/#765/#767 (multiplayer restart/concurrency/idempotent retry), #771/#778 (Founder Gate), #775 (evidence-first PR classification), and #777 (Forge guide). PR #778 remains draft/open/unmerged and is based on PR #771's exact head `5bcc3a07f135e308d34e1d4e4f2dbd6a193a7b47`; GitHub reports it non-mergeable. No base synchronization or merge was attempted.
+
+**Ranked opportunity:** The highest safe Worker A improvement was a source-backed gap in the existing Founder Protocol Gate, not the historical PR #16 claim. PR #16 is closed/unmerged and superseded by merged PR #18. Current authority helper and live route remain fail-closed; production signed decision integration/key enrollment remains Founder-controlled. Existing PR #752/#756/#757/#759 already cover trust-state negative cases, so no duplicate authority test was started.
+
+**Cycle 1 — adversarial test addition:** On the existing #778 branch, added two regressions in `test/test_founder_protocol_gate.py`:
+- `test_indented_code_cannot_supply_work_classification`
+- `test_indented_code_cannot_supply_github_evidence_link`
+
+These fixtures retain a substantive explanatory line in each section while placing the only classification token or GitHub run URL in a four-space-indented Markdown code block. Before correction, `section_content()` removed fenced blocks but retained indented code; the evaluator could therefore extract a classification/evidence link from an illustrative code sample even though the structural section had real prose. This is a distinct false-positive from the already-covered empty/indented-code-only section case.
+
+Test commit: `31b4a6f4e5a8533b3f1072222ceb8c64180c29a0`.
+
+**Cycle 2 — bounded correction:** Updated `section_content()` to apply `strip_indented_code_blocks()` after fenced-code removal, so classification, evidence, self-audit and continuity extraction use the same Markdown code exclusion rule as required-section content validation.
+
+Source commit: `9136f167ef118df5692ffd62fbd802b03f0e3cd0`. Re-fetched the source at that exact commit and confirmed the changed implementation; re-fetched the test file and confirmed both regression methods are present. PR #778's head and branch ref both report `9136f167ef118df5692ffd62fbd802b03f0e3cd0`.
+
+**Verification and limitations:** No local checkout/runtime was available; both authorized Desktop Commander devices were offline. The connector's exact-commit workflow lookup and combined-status lookup returned empty arrays for test commit `31b4a6f` and source commit `9136f16`. Therefore the new regressions and source correction are **NOT RUN / NOT VERIFIED** by this session. No pass is claimed. The earlier PR #771 Founder Protocol Gate failure remains historical evidence on its own exact head, not a result for this new head. Existing source/test blob identities and exact branch head were independently re-fetched. Hosted checks must be triggered/observed by the Project Manager or a GitHub Actions run on the exact new head.
+
+**Next ranked actions:** (1) obtain exact-head Founder Protocol Gate and Full Verify results for `9136f167ef118df5692ffd62fbd802b03f0e3cd0`; inspect the complete-record fixture failure diagnostics and the two new negative tests; (2) if Actions were not triggered by the connector-created commits, use the authorized Project Manager workflow to trigger CI without altering protected settings; (3) reconcile #778's base divergence with #771/current main without rebasing or overwriting another worker; (4) continue #755/#774 and #764/#765/#767 integration review only after inspecting their newest exact heads; (5) keep the live Founder decision route fail-closed pending independently tested signed-envelope integration and Founder-controlled platform key custody/enrollment.
+
+**Boundaries:** No game/runtime, Founder trust, key, credential, permission, branch-protection, canonical world state, XP, merge, release, deployment, external publication, or spending changes. Additional cost: $0. No uninterrupted/background execution is implied.
