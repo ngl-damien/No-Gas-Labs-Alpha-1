@@ -252,5 +252,34 @@ class FounderPullRequestGateTests(unittest.TestCase):
         ))
 
 
+    def test_html_comment_cannot_supply_work_classification(self):
+        body = self.pull["body"].replace(
+            "GOVERNANCE-ONLY",
+            "Illustrative classification only:\\n<!-- GOVERNANCE-ONLY -->",
+        )
+        result = evaluate_pull_request(
+            dict(self.pull, body=body), self.paths, relay_history_valid=True
+        )
+        self.assertEqual(result["status"], "fail", repr(result))
+        self.assertTrue(any(
+            "work classification must explicitly identify" in failure
+            for failure in result["failures"]
+        ))
+
+    def test_html_comment_cannot_supply_github_evidence_link(self):
+        body = self.pull["body"].replace(
+            "NOT RUN because this synthetic unit-test fixture does not execute a GitHub workflow.",
+            "Illustrative link only:\\n<!-- https://github.com/example/repository/actions/runs/1234567890 -->",
+        )
+        result = evaluate_pull_request(
+            dict(self.pull, body=body), self.paths, relay_history_valid=True
+        )
+        self.assertEqual(result["status"], "fail", repr(result))
+        self.assertTrue(any(
+            "Evidence and verification must contain an exact GitHub evidence link" in failure
+            for failure in result["failures"]
+        ))
+
+
 if __name__ == "__main__":
     unittest.main()
