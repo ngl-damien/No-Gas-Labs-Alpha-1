@@ -6,7 +6,7 @@ import {COMBAT_OPPONENTS,projectCombatHistory} from './combat.mjs';
 import {getActiveQuest,getQuestTrail,getLocationAction,isQuestObjectiveActionable,findStudyReview,hasStudyReviewRecord} from './quests.mjs';
 import {projectCharacter,createFieldItemSourcePager,FIELD_EQUIPMENT_SLOTS,FIELD_ITEM_SOURCE_PAGE_SIZE} from './character-sheet.mjs';
 import {PixelWorldView, GUILD_NPCS, LOCAL_NPCS} from './pixel-world-view.mjs';
-import {resolveGuildNpcWorkbenchDestination, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
+import {ARMOR_BEARER_HANDOFF_GUIDE, resolveGuildNpcWorkbenchDestination, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
 import {PLACES,institutionSummaryFromState, COMBAT_YARD_ACTION_RADIUS,projectSourceArchiveFailureObjects} from './world-view.mjs';
 import {rehearseLaunch,makeLaunchPage} from './launchpad.mjs';
 import {renderCharterCodex,renderEvidenceArchive,renderInstitution,renderWorldChronicle} from './institution-view.mjs';
@@ -395,7 +395,7 @@ function openGuildNpcInteraction(interaction) {
   if (!route) throw new Error('The NPC role and owning institution do not match a supported world workbench.');
   if (route.destination === 'combat_yard') return openCombatYard();
   if (route.destination === 'moonshot_field') return openMoonshotField(null, null, null, route.roleId);
-  if (route.destination === 'forge') return openForge();
+  if (route.destination === 'forge') return openForge(route.roleId);
   if (route.destination === 'evidence_archive') return openEvidenceArchive(route.roleId);
   if (route.destination === 'academy') return openAcademy(route.roleId);
   if (route.destination === 'guild_hall') return openGuildHall(route.roleId);
@@ -2970,23 +2970,47 @@ function buildFieldForgeSection(){
   ));
   return section;
 }
-function openForge(){
+function buildArmorBearerGuideSection() {
+  const guide = ARMOR_BEARER_HANDOFF_GUIDE;
+  return node('article', {
+    class: 'field-card',
+    'data-local-npc-role': 'armor-bearer',
+    'data-armor-bearer-guide': 'true',
+    tabindex: '-1'
+  }, [
+    node('div', { class: 'eyebrow', text: 'FIXED LOCAL GUIDE · ADVISORY ONLY' }),
+    node('h3', { class: 'section-title', text: guide.title }),
+    paragraph(guide.introduction, 'form-help'),
+    node('ol', { class: 'armor-bearer-guide-steps' }, guide.steps.map(step =>
+      node('li', {}, [
+        node('strong', { text: step.title }),
+        paragraph(step.detail, 'form-help')
+      ])
+    )),
+    paragraph(guide.boundary, 'form-help')
+  ]);
+}
+function openForge(focusRoleId=null){
   if(viewer.role==='founder'){
     openWorkshop();
     $('sheet-title').textContent='Forge';
     $('sheet-kicker').textContent='FOUNDER-GATED MAKING · PLAYER FIELD KIT';
     const content=$('sheet-content');
     if(content){
+      content.append(buildArmorBearerGuideSection());
       content.append(buildFieldForgeSection());
       content.append(buildFieldKitSection({onChange:refreshForgePanels}));
+      if(focusRoleId==='armor-bearer') focusLocalNpcWorkbench(content,focusRoleId);
     }
     return;
   }
   const content=showSheet('Forge','PLAYER FIELD KIT · FOUNDER-GATED PUBLICATION');
   content.append(paragraph('The Forge makes personal field items from your own earlier retained activity. Artifact drafting, repair and publication remain Founder-gated; Witnesses can still forge, equip and unequip their own field items here.'));
+  content.append(buildArmorBearerGuideSection());
   content.append(buildFieldForgeSection());
   content.append(buildFieldKitSection({onChange:refreshForgePanels}));
   content.append(button('Browse published work →',()=>openPublicationHouse(),{class:'list-button'}));
+  if(focusRoleId==='armor-bearer') focusLocalNpcWorkbench(content,focusRoleId);
 }
 function retainedSourceObservatoryTargets(){
   const events=Array.isArray(world.events)?world.events:[];
