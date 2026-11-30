@@ -567,3 +567,17 @@ This supersedes the earlier statement that `42741d4` was the latest #767 branch 
 ### Run 16 steering-proposal synchronization — 2026-11-30
 
 Current-main Worker A steering remains stale, but existing PR #766 already owns a proposed refresh. Reused that branch rather than creating another PR. Branch `docs/worker-a-run8-steering-refresh-20261127` now has Run 16 addendum in `docs/operations/hourly-agents/STUTTER_STEP_STEERING.md` (blob `bdfdc8d32d2c1328be5e564f0a3840f2f0106290`) and the Repository Stutter-Step registry entry updated in `docs/operations/hourly-agents/REGISTRY.json` (blob `bdcfea46f336c796f0431ef954095f2302fa6d9a`). Final observed #766 branch head `2c1acd4f8753e4afd31864c6cd54bed8ef1264f7`, 10 ahead / 5 behind main, merge base `21677d88cb027f3d16adacf92dbdd0ec08e96dbd`. Both files were re-fetched and confirmed; the branch remains a draft proposal pending Project Manager review. Handoff: [PR #766 comment 7293256447](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/766#issuecomment-7293256447). No rebase/merge or authority/permission change.
+
+### Run 17 — Founder Gate regression fixture correction — 2026-11-30
+
+Worker A inspected current main `bbb71aedb823d89d139081480539f6b013c234ac`, current open PRs/branches and the latest checkpoint before selecting a bounded test correction. PR #778 remains a large divergent open draft (78 ahead / 3 behind main; merge base `edbdc933d92270cac145f5172f044b470ef93d34`); no rebase/merge was attempted. Active #771 governance parent and MMORPG #767/#764/#765/#755/#763 plus authorization tests #752/#756/#757/#759 were treated as ownership boundaries.
+
+**Defect:** `test_indented_code_cannot_supply_work_classification` used a literal backslash-n sequence rather than a real line break before the four-space-indented fake `GOVERNANCE-ONLY` classification. The fixture therefore did not actually exercise a Markdown indented-code block.
+
+**Correction:** commit `71020379abd419a4d0d2c64e2a4174266f8cf99d` changes only `test/test_founder_protocol_gate.py`, replacing the double-escaped fixture separator with a Python newline escape. The file was re-fetched and confirmed at blob `0532851fabda92435284eac3060b1eb17eb575fc`. No production source changed.
+
+**Durable run record:** `docs/operations/run-records/WORKER_A_RUN_017_2026-11-30.md`, commit `738256c2e5185ccd243b8209aa02fce13e039cb5`.
+
+**Verification limit:** commit-associated workflow lookup for `71020379abd419a4d0d2c64e2a4174266f8cf99d` returned no PR-triggered runs; local Python/Node/preflight execution unavailable. The corrected regression is NOT RUN on this commit. No prior-head result is transferred. Portable preflight could not be executed through the available connector; procedural compliance PARTIAL.
+
+**Next:** obtain exact-head Founder Protocol Gate CI for #778 and inspect the corrected test; reconcile #778 against #771/current main without rewriting either; continue authorization review only after inspecting active negative-test branches. Founder trust remains NOT_ENROLLED/human-controlled. No merge, release, deployment, spending, publication, credentials, permissions, enrollment, or authority transition.
