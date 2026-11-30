@@ -26,7 +26,7 @@ class FounderPullRequestGateTests(unittest.TestCase):
 
     def test_complete_new_pr_record_and_relay_pass(self):
         result = evaluate_pull_request(self.pull, self.paths, relay_history_valid=True)
-        self.assertEqual(result["status"], "pass")
+        self.assertEqual(result["status"], "pass", repr(result))
         self.assertEqual(result["failures"], [])
 
     def test_relay_history_evidence_is_required_fail_closed(self):
