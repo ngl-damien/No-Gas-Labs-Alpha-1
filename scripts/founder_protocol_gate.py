@@ -60,8 +60,12 @@ def strip_indented_code_blocks(markdown):
         output.append(line)
     return "\n".join(output)
 
+def strip_html_comments(markdown):
+    """Remove complete HTML comments and fail closed on an unclosed comment."""
+    return re.sub(r"(?s)<!--.*?(?:-->|$)", "", markdown)
+
 def section_has_substantive_content(section_text):
-    without_comments = re.sub(r"(?s)<!--.*?-->", "", section_text)
+    without_comments = strip_html_comments(section_text)
     lines = [line.strip() for line in without_comments.splitlines() if line.strip()]
     if not lines:
         return False
@@ -87,7 +91,7 @@ def parse_timestamp(value):
 def missing_or_empty_sections(body):
     if not isinstance(body, str):
         body = ""
-    body = strip_indented_code_blocks(strip_fenced_code_blocks(body))
+    body = strip_html_comments(strip_indented_code_blocks(strip_fenced_code_blocks(body)))
     failures = []
     for heading in REQUIRED_SECTIONS:
         match = re.search(r"(?m)^" + re.escape(heading) + r"[ \t]*$", body)
@@ -101,7 +105,7 @@ def missing_or_empty_sections(body):
     return failures
 
 def section_content(markdown, heading):
-    body = re.sub(r"(?s)<!--.*?-->", "", strip_indented_code_blocks(strip_fenced_code_blocks(markdown if isinstance(markdown, str) else "")))
+    body = strip_html_comments(strip_indented_code_blocks(strip_fenced_code_blocks(markdown if isinstance(markdown, str) else "")))
     match = re.search(r"(?m)^" + re.escape(heading) + r"[ \t]*$", body)
     if match is None:
         return ""
