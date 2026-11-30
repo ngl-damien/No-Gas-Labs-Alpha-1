@@ -395,3 +395,18 @@ PR #767 exact head `60243c6da2403163d071aa6c41f8aa373ce39591` now has Full Verif
 **Next handoff:** Appending this entry creates a new exact head; rerun Founder Protocol Gate, Full Verify, and all applicable checks. Inspect the Android result if it completes. Keep the browser NPC failure separate from this governance change. Repository owner: configure the required checks and verify a failing check actually blocks merge before this PR is merged.
 
 **Authority and product limits:** No game feature, canonical game state, XP, Founder authority, credential, trust, permission, release, deployment, or external publication was changed. No merge occurred. Additional spend: $0.
+
+
+### Relay v2.6 — 2026-11-30 — Reject indented-code-only Founder sections
+
+**Worker:** Repository Stutter-Step. **Parent:** PR #771, exact starting head `ad18dd8dcb10e9ee0219ecab185e6137d8faa5cb`. **Candidate branch:** `fix/founder-gate-ignore-indented-code-20261130`.
+
+**Observed defect:** The Founder Protocol Gate removes fenced Markdown code blocks before checking section content, but Markdown also defines indented code blocks (four spaces or a tab). A required section containing only indented example text was therefore counted as substantive content. This is a source-level false-positive in the gate, not evidence of an actual malicious PR.
+
+**Change:** Added indented-code-block removal before section-content evaluation. Added negative coverage for sections containing only indented code and positive coverage for real prose followed by an indented example. A first implementation inspection caught incorrect Python escape literals for tab/newline handling; corrected them before checkpointing. The final helper was fetched back and inspected: it recognizes four spaces or a literal tab and joins retained lines with newline characters.
+
+**Changed paths:** `scripts/founder_protocol_gate.py`, `test/test_founder_protocol_gate.py`, and this relay append. Source commit `743f54e08f47a6ef9aadc223306051b52ef4a234`; test commit `e8ef5ed3144f6cca2fa03dc3b1f9de2759ef505c`; escaping correction `d6cc90a87a9f6221672efd835e873c5b1b5b9c8c`. No local Python/Node runtime was available, so no local tests are claimed. Exact-head hosted checks are required.
+
+**Limits and next action:** This is structural Markdown filtering, not semantic verification. Inspect the final diff and run the Founder Protocol Gate and Full Verify on the exact child head. Check both indented code examples and legitimate prose-plus-code sections. Preserve all earlier relay bytes; do not merge. The existing PR #771 is still unmerged and remains the parent governance proposal.
+
+**Authority/cost:** No branch protection, credentials, Founder trust, key custody, merge, release, deployment, external publication, or spending changes. Additional cost: $0.
