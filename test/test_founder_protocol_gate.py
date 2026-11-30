@@ -226,7 +226,7 @@ class FounderPullRequestGateTests(unittest.TestCase):
     def test_indented_code_cannot_supply_work_classification(self):
         body = self.pull["body"].replace(
             "GOVERNANCE-ONLY",
-            "Illustrative classification only:\\n    GOVERNANCE-ONLY",
+            "Illustrative classification only:\n    GOVERNANCE-ONLY",
         )
         result = evaluate_pull_request(
             dict(self.pull, body=body), self.paths, relay_history_valid=True
