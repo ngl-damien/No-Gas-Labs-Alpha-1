@@ -18,7 +18,7 @@ PLACEHOLDER_ONLY_LINE = re.compile(
     r"^(?:todo|tbd|n/?a|none|pending|placeholder|fill(?:\s+in)?(?:\s+this)?|to\s+be\s+(?:completed|filled\s+in|determined)|not\s+yet\s+available)(?:\s*[:—-].*)?$",
     re.IGNORECASE,
 )
-FENCE_OPEN = re.compile(r"^ {0,3}([\x60]{3,}|~{3,})(.*)$")
+FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 def strip_fenced_code_blocks(markdown):
     """Remove fenced code before interpreting PR headings or section evidence."""
