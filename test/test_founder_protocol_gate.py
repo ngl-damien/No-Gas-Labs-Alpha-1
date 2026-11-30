@@ -281,5 +281,13 @@ class FounderPullRequestGateTests(unittest.TestCase):
         ))
 
 
+    def test_unclosed_html_comment_cannot_satisfy_required_sections(self):
+        body = "\\n\\n".join(
+            heading + "\\n<!-- TODO: this comment remains open"
+            for heading in REQUIRED_SECTIONS
+        )
+        self.assertEqual(missing_or_empty_sections(body), list(REQUIRED_SECTIONS))
+
+
 if __name__ == "__main__":
     unittest.main()
