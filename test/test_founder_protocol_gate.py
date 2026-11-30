@@ -181,7 +181,7 @@ class FounderPullRequestGateTests(unittest.TestCase):
 
     def test_real_section_text_with_indented_code_example_remains_valid(self):
         body = "\n\n".join(
-            heading + "\nObserved exact-head result: PASS.\\n\\n"
+            heading + "\nObserved exact-head result: PASS.\n\n"
             + "    example = 'illustrative only'"
             for heading in REQUIRED_SECTIONS
         )
