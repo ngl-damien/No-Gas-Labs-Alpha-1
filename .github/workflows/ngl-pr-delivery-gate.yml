@@ -1,0 +1,41 @@
+name: NGL PR delivery gate
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  delivery-classification:
+    name: NGL delivery evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out proposed source
+        uses: actions/checkout@v4
+      - name: Require truthful delivery classification and matching changed files
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { execFileSync } = require('node:child_process');
+            const pull = context.payload.pull_request;
+            if (!pull) core.setFailed('This gate only runs for pull requests.');
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pull.number,
+              per_page: 100
+            });
+            const changed = files.map(file => file.filename);
+            core.info('Changed paths: ' + changed.join(', '));
+            execFileSync('node', ['scripts/verify-pr-delivery-gate.mjs'], {
+              stdio: 'inherit',
+              env: {
+                ...process.env,
+                NGL_PR_BODY: pull.body || '',
+                NGL_CHANGED_FILES: JSON.stringify(changed)
+              }
+            });
