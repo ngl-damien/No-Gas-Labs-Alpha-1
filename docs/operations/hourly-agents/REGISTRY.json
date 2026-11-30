@@ -10,8 +10,8 @@
       "do_not_delete": true,
       "steer_via": "github",
       "charter": "inspect fresh state, rank improvements, re-inspect, implement on safe branch, verify/repair, persist checkpoint",
-      "last_observed_run": "Run 8 — 2026-11-27T10:36:43-06:00",
-      "current_pr_focus": "PR #766 (draft/unmerged), branch docs/worker-a-run8-steering-refresh-20261127; authoritative current head is the live PR head. The proposal refreshes stale Worker A steering and preserves Run 8 evidence; inspect exact-head CI before further action."
+      "last_observed_run": "Run 16 — 2026-11-30; Founder Gate backtick-fence defect corrected on #778; exact-head CI pending; #767 total-response-loss test Full Verify/Genesis/Browser PASS on current head eb53b5bbd0340e56f801a36c0c42a3ce45acd67b.",
+      "current_pr_focus": "PR #778 draft/unmerged, branch fix/founder-gate-ignore-indented-code-20261130, final observed head 433ab0f5344c3d06e5f246fa5538d6dcb2b0486b; 76 ahead/3 behind main and 32 ahead/2 behind parent #771; fence regex source fix committed but exact-head Founder Gate/Full Verify/Genesis not observed. PR #767 current head eb53b5bbd0340e56f801a36c0c42a3ce45acd67b has Full Verify 46200611780 PASS, Genesis 46200611761 PASS, Browser 46200611828 PASS; test-only lost-response/restart/idempotent-retry sub-gate, not full G3. Project Manager review/reconciliation required; no merge/rebase."
     },
     {
       "id": "6ac307e1e9bc8191ae21d22f94743802",
