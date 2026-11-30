@@ -26,7 +26,7 @@ class FounderPullRequestGateTests(unittest.TestCase):
 
     def test_complete_new_pr_record_and_relay_pass(self):
         result = evaluate_pull_request(self.pull, self.paths, relay_history_valid=True)
-        self.assertEqual(result["status"], "pass")
+        self.assertEqual(result["status"], "pass", repr(result))
         self.assertEqual(result["failures"], [])
 
     def test_relay_history_evidence_is_required_fail_closed(self):
@@ -168,6 +168,22 @@ class FounderPullRequestGateTests(unittest.TestCase):
         body = "\n\n".join(
             heading + "\nActual evidence recorded here.\n" + fence +
             "text\n" + heading + "\nExample only.\n" + fence + "\n"
+            for heading in REQUIRED_SECTIONS
+        )
+        self.assertEqual(missing_or_empty_sections(body), [])
+
+
+    def test_indented_code_only_does_not_satisfy_required_sections(self):
+        body = "\n\n".join(
+            heading + "\n    Example evidence, not an actual record."
+            for heading in REQUIRED_SECTIONS
+        )
+        self.assertEqual(missing_or_empty_sections(body), list(REQUIRED_SECTIONS))
+
+    def test_real_section_text_with_indented_code_example_remains_valid(self):
+        body = "\n\n".join(
+            heading + "\nObserved exact-head result: PASS.\n\n"
+            + "    example = 'illustrative only'"
             for heading in REQUIRED_SECTIONS
         )
         self.assertEqual(missing_or_empty_sections(body), [])
