@@ -6,7 +6,7 @@ import {COMBAT_OPPONENTS,projectCombatHistory} from './combat.mjs';
 import {getActiveQuest,getQuestTrail,getLocationAction,isQuestObjectiveActionable,findStudyReview,hasStudyReviewRecord} from './quests.mjs';
 import {projectCharacter,createFieldItemSourcePager,FIELD_EQUIPMENT_SLOTS,FIELD_ITEM_SOURCE_PAGE_SIZE} from './character-sheet.mjs';
 import {PixelWorldView, GUILD_NPCS, LOCAL_NPCS} from './pixel-world-view.mjs';
-import {resolveGuildNpcWorkbench, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
+import {resolveGuildNpcWorkbenchDestination, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
 import {PLACES,institutionSummaryFromState, COMBAT_YARD_ACTION_RADIUS,projectSourceArchiveFailureObjects} from './world-view.mjs';
 import {rehearseLaunch,makeLaunchPage} from './launchpad.mjs';
 import {renderCharterCodex,renderEvidenceArchive,renderInstitution,renderWorldChronicle} from './institution-view.mjs';
@@ -391,14 +391,14 @@ function openInstitutionLocation(id) {
 }
 
 function openGuildNpcInteraction(interaction) {
-  const localNpc = LOCAL_NPCS.find(npc => npc.roleId === interaction.npcRoleId && npc.routeLocation === interaction.id && npc.npcKind === 'fixed-local');
-  if (localNpc?.roleId === 'combat-marshal') return openCombatYard();
-  if (localNpc?.roleId === 'source-analyst') return openMoonshotField(null, null, null, 'source-analyst');
-  const route = resolveGuildNpcWorkbench(interaction);
-  if (!route) throw new Error('The NPC role and owning institution do not match a registered world NPC.');
-  if (route.institutionId === 'evidence_archive') return openEvidenceArchive(route.roleId);
-  if (route.institutionId === 'academy') return openAcademy(route.roleId);
-  if (route.institutionId === 'guild_hall') return openGuildHall(route.roleId);
+  const route = resolveGuildNpcWorkbenchDestination(interaction);
+  if (!route) throw new Error('The NPC role and owning institution do not match a supported world workbench.');
+  if (route.destination === 'combat_yard') return openCombatYard();
+  if (route.destination === 'moonshot_field') return openMoonshotField(null, null, null, route.roleId);
+  if (route.destination === 'forge') return openForge();
+  if (route.destination === 'evidence_archive') return openEvidenceArchive(route.roleId);
+  if (route.destination === 'academy') return openAcademy(route.roleId);
+  if (route.destination === 'guild_hall') return openGuildHall(route.roleId);
   throw new Error('This NPC role has no bounded institutional workbench.');
 }
 
