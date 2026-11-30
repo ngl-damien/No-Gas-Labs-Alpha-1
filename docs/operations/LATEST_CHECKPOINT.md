@@ -1,3 +1,18 @@
+## Founder device evidence — public playable world walkthrough — 2026-11-30
+
+- **Objective/result:** preserve the first Founder-supplied phone recording showing the deployed public Alpha-1 site opened and exercised in an Android browser. The recording shows the launch screen, private-world entry, top-down world/map, movement/navigation controls, Founder Quest 1, and an opened Moonshot Field proposal interface.
+- **Evidence record:** [Founder device walkthrough and acceptance boundaries](evidence/2026-11-30-founder-device-playable-world.md). Source attachment `screen-20261130-105343.mp4`, 160.682 seconds, 720×1604, SHA-256 `ead143b55c102edb53f5526bbc6a2d9198f69b59ef5673bf15830361fb3c288a`. The 127 MB original remains in the Founder-supplied conversation attachment and is not committed publicly.
+- **Deployment/source:** `https://no-gas-labs-alpha-1-public.onrender.com`; canonical main at observation `23f81a3758ddbf552106bdc8c580db0006e45d98`; Render deployment `dep-dc6bcbutlv9c73a88gtg` reported `live`. The phone recording itself shows the public hostname loaded.
+- **Classification:** observed deployed-on-phone private-world playable prototype / early vertical-slice surface. Not an MMORPG release, multiplayer alpha, or native Android APK.
+- **Limits:** the game labels the session `Private world · saved on this device`; the quest panel remains at 0 places / 0 world XP. No successful save/reload, cross-device restore, shared-world session, two-human proof, server event propagation, or native APK installation is demonstrated. A storage-full/unavailable warning appears; Founder clarified phone storage was full, so this is not evidence of an application defect.
+- **Gate interpretation:** stronger G1/mobile prototype evidence only; no gate closure inferred for complete quest loop, persistence (G6), native Android (G7), multiplayer (G3), or release (G9). No XP, quest, or canonical state mutation.
+- **Next:** preserve local data while freeing phone storage; complete one place; verify save and reload; then separately test shared-world/server-confirmed behavior.
+- **Coordination:** inspected current-main baseline and open Worker B work including #755, #758, #773, #777; this record does not modify their runtime or test scope. Latest #777 gameplay PR remains a separate draft proposal.
+- **Process:** root AGENTS, complete shared protocol, Institutional Charter, and Featherstonian Paradox were read sequentially. Nested `docs/AGENTS.md`, `docs/operations/AGENTS.md`, and evidence-directory AGENTS were not present (404). Local preflight/test execution unavailable in connector-only session; this is explicitly recorded as a limitation.
+- **Changes:** documentation/evidence only on `docs/founder-device-playable-world-evidence-20261130`; no merge, release, deployment, spending, credentials, permissions, or authority change.
+
+---
+
 ## Run 271 — Evidence Archive challenge queue follows retained event order — 2026-11-20
 
 - **Worker:** Worker B / Build NGL MMORPG. **Runtime PR:** [#713](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/713), draft/unmerged. Test-only head 8fd66867a9ea100d309aa3e1d97062330c35121a; exact runtime/test head aaa9e9c6bd8bdc411dad103800adc9c0d9189fcf.
