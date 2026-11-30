@@ -31,6 +31,25 @@ export function resolveGuildNpcWorkbench(interaction) {
 }
 
 /**
+ * Resolve a validated NPC to a client workbench that actually exists.
+ * The destination is derived from the fixed world catalogue, never caller text.
+ */
+const SUPPORTED_NPC_WORKBENCH_DESTINATIONS = new Set([
+  'combat_yard',
+  'moonshot_field',
+  'forge',
+  'evidence_archive',
+  'academy',
+  'guild_hall'
+]);
+
+export function resolveGuildNpcWorkbenchDestination(interaction) {
+  const workbench = resolveGuildNpcWorkbench(interaction);
+  if (!workbench || !SUPPORTED_NPC_WORKBENCH_DESTINATIONS.has(workbench.institutionId)) return null;
+  return Object.freeze({ ...workbench, destination: workbench.institutionId });
+}
+
+/**
  * Focus one exact role card after its owning institution has rendered it.
  * This is navigation only: it does not invoke a collaborator or mutate the world.
  */
