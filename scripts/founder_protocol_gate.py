@@ -41,6 +41,21 @@ def strip_fenced_code_blocks(markdown):
         output.append("")
     return "\n".join(output)
 
+def strip_indented_code_blocks(markdown):
+    """Remove Markdown indented code blocks before interpreting section evidence."""
+    output, in_code = [], False
+    for line in markdown.splitlines():
+        if line.startswith("    ") or line.startswith("\\t"):
+            in_code = True
+            output.append("")
+            continue
+        if not line.strip() and in_code:
+            output.append("")
+            continue
+        in_code = False
+        output.append(line)
+    return "\\n".join(output)
+
 def section_has_substantive_content(section_text):
     without_comments = re.sub(r"(?s)<!--.*?-->", "", section_text)
     lines = [line.strip() for line in without_comments.splitlines() if line.strip()]
@@ -68,7 +83,7 @@ def parse_timestamp(value):
 def missing_or_empty_sections(body):
     if not isinstance(body, str):
         body = ""
-    body = strip_fenced_code_blocks(body)
+    body = strip_indented_code_blocks(strip_fenced_code_blocks(body))
     failures = []
     for heading in REQUIRED_SECTIONS:
         match = re.search(r"(?m)^" + re.escape(heading) + r"[ \t]*$", body)
