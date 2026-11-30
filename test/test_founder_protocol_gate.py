@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.founder_protocol_gate import (
     RELAY_PATH, REQUIRED_SECTIONS, evaluate_pull_request,
-    git_file_at_revision, missing_or_empty_sections, relay_history_is_append_only,
+    git_file_at_revision, missing_or_empty_sections, relay_history_is_append_only, section_content,
 )
 
 
@@ -18,7 +18,13 @@ class FounderPullRequestGateTests(unittest.TestCase):
         self.pull = {
             "created_at": "2026-11-28T00:00:01Z",
             "body": "\n\n".join(
-                heading + "\nSubstantive evidence-backed content."
+                heading + "\n" + {
+                    "## Founder-facing outcome": "No new user-facing capability was delivered by this governance-only test fixture.",
+                    "## Evidence and verification": "NOT RUN because this synthetic unit-test fixture does not execute a GitHub workflow.",
+                    "## Above-and-Beyond self-audit": "Relevance: fixture. Initiative: fixture. Execution: fixture. Verification: fixture. Leverage: fixture. Continuity: fixture.",
+                    "## Preflight and continuity": f"Canonical relay path: {RELAY_PATH}. Status: NOT RUN because this synthetic unit-test fixture does not execute repository preflight.",
+                    "## Work classification": "GOVERNANCE-ONLY",
+                }.get(heading, "Substantive evidence-backed content.")
                 for heading in REQUIRED_SECTIONS
             ),
         }
@@ -80,7 +86,8 @@ class FounderPullRequestGateTests(unittest.TestCase):
     def test_missing_both_record_and_relay_reports_both_failures(self):
         result = evaluate_pull_request(dict(self.pull, body=""), [])
         self.assertEqual(result["status"], "fail")
-        self.assertEqual(len(result["failures"]), 2)
+        self.assertTrue(any("missing or empty required Founder-facing sections" in item for item in result["failures"]))
+        self.assertTrue(any("continuity relay was not updated" in item for item in result["failures"]))
 
     def test_existing_pr_before_effective_date_is_grandfathered(self):
         pull = dict(self.pull, created_at="2026-11-26T23:59:59Z", body="")
@@ -186,6 +193,34 @@ class FounderPullRequestGateTests(unittest.TestCase):
             for heading in REQUIRED_SECTIONS
         )
         self.assertEqual(missing_or_empty_sections(body), [])
+
+
+    def test_section_content_stops_at_the_next_real_heading(self):
+        body = (
+            "## Work classification\nGOVERNANCE-ONLY\n"
+            "## Evidence and verification\nNOT RUN because this is a fixture."
+        )
+        self.assertEqual(section_content(body, "## Work classification"), "GOVERNANCE-ONLY")
+
+    def test_exact_github_evidence_link_is_recognized(self):
+        pull = dict(self.pull)
+        body = self.pull["body"].replace(
+            "NOT RUN because this synthetic unit-test fixture does not execute a GitHub workflow.",
+            "https://github.com/example/repository/actions/runs/1234567890"
+        )
+        pull["body"] = body
+        result = evaluate_pull_request(pull, self.paths, relay_history_valid=True)
+        self.assertEqual(result["status"], "pass", repr(result))
+
+    def test_runtime_classification_requires_a_player_capability_and_test_path(self):
+        body = self.pull["body"].replace(
+            "No new user-facing capability was delivered by this governance-only test fixture.",
+            "A player can now open the live evidence register."
+        ).replace("GOVERNANCE-ONLY", "RUNTIME")
+        pull = dict(self.pull, body=body)
+        paths = [RELAY_PATH, "game/evidence-register.mjs", "test/evidence-register.test.mjs"]
+        result = evaluate_pull_request(pull, paths, relay_history_valid=True)
+        self.assertEqual(result["status"], "pass", repr(result))
 
 
 if __name__ == "__main__":
