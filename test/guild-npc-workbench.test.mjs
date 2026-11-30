@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { GUILD_NPCS, LOCAL_NPCS, WORLD_NPCS } from '../game/pixel-world-view.mjs';
 import { COLLABORATOR_ROLES } from '../game/collaborator-contracts.mjs';
 import {
+  ARMOR_BEARER_HANDOFF_GUIDE,
   focusGuildCollaborator,
   focusLocalNpcWorkbench,
   resolveGuildNpcWorkbench,
@@ -236,4 +237,27 @@ test('the Armor Bearer is a fixed Forge guide for the source-bound four-step han
   assert.match(bearer.objective, /named recipient’s acceptance/i);
   assert.match(bearer.objective, /Refusals and failed attempts remain in Chronicle/i);
   assert.equal(resolveGuildNpcWorkbench({ id: 'guild_hall', npcRoleId: 'armor-bearer' }), null);
+});
+
+
+test('the Armor Bearer Forge guide exposes the four exact retained handoff steps without authority', () => {
+  const guide = ARMOR_BEARER_HANDOFF_GUIDE;
+  assert.ok(Object.isFrozen(guide));
+  assert.ok(Object.isFrozen(guide.steps));
+  assert.equal(guide.steps.length, 4);
+  assert.deepEqual(guide.steps.map(step => step.title), [
+    'Forge a source-bound field item',
+    'Equip that exact item as bearer',
+    'Offer it to the named recipient and obtain acceptance',
+    'Recipient equips the transferred item'
+  ]);
+  assert.match(guide.steps[0].detail, /exact source-event link/);
+  assert.match(guide.steps[1].detail, /earlier ownership period/);
+  assert.match(guide.steps[2].detail, /designated recipient accepting that exact offer/);
+  assert.match(guide.steps[2].detail, /refusals, cancellations and failed attempts remain in Chronicle/);
+  assert.match(guide.steps[3].detail, /same transferred item/);
+  assert.match(guide.boundary, /read-only/);
+  assert.match(guide.boundary, /invokes no model/);
+  assert.match(guide.boundary, /cannot forge, equip, offer, accept, transfer, award XP, certify ownership, or grant NGL authority/);
+  assert.match(guide.boundary, /Actor IDs identify sessions, not distinct humans or legal title/);
 });
