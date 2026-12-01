@@ -6,7 +6,7 @@ import {COMBAT_OPPONENTS,projectCombatHistory} from './combat.mjs';
 import {getActiveQuest,getQuestTrail,getLocationAction,isQuestObjectiveActionable,findStudyReview,hasStudyReviewRecord} from './quests.mjs';
 import {projectCharacter,createFieldItemSourcePager,FIELD_EQUIPMENT_SLOTS,FIELD_ITEM_SOURCE_PAGE_SIZE} from './character-sheet.mjs';
 import {PixelWorldView, GUILD_NPCS, LOCAL_NPCS} from './pixel-world-view.mjs';
-import {resolveGuildNpcWorkbench, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
+import {ARMOR_BEARER_HANDOFF_GUIDE, projectArmorBearerGuideProgress, resolveGuildNpcWorkbenchDestination, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
 import {PLACES,institutionSummaryFromState, COMBAT_YARD_ACTION_RADIUS,projectSourceArchiveFailureObjects} from './world-view.mjs';
 import {rehearseLaunch,makeLaunchPage} from './launchpad.mjs';
 import {renderCharterCodex,renderEvidenceArchive,renderInstitution,renderWorldChronicle} from './institution-view.mjs';
@@ -391,14 +391,14 @@ function openInstitutionLocation(id) {
 }
 
 function openGuildNpcInteraction(interaction) {
-  const localNpc = LOCAL_NPCS.find(npc => npc.roleId === interaction.npcRoleId && npc.routeLocation === interaction.id && npc.npcKind === 'fixed-local');
-  if (localNpc?.roleId === 'combat-marshal') return openCombatYard();
-  if (localNpc?.roleId === 'source-analyst') return openMoonshotField(null, null, null, 'source-analyst');
-  const route = resolveGuildNpcWorkbench(interaction);
-  if (!route) throw new Error('The NPC role and owning institution do not match a registered world NPC.');
-  if (route.institutionId === 'evidence_archive') return openEvidenceArchive(route.roleId);
-  if (route.institutionId === 'academy') return openAcademy(route.roleId);
-  if (route.institutionId === 'guild_hall') return openGuildHall(route.roleId);
+  const route = resolveGuildNpcWorkbenchDestination(interaction);
+  if (!route) throw new Error('The NPC role and owning institution do not match a supported world workbench.');
+  if (route.destination === 'combat_yard') return openCombatYard();
+  if (route.destination === 'moonshot_field') return openMoonshotField(null, null, null, route.roleId);
+  if (route.destination === 'forge') return openForge(route.roleId);
+  if (route.destination === 'evidence_archive') return openEvidenceArchive(route.roleId);
+  if (route.destination === 'academy') return openAcademy(route.roleId);
+  if (route.destination === 'guild_hall') return openGuildHall(route.roleId);
   throw new Error('This NPC role has no bounded institutional workbench.');
 }
 
@@ -2970,23 +2970,76 @@ function buildFieldForgeSection(){
   ));
   return section;
 }
-function openForge(){
+function buildArmorBearerGuideSection() {
+  const guide = ARMOR_BEARER_HANDOFF_GUIDE;
+  let progress;
+  try {
+    const milestone = getQuestTrail(world, viewer).find(item =>
+      item.id === viewer.role + '-armor-bearer-delivery'
+    );
+    progress = projectArmorBearerGuideProgress(milestone);
+  } catch {
+    progress = projectArmorBearerGuideProgress(null);
+  }
+  const steps = progress.available
+    ? progress.steps.map((step, index) => node('li', {
+        'data-armor-bearer-step': String(index + 1),
+        'data-step-status': step.status
+      }, [
+        node('strong', { text: (step.status === 'complete' ? 'RECORDED · ' :
+          step.status === 'blocked' ? 'BLOCKED · ' :
+          step.status === 'next' ? 'NEXT · ' : 'PENDING · ') + step.title }),
+        paragraph(step.detail, 'form-help'),
+        ...(step.evidenceEventId ? [button('Inspect retained evidence →',
+          () => openWorldChronicle(step.evidenceEventId), {
+            class: 'list-button',
+            'data-armor-bearer-evidence-event': step.evidenceEventId
+          })] : [])
+      ]))
+    : [node('li', { 'data-step-status': 'unavailable' }, [
+        node('strong', { text: 'PROGRESS UNAVAILABLE · NOT ASSUMED TO BE ZERO' }),
+        paragraph(progress.reason, 'form-help')
+      ])];
+  return node('article', {
+    class: 'field-card',
+    'data-local-npc-role': 'armor-bearer',
+    'data-armor-bearer-guide': 'true',
+    'data-armor-bearer-progress': progress.available ? String(progress.progress) : 'unavailable',
+    tabindex: '-1'
+  }, [
+    node('div', { class: 'eyebrow', text: 'FIXED LOCAL GUIDE · ADVISORY ONLY' }),
+    node('h3', { class: 'section-title', text: guide.title }),
+    paragraph(guide.introduction, 'form-help'),
+    paragraph(progress.available
+      ? 'RETAINED QUEST EVIDENCE · ' + progress.progress + '/4 steps' + (progress.complete ? ' · COMPLETE' : '')
+      : 'RETAINED QUEST EVIDENCE · UNAVAILABLE', 'form-help'),
+    node('ol', { class: 'armor-bearer-guide-steps' }, steps),
+    ...(progress.blockedReason ? [paragraph('BLOCKED · ' + progress.blockedReason, 'form-help')] : []),
+    paragraph('This progress is a read-only projection of the accepted world event history. Opening evidence does not advance it.', 'form-help'),
+    paragraph(guide.boundary, 'form-help')
+  ]);
+}
+function openForge(focusRoleId=null){
   if(viewer.role==='founder'){
     openWorkshop();
     $('sheet-title').textContent='Forge';
     $('sheet-kicker').textContent='FOUNDER-GATED MAKING · PLAYER FIELD KIT';
     const content=$('sheet-content');
     if(content){
+      content.append(buildArmorBearerGuideSection());
       content.append(buildFieldForgeSection());
       content.append(buildFieldKitSection({onChange:refreshForgePanels}));
+      if(focusRoleId==='armor-bearer') focusLocalNpcWorkbench(content,focusRoleId);
     }
     return;
   }
   const content=showSheet('Forge','PLAYER FIELD KIT · FOUNDER-GATED PUBLICATION');
   content.append(paragraph('The Forge makes personal field items from your own earlier retained activity. Artifact drafting, repair and publication remain Founder-gated; Witnesses can still forge, equip and unequip their own field items here.'));
+  content.append(buildArmorBearerGuideSection());
   content.append(buildFieldForgeSection());
   content.append(buildFieldKitSection({onChange:refreshForgePanels}));
   content.append(button('Browse published work →',()=>openPublicationHouse(),{class:'list-button'}));
+  if(focusRoleId==='armor-bearer') focusLocalNpcWorkbench(content,focusRoleId);
 }
 function retainedSourceObservatoryTargets(){
   const events=Array.isArray(world.events)?world.events:[];
