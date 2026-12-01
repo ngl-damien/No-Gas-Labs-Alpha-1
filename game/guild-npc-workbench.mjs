@@ -26,7 +26,49 @@ export const ARMOR_BEARER_HANDOFF_GUIDE = Object.freeze({
     })
   ]),
   boundary: 'Talking to this guide is read-only. It invokes no model and cannot forge, equip, offer, accept, transfer, award XP, certify ownership, or grant NGL authority. Actor IDs identify sessions, not distinct humans or legal title; source provenance is not proof of truth.'
+
 });
+
+/**
+ * Convert the existing quest-trail projection into a display-only four-step guide.
+ * Missing or inconsistent evidence stays unavailable; it is never guessed as zero.
+ */
+export function projectArmorBearerGuideProgress(milestone) {
+  const unavailable = reason => Object.freeze({
+    available: false,
+    progress: null,
+    complete: false,
+    blockedReason: null,
+    reason,
+    steps: Object.freeze([])
+  });
+  if (!milestone || !['founder-armor-bearer-delivery', 'witness-armor-bearer-delivery'].includes(milestone.id)) {
+    return unavailable('The retained Armor Bearer objective is not available for this character.');
+  }
+  const evidenceIds = milestone.evidenceIds;
+  if (milestone.target !== 4 ||
+      !Number.isSafeInteger(milestone.progress) ||
+      milestone.progress < 0 || milestone.progress > 4 ||
+      !Array.isArray(evidenceIds) ||
+      evidenceIds.length !== milestone.progress ||
+      evidenceIds.some(id => typeof id !== 'string' || !id.trim()) ||
+      new Set(evidenceIds).size !== evidenceIds.length ||
+      milestone.complete !== (milestone.progress === 4)) {
+    return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
+  }
+  return Object.freeze({
+    available: true,
+    progress: milestone.progress,
+    complete: milestone.complete,
+    blockedReason: typeof milestone.blockedReason === 'string' ? milestone.blockedReason : null,
+    reason: null,
+    steps: Object.freeze(ARMOR_BEARER_HANDOFF_GUIDE.steps.map((step, index) => Object.freeze({
+      ...step,
+      status: index < milestone.progress ? 'complete' : index === milestone.progress ? 'next' : 'pending',
+      evidenceEventId: evidenceIds[index] || null
+    })))
+  });
+}
 
 
 function ownDataValue(object, key) {
