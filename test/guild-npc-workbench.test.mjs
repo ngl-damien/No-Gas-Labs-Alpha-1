@@ -271,11 +271,22 @@ test('Armor Bearer guide progress is projected only from a complete, ordered evi
     progress: 2,
     complete: false,
     evidenceIds: ['forge-event-1', 'equip-event-1'],
-    blockedReason: null
+    blockedReason: 'The designated recipient must equip the transferred item.'
   });
   assert.equal(partial.available, true);
   assert.equal(partial.progress, 2);
-  assert.deepEqual(partial.steps.map(step => step.status), ['complete', 'complete', 'next', 'pending']);
+  assert.equal(partial.blockedReason, 'The designated recipient must equip the transferred item.');
+  assert.deepEqual(partial.steps.map(step => step.status), ['complete', 'complete', 'blocked', 'pending']);
+
+  const actionable = projectArmorBearerGuideProgress({
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    progress: 2,
+    complete: false,
+    evidenceIds: ['forge-event-1', 'equip-event-1'],
+    blockedReason: null
+  });
+  assert.equal(actionable.steps[2].status, 'next');
   assert.equal(partial.steps[0].evidenceEventId, 'forge-event-1');
   assert.equal(partial.steps[1].evidenceEventId, 'equip-event-1');
   assert.equal(partial.steps[2].evidenceEventId, null);
