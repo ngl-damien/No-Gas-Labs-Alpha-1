@@ -2987,6 +2987,7 @@ function buildArmorBearerGuideSection() {
         'data-step-status': step.status
       }, [
         node('strong', { text: (step.status === 'complete' ? 'RECORDED · ' :
+          step.status === 'blocked' ? 'BLOCKED · ' :
           step.status === 'next' ? 'NEXT · ' : 'PENDING · ') + step.title }),
         paragraph(step.detail, 'form-help'),
         ...(step.evidenceEventId ? [button('Inspect retained evidence →',
