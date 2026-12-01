@@ -6,7 +6,7 @@ import {COMBAT_OPPONENTS,projectCombatHistory} from './combat.mjs';
 import {getActiveQuest,getQuestTrail,getLocationAction,isQuestObjectiveActionable,findStudyReview,hasStudyReviewRecord} from './quests.mjs';
 import {projectCharacter,createFieldItemSourcePager,FIELD_EQUIPMENT_SLOTS,FIELD_ITEM_SOURCE_PAGE_SIZE} from './character-sheet.mjs';
 import {PixelWorldView, GUILD_NPCS, LOCAL_NPCS} from './pixel-world-view.mjs';
-import {ARMOR_BEARER_HANDOFF_GUIDE, resolveGuildNpcWorkbenchDestination, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
+import {ARMOR_BEARER_HANDOFF_GUIDE, projectArmorBearerGuideProgress, resolveGuildNpcWorkbenchDestination, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
 import {PLACES,institutionSummaryFromState, COMBAT_YARD_ACTION_RADIUS,projectSourceArchiveFailureObjects} from './world-view.mjs';
 import {rehearseLaunch,makeLaunchPage} from './launchpad.mjs';
 import {renderCharterCodex,renderEvidenceArchive,renderInstitution,renderWorldChronicle} from './institution-view.mjs';
@@ -2972,21 +2972,49 @@ function buildFieldForgeSection(){
 }
 function buildArmorBearerGuideSection() {
   const guide = ARMOR_BEARER_HANDOFF_GUIDE;
+  let progress;
+  try {
+    const milestone = getQuestTrail(world, viewer).find(item =>
+      item.id === viewer.role + '-armor-bearer-delivery'
+    );
+    progress = projectArmorBearerGuideProgress(milestone);
+  } catch {
+    progress = projectArmorBearerGuideProgress(null);
+  }
+  const steps = progress.available
+    ? progress.steps.map((step, index) => node('li', {
+        'data-armor-bearer-step': String(index + 1),
+        'data-step-status': step.status
+      }, [
+        node('strong', { text: (step.status === 'complete' ? 'RECORDED · ' :
+          step.status === 'next' ? 'NEXT · ' : 'PENDING · ') + step.title }),
+        paragraph(step.detail, 'form-help'),
+        ...(step.evidenceEventId ? [button('Inspect retained evidence →',
+          () => openWorldChronicle(step.evidenceEventId), {
+            class: 'list-button',
+            'data-armor-bearer-evidence-event': step.evidenceEventId
+          })] : [])
+      ]))
+    : [node('li', { 'data-step-status': 'unavailable' }, [
+        node('strong', { text: 'PROGRESS UNAVAILABLE · NOT ASSUMED TO BE ZERO' }),
+        paragraph(progress.reason, 'form-help')
+      ])];
   return node('article', {
     class: 'field-card',
     'data-local-npc-role': 'armor-bearer',
     'data-armor-bearer-guide': 'true',
+    'data-armor-bearer-progress': progress.available ? String(progress.progress) : 'unavailable',
     tabindex: '-1'
   }, [
     node('div', { class: 'eyebrow', text: 'FIXED LOCAL GUIDE · ADVISORY ONLY' }),
     node('h3', { class: 'section-title', text: guide.title }),
     paragraph(guide.introduction, 'form-help'),
-    node('ol', { class: 'armor-bearer-guide-steps' }, guide.steps.map(step =>
-      node('li', {}, [
-        node('strong', { text: step.title }),
-        paragraph(step.detail, 'form-help')
-      ])
-    )),
+    paragraph(progress.available
+      ? 'RETAINED QUEST EVIDENCE · ' + progress.progress + '/4 steps' + (progress.complete ? ' · COMPLETE' : '')
+      : 'RETAINED QUEST EVIDENCE · UNAVAILABLE', 'form-help'),
+    node('ol', { class: 'armor-bearer-guide-steps' }, steps),
+    ...(progress.blockedReason ? [paragraph('BLOCKED · ' + progress.blockedReason, 'form-help')] : []),
+    paragraph('This progress is a read-only projection of the accepted world event history. Opening evidence does not advance it.', 'form-help'),
     paragraph(guide.boundary, 'form-help')
   ]);
 }
