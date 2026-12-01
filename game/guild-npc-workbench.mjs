@@ -56,15 +56,22 @@ export function projectArmorBearerGuideProgress(milestone) {
       milestone.complete !== (milestone.progress === 4)) {
     return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
   }
+  const blockedReason = typeof milestone.blockedReason === 'string' && milestone.blockedReason.trim()
+    ? milestone.blockedReason.trim()
+    : null;
   return Object.freeze({
     available: true,
     progress: milestone.progress,
     complete: milestone.complete,
-    blockedReason: typeof milestone.blockedReason === 'string' ? milestone.blockedReason : null,
+    blockedReason,
     reason: null,
     steps: Object.freeze(ARMOR_BEARER_HANDOFF_GUIDE.steps.map((step, index) => Object.freeze({
       ...step,
-      status: index < milestone.progress ? 'complete' : index === milestone.progress ? 'next' : 'pending',
+      status: index < milestone.progress
+        ? 'complete'
+        : index === milestone.progress
+          ? blockedReason ? 'blocked' : 'next'
+          : 'pending',
       evidenceEventId: evidenceIds[index] || null
     })))
   });
