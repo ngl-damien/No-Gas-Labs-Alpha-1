@@ -11,7 +11,7 @@
       "steer_via": "github",
       "charter": "inspect fresh state, rank improvements, re-inspect, implement on safe branch, verify/repair, persist checkpoint",
       "last_observed_run": "Run 17 — 2026-12-01; rechecked main bbb71aedb823d89d139081480539f6b013c234ac, PR #777 current head 7c19ef528c6e0c20d7e104ac8bb8ffbd5be2fddd (two docs-only commits after tested code head 82e34fe; no current-head product CI), PR #755 head 18c9d3abb167bc9ab40fbcc1204a22ee8b1057b5, and fail-closed Founder trust NOT_ENROLLED. Exact Android label mismatch on #777 code head is Enter Decision Chamber vs actual Enter Founder Gate; fix already exists in #755. See #777 comments 7326680015 and 7326749943.",
-      "current_pr_focus": "Worker A steering PR #766, branch docs/worker-a-run8-steering-refresh-20261127; current head updated by Run 17 steering and CI-provenance correction. PR #766 remains draft/open, 10 ahead / 5 behind main; reconcile before integration. Worker A continuity PR #781 remains draft/open with Run 2 checkpoint. No merge/rebase."
+      "current_pr_focus": "Worker A steering PR #766, branch docs/worker-a-run8-steering-refresh-20261127; current head 210c4611901d40ca51f9247eb9169b635e7dd81a at last final check, 14 ahead / 5 behind main, merge base 21677d88cb027f3d16adacf92dbdd0ec08e96dbd; exact-head Genesis/Verify in progress and Browser/Android pending. Reconcile before integration; no merge/rebase."
     },
     {
       "id": "6ac307e1e9bc8191ae21d22f94743802",
