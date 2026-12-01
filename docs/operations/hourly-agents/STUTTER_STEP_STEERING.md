@@ -96,3 +96,16 @@ This amendment supersedes the Run 16 priority ordering above where it conflicts.
 3. Reconcile #747/#755 Browser and Android corrections against current main without creating duplicate test patches.
 4. Keep Founder authorization fail-closed pending Founder-controlled key custody and explicit enrollment.
 5. Continue AGP only after reading MaestroNGL's own governing instructions and current PR stack; validate the actual episode workflow rather than adding another template.
+
+
+## Run 17 evidence correction — current PR head reinspection — 2026-12-01
+
+A post-comment reinspection found that Worker B PR #777 advanced after the first Run 17 observation. Preserve the earlier failure diagnosis as a code-head observation, but do not mislabel it as an exact-current-commit workflow result.
+
+- Current PR #777 head: 7c19ef528c6e0c20d7e104ac8bb8ffbd5be2fddd. Its parent is 9436493458278622262b735c42f65999fc61b083. Comparing the tested code head 82e34fe74f4a990c90a0dd55a39be9ca9b93ab7f to current head shows exactly two additional commits and only two changed paths: docs/operations/LATEST_CHECKPOINT.md and docs/operations/MMORPG_COMPLETION_LEDGER.md. Gameplay and Android test source are unchanged across that delta.
+- Product workflow results remain those observed on code head 82e34fe74f4a990c90a0dd55a39be9ca9b93ab7f. Current head 7c19ef5 has only the completed enforcement check returned by the commit checks endpoint; no current-head product workflow run was returned. Thus the earlier product results still describe unchanged code bytes, but are not exact-current-commit CI.
+- Current #777 comparison against main is 21 ahead / 3 behind, merge base edbdc933d92270cac145f5172f044b470ef93d34; GitHub reports mergeable false. No rebase or merge.
+- PR #755 current head remains 18c9d3abb167bc9ab40fbcc1204a22ee8b1057b5; comparison against main is 50 ahead / 3 behind with the same merge base and mergeable false. Its exact-head Browser and core workflows pass, while Android run 46303778338 fails after six of fifteen tests; the XML names privateSynthesisClerkSnapshotLeadBecomesLocalObservationWithoutXp with an empty failure element and the log says the instrumentation process crashed. Root cause remains unknown.
+- The current Worker A steering PR #766 branch head is now a53e7fba4f8c80aca04e3d0729736a2d052aa92f after the Run 17 steering amendment. It remains open/draft, 10 ahead / 5 behind main and mergeable at the last comparison. It is not canonical main.
+
+The follow-up clarification was recorded on #777 in comment 7326749943. Preserve this correction rather than silently rewriting the earlier observation.
