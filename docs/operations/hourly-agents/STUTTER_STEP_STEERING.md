@@ -109,3 +109,10 @@ A post-comment reinspection found that Worker B PR #777 advanced after the first
 - The current Worker A steering PR #766 branch head is now a53e7fba4f8c80aca04e3d0729736a2d052aa92f after the Run 17 steering amendment. It remains open/draft, 10 ahead / 5 behind main and mergeable at the last comparison. It is not canonical main.
 
 The follow-up clarification was recorded on #777 in comment 7326749943. Preserve this correction rather than silently rewriting the earlier observation.
+
+
+## Run 17 final branch verification — 2026-12-01
+
+After preserving the Run 17 record and Worker A registry update, the branch was re-compared with current main. PR #766 branch head at this observation: 210c4611901d40ca51f9247eb9169b635e7dd81a. Comparison against main bbb71aedb823d89d139081480539f6b013c234ac is 14 ahead / 5 behind, merge base 21677d88cb027f3d16adacf92dbdd0ec08e96dbd. GitHub reports the PR open, draft, and mergeable; mergeability is not permission to merge and no integration was attempted.
+
+Exact-head hosted checks triggered for the latest branch head: Genesis 46752635405 IN_PROGRESS; Verify 46752635802 IN_PROGRESS; Browser 46752635773 PENDING; Android 46752635379 PENDING. No terminal result is claimed. The changed paths are documentation/steering/registry only; no runtime or test source changed.
