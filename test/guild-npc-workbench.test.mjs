@@ -4,6 +4,7 @@ import { GUILD_NPCS, LOCAL_NPCS, WORLD_NPCS } from '../game/pixel-world-view.mjs
 import { COLLABORATOR_ROLES } from '../game/collaborator-contracts.mjs';
 import {
   ARMOR_BEARER_HANDOFF_GUIDE,
+  projectArmorBearerGuideProgress,
   focusGuildCollaborator,
   focusLocalNpcWorkbench,
   resolveGuildNpcWorkbench,
@@ -260,4 +261,49 @@ test('the Armor Bearer Forge guide exposes the four exact retained handoff steps
   assert.match(guide.boundary, /invokes no model/);
   assert.match(guide.boundary, /cannot forge, equip, offer, accept, transfer, award XP, certify ownership, or grant NGL authority/);
   assert.match(guide.boundary, /Actor IDs identify sessions, not distinct humans or legal title/);
+});
+
+
+test('Armor Bearer guide progress is projected only from a complete, ordered evidence prefix', () => {
+  const partial = projectArmorBearerGuideProgress({
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    progress: 2,
+    complete: false,
+    evidenceIds: ['forge-event-1', 'equip-event-1'],
+    blockedReason: null
+  });
+  assert.equal(partial.available, true);
+  assert.equal(partial.progress, 2);
+  assert.deepEqual(partial.steps.map(step => step.status), ['complete', 'complete', 'next', 'pending']);
+  assert.equal(partial.steps[0].evidenceEventId, 'forge-event-1');
+  assert.equal(partial.steps[1].evidenceEventId, 'equip-event-1');
+  assert.equal(partial.steps[2].evidenceEventId, null);
+
+  const complete = projectArmorBearerGuideProgress({
+    id: 'witness-armor-bearer-delivery',
+    target: 4,
+    progress: 4,
+    complete: true,
+    evidenceIds: ['forge', 'equip', 'accept', 'recipient-equip'],
+    blockedReason: null
+  });
+  assert.equal(complete.available, true);
+  assert.equal(complete.complete, true);
+  assert.deepEqual(complete.steps.map(step => step.status), ['complete', 'complete', 'complete', 'complete']);
+});
+
+test('Armor Bearer guide refuses to invent progress from malformed or mismatched evidence', () => {
+  for (const milestone of [
+    null,
+    { id: 'founder-armor-bearer-delivery', target: 4, progress: 1, complete: false, evidenceIds: [] },
+    { id: 'founder-armor-bearer-delivery', target: 4, progress: 2, complete: false, evidenceIds: ['same', 'same'] },
+    { id: 'founder-armor-bearer-delivery', target: 4, progress: 4, complete: false, evidenceIds: ['a', 'b', 'c', 'd'] },
+    { id: 'founder-armor-bearer-delivery', target: 3, progress: 0, complete: false, evidenceIds: [] }
+  ]) {
+    const projection = projectArmorBearerGuideProgress(milestone);
+    assert.equal(projection.available, false);
+    assert.equal(projection.progress, null);
+    assert.equal(projection.steps.length, 0);
+  }
 });
