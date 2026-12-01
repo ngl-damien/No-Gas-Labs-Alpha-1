@@ -10,8 +10,8 @@
       "do_not_delete": true,
       "steer_via": "github",
       "charter": "inspect fresh state, rank improvements, re-inspect, implement on safe branch, verify/repair, persist checkpoint",
-      "last_observed_run": "Run 16 — 2026-11-30; Founder Gate backtick-fence defect corrected on #778; exact-head CI pending; #767 total-response-loss test Full Verify/Genesis/Browser PASS on current head eb53b5bbd0340e56f801a36c0c42a3ce45acd67b.",
-      "current_pr_focus": "PR #778 draft/unmerged, branch fix/founder-gate-ignore-indented-code-20261130, final observed head 433ab0f5344c3d06e5f246fa5538d6dcb2b0486b; 76 ahead/3 behind main and 32 ahead/2 behind parent #771; fence regex source fix committed but exact-head Founder Gate/Full Verify/Genesis not observed. PR #767 current head eb53b5bbd0340e56f801a36c0c42a3ce45acd67b has Full Verify 46200611780 PASS, Genesis 46200611761 PASS, Browser 46200611828 PASS; test-only lost-response/restart/idempotent-retry sub-gate, not full G3. Project Manager review/reconciliation required; no merge/rebase."
+      "last_observed_run": "Run 17 — 2026-12-01; rechecked main bbb71aedb823d89d139081480539f6b013c234ac, PR #777 current head 7c19ef528c6e0c20d7e104ac8bb8ffbd5be2fddd (two docs-only commits after tested code head 82e34fe; no current-head product CI), PR #755 head 18c9d3abb167bc9ab40fbcc1204a22ee8b1057b5, and fail-closed Founder trust NOT_ENROLLED. Exact Android label mismatch on #777 code head is Enter Decision Chamber vs actual Enter Founder Gate; fix already exists in #755. See #777 comments 7326680015 and 7326749943.",
+      "current_pr_focus": "Worker A steering PR #766, branch docs/worker-a-run8-steering-refresh-20261127; current head updated by Run 17 steering and CI-provenance correction. PR #766 remains draft/open, 10 ahead / 5 behind main; reconcile before integration. Worker A continuity PR #781 remains draft/open with Run 2 checkpoint. No merge/rebase."
     },
     {
       "id": "6ac307e1e9bc8191ae21d22f94743802",
