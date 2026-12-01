@@ -1,3 +1,15 @@
+## Run 17 terminal acceptance update — 2026-12-01
+
+- Exact code/test head `82e34fe74f4a990c90a0dd55a39be9ca9b93ab7f`: Full Verify, Genesis Evidence Invariant, PWA package, Combat Yard, Academy, Council Chamber, Quest Board, and Synthesis Clerk all PASS. PWA deployment skipped.
+- Browser run 46735220252 FAILs only after its offline-PWA recovery subjourney passes; the inherited basic journey expects the Contradiction Clerk in Guild Hall at `scripts/verify-browser.py:472`, but the single fixed-local Clerk is in Evidence Archive. This is Worker A's known Browser-harness ownership; no duplicate NPC or route change.
+- Android run 46735220271 assembled and uploaded the debug APK, then completed 15 emulator tests with 2 failures, 0 errors, 0 skipped. The first compares the entire world across navigation and incorrectly includes the legitimate Overlook discovery (revision 2→3, XP unchanged at 100). The second expects “Enter Decision Chamber” while the actual visible control is “Enter Founder Gate” after successful arrival at `decision_chamber`. Neither failure is in the Armor Bearer guide. Android instrumentation remains Worker A-owned; no Android code changed.
+- APK artifact [15537506508](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46735220271/artifacts/15537506508): 2,368,539 bytes; SHA-256 `0a62740fa11ada95f0b140812a38607922466814fc9f98d79360dae209ca05ff`. Build artifact is not native-device acceptance.
+- No game runtime change, merge, rebase, release, deployment, XP/progress grant, or gate closure in this update. Main remains `bbb71aedb823d89d139081480539f6b013c234ac`; PR #777 remains draft/unmerged, 19 ahead / 3 behind at its recorded comparison.
+- Local preflight/tests unavailable in this connector-only session; exact-head hosted Full Verify preflight passed. Android hosted preflight reported one best-effort receipt-path warning and no failures.
+- Next: Worker A repairs/reconciles the stale Browser and Android harness failures on its owned paths; Worker B reconciles #777's mainline divergence and validates the integrated Armor Bearer journey.
+
+---
+
 ## Run 17 — Armor Bearer guide distinguishes blocked from actionable step — 2026-12-01
 
 - **Worker:** Worker B / Build NGL MMORPG. **Runtime PR:** [#777](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/777), existing draft/unmerged gameplay branch. Exact changed head at this record: `82e34fe74f4a990c90a0dd55a39be9ca9b93ab7f`.
