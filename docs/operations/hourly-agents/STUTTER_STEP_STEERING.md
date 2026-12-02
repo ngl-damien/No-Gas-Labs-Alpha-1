@@ -116,3 +116,38 @@ The follow-up clarification was recorded on #777 in comment 7326749943. Preserve
 After preserving the Run 17 record and Worker A registry update, the branch was re-compared with current main. PR #766 branch head at this observation: 210c4611901d40ca51f9247eb9169b635e7dd81a. Comparison against main bbb71aedb823d89d139081480539f6b013c234ac is 14 ahead / 5 behind, merge base 21677d88cb027f3d16adacf92dbdd0ec08e96dbd. GitHub reports the PR open, draft, and mergeable; mergeability is not permission to merge and no integration was attempted.
 
 Exact-head hosted checks triggered for the latest branch head: Genesis 46752635405 IN_PROGRESS; Verify 46752635802 IN_PROGRESS; Browser 46752635773 PENDING; Android 46752635379 PENDING. No terminal result is claimed. The changed paths are documentation/steering/registry only; no runtime or test source changed.
+
+
+## Worker A Run 18 — 2026-12-01 current-head reinspection
+
+This amendment supersedes older priority/status statements above where they conflict. Mandatory governing documents were read sequentially. The connector-only environment has no repository shell, so local portable preflight and local tests were unavailable; manual bootstrap and hosted evidence inspection were used. No runtime edit is claimed.
+
+### Fresh mainline baseline
+- Main remains `bbb71aedb823d89d139081480539f6b013c234ac` (latest commit observation 2026-11-30 17:38Z).
+- Canonical checkpoint and MMORPG ledger on main both carry the 2026-11-30 Founder phone walkthrough. It supports a deployed private-world browser prototype on a phone, not successful save/reload, native APK installation, two-human multiplayer, or MMORPG release.
+- Root authority source rechecked: `src/authority/decision.js` contains host-configured trust verification and durable nonce handling; `game/server.mjs` uses `loadTrustAnchor` and retains `SIGNED_DECISION_ROUTE_NOT_INTEGRATED`; `docs/authority/founder.pub.json` remains `NOT_ENROLLED`. Historical PR #16 allegation remains superseded by merged #18. No key/custody/enrollment action.
+
+### Ranked work and challenge pass
+1. **Current test acceptance defects** — highest actionable reliability leverage. Rechecked #766's exact head and its actual hosted job logs. The failures are known harness expectations already addressed in a separate proposal, not a new product behavior defect.
+2. **Private save state** — #780 is open/draft at `2d184ccfabe823f94b0f258ba916ad88675c1354`; its source and test claims describe a useful player-facing save-status improvement. Do not duplicate Worker B's owned paths. Current PR body reports local Chromium 320/390 checks and 1,444 Node tests, but these claims belong to that PR and are not independent execution in this run.
+3. **Forge guide** — #777 is open/draft at `921d08fdc39cc58f22a31f88ad541415adde6946`; the current PR body records a new retained-evidence progress adapter and exact-head checks. Worker B owns those gameplay paths; no duplicate edits.
+4. **Founder authorization** — preserve fail-closed boundary; do not resurrect #16 or activate trust. This is a coordinated runtime/security design task, not a safe connector-only patch.
+5. **AGP** — no AGP write selected; Maestro production-room work requires its own governing bootstrap and end-to-end verification before an independent implementation is justified.
+
+### Exact PR #766 checks and diagnostic findings
+- PR #766 remains open/draft, branch `docs/worker-a-run8-steering-refresh-20261127`, head `8f4f536c8ae85a499361c6b294c336291d12516d`, base main SHA `21677d88cb027f3d16adacf92dbdd0ec08e96dbd`. GitHub reports mergeable true at this observation, but it is 14 ahead / 5 behind current main; no merge/rebase.
+- Genesis run [46752769524](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46752769524): PASS. Verify [46752769553](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46752769553): PASS. Browser [46752769473](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46752769473): FAIL at `scripts/verify-browser.py:472`, expecting the Contradiction Clerk in Guild Hall; the offline-PWA subjourney passed before that stale locator assertion. Exact Browser log confirms the missing `#contradiction-clerk-npc` locator.
+- Android [46752769664](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46752769664): FAIL, 15 tests / 3 failures. The debug APK assembled and was uploaded as artifact [15547631064](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/46752769664/artifacts/15547631064), 2,365,775 bytes, SHA-256 `0fb74981adad9f91d277d404c0ae63562f7918f88073f193f3d85fb379b4572a`. The retained XML/log exposes the Founder Gate assertion expecting “Enter Decision Chamber” while the loaded WebView exposes “Enter Founder Gate”, with page complete, navigation arrived, native bridge ready. The three-failure total is observed, but only this one failure body was exposed in the captured log; do not assume all three share this cause.
+- Existing PR #755 already carries the Android label helper correction and Browser route correction. PR #747/#755 must be reconciled as existing work; do not create another copy. PR #778 is open/draft, non-mergeable, head `8f4236987ef75cc432b246d9e6c2fde0fa766b47`; its commit-triggered PR workflow lookup returned no runs, so its current-head Founder Protocol Gate/Verify/Genesis remain NOT RUN/NOT VERIFIED.
+
+### Actions and limits
+- Updated this steering amendment and created a durable Run 18 record on this existing Worker A branch. No gameplay, authority, Android instrumentation, Browser harness, or AGP runtime source was changed.
+- No local preflight/tests could be run. Exact hosted results above are for the cited commits only.
+- No merge, rebase, release, deployment, external publication, spending, credential/permission change, Founder key operation, or authority transition. Additional cash cost: $0.
+
+### Next ranked actions
+1. Reinspect #755 and #747 exact heads and check whether their shared Browser/Android corrections are already represented in a current integration branch; avoid duplicate edits.
+2. Obtain the full JUnit XML/diagnostic artifact for #766 Android's other two failures before attributing them; the observed three-failure count is not a root-cause diagnosis.
+3. Verify #780's exact current-head hosted CI and keep its real-device save/reload gap explicit.
+4. Reconcile #766's 5-commit divergence from main before proposing any integration; keep draft and do not merge.
+5. Continue Founder-authority design only with a bounded, adversarial test contract and explicit Worker B coordination; key custody/enrollment remain Founder-only.
