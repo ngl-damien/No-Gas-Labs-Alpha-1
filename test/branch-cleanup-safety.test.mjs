@@ -20,8 +20,8 @@ test('legacy inventory has exactly one read-only preview job and no deletion job
 });
 
 test('inventory must be dispatched from the default branch', () => {
-  assert.match(workflow, /const defaultRef = 'refs\\/heads\\/' \\+ repository\\.data\\.default_branch/);
-  assert.match(workflow, /context\\.ref !== defaultRef/);
+  assert.ok(workflow.includes("const defaultRef = 'refs/heads/' + repository.data.default_branch"));
+  assert.ok(workflow.includes('context.ref !== defaultRef'));
 });
 
 test('preview reports only exact-baseline, unprotected refs without open pull requests', () => {
@@ -33,8 +33,8 @@ test('preview reports only exact-baseline, unprotected refs without open pull re
     'name === repository.data.default_branch',
     "mode: 'preview-only'"
   ]) assert.ok(workflow.includes(marker), 'missing preview guard: ' + marker);
-  assert.match(workflow, /eligible\\.join\\('\\\\n'\\)/);
-  assert.match(workflow, /skipped\\.join\\('\\\\n'\\)/);
+  assert.ok(workflow.includes("eligible.join('\\\\n')"));
+  assert.ok(workflow.includes("skipped.join('\\\\n')"));
 });
 
 test('preview-only inventory requests no write permission', () => {
