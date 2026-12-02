@@ -33,8 +33,8 @@ test('preview reports only exact-baseline, unprotected refs without open pull re
     'name === repository.data.default_branch',
     "mode: 'preview-only'"
   ]) assert.ok(workflow.includes(marker), 'missing preview guard: ' + marker);
-  assert.ok(workflow.includes("eligible.join('\\\\n')"));
-  assert.ok(workflow.includes("skipped.join('\\\\n')"));
+  assert.ok(workflow.includes("eligible.join('\\n')"));
+  assert.ok(workflow.includes("skipped.join('\\n')"));
 });
 
 test('preview-only inventory requests no write permission', () => {
