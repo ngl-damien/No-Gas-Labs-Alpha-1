@@ -8,6 +8,8 @@
 - Use a new destination for each portable preflight receipt. Overwriting an existing receipt is deliberately blocked with `EEXIST`.
 - `git diff` equality on a PR's exact touched paths establishes matching outcomes, not ownership, ancestry, verified closure, or safety of the larger proposal.
 - #747 corrected the failing local desktop and phone Clerk journey without changing product code. Preserve the difference between that targeted result, the broad Browser suite, and Android acceptance.
-# Verification baseline note
+- A larger donor can duplicate a safe file while introducing an out-of-scope change elsewhere; compare its entire tree and history before importing it.
+
+## Verification baseline note
 
 The full verifier aggregates stages; green standalone tests do not imply green `npm run verify`. The Pass 0001 institutional snapshot run failed an owner-lock rewrite case on a records-only branch. A separate local run of exact `main` at `bbb71aedb823d89d139081480539f6b013c234ac` reproduced that same test failure. Retain the full-verifier failure and do not adjust the protected test or signing code.
