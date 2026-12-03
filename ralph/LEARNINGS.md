@@ -9,6 +9,7 @@
 - `git diff` equality on a PR's exact touched paths establishes matching outcomes, not ownership, ancestry, verified closure, or safety of the larger proposal.
 - #747 corrected the failing local desktop and phone Clerk journey without changing product code. Preserve the difference between that targeted result, the broad Browser suite, and Android acceptance.
 - A larger donor can duplicate a safe file while introducing an out-of-scope change elsewhere; compare its entire tree and history before importing it.
+- Android job red is not one failure signature: `c45482283` failed APK installation with a broken Package Manager pipe and zero tests; exact main reached named instrumented assertions.
 
 ## Verification baseline note
 
