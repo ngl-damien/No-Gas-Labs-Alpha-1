@@ -4,7 +4,7 @@ One working branch and one draft PR to `main`. Every imported change must be nam
 
 | Rank | State | Task | Acceptance test |
 |---|---|---|---|
-| 1 | TODO | Map every open PR into current stacks | Exhaust all PR pages; account for every head, base, ahead/behind, check status, and missing parent |
+| 1 | DONE | Map every open PR into current stacks | [`STACKS.tsv`](STACKS.tsv) captures 522 live PRs, 430 with open-PR parents, every exact head/base and all returned checks |
 | 2 | TODO | Compare every disclosed PR against #755 and `main` | Per-PR file-level verdict; ancestry, patch equivalence, or exact content evidence; distinguish non-equivalent from unreviewed |
 | 3 | TODO | Fold #747 if its Browser change is not present | Verify actual Clerk journey and ensure only authorized pre-existing verifier edits are imported |
 | 4 | TODO | Fold #755; verify reported #734/#740/#742/#750/#751/#753/#754 coverage | Check each donor SHA, preserved parent changes, protected paths, local Verify, and exact-head CI |
