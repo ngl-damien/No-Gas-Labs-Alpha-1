@@ -1,0 +1,64 @@
+{
+  "schema": "ngl.agent-preflight.v1",
+  "generatedAt": "2026-12-03T18:40:51.720Z",
+  "repositoryRoot": "/tmp/ngl-ralph-integration",
+  "status": "ready",
+  "entry": "AGENTS.md",
+  "protocol": "docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+  "targets": [
+    "scripts/verify-browser.py"
+  ],
+  "checkpoint": "docs/operations/LATEST_CHECKPOINT.md",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "kind": "root-instructions",
+      "sha256": "781e6793f3ef8fa68c38760ef51612c89c4eec3fa61352e72910c209174a9f9c",
+      "bytes": 5616
+    },
+    {
+      "path": "docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "kind": "shared-protocol",
+      "sha256": "8c0b1d92d53f15f1af4684c1a111cb5558e1970ac085a0e8c1fa9d81edf2ed24",
+      "bytes": 15387
+    },
+    {
+      "path": "CLAUDE.md",
+      "kind": "vendor-pointer",
+      "sha256": "10c5ed08990511fce84afc366a1afefba14ad7650fb97ac8cbd9be459fab1113",
+      "bytes": 405
+    },
+    {
+      "path": "GEMINI.md",
+      "kind": "vendor-pointer",
+      "sha256": "95c214de41f9f22ca2fb027dc3871266ee6fd580ed79a6e9f3bedcef9011ae4d",
+      "bytes": 405
+    },
+    {
+      "path": "CODEX.md",
+      "kind": "vendor-pointer",
+      "sha256": "bd27a441f31fc32f6892469b9744f8b52afa21be1e5a4c66ff65d7dd1f11ab97",
+      "bytes": 404
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "kind": "vendor-pointer",
+      "sha256": "df2b865050c24eaf55e5bfa538bd98baf07acc6cbc2aed44f775567e3fd1cfca",
+      "bytes": 446
+    },
+    {
+      "path": "scripts/verify-browser.py",
+      "kind": "target",
+      "sha256": "6f25d6eec58a1c6da356b3e2c8109134a063d533d41763847d87124ad84a8826",
+      "bytes": 404806
+    },
+    {
+      "path": "docs/operations/LATEST_CHECKPOINT.md",
+      "kind": "durable-checkpoint",
+      "sha256": "b8da6d001494e4468dbf1277a1a2073ea96038d05bffe93a1e8b9f4786db380b",
+      "bytes": 925960
+    }
+  ],
+  "warnings": [],
+  "failures": []
+}
