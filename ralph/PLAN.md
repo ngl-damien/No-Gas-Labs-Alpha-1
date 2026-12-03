@@ -1,0 +1,16 @@
+# Alpha-1 Ralph integration plan
+
+One working branch and one draft PR to `main`. Every imported change must be named, provenance-preserving, free of prohibited content, and verified on the assembled tree.
+
+| Rank | State | Task | Acceptance test |
+|---|---|---|---|
+| 1 | TODO | Map every open PR into current stacks | Exhaust all PR pages; account for every head, base, ahead/behind, check status, and missing parent |
+| 2 | TODO | Compare every disclosed PR against #755 and `main` | Per-PR file-level verdict; ancestry, patch equivalence, or exact content evidence; distinguish non-equivalent from unreviewed |
+| 3 | TODO | Fold #747 if its Browser change is not present | Verify actual Clerk journey and ensure only authorized pre-existing verifier edits are imported |
+| 4 | TODO | Fold #755; verify reported #734/#740/#742/#750/#751/#753/#754 coverage | Check each donor SHA, preserved parent changes, protected paths, local Verify, and exact-head CI |
+| 5 | TODO | Fold #755 children #758→#773, #761→#764→#765→#767, #763, #774 | Fold each actual stack in a separate pass; confirm the assembled result after each donor |
+| 6 | TODO | Fold the actual #752/#756/#757/#759 genealogy | Verify the live base graph and ensure no protected signing, credentials, or funds behavior is changed |
+| 7 | TODO | Resolve #762→#769→#770 vs #771→#778 | Retain only compatible verified coverage; defer anything that changes Founder authority, signing or permissions |
+| 8 | TODO | Resolve #736→#738→#741→#745 | Verify dependencies and isolate any protected-content overlap before folding |
+| 9 | TODO | Merge, archive proven donors, and retire reachable refs | Exact-head checks pass or identical failure is proven; verify no deployment side effect; archive first; delete only refs entirely reachable from main |
+| 10 | TODO | Build highest unblocked MMORPG ledger gate | After consolidation, one player-facing capability with a new test and verifiable gate evidence |
