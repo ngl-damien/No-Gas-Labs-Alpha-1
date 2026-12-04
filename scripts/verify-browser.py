@@ -406,10 +406,10 @@ def basic(page,url,out,label):
     expect(page.locator('[data-objective-id="founder-first-place"]')).to_contain_text('RECORDED')
     expect(page.locator('#world')).to_have_attribute('data-active-quest-target', 'location:relay')
     expect(page.locator('#world')).to_have_attribute('data-active-quest-target-label', 'The Relay')
-    if page.evaluate('window.innerWidth') < 600:
-        expect(page.locator('#world')).to_have_attribute('data-quest-compass', 'offscreen')
-    else:
-        expect(page.locator('#world')).to_have_attribute('data-quest-compass', 'onscreen')
+    # This journey leaves The Relay inside the visible map viewport on both
+    # desktop and phone layouts. Off-screen edge projection is independently
+    # covered by test/pixel-world-view.test.mjs with a deliberately distant target.
+    expect(page.locator('#world')).to_have_attribute('data-quest-compass', 'onscreen')
     evidence = page.locator('[data-objective-id="founder-first-place"] details.quest-evidence')
     expect(evidence).to_have_count(1)
     expect(evidence.locator('summary')).to_have_text('Inspect retained evidence')
