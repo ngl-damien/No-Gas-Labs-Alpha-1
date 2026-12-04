@@ -1737,7 +1737,7 @@ public final class MainActivityTest {
                 "getComputedStyle(element).pointerEvents !== 'none'); " +
                 "const separate = document.getElementById('enter-institution-button'); " +
                 "const primary = document.getElementById('interact-button'); " +
-                "const expected = 'Enter ' + ('decision_chamber'.equals('" + placeId + "') ? 'Founder Gate' : '" + title + "'); " +
+                "const expected = 'Enter ' + ('" + placeId + "' === 'decision_chamber' ? 'Founder Gate' : '" + title + "'); " +
                 "return document.getElementById('sheet').hidden === true && " +
                 "document.getElementById('world')?.dataset.nearbyInstitutionId === '" + placeId + "' && " +
                 "((visible(separate) && separate.getAttribute('aria-label') === expected) || " +
