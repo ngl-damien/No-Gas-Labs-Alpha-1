@@ -1,0 +1,113 @@
+{
+  "schema": "ngl.agent-preflight.v1",
+  "generatedAt": "2026-12-03T19:39:36.963Z",
+  "repositoryRoot": "/tmp/ngl-ralph-integration",
+  "status": "ready",
+  "entry": "AGENTS.md",
+  "protocol": "docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+  "targets": [
+    "ralph/runs/0006.md",
+    "scripts/verify-quest-board.py",
+    "test/institution-view.test.mjs",
+    "test/game-world-institution-activity.test.mjs",
+    "game/institution-view.mjs",
+    "game/client.mjs",
+    "game/world-view.mjs",
+    "docs/operations/MMORPG_COMPLETION_LEDGER.md"
+  ],
+  "checkpoint": "docs/operations/LATEST_CHECKPOINT.md",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "kind": "root-instructions",
+      "sha256": "781e6793f3ef8fa68c38760ef51612c89c4eec3fa61352e72910c209174a9f9c",
+      "bytes": 5616
+    },
+    {
+      "path": "docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "kind": "shared-protocol",
+      "sha256": "8c0b1d92d53f15f1af4684c1a111cb5558e1970ac085a0e8c1fa9d81edf2ed24",
+      "bytes": 15387
+    },
+    {
+      "path": "CLAUDE.md",
+      "kind": "vendor-pointer",
+      "sha256": "10c5ed08990511fce84afc366a1afefba14ad7650fb97ac8cbd9be459fab1113",
+      "bytes": 405
+    },
+    {
+      "path": "GEMINI.md",
+      "kind": "vendor-pointer",
+      "sha256": "95c214de41f9f22ca2fb027dc3871266ee6fd580ed79a6e9f3bedcef9011ae4d",
+      "bytes": 405
+    },
+    {
+      "path": "CODEX.md",
+      "kind": "vendor-pointer",
+      "sha256": "bd27a441f31fc32f6892469b9744f8b52afa21be1e5a4c66ff65d7dd1f11ab97",
+      "bytes": 404
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "kind": "vendor-pointer",
+      "sha256": "df2b865050c24eaf55e5bfa538bd98baf07acc6cbc2aed44f775567e3fd1cfca",
+      "bytes": 446
+    },
+    {
+      "path": "ralph/runs/0006.md",
+      "kind": "target",
+      "sha256": "26006c6f48c6a510a360757e62207e466d63a7ab8a2d42e17a5e8b721497a7c0",
+      "bytes": 1943
+    },
+    {
+      "path": "scripts/verify-quest-board.py",
+      "kind": "target",
+      "sha256": "92fa955b16ff5dd51e4efe1ad0bd70f902175fd0f3b1cfb22bdcfa02f7a6bd08",
+      "bytes": 253492
+    },
+    {
+      "path": "test/institution-view.test.mjs",
+      "kind": "target",
+      "sha256": "2b931ef9573ca264fb0604b447e3ca2d20b128c61220d212bb954e257ee26de5",
+      "bytes": 102087
+    },
+    {
+      "path": "test/game-world-institution-activity.test.mjs",
+      "kind": "target",
+      "sha256": "23757b0770151babf9538252740ea3a34e9ca833b90f51354a83d1c1f1c62215",
+      "bytes": 29150
+    },
+    {
+      "path": "game/institution-view.mjs",
+      "kind": "target",
+      "sha256": "3c96d23dbefa2b7ca9f5ab5a564207a76411568284f63da1a43c96ba5e9b5a9e",
+      "bytes": 81386
+    },
+    {
+      "path": "game/client.mjs",
+      "kind": "target",
+      "sha256": "8150a4b683fd233ea35ccd521404393d2d3ed975d03d381be7abb2eb2126d7bf",
+      "bytes": 336310
+    },
+    {
+      "path": "game/world-view.mjs",
+      "kind": "target",
+      "sha256": "478f8632833feb84e608eab0394b0ee1ba09486f6488e2f34b0a75c72eff9a63",
+      "bytes": 75956
+    },
+    {
+      "path": "docs/operations/MMORPG_COMPLETION_LEDGER.md",
+      "kind": "target",
+      "sha256": "012b53be359e5ea7efdbb9a9982102a911c9e8195e278714b57fc85fdb6d939d",
+      "bytes": 408680
+    },
+    {
+      "path": "docs/operations/LATEST_CHECKPOINT.md",
+      "kind": "durable-checkpoint",
+      "sha256": "b8da6d001494e4468dbf1277a1a2073ea96038d05bffe93a1e8b9f4786db380b",
+      "bytes": 925960
+    }
+  ],
+  "warnings": [],
+  "failures": []
+}
