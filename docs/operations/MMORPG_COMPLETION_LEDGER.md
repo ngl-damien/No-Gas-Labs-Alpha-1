@@ -1,3 +1,20 @@
+## Worker B Run 11 — Armor Bearer guide reconciled onto current integration — 2026-12-05
+
+- **Objective:** deliver the bounded Armor Bearer as a real in-world Forge collaborator without copying the donor's older client over current integration.
+- **Source baseline:** integration PR #783 at `4d92b1abb857412120c4c01fdc0fc42cd5bef844`; donor PR #777 at `921d08fdc39cc58f22a31f88ad541415adde6946`. Direct source comparison confirmed the Armor Bearer catalogue, sprite, Forge guide/projection, destination resolver and tests were absent from the integration baseline.
+- **Implementation:** PR #788, branch `game/armor-bearer-guide-on-integration-20261205`, feature commit `383de128d0c76015130135600c94e82560e94ac9`. Five paths changed: `game/pixel-world-view.mjs`, `game/guild-npc-workbench.mjs`, `game/client.mjs`, `test/pixel-world-view.test.mjs`, and `test/guild-npc-workbench.test.mjs`. The port preserves integration's newer client and existing navigation; no wholesale client replacement.
+- **Player capability:** a visible fixed-local Armor Bearer NPC stands by the Forge. Interaction routes to the Forge and focuses a four-step guide: source-bound forge, same-item bearer equip, exact recipient acceptance, recipient equip. The guide reads only the actor-scoped retained quest-trail projection and links recorded steps to exact Chronicle events. Missing/inconsistent evidence stays UNAVAILABLE; blockers stay BLOCKED.
+- **Authority boundary:** fixed local/no model; advisory only; no canonical writes, authority grants, XP awards, ownership certification, truth/execution certification, or fabricated progress. Session actor IDs are not proof of distinct humans or legal title. Refusals/cancellations/failed attempts remain history and do not count.
+- **Tests added:** registered NPC-to-workbench routing; exact Forge location; bounded NPC properties; four guide steps; retained evidence-prefix mapping; blocked-vs-next semantics; malformed/duplicate/mismatched evidence fails closed; map position, walkability, route and sprite invariants.
+- **Ancestry:** PR #788 is one commit ahead and zero behind #783's exact base; compare merge base equals the base. No rebase, force-push, main update, merge or deployment.
+- **Hosted exact-head checks at record time:** Full Verify 47488496470, Android 47488496441, Combat Yard 47488496466 and Synthesis Clerk 47488496459 were QUEUED. No result is inferred from queue state. Other workflow names not returned by the exact-commit workflow query are not claimed as run.
+- **Verification limits:** local portable preflight, Node, Playwright and Gradle unavailable in this GitHub-only session. No local test pass claimed. Exact-head hosted checks must complete before considering the proposal verified.
+- **Other-worker coordination:** #787 owns Android restore diagnostics; no Android instrumentation or Worker A Browser path changed. #783 remains the integration lane. #777 remains the donor proposal and is not closed or merged.
+- **Gate interpretation:** advances proposed G1/G4/G6 gameplay capability; does not close any completion gate. PR #788 is proposed, not integrated. No canonical world event, XP, inventory, Founder authority, release status or device acceptance changed.
+- **Next:** inspect exact-head #788 CI and logs; repair only attributable failures. Then reconcile the gameplay proposal with the integration owner and verify the full Forge NPC journey on mobile browser and supported Android device.
+
+---
+
 ## Founder device evidence — public playable world walkthrough — 2026-11-30
 
 - **Milestone:** Founder supplied a 160.682-second Android-browser screen recording of the deployed public Alpha-1 site. The recording shows the public Render hostname loading, the launch screen, entry through **Play your world**, a rendered top-down private world, movement/navigation controls, the Founder Quest 1 panel, and an opened Moonshot Field proposal interface. The Launchpad reports three playable creations in a local artifact check.
