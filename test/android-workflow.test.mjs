@@ -257,7 +257,7 @@ esac
 
   assert.equal(result.status, 7, String(result.error || result.stderr));
   assert.match(result.stdout, /instrumentation failure fixture/);
-  assert.match(result.stdout, /Android emulator diagnostics: first instrumentation attempt/);
+  assert.match(result.stdout, /Android emulator diagnostics: focused Source Observatory restoration attempt/);
   assert.match(result.stdout, /emulator-5554 device/);
   assert.match(result.stdout, /FATAL EXCEPTION: fixture/);
   assert.match(result.stdout, /labs\.nogas\.commonground/);
