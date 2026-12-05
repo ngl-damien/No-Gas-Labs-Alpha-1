@@ -3885,7 +3885,7 @@ def run_armor_bearer_npc_journey(page, out):
         timeout=10000
     )
     exact_event = page.locator(
-        '#chronicle-entries [data-chronicle-source="world"][data-chronicle-event-id="' + event_id + '"]'
+        '#chronicle-entries [data-event-source="world"][data-event-id="world:' + event_id + '"]'
     )
     expect(exact_event).to_have_count(1)
     after_inspection = authoritative_snapshot(page)
