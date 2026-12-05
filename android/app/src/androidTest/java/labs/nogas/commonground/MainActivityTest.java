@@ -1321,13 +1321,16 @@ public final class MainActivityTest {
     @Test
     public void publishedSourceObservatoryRestoresNativeBackupThroughPreviewAndAppendWithoutWorldProgress() throws Exception {
         MainActivity activity = activity();
+        sourceRestoreTrace(activity, "01 test-start");
         awaitPageLoaded(activity);
+        sourceRestoreTrace(activity, "02 page-loaded");
         assertTrue("the Android WebView must support the bounded native file bridge",
                 activity.isNativeFileBridgeSupportedForTests());
         awaitJavaScript(activity,
                 "window.__nglNativeFileBridgeInstalled === true && " +
                 "typeof window.__nglNativeRequestArtifactImport === 'function' && " +
                 "typeof window.__nglNativeRequestArtifactExport === 'function'");
+        sourceRestoreTrace(activity, "03 native-bridge-ready");
         awaitJavaScript(activity,
                 "document.readyState === 'complete' && typeof document.getElementById('start-private')?.onclick === 'function'");
         // WebView localStorage survives ActivityScenario recreation and can be
@@ -1337,12 +1340,15 @@ public final class MainActivityTest {
                 "localStorage.removeItem('ngl.common-ground.v2'); " +
                 "localStorage.removeItem('ngl.common-ground.v2.backup'); " +
                 "localStorage.removeItem('ngl.common-ground.player-position.v1'); 'clean'");
+        sourceRestoreTrace(activity, "04 isolated-fixture-cleared");
         evaluate(activity, "document.getElementById('start-private').click(); 'started'");
+        sourceRestoreTrace(activity, "05 private-world-started");
         awaitJavaScript(activity,
                 "document.getElementById('play-ui').hidden === false && " +
                 "document.getElementById('creation-count').textContent === '0' && " +
                 "document.getElementById('xp-count').textContent === '0'");
         createAndPublishObservatory(activity);
+        sourceRestoreTrace(activity, "06 observatory-published");
 
         // Observe the saved position first, then the actual arrival interaction.
         // If routing stalls, the timeout diagnostic includes the persisted player
@@ -1350,9 +1356,11 @@ public final class MainActivityTest {
         awaitJavaScript(activity,
                 "(() => { const p=JSON.parse(localStorage.getItem('ngl.common-ground.player-position.v1')); " +
                 "return !!p && Math.hypot(p.x-540,p.y-700)<50; })()");
+        sourceRestoreTrace(activity, "07 route-arrival-position-retained");
         awaitJavaScript(activity,
                 "!document.getElementById('sheet').hidden && " +
                 "document.getElementById('sheet-title').textContent === 'Android Source Observatory'");
+        sourceRestoreTrace(activity, "08 observatory-workbench-open");
         assertEquals("the character reached the published Observatory through the world route",
                 "true",
                 evaluate(activity,
@@ -1406,6 +1414,7 @@ public final class MainActivityTest {
         // the iframe's first load can describe about:blank before srcdoc is installed.
         awaitJavaScript(activity,
                 "document.getElementById('artifact-frame')?.dataset.nglNativeBridgeHandshakeSent === 'true'");
+        sourceRestoreTrace(activity, "09 artifact-frame-handshake-complete");
         assertEquals("the native portal is attached only to the marked Source Observatory artifact",
                 "true",
                 evaluate(activity,
@@ -1437,6 +1446,7 @@ public final class MainActivityTest {
         if (backup.exists()) assertTrue("old native import fixture should be removable", backup.delete());
         if (roundTrip.exists()) assertTrue("old native round-trip export should be removable", roundTrip.delete());
         Files.write(backup.toPath(), backupEnvelope.toString(2).getBytes(StandardCharsets.UTF_8));
+        sourceRestoreTrace(activity, "10 backup-fixture-written");
 
         String worldBefore = evaluate(activity, "localStorage.getItem('ngl.common-ground.v2')");
         String positionBefore = evaluate(activity, "localStorage.getItem('ngl.common-ground.player-position.v1')");
@@ -1444,11 +1454,14 @@ public final class MainActivityTest {
         Instrumentation.ActivityMonitor openMonitor = monitorDocumentPicker(
                 Intent.ACTION_OPEN_DOCUMENT, Uri.fromFile(backup));
         try {
+            sourceRestoreTrace(activity, "11 native-import-picker-requested");
             evaluate(activity, "document.querySelector('[data-native-observatory-import]').click(); 'restore notebook'");
             awaitMonitor(openMonitor);
+            sourceRestoreTrace(activity, "12 native-import-picker-returned");
             awaitJavaScript(activity,
                     "document.getElementById('artifact-frame')?.dataset.nglNativeImportReceived === " +
                             JSONObject.quote(backup.getName() + ":" + backup.length()));
+            sourceRestoreTrace(activity, "13 artifact-frame-received-import-bytes");
         } finally {
             instrumentation.removeMonitor(openMonitor);
         }
@@ -1464,6 +1477,7 @@ public final class MainActivityTest {
                 "panel.getAttribute('aria-label') === 'Local notebook import review' && " +
                 "preview instanceof HTMLButtonElement && preview.textContent.trim() === 'Preview backup' && " +
                 "!preview.disabled; })()");
+        sourceRestoreTrace(activity, "14 parent-review-panel-ready");
         assertEquals("native import exposes a visible, labelled parent-owned review region",
                 "true",
                 evaluate(activity,
@@ -1481,25 +1495,31 @@ public final class MainActivityTest {
                 "panel.textContent.includes('Model assertion: lead only, not evidence.') && " +
                 "panel.querySelectorAll('.native-observatory-review-item').length === 1 && " +
                 "append instanceof HTMLButtonElement && !append.disabled; })()");
+        sourceRestoreTrace(activity, "15 preview-ready");
         evaluate(activity, "document.querySelector('[data-native-observatory-append]').click(); 'append requested'");
+        sourceRestoreTrace(activity, "16 append-requested");
         awaitJavaScript(activity,
                 "(() => { const panel=document.querySelector('[data-native-observatory-review]'); " +
                 "const status=panel?.querySelector('[role=status]'); " +
                 "const append=panel?.querySelector('[data-native-observatory-append]'); " +
                 "return status?.textContent.startsWith('Added 1 local observation(s); skipped 0 exact-content duplicate(s).') && " +
                 "append instanceof HTMLButtonElement && append.disabled; })()");
+        sourceRestoreTrace(activity, "17 append-complete");
 
         Instrumentation.ActivityMonitor createMonitor = monitorDocumentPicker(
                 Intent.ACTION_CREATE_DOCUMENT, Uri.fromFile(roundTrip));
         try {
+            sourceRestoreTrace(activity, "18 native-export-picker-requested");
             evaluate(activity, "document.querySelector('[data-native-observatory-export]').click(); 'save restored notebook'");
             awaitMonitor(createMonitor);
             awaitCompleteJsonFile(roundTrip);
+            sourceRestoreTrace(activity, "19 native-export-file-complete");
         } finally {
             instrumentation.removeMonitor(createMonitor);
         }
 
         JSONObject exported = new JSONObject(new String(Files.readAllBytes(roundTrip.toPath()), StandardCharsets.UTF_8));
+        sourceRestoreTrace(activity, "20 exported-notebook-parsed");
         assertEquals("ngl.source-observatory.v2", exported.getString("schema"));
         assertEquals("NOT_PERFORMED", exported.getJSONObject("assurance").getString("sourceRetrieval"));
         assertEquals("NOT_PERFORMED", exported.getJSONObject("assurance").getString("independentVerification"));
@@ -1521,6 +1541,7 @@ public final class MainActivityTest {
                 "\"1\"", evaluate(activity, "document.getElementById('creation-count').textContent"));
         assertTrue("native import fixture should be removable", backup.delete());
         assertTrue("native round-trip export should be removable", roundTrip.delete());
+        sourceRestoreTrace(activity, "21 test-complete");
     }
 
     private void assertNavigationOnlyDiscovers(String beforeJson, String afterJson, String label) throws Exception {
@@ -1897,4 +1918,45 @@ public final class MainActivityTest {
     private interface CounterCondition {
         boolean isMet();
     }
+
+    private void sourceRestoreTrace(MainActivity activity, String stage) {
+        try {
+            String snapshot = evaluate(activity, """
+                    (() => {
+                      const read = key => {
+                        try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+                      };
+                      const world = read('ngl.common-ground.v2');
+                      const frame = document.getElementById('artifact-frame');
+                      const panel = document.querySelector('[data-native-observatory-review]');
+                      return JSON.stringify({
+                        readyState: document.readyState,
+                        mode: document.getElementById('mode-label')?.textContent ?? null,
+                        creationCount: document.getElementById('creation-count')?.textContent ?? null,
+                        xp: document.getElementById('xp-count')?.textContent ?? null,
+                        revision: world?.revision ?? null,
+                        eventCount: world?.events?.length ?? null,
+                        position: read('ngl.common-ground.player-position.v1'),
+                        portalHidden: document.getElementById('portal')?.hidden ?? null,
+                        frameReady: frame?.dataset.nglInputReady ?? null,
+                        handshake: frame?.dataset.nglNativeBridgeHandshakeSent ?? null,
+                        importStage: frame?.dataset.nglNativeImportStage ?? null,
+                        importBytes: frame?.dataset.nglNativeImportBytes ?? null,
+                        importExpectedBytes: frame?.dataset.nglNativeImportExpectedBytes ?? null,
+                        reviewHidden: panel?.hidden ?? null,
+                        reviewStatus: panel?.querySelector('[role=status]')?.textContent ?? null,
+                        appendDisabled: panel?.querySelector('[data-native-observatory-append]')?.disabled ?? null,
+                        worldBytes: localStorage.getItem('ngl.common-ground.v2')?.length ?? 0,
+                        backupBytes: localStorage.getItem('ngl.common-ground.v2.backup')?.length ?? 0
+                      });
+                    })()
+                    """);
+            if (snapshot != null && snapshot.length() > 2400) snapshot = snapshot.substring(0, 2400);
+            Log.i("NGL-SOURCE-RESTORE-DIAG", stage + " " + String.valueOf(snapshot));
+        } catch (Exception error) {
+            Log.i("NGL-SOURCE-RESTORE-DIAG",
+                    stage + " snapshot-unavailable " + error.getClass().getSimpleName());
+        }
+    }
+
 }
