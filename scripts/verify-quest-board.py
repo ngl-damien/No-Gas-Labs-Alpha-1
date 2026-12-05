@@ -3842,6 +3842,71 @@ def verify_founder_source_archive_progress(browser, url, out, expected_actor_id,
 
 
 
+def run_armor_bearer_npc_journey(page, out):
+    # Exercise the actual touch-accessible NPC control, not only its resolver.
+    # The first activation routes; the second explicitly talks after arrival.
+    controls = page.locator('[data-world-npc-controls="true"]')
+    bearer = controls.locator('[data-guild-npc-control="armor-bearer"]')
+    bearer.focus()
+    expect(controls).to_be_visible()
+    expect(bearer).to_have_attribute('data-guild-npc-action', 'approach')
+    bearer.tap()
+    page.wait_for_function(
+        """() => document.querySelector('[data-guild-npc-control="armor-bearer"]')?.dataset.guildNpcAction === 'talk'""",
+        timeout=30000
+    )
+    before_talk = authoritative_snapshot(page)
+    expect(bearer).to_have_attribute('data-guild-npc-action', 'talk')
+    bearer.tap()
+    page.wait_for_function(
+        "() => document.querySelector('#sheet-title')?.textContent === 'Forge' && !document.querySelector('#sheet').hidden",
+        timeout=15000
+    )
+    guide = page.locator('#sheet-content [data-armor-bearer-guide="true"]')
+    expect(guide).to_have_count(1)
+    progress = guide.get_attribute('data-armor-bearer-progress')
+    assert progress not in (None, 'unavailable'), (
+        'The Forge guide must expose a validated retained-evidence projection, not an inferred zero.'
+    )
+    evidence_link = guide.locator('[data-armor-bearer-evidence-event]').first
+    expect(evidence_link).to_be_visible()
+    event_id = evidence_link.get_attribute('data-armor-bearer-evidence-event')
+    assert isinstance(event_id, str) and event_id in before_talk['eventIds'], (
+        'The guide evidence link must resolve to an event in the accepted world snapshot.'
+    )
+    after_talk = authoritative_snapshot(page)
+    assert shared_world_snapshot(after_talk) == shared_world_snapshot(before_talk), (
+        'Approaching and talking to the Armor Bearer must not create canonical events, XP, or progress.'
+    )
+    evidence_link.tap()
+    page.wait_for_function(
+        "() => document.querySelector('#sheet-title')?.textContent === 'World Chronicle' && !document.querySelector('#sheet').hidden",
+        timeout=10000
+    )
+    chronicle_text = page.locator('#sheet-content').inner_text()
+    assert event_id in chronicle_text, (
+        'The Armor Bearer guide must open the exact retained Chronicle event, not a generic history view.'
+    )
+    after_inspection = authoritative_snapshot(page)
+    assert shared_world_snapshot(after_inspection) == shared_world_snapshot(after_talk), (
+        'Opening the linked Chronicle event must remain read-only.'
+    )
+    screenshot = out / 'armor-bearer-forge-guide-390.png'
+    page.screenshot(path=str(screenshot), full_page=True)
+    page.locator('#sheet-close').tap()
+    return {
+        'npcApproachAndTalk': True,
+        'forgeOpened': True,
+        'guideProgress': progress,
+        'exactRetainedEventId': event_id,
+        'chronicleOpenedExactEvent': True,
+        'readOnly': True,
+        'xpUnchanged': after_inspection['xp'] == before_talk['xp'],
+        'viewportWidth': page.evaluate('() => window.innerWidth'),
+        'screenshot': screenshot.name
+    }
+
+
 def run_viewport(browser, url, out, width, source_archive_fixture=None, source_archive_failure=None):
     context = browser.new_context(
         viewport={'width': width, 'height': 844},
@@ -3898,10 +3963,12 @@ def run_viewport(browser, url, out, width, source_archive_fixture=None, source_a
             guild_circuit_result = run_guild_dissent_circuit(
                 browser, page, url, observatory_fixture, out
             )
+            armor_bearer_interaction_result = run_armor_bearer_npc_journey(page, out)
         else:
             fixture = None
             observatory_fixture = None
             guild_circuit_result = None
+            armor_bearer_interaction_result = None
 
         before = authoritative_snapshot(page)
         assert before['viewerRole'] == 'founder'
@@ -4060,6 +4127,7 @@ def run_viewport(browser, url, out, width, source_archive_fixture=None, source_a
             'fixturePublication': fixture,
             'observatoryPublication': observatory_fixture,
             'guildDissentCircuit': guild_circuit_result,
+            'armorBearerNpcJourney': armor_bearer_interaction_result,
             'recordedFounderObjective': bool(fixture),
             'sourceArchiveFixture': source_archive_fixture,
             'sourceArchiveFailure': source_archive_failure,
