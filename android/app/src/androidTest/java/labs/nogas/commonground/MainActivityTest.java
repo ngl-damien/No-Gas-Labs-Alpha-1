@@ -1524,7 +1524,27 @@ public final class MainActivityTest {
         assertEquals("NOT_PERFORMED", exported.getJSONObject("assurance").getString("sourceRetrieval"));
         assertEquals("NOT_PERFORMED", exported.getJSONObject("assurance").getString("independentVerification"));
         assertEquals("LEADS_ONLY", exported.getJSONObject("assurance").getString("modelAssertions"));
-        assertEquals("NOT_EXECUTED", exported.getJSONObject("assurance").getS
+        assertEquals("NOT_EXECUTED", exported.getJSONObject("assurance").getString("execution"));
+        assertEquals(1, exported.getJSONArray("observations").length());
+        JSONObject restored = exported.getJSONArray("observations").getJSONObject(0);
+        assertEquals(claim, restored.getString("claim"));
+        assertEquals("model-assertion", restored.getString("sourceKind"));
+        assertEquals("Model output only; source retrieval was not performed.", restored.getString("source"));
+
+        assertEquals("native notebook restore/append/export does not mutate the private world record",
+                worldBefore, evaluate(activity, "localStorage.getItem('ngl.common-ground.v2')"));
+        assertEquals("native notebook restore/append/export does not mutate the saved character position",
+                positionBefore, evaluate(activity, "localStorage.getItem('ngl.common-ground.player-position.v1')"));
+        assertEquals("local notebook work does not award world XP",
+                "\"100\"", evaluate(activity, "document.getElementById('xp-count').textContent"));
+        assertEquals("local notebook work does not create another world building",
+                "\"1\"", evaluate(activity, "document.getElementById('creation-count').textContent"));
+        assertTrue("native import fixture should be removable", backup.delete());
+        assertTrue("native round-trip export should be removable", roundTrip.delete());
+        sourceRestoreTrace(activity, "21 test-complete");
+    }
+
+
     private void sourceRestoreTrace(MainActivity activity, String stage) {
         try {
             String snapshot = evaluate(activity, """
@@ -1563,26 +1583,6 @@ public final class MainActivityTest {
             Log.i("NGL-SOURCE-RESTORE-DIAG",
                     stage + " snapshot-unavailable " + error.getClass().getSimpleName());
         }
-    }
-
-tring("execution"));
-        assertEquals(1, exported.getJSONArray("observations").length());
-        JSONObject restored = exported.getJSONArray("observations").getJSONObject(0);
-        assertEquals(claim, restored.getString("claim"));
-        assertEquals("model-assertion", restored.getString("sourceKind"));
-        assertEquals("Model output only; source retrieval was not performed.", restored.getString("source"));
-
-        assertEquals("native notebook restore/append/export does not mutate the private world record",
-                worldBefore, evaluate(activity, "localStorage.getItem('ngl.common-ground.v2')"));
-        assertEquals("native notebook restore/append/export does not mutate the saved character position",
-                positionBefore, evaluate(activity, "localStorage.getItem('ngl.common-ground.player-position.v1')"));
-        assertEquals("local notebook work does not award world XP",
-                "\"100\"", evaluate(activity, "document.getElementById('xp-count').textContent"));
-        assertEquals("local notebook work does not create another world building",
-                "\"1\"", evaluate(activity, "document.getElementById('creation-count').textContent"));
-        assertTrue("native import fixture should be removable", backup.delete());
-        assertTrue("native round-trip export should be removable", roundTrip.delete());
-        sourceRestoreTrace(activity, "21 test-complete");
     }
 
     private void assertNavigationOnlyDiscovers(String beforeJson, String afterJson, String label) throws Exception {
