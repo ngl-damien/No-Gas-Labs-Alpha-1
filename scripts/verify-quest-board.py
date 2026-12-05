@@ -3845,6 +3845,7 @@ def verify_founder_source_archive_progress(browser, url, out, expected_actor_id,
 def run_armor_bearer_npc_journey(page, out):
     # Exercise the actual touch-accessible NPC control, not only its resolver.
     # The first activation routes; the second explicitly talks after arrival.
+    page.bring_to_front()
     controls = page.locator('[data-world-npc-controls="true"]')
     bearer = controls.locator('[data-guild-npc-control="armor-bearer"]')
     bearer.focus()
@@ -3883,10 +3884,10 @@ def run_armor_bearer_npc_journey(page, out):
         "() => document.querySelector('#sheet-title')?.textContent === 'World Chronicle' && !document.querySelector('#sheet').hidden",
         timeout=10000
     )
-    chronicle_text = page.locator('#sheet-content').inner_text()
-    assert event_id in chronicle_text, (
-        'The Armor Bearer guide must open the exact retained Chronicle event, not a generic history view.'
+    exact_event = page.locator(
+        '#chronicle-entries [data-event-source="world"][data-event-id="' + event_id + '"]'
     )
+    expect(exact_event).to_have_count(1)
     after_inspection = authoritative_snapshot(page)
     assert shared_world_snapshot(after_inspection) == shared_world_snapshot(after_talk), (
         'Opening the linked Chronicle event must remain read-only.'
