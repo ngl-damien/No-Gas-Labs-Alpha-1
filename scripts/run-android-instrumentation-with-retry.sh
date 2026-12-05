@@ -55,7 +55,7 @@ run_instrumentation() {
 # The full suite currently can time out in an earlier round-trip test, preventing
 # the target test and its stage diagnostics from ever executing.
 targeted_method='labs.nogas.commonground.MainActivityTest#publishedSourceObservatoryRestoresNativeBackupThroughPreviewAndAppendWithoutWorldProgress'
-printf 'Running focused Android instrumentation: %s\\n' "$targeted_method"
+printf 'Running focused Android instrumentation: %s\n' "$targeted_method"
 if gradle -p android :app:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=$targeted_method" >"$targeted_log" 2>&1; then
   cat "$targeted_log"
 else
