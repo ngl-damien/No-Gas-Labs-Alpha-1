@@ -1,6 +1,17 @@
 name: private-save-acceptance
 
 on:
+  push:
+    branches:
+      - test/private-save-hosted-acceptance-20261204
+    paths:
+      - '.github/workflows/private-save-acceptance.yml'
+      - 'scripts/verify-private-save.py'
+      - 'game/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'AGENTS.md'
+      - 'docs/operations/LATEST_CHECKPOINT.md'
   pull_request:
     branches:
       - main
