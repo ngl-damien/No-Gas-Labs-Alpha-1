@@ -130,8 +130,9 @@ count=0
 if [ -f "$NGL_TEST_GRADLE_STATE" ]; then count=$(cat "$NGL_TEST_GRADLE_STATE"); fi
 count=$((count + 1))
 printf '%s' "$count" > "$NGL_TEST_GRADLE_STATE"
-printf 'There were failing instrumentation tests.\n'
-exit 1
+if [ "$count" -eq 1 ]; then printf 'There were failing instrumentation tests.\\n'; exit 1; fi
+printf 'Focused diagnostic passed.\\n'
+exit 0
 GRADLE_REAL_TEST_FAILURE
 chmod +x "$bin/gradle"
 : > "$state"
@@ -144,7 +145,7 @@ else
   status=$?
 fi
 [ "$status" -eq 1 ]
-[ "$(cat "$state")" = "1" ]
+[ "$(cat "$state")" = "2" ]
 if grep -F 'retrying once' "$tmp_root/real-failure.out" >/dev/null; then
   printf 'A real test failure must not be retried.\n' >&2
   exit 1
@@ -156,9 +157,13 @@ count=0
 if [ -f "$NGL_TEST_GRADLE_STATE" ]; then count=$(cat "$NGL_TEST_GRADLE_STATE"); fi
 count=$((count + 1))
 printf '%s' "$count" > "$NGL_TEST_GRADLE_STATE"
-printf 'Finished 0 tests on test(AVD) - 15\n'
-printf 'Test run failed to complete. Instrumentation run failed due to failed to attach\n'
-exit 1
+if [ "$count" -eq 1 ]; then
+  printf 'Finished 0 tests on test(AVD) - 15\\n'
+  printf 'Test run failed to complete. Instrumentation run failed due to failed to attach\\n'
+  exit 1
+fi
+printf 'Focused diagnostic passed.\\n'
+exit 0
 GRADLE_ATTACH_FAILURE
 chmod +x "$bin/gradle"
 : > "$state"
@@ -171,7 +176,7 @@ else
   status=$?
 fi
 [ "$status" -eq 1 ]
-[ "$(cat "$state")" = "1" ]
+[ "$(cat "$state")" = "2" ]
 if grep -F 'retrying once' "$tmp_root/attach-failure.out" >/dev/null; then
   printf 'A test-runner attach failure must not be retried.\n' >&2
   exit 1
