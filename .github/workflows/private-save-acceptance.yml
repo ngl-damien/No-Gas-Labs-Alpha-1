@@ -67,7 +67,7 @@ jobs:
           PORT: '4173'
           NGL_DATA_DIR: ${{ runner.temp }}/ngl-private-save-data
         run: |
-          mkdir -p "$NGL_DATA_DIR"
+          install -d -m 700 "$NGL_DATA_DIR"
           npm start > "$RUNNER_TEMP/ngl-private-save-server.log" 2>&1 &
           echo $! > "$RUNNER_TEMP/ngl-private-save-server.pid"
           for attempt in $(seq 1 40); do
