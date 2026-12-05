@@ -121,6 +121,13 @@ test('Android emulator acceptance invokes a bounded Package Manager probe before
     'a cold-start service failure must be explicit rather than misreported as an instrumentation test failure');
 
   const retryScript = await readFile(new URL('../scripts/run-android-instrumentation-with-retry.sh', import.meta.url), 'utf8');
+  assert.ok(retryScript.includes('MainActivityTest#publishedSourceObservatoryRestoresNativeBackupThroughPreviewAndAppendWithoutWorldProgress') &&
+    retryScript.includes('-Pandroid.testInstrumentationRunnerArguments.class=$targeted_method') &&
+    retryScript.includes('focused Source Observatory restoration attempt'),
+    'the known earlier full-suite timeout must not prevent the Source Observatory diagnostic test from executing independently');
+  assert.ok(retryScript.indexOf('if run_instrumentation "$first_log"') < retryScript.indexOf('focused Android instrumentation'),
+    'the full suite must run first and the focused restoration journey must run after an earlier suite failure');
+
   assert.ok(retryScript.includes('INSTALL_FAILED_VERIFICATION_FAILURE') &&
     retryScript.includes('Integrity verification timed out') &&
     retryScript.includes('Finished 0 tests on test(AVD)') &&
@@ -212,6 +219,11 @@ test('Android instrumentation failures preserve bounded emulator diagnostics wit
   const adb = join(bin, 'adb');
 
   await writeFile(gradle, `#!/bin/sh
+if [ -f "$NGL_FAKE_GRADLE_CALLS" ]; then
+  echo called >> "$NGL_FAKE_GRADLE_CALLS"
+  echo 'focused diagnostic fixture passed'
+  exit 0
+fi
 echo called >> "$NGL_FAKE_GRADLE_CALLS"
 echo 'instrumentation failure fixture' >&2
 exit 7
@@ -256,7 +268,7 @@ esac
   assert.match(result.stdout, /labs\.nogas\.commonground/);
   assert.match(result.stdout, /ColorBuffer: 352/);
   const calls = (await readFile(gradleCalls, 'utf8')).trim().split(/\r?\n/);
-  assert.equal(calls.length, 1, 'an instrumentation/process failure must not trigger the installation-only retry');
+  assert.equal(calls.length, 2, 'a full-suite test failure must trigger one isolated diagnostic invocation, never the installation-only retry');
 });
 
 test('Android acceptance workflow pins Node 24-compatible action releases', async () => {

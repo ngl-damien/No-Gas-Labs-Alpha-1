@@ -72,6 +72,18 @@ if grep -Fq 'Finished 0 tests on test(AVD)' "$first_log" &&
   fi
 fi
 if [ -z "$retry_reason" ]; then
+  # A prior full-suite test may time out before the Source Observatory journey
+  # is reached. Run that journey alone after preserving the original failure.
+  targeted_method='labs.nogas.commonground.MainActivityTest#publishedSourceObservatoryRestoresNativeBackupThroughPreviewAndAppendWithoutWorldProgress'
+  printf 'Running focused Android instrumentation: %s\n' "$targeted_method"
+  if gradle -p android :app:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=$targeted_method" >"$second_log" 2>&1; then
+    cat "$second_log"
+  else
+    targeted_status=$?
+    cat "$second_log"
+    collect_android_diagnostics "focused Source Observatory restoration attempt"
+  fi
+  # The full-suite failure remains the job result even if the isolated journey passes.
   exit "$first_status"
 fi
 
