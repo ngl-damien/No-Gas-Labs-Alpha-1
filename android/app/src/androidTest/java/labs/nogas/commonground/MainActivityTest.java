@@ -1544,47 +1544,6 @@ public final class MainActivityTest {
         sourceRestoreTrace(activity, "21 test-complete");
     }
 
-
-    private void sourceRestoreTrace(MainActivity activity, String stage) {
-        try {
-            String snapshot = evaluate(activity, """
-                    (() => {
-                      const read = key => {
-                        try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
-                      };
-                      const world = read('ngl.common-ground.v2');
-                      const frame = document.getElementById('artifact-frame');
-                      const panel = document.querySelector('[data-native-observatory-review]');
-                      return JSON.stringify({
-                        readyState: document.readyState,
-                        mode: document.getElementById('mode-label')?.textContent ?? null,
-                        creationCount: document.getElementById('creation-count')?.textContent ?? null,
-                        xp: document.getElementById('xp-count')?.textContent ?? null,
-                        revision: world?.revision ?? null,
-                        eventCount: world?.events?.length ?? null,
-                        position: read('ngl.common-ground.player-position.v1'),
-                        portalHidden: document.getElementById('portal')?.hidden ?? null,
-                        frameReady: frame?.dataset.nglInputReady ?? null,
-                        handshake: frame?.dataset.nglNativeBridgeHandshakeSent ?? null,
-                        importStage: frame?.dataset.nglNativeImportStage ?? null,
-                        importBytes: frame?.dataset.nglNativeImportBytes ?? null,
-                        importExpectedBytes: frame?.dataset.nglNativeImportExpectedBytes ?? null,
-                        reviewHidden: panel?.hidden ?? null,
-                        reviewStatus: panel?.querySelector('[role=status]')?.textContent ?? null,
-                        appendDisabled: panel?.querySelector('[data-native-observatory-append]')?.disabled ?? null,
-                        worldBytes: localStorage.getItem('ngl.common-ground.v2')?.length ?? 0,
-                        backupBytes: localStorage.getItem('ngl.common-ground.v2.backup')?.length ?? 0
-                      });
-                    })()
-                    """);
-            if (snapshot != null && snapshot.length() > 2400) snapshot = snapshot.substring(0, 2400);
-            Log.i("NGL-SOURCE-RESTORE-DIAG", stage + " " + String.valueOf(snapshot));
-        } catch (Exception error) {
-            Log.i("NGL-SOURCE-RESTORE-DIAG",
-                    stage + " snapshot-unavailable " + error.getClass().getSimpleName());
-        }
-    }
-
     private void assertNavigationOnlyDiscovers(String beforeJson, String afterJson, String label) throws Exception {
         JSONObject before = new JSONObject(beforeJson);
         JSONObject after = new JSONObject(afterJson);
@@ -1959,4 +1918,45 @@ public final class MainActivityTest {
     private interface CounterCondition {
         boolean isMet();
     }
+
+    private void sourceRestoreTrace(MainActivity activity, String stage) {
+        try {
+            String snapshot = evaluate(activity, """
+                    (() => {
+                      const read = key => {
+                        try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+                      };
+                      const world = read('ngl.common-ground.v2');
+                      const frame = document.getElementById('artifact-frame');
+                      const panel = document.querySelector('[data-native-observatory-review]');
+                      return JSON.stringify({
+                        readyState: document.readyState,
+                        mode: document.getElementById('mode-label')?.textContent ?? null,
+                        creationCount: document.getElementById('creation-count')?.textContent ?? null,
+                        xp: document.getElementById('xp-count')?.textContent ?? null,
+                        revision: world?.revision ?? null,
+                        eventCount: world?.events?.length ?? null,
+                        position: read('ngl.common-ground.player-position.v1'),
+                        portalHidden: document.getElementById('portal')?.hidden ?? null,
+                        frameReady: frame?.dataset.nglInputReady ?? null,
+                        handshake: frame?.dataset.nglNativeBridgeHandshakeSent ?? null,
+                        importStage: frame?.dataset.nglNativeImportStage ?? null,
+                        importBytes: frame?.dataset.nglNativeImportBytes ?? null,
+                        importExpectedBytes: frame?.dataset.nglNativeImportExpectedBytes ?? null,
+                        reviewHidden: panel?.hidden ?? null,
+                        reviewStatus: panel?.querySelector('[role=status]')?.textContent ?? null,
+                        appendDisabled: panel?.querySelector('[data-native-observatory-append]')?.disabled ?? null,
+                        worldBytes: localStorage.getItem('ngl.common-ground.v2')?.length ?? 0,
+                        backupBytes: localStorage.getItem('ngl.common-ground.v2.backup')?.length ?? 0
+                      });
+                    })()
+                    """);
+            if (snapshot != null && snapshot.length() > 2400) snapshot = snapshot.substring(0, 2400);
+            Log.i("NGL-SOURCE-RESTORE-DIAG", stage + " " + String.valueOf(snapshot));
+        } catch (Exception error) {
+            Log.i("NGL-SOURCE-RESTORE-DIAG",
+                    stage + " snapshot-unavailable " + error.getClass().getSimpleName());
+        }
+    }
+
 }
