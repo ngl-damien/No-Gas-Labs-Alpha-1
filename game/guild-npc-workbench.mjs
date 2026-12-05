@@ -35,28 +35,50 @@ export function projectArmorBearerGuideProgress(milestone) {
     available: false, progress: null, complete: false, blockedReason: null, reason,
     steps: Object.freeze([])
   });
-  if (!milestone || !['founder-armor-bearer-delivery', 'witness-armor-bearer-delivery'].includes(milestone.id)) {
+  // Read only own data properties: a malformed or caller-supplied accessor must
+  // not execute while the player merely inspects this read-only guide.
+  const id = ownDataValue(milestone, 'id');
+  const target = ownDataValue(milestone, 'target');
+  const progress = ownDataValue(milestone, 'progress');
+  const complete = ownDataValue(milestone, 'complete');
+  const evidenceIds = ownDataValue(milestone, 'evidenceIds');
+  if (!['founder-armor-bearer-delivery', 'witness-armor-bearer-delivery'].includes(id)) {
     return unavailable('The retained Armor Bearer objective is not available for this character.');
   }
-  const evidenceIds = milestone.evidenceIds;
-  if (milestone.target !== 4 || !Number.isSafeInteger(milestone.progress) ||
-      milestone.progress < 0 || milestone.progress > 4 || !Array.isArray(evidenceIds) ||
-      evidenceIds.length !== milestone.progress ||
-      evidenceIds.some(id => typeof id !== 'string' || !id.trim()) ||
-      new Set(evidenceIds).size !== evidenceIds.length ||
-      milestone.complete !== (milestone.progress === 4)) {
+  let evidenceLength;
+  try {
+    if (!Array.isArray(evidenceIds)) return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
+    evidenceLength = ownDataValue(evidenceIds, 'length');
+  } catch {
     return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
   }
-  const blockedReason = typeof milestone.blockedReason === 'string' && milestone.blockedReason.trim()
-    ? milestone.blockedReason.trim() : null;
+  if (target !== 4 || !Number.isSafeInteger(progress) ||
+      progress < 0 || progress > 4 || !Number.isSafeInteger(evidenceLength) ||
+      evidenceLength !== progress || complete !== (progress === 4)) {
+    return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
+  }
+  const orderedEvidenceIds = [];
+  for (let index = 0; index < evidenceLength; index += 1) {
+    const eventId = ownDataValue(evidenceIds, String(index));
+    if (typeof eventId !== 'string' || !eventId.trim()) {
+      return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
+    }
+    orderedEvidenceIds.push(eventId);
+  }
+  if (new Set(orderedEvidenceIds).size !== orderedEvidenceIds.length) {
+    return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
+  }
+  const rawBlockedReason = ownDataValue(milestone, 'blockedReason');
+  const blockedReason = typeof rawBlockedReason === 'string' && rawBlockedReason.trim()
+    ? rawBlockedReason.trim() : null;
   return Object.freeze({
-    available: true, progress: milestone.progress, complete: milestone.complete,
+    available: true, progress, complete,
     blockedReason, reason: null,
     steps: Object.freeze(ARMOR_BEARER_HANDOFF_GUIDE.steps.map((step, index) => Object.freeze({
       ...step,
-      status: index < milestone.progress ? 'complete'
-        : index === milestone.progress ? blockedReason ? 'blocked' : 'next' : 'pending',
-      evidenceEventId: evidenceIds[index] || null
+      status: index < progress ? 'complete'
+        : index === progress ? blockedReason ? 'blocked' : 'next' : 'pending',
+      evidenceEventId: orderedEvidenceIds[index] || null
     })))
   });
 }
