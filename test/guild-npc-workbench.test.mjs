@@ -318,3 +318,54 @@ test('Armor Bearer guide refuses to invent progress from malformed or mismatched
     assert.equal(projection.steps.length, 0);
   }
 });
+
+
+test('Armor Bearer guide inspection never invokes milestone or evidence accessors', () => {
+  let reads = 0;
+  const hostileMilestone = Object.defineProperties({}, {
+    id: { enumerable: true, get() { reads += 1; return 'founder-armor-bearer-delivery'; } },
+    target: { enumerable: true, get() { reads += 1; return 4; } },
+    progress: { enumerable: true, get() { reads += 1; return 1; } },
+    complete: { enumerable: true, get() { reads += 1; return false; } },
+    evidenceIds: { enumerable: true, get() { reads += 1; return ['forge-event']; } },
+    blockedReason: { enumerable: true, get() { reads += 1; return null; } }
+  });
+  const fromMilestone = projectArmorBearerGuideProgress(hostileMilestone);
+  assert.equal(fromMilestone.available, false);
+  assert.equal(fromMilestone.progress, null);
+  assert.equal(reads, 0);
+
+  const hostileEvidence = ['forge-event'];
+  Object.defineProperty(hostileEvidence, '0', {
+    configurable: true,
+    enumerable: true,
+    get() { reads += 1; return 'forged-event'; }
+  });
+  const fromEvidence = projectArmorBearerGuideProgress({
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    progress: 1,
+    complete: false,
+    evidenceIds: hostileEvidence,
+    blockedReason: null
+  });
+  assert.equal(fromEvidence.available, false);
+  assert.equal(fromEvidence.progress, null);
+  assert.equal(reads, 0);
+});
+
+test('Armor Bearer guide inspection fails closed for revoked evidence arrays', () => {
+  const { proxy, revoke } = Proxy.revocable([], {});
+  revoke();
+  const projection = projectArmorBearerGuideProgress({
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    progress: 0,
+    complete: false,
+    evidenceIds: proxy,
+    blockedReason: null
+  });
+  assert.equal(projection.available, false);
+  assert.equal(projection.progress, null);
+  assert.equal(projection.steps.length, 0);
+});
