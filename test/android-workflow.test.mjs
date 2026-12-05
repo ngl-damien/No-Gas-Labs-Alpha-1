@@ -125,8 +125,8 @@ test('Android emulator acceptance invokes a bounded Package Manager probe before
     retryScript.includes('-Pandroid.testInstrumentationRunnerArguments.class=$targeted_method') &&
     retryScript.includes('focused Source Observatory restoration attempt'),
     'the known earlier full-suite timeout must not prevent the Source Observatory diagnostic test from executing independently');
-  assert.ok(retryScript.indexOf('focused Android instrumentation') < retryScript.indexOf('if run_instrumentation "$first_log"'),
-    'the focused restoration journey must run before the full instrumentation suite');
+  assert.ok(retryScript.indexOf('if run_instrumentation "$first_log"') < retryScript.indexOf('focused Android instrumentation'),
+    'the full suite must run first and the focused restoration journey must run after an earlier suite failure');
 
   assert.ok(retryScript.includes('INSTALL_FAILED_VERIFICATION_FAILURE') &&
     retryScript.includes('Integrity verification timed out') &&
@@ -219,6 +219,11 @@ test('Android instrumentation failures preserve bounded emulator diagnostics wit
   const adb = join(bin, 'adb');
 
   await writeFile(gradle, `#!/bin/sh
+if [ -f "$NGL_FAKE_GRADLE_CALLS" ]; then
+  echo called >> "$NGL_FAKE_GRADLE_CALLS"
+  echo 'focused diagnostic fixture passed'
+  exit 0
+fi
 echo called >> "$NGL_FAKE_GRADLE_CALLS"
 echo 'instrumentation failure fixture' >&2
 exit 7
@@ -257,13 +262,13 @@ esac
 
   assert.equal(result.status, 7, String(result.error || result.stderr));
   assert.match(result.stdout, /instrumentation failure fixture/);
-  assert.match(result.stdout, /Android emulator diagnostics: focused Source Observatory restoration attempt/);
+  assert.match(result.stdout, /Android emulator diagnostics: first instrumentation attempt/);
   assert.match(result.stdout, /emulator-5554 device/);
   assert.match(result.stdout, /FATAL EXCEPTION: fixture/);
   assert.match(result.stdout, /labs\.nogas\.commonground/);
   assert.match(result.stdout, /ColorBuffer: 352/);
   const calls = (await readFile(gradleCalls, 'utf8')).trim().split(/\r?\n/);
-  assert.equal(calls.length, 1, 'an instrumentation/process failure must not trigger the installation-only retry');
+  assert.equal(calls.length, 2, 'a full-suite test failure must trigger one isolated diagnostic invocation, never the installation-only retry');
 });
 
 test('Android acceptance workflow pins Node 24-compatible action releases', async () => {
