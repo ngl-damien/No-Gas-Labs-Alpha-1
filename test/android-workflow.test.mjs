@@ -121,6 +121,13 @@ test('Android emulator acceptance invokes a bounded Package Manager probe before
     'a cold-start service failure must be explicit rather than misreported as an instrumentation test failure');
 
   const retryScript = await readFile(new URL('../scripts/run-android-instrumentation-with-retry.sh', import.meta.url), 'utf8');
+  assert.ok(retryScript.includes('MainActivityTest#publishedSourceObservatoryRestoresNativeBackupThroughPreviewAndAppendWithoutWorldProgress') &&
+    retryScript.includes('-Pandroid.testInstrumentationRunnerArguments.class=$targeted_method') &&
+    retryScript.includes('focused Source Observatory restoration attempt'),
+    'the known earlier full-suite timeout must not prevent the Source Observatory diagnostic test from executing independently');
+  assert.ok(retryScript.indexOf('focused Android instrumentation') < retryScript.indexOf('if run_instrumentation "$first_log"'),
+    'the focused restoration journey must run before the full instrumentation suite');
+
   assert.ok(retryScript.includes('INSTALL_FAILED_VERIFICATION_FAILURE') &&
     retryScript.includes('Integrity verification timed out') &&
     retryScript.includes('Finished 0 tests on test(AVD)') &&
