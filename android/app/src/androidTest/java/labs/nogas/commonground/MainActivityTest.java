@@ -1321,7 +1321,7 @@ public final class MainActivityTest {
     @Test
     public void publishedSourceObservatoryRestoresNativeBackupThroughPreviewAndAppendWithoutWorldProgress() throws Exception {
         MainActivity activity = activity();
-        sourceRestoreTrace(activity, "01 test-start");
+        Log.i("NGL-SOURCE-RESTORE-DIAG", "01 test-start");
         awaitPageLoaded(activity);
         sourceRestoreTrace(activity, "02 page-loaded");
         assertTrue("the Android WebView must support the bounded native file bridge",
