@@ -2,10 +2,11 @@
 set -u
 umask 077
 
+targeted_log=$(mktemp)
 first_log=$(mktemp)
 second_log=$(mktemp)
 cleanup() {
-  rm -f "$first_log" "$second_log"
+  rm -f "$targeted_log" "$first_log" "$second_log"
 }
 trap cleanup EXIT HUP INT TERM
 
@@ -49,6 +50,20 @@ run_instrumentation() {
     return "$status"
   fi
 }
+
+# Run the previously starved Source Observatory restore journey by itself first.
+# The full suite currently can time out in an earlier round-trip test, preventing
+# the target test and its stage diagnostics from ever executing.
+targeted_method='labs.nogas.commonground.MainActivityTest#publishedSourceObservatoryRestoresNativeBackupThroughPreviewAndAppendWithoutWorldProgress'
+printf 'Running focused Android instrumentation: %s\\n' "$targeted_method"
+if gradle -p android :app:connectedDebugAndroidTest "-Pandroid.testInstrumentationRunnerArguments.class=$targeted_method" >"$targeted_log" 2>&1; then
+  cat "$targeted_log"
+else
+  targeted_status=$?
+  cat "$targeted_log"
+  collect_android_diagnostics "focused Source Observatory restoration attempt"
+  exit "$targeted_status"
+fi
 
 if run_instrumentation "$first_log"; then
   exit 0
