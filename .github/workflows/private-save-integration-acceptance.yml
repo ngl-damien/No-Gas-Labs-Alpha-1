@@ -1,0 +1,93 @@
+name: private-save-integration-acceptance
+
+on:
+  push:
+    branches:
+      - integration/private-save-recovery-on-ralph-20261205
+    paths:
+      - '.github/workflows/private-save-integration-acceptance.yml'
+      - 'scripts/verify-private-save.py'
+      - 'game/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'AGENTS.md'
+      - 'docs/operations/LATEST_CHECKPOINT.md'
+  pull_request:
+    branches:
+      - main
+      - ralph/integration
+    paths:
+      - '.github/workflows/private-save-integration-acceptance.yml'
+      - 'scripts/verify-private-save.py'
+      - 'game/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'AGENTS.md'
+      - 'docs/operations/LATEST_CHECKPOINT.md'
+
+concurrency:
+  group: private-save-acceptance-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  private-save:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate repository instructions and acceptance inputs
+        run: >-
+          npm run agent:preflight:ci --
+          --path .github/workflows/private-save-integration-acceptance.yml
+          --path scripts/verify-private-save.py
+          --path game/server.mjs
+          --path package.json
+          --checkpoint docs/operations/LATEST_CHECKPOINT.md
+      - name: Install Chromium acceptance dependencies
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python - <<'PY' >> "$GITHUB_ENV"
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as playwright:
+              print(f"NGL_CHROMIUM_EXECUTABLE={playwright.chromium.executable_path}")
+          PY
+      - name: Start isolated private-world server
+        env:
+          HOST: 127.0.0.1
+          PORT: '4173'
+          NGL_DATA_DIR: ${{ runner.temp }}/ngl-private-save-data
+        run: |
+          install -d -m 700 "$NGL_DATA_DIR"
+          npm start > "$RUNNER_TEMP/ngl-private-save-server.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/ngl-private-save-server.pid"
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/ngl-private-save-server.log"
+          exit 1
+      - name: Exercise save failure, retry, reload and backup recovery at 320px and 390px
+        run: >-
+          python3 scripts/verify-private-save.py
+          --url http://127.0.0.1:4173
+          --chromium-executable "$NGL_CHROMIUM_EXECUTABLE"
+      - name: Preserve isolated server startup diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: private-save-server-log-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ngl-private-save-server.log
+          if-no-files-found: warn
+          retention-days: 7
