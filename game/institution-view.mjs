@@ -32,6 +32,29 @@ function charterStage(id, title, status, description, boundary, locationId, loca
   });
 }
 
+function inspectCodexCollections(world) {
+  try {
+    if (!world || (typeof world !== 'object' && typeof world !== 'function')) return null;
+    const eventsDescriptor = Object.getOwnPropertyDescriptor(world, 'events');
+    const creationsDescriptor = Object.getOwnPropertyDescriptor(world, 'creations');
+    if (!eventsDescriptor || !Object.hasOwn(eventsDescriptor, 'value') ||
+        !creationsDescriptor || !Object.hasOwn(creationsDescriptor, 'value')) return null;
+    const events = eventsDescriptor.value;
+    const creations = creationsDescriptor.value;
+    if (!Array.isArray(events) || !Array.isArray(creations)) return null;
+    const eventLength = Object.getOwnPropertyDescriptor(events, 'length')?.value;
+    const creationLength = Object.getOwnPropertyDescriptor(creations, 'length')?.value;
+    if (!Number.isSafeInteger(eventLength) || eventLength < 0 || eventLength > 100_000 ||
+        !Number.isSafeInteger(creationLength) || creationLength < 0 || creationLength > 20_000) return null;
+    return { events, creations, eventLength, creationLength };
+  } catch {
+    // Revoked proxies, hostile descriptor traps, and accessors make the
+    // institution history unavailable; they must never crash the Codex or
+    // masquerade as a complete empty archive.
+    return null;
+  }
+}
+
 /**
  * Read-only crosswalk from the proposed Institutional Charter to the current
  * actor's retained game activity. Status labels describe records or missing
@@ -45,11 +68,9 @@ export function projectCharterCodex(world, viewer) {
     nextObjective: null, stages: Object.freeze([])
   });
 
-  if (!Array.isArray(world?.events) || !Array.isArray(world?.creations)) {
-    return unavailable('The current world snapshot lacks a complete event and creation list. The Codex is unavailable; missing history is not treated as empty.');
-  }
-  if (world.events.length > 100_000 || world.creations.length > 20_000) {
-    return unavailable('The current world snapshot exceeds the bounded projection limit. No lifecycle status is inferred from a partial snapshot.');
+  const collections = inspectCodexCollections(world);
+  if (!collections) {
+    return unavailable('The current world snapshot lacks safely inspectable event and creation lists. The Codex is unavailable; missing or accessor-backed history is not treated as empty.');
   }
   if (typeof viewer?.id !== 'string' || !viewer.id || !['founder', 'witness'].includes(viewer.role)) {
     return unavailable('A valid Founder or Witness session is required to project actor-scoped activity.');
