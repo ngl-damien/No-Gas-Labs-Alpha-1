@@ -1680,6 +1680,17 @@ test('Academy study and review objectives require the publication event to prece
 
 
 
+test('Academy review projection follows append order when study and review share one timestamp', () => {
+  const world = academyQuestWorld(true);
+  const study = world.events.find(event => event.type === 'study');
+  const review = world.events.find(event => event.type === 'study-reviewed');
+  review.at = study.at;
+
+  assert.equal(findStudyReview(study, world.events)?.reviewId, review.reviewId);
+  const trail = getQuestTrail(world, founder);
+  assert.equal(trail.find(item => item.id === 'founder-academy-study-note').complete, true);
+  assert.equal(trail.find(item => item.id === 'founder-academy-study-review').complete, true);
+});
 test('main quest stops repeating the generic task when every current objective has a retained record', () => {
   const founderWorld = {
     creations: [{ id: 'first' }, { id: 'second' }],

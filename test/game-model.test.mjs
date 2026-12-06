@@ -38,6 +38,29 @@ test('private drafts stay private; immutable publication has verified bytes and 
   assert.match(published.world.events[0].semantics,/game/i);
   await assert.rejects(applyAction(published.world,{type:'publish',draftId:drafted.result.draftId,expectedVersion:0},founder),e=>e.status===409);
 });
+test('Academy study review accepts equal-millisecond events in retained append order', async () => {
+  const original = createWorld({ id: 'academy-equal-clock-world', now });
+  const first = await publish(original);
+  const creationId = first.result.creationId;
+  const studied = await applyAction(first.world, {
+    type: 'study', creationId, version: 1,
+    question: 'What does this retained version establish?',
+    attempt: 'It records a proposition, not independent verification.',
+    nextCheck: 'Compare the exact source bytes.'
+  }, founder, { now });
+  const studyEvent = studied.world.events.at(-1);
+  const reviewed = await applyAction(studied.world, {
+    type: 'review-study', studyId: studied.result.studyId,
+    response: 'The retained version still records only the proposition.',
+    reflection: 'Independent support remains unknown.'
+  }, founder, { now });
+  const reviewEvent = reviewed.world.events.at(-1);
+
+  assert.equal(reviewEvent.type, 'study-reviewed');
+  assert.equal(reviewEvent.at, studyEvent.at);
+  assert.ok(reviewed.world.events.indexOf(studyEvent) < reviewed.world.events.indexOf(reviewEvent));
+  assert.equal(await validateWorld(reviewed.world).then(() => true), true);
+});
 test('repair retains verified v1, stale publication fails and v2 earns only one game reward',async()=>{
   const first=await publish(createWorld({now}));
   const id=first.result.creationId;
