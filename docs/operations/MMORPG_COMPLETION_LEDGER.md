@@ -1784,3 +1784,9 @@ PR #418 code/test head `f9b10ba3734cc365f6c5229c6040843a920ab999` corrects the A
 - Corrected only the unavailable-state reason text in `game/institution-view.mjs` to preserve the existing phrase while clarifying safe inspection. Commit: `7596308ccc9a8af4b0fefaa748d9fcb6b4662463`. No assertion was weakened.
 - The same exact-head Source Archive live-GitHub workflow failed because the server returned `GITHUB_SOURCE_UNAVAILABLE` / HTTP 502 while retrieving its pinned public GitHub file. The failed job was rerun; retry outcome pending at record time. This is an external retrieval failure, not evidence that the Codex change caused it.
 - New correction commit requires a fresh exact-head CI cycle; the 1,459/1,460 result belongs to `ff8a79f`, not the corrected head. Android and other mobile workflows were still running at this observation.
+
+
+### Run 20 regression assertion correction — 2026-12-06
+
+- The exact-head Synthesis Clerk workflow on `fef0e25015ee9cf96fd7c6362cc0e8091346826f` ran the new revoked-proxy/accessor regression and exposed a test-only wording mismatch: the test expected `safely inspectable`, while the compatible unavailable reason says `safely inspected`. The runtime behavior was fail-closed as intended; the test stopped at its first assertion, so the accessor non-invocation assertion had not yet executed in that run.
+- Corrected the assertion to match the exact reason wording without weakening the behavior checks. Commit: `0a48656f63de7df8a5e4975f20aa4cfa144b1be2`. A fresh exact-head CI cycle is required; the `fef0e25` Synthesis/Full Verify results are not transferred.
