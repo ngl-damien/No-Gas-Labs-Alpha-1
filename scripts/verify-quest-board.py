@@ -3940,6 +3940,7 @@ def run_armor_bearer_npc_journey(page, out):
     page.wait_for_function("() => window.innerWidth === 390")
     screenshot = out / 'armor-bearer-forge-guide-390.png'
     page.screenshot(path=str(screenshot), full_page=True)
+    page.locator('#sheet-close').tap()
     return {
         'npcApproachAndTalk': True,
         'forgeOpened': True,
