@@ -64,8 +64,8 @@ test('Academy study review accepts equal-millisecond events in retained append o
   const reversed = structuredClone(reviewed.world);
   const reviewIndex = reversed.events.findIndex(event => event.type === 'study-reviewed');
   const studyIndex = reversed.events.findIndex(event => event.type === 'study');
-  const [reviewEvent] = reversed.events.splice(reviewIndex, 1);
-  reversed.events.splice(studyIndex, 0, reviewEvent);
+  const [reorderedReviewEvent] = reversed.events.splice(reviewIndex, 1);
+  reversed.events.splice(studyIndex, 0, reorderedReviewEvent);
   await assert.rejects(validateWorld(reversed), error => error.code === 'INVALID_WORLD',
     'retained append order, not timestamp equality, must still bind the review after its note');
 });
