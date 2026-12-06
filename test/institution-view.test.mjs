@@ -611,6 +611,45 @@ test('AOTA Codex projects all twelve charter stages without awarding progress or
   assert.deepEqual(world, before);
 }));
 
+test('AOTA Codex fails closed on revoked or accessor-backed world collections without invoking getters', () => {
+  const founder = { id: 'damien', name: 'Neophyte Founder', role: 'founder' };
+  const revokedWorld = createWorld({
+    id: 'codex-revoked-world',
+    founderName: 'Neophyte Founder',
+    now: '2026-11-08T09:00:00.000Z'
+  });
+  const revoked = Proxy.revocable([], {});
+  revoked.revoke();
+  revokedWorld.events = revoked.proxy;
+
+  const revokedProjection = projectCharterCodex(revokedWorld, founder);
+  assert.equal(revokedProjection.available, false);
+  assert.equal(revokedProjection.readOnly, true);
+  assert.equal(revokedProjection.xpDelta, 0);
+  assert.equal(revokedProjection.worldMutation, false);
+  assert.match(revokedProjection.reason, /safely inspectable/i);
+
+  const accessorWorld = createWorld({
+    id: 'codex-accessor-world',
+    founderName: 'Neophyte Founder',
+    now: '2026-11-08T09:00:00.000Z'
+  });
+  let getterCalls = 0;
+  Object.defineProperty(accessorWorld, 'events', {
+    configurable: true,
+    get() {
+      getterCalls += 1;
+      throw new Error('event history getter must not execute');
+    }
+  });
+  const accessorProjection = projectCharterCodex(accessorWorld, founder);
+  assert.equal(accessorProjection.available, false);
+  assert.equal(accessorProjection.readOnly, true);
+  assert.equal(accessorProjection.xpDelta, 0);
+  assert.equal(accessorProjection.worldMutation, false);
+  assert.equal(getterCalls, 0);
+});
+
 test('AOTA Codex distinguishes same-version Source Observatory follow-up from unrelated experiment evidence', async () => {
   const founder = { id: 'damien', name: 'Damien', role: 'founder' };
   async function buildWorld({ reportUsesSourceVersion }) {
