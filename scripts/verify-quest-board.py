@@ -3892,9 +3892,54 @@ def run_armor_bearer_npc_journey(page, out):
     assert shared_world_snapshot(after_inspection) == shared_world_snapshot(after_talk), (
         'Opening the linked Chronicle event must remain read-only.'
     )
+
+    # Exercise the already-approached NPC's Talk -> Forge -> exact Chronicle
+    # path again at the narrow 320px mobile width. This complements the full
+    # approach journey above at 390px without manufacturing a second actor or
+    # changing the retained world history.
+    page.locator('#sheet-close').tap()
+    page.set_viewport_size({'width': 320, 'height': 844})
+    page.wait_for_function("() => window.innerWidth === 320")
+    expect(bearer).to_have_attribute('data-guild-npc-action', 'talk')
+    before_narrow_talk = authoritative_snapshot(page)
+    bearer.tap()
+    page.wait_for_function(
+        "() => document.querySelector('#sheet-title')?.textContent === 'Forge' && !document.querySelector('#sheet').hidden",
+        timeout=15000
+    )
+    narrow_guide = page.locator('#sheet-content [data-armor-bearer-guide="true"]')
+    expect(narrow_guide).to_have_count(1)
+    narrow_link = narrow_guide.locator('[data-armor-bearer-evidence-event]').first
+    expect(narrow_link).to_be_visible()
+    assert narrow_link.get_attribute('data-armor-bearer-evidence-event') == event_id, (
+        'The 320px guide must retain the same exact evidence identity.'
+    )
+    narrow_link.tap()
+    page.wait_for_function(
+        "() => document.querySelector('#sheet-title')?.textContent === 'World Chronicle' && !document.querySelector('#sheet').hidden",
+        timeout=10000
+    )
+    narrow_exact_event = page.locator(
+        '#chronicle-entries [data-event-source="world"][data-event-id="world:' + event_id + '"]'
+    )
+    expect(narrow_exact_event).to_have_count(1)
+    narrow_layout = page.evaluate("""() => ({
+      viewportWidth: window.innerWidth,
+      documentWidth: document.documentElement.scrollWidth
+    })""")
+    assert narrow_layout['documentWidth'] <= narrow_layout['viewportWidth'] + 1, (
+        'The Armor Bearer evidence journey must not overflow at 320px: ' + json.dumps(narrow_layout)
+    )
+    after_narrow_inspection = authoritative_snapshot(page)
+    assert shared_world_snapshot(after_narrow_inspection) == shared_world_snapshot(before_narrow_talk), (
+        'The 320px Talk and Chronicle inspection path must remain read-only.'
+    )
+    narrow_screenshot = out / 'armor-bearer-forge-guide-320.png'
+    page.screenshot(path=str(narrow_screenshot), full_page=True)
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.wait_for_function("() => window.innerWidth === 390")
     screenshot = out / 'armor-bearer-forge-guide-390.png'
     page.screenshot(path=str(screenshot), full_page=True)
-    page.locator('#sheet-close').tap()
     return {
         'npcApproachAndTalk': True,
         'forgeOpened': True,
@@ -3902,8 +3947,13 @@ def run_armor_bearer_npc_journey(page, out):
         'exactRetainedEventId': event_id,
         'chronicleOpenedExactEvent': True,
         'readOnly': True,
-        'xpUnchanged': after_inspection['xp'] == before_talk['xp'],
+        'xpUnchanged': after_inspection['xp'] == before_talk['xp'] and after_narrow_inspection['xp'] == before_narrow_talk['xp'],
         'viewportWidth': page.evaluate('() => window.innerWidth'),
+        'narrowViewportWidth': narrow_layout['viewportWidth'],
+        'narrowViewportNoOverflow': True,
+        'narrowViewportExactEventVisible': True,
+        'narrowViewportReadOnly': True,
+        'narrowScreenshot': narrow_screenshot.name,
         'screenshot': screenshot.name
     }
 
