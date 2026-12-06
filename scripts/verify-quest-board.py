@@ -1454,6 +1454,63 @@ def assert_deliberator_character_record(page, role, expected_rounds, screenshot,
     }
 
 
+def inspect_guild_field_satchel_mobile(page, guild_id, expected_event_ids, hidden_message_event_id,
+                                      report_event_id, moderation_event_id, original_message,
+                                      private_report_details, viewport_width, out):
+    page.set_viewport_size({'width': viewport_width, 'height': 844})
+    if page.locator('#sheet').is_visible():
+        page.locator('#sheet-close').tap()
+    page.locator('#places-button').tap()
+    guild_route = page.get_by_role('button', name='Walk to Guild Hall', exact=True)
+    expect(guild_route).to_be_visible()
+    guild_route.tap()
+    enter_nearby_institution(page, 'guild_hall', 'Guild Hall', 'Guild Hall')
+    expect(page.locator('#sheet-title')).to_have_text('Guild Hall')
+    panel = page.locator(f'#sheet-content [data-guild-field-satchel="{guild_id}"]')
+    expect(panel).to_be_visible()
+
+    before = authoritative_snapshot(page)
+    for event_id in expected_event_ids:
+        expect(panel.locator(f'[data-guild-field-item="{event_id}"]')).to_have_count(1)
+    hidden = panel.locator(f'[data-guild-field-item="{hidden_message_event_id}"]')
+    expect(hidden).to_have_count(1)
+    expect(hidden).to_contain_text('[Message hidden by human moderation.]')
+    expect(hidden).not_to_contain_text(original_message)
+    expect(panel).not_to_contain_text(private_report_details)
+
+    item_event_ids = panel.locator('[data-guild-field-item]').evaluate_all(
+        "rows => rows.map(row => row.dataset.guildFieldItem)"
+    )
+    assert report_event_id not in item_event_ids, 'Private report events are not Guild Field Satchel objects.'
+    assert moderation_event_id not in item_event_ids, 'Moderation decisions are not republished as member work.'
+    assert len(item_event_ids) == len(set(item_event_ids)), 'The Guild Field Satchel must not duplicate retained event identities.'
+
+    after = authoritative_snapshot(page)
+    assert shared_world_snapshot(after) == shared_world_snapshot(before), (
+        'Inspecting the Guild Field Satchel must not mutate the shared world.'
+    )
+    assert after['xp'] == before['xp'], 'Guild Field Satchel inspection awards no XP.'
+    no_overflow = page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+    assert no_overflow, f'Guild Field Satchel overflows at {viewport_width}px.'
+    screenshot = out / f'guild-field-satchel-{viewport_width}.png'
+    page.screenshot(path=str(screenshot), full_page=True)
+    page.locator('#sheet-close').tap()
+    return {
+        'guildId': guild_id,
+        'viewportWidth': viewport_width,
+        'retainedItems': len(item_event_ids),
+        'expectedResearchEventIdsVisible': True,
+        'hiddenCommonsBodyRedacted': True,
+        'privateReportDetailsWithheld': True,
+        'reportAndModerationEventsNotRepublished': True,
+        'duplicateEventIds': False,
+        'readOnly': True,
+        'xpDelta': after['xp'] - before['xp'],
+        'noHorizontalOverflow': no_overflow,
+        'screenshot': screenshot.name
+    }
+
+
 def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, out):
     witness_context = browser.new_context(
         viewport={'width': 390, 'height': 844},
@@ -2602,6 +2659,54 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
         founder_page.screenshot(path=str(founder_screenshot), full_page=True)
         witness_page.screenshot(path=str(witness_screenshot), full_page=True)
         silent_page.screenshot(path=str(silent_screenshot), full_page=True)
+        # The Guild Hall's in-world Field Satchel is the shared, read-only index of
+        # current members' retained research and public conversation. A human-hidden
+        # Commons post remains in history but its body and private report stay withheld.
+        original_message = 'HIDDEN COMMONS BODY — retain the event, redact the public text.'
+        private_report_details = 'PRIVATE MODERATION DETAIL — never publish this report.'
+        message_payload = post_action(silent_page, {
+            'type': 'post-message', 'text': original_message,
+            'requestId': 'quest-board-guild-satchel-hidden-post'
+        })
+        message_id = message_payload.get('result', {}).get('messageId')
+        assert isinstance(message_id, str) and message_id
+        message_event_id = retained_event_id(
+            silent_page, 'message-posted', 'messageId', message_id, silent_before['viewerId']
+        )
+        report_payload = post_action(founder_page, {
+            'type': 'report-message', 'messageId': message_id, 'reason': 'privacy',
+            'details': private_report_details,
+            'requestId': 'quest-board-guild-satchel-private-report'
+        })
+        report_id = report_payload.get('result', {}).get('reportId')
+        assert isinstance(report_id, str) and report_id
+        report_event_id = retained_event_id(
+            founder_page, 'message-reported', 'reportId', report_id, founder_before['viewerId']
+        )
+        moderation_payload = post_action(founder_page, {
+            'type': 'moderate-message', 'messageId': message_id,
+            'disposition': 'hide', 'reason': 'privacy',
+            'requestId': 'quest-board-guild-satchel-human-hide'
+        })
+        assert isinstance(moderation_payload.get('result', {}).get('moderationId'), str)
+        moderation_event_id = retained_event_id(
+            founder_page, 'message-moderated', 'messageId', message_id, founder_before['viewerId']
+        )
+        guild_field_satchel = {
+            'witness390': inspect_guild_field_satchel_mobile(
+                witness_page, guild_id,
+                [source_observation_event_id, challenge_event_id, response_event_id, message_event_id],
+                message_event_id, report_event_id, moderation_event_id,
+                original_message, private_report_details, 390, out
+            ),
+            'silentMember320': inspect_guild_field_satchel_mobile(
+                silent_page, guild_id,
+                [source_observation_event_id, challenge_event_id, response_event_id, message_event_id],
+                message_event_id, report_event_id, moderation_event_id,
+                original_message, private_report_details, 320, out
+            )
+        }
+
         assert not witness_errors, 'Witness browser page errors: ' + json.dumps(witness_errors)
         assert not silent_errors, 'Silent-member browser page errors: ' + json.dumps(silent_errors)
 
@@ -2802,6 +2907,7 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
             },
             'eventSummary': event_summary,
             'contradictionWardDossier': ward_dossier,
+            'guildFieldSatchel': guild_field_satchel,
             'contradictionWardTransfer': {
                 'offerId': transfer_offer['offerId'],
                 'offeredBy': witness_before['viewerId'],
