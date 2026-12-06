@@ -2715,9 +2715,11 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
         assert not witness_errors, 'Witness browser page errors: ' + json.dumps(witness_errors)
         assert not silent_errors, 'Silent-member browser page errors: ' + json.dumps(silent_errors)
 
+        # inspect_guild_field_satchel_mobile closes the Witness and Silent Member
+        # sheets after each read-only inspection. Only the Founder sheet remains
+        # owned by this caller; tapping the already-closed Witness/Silent controls
+        # would time out despite the Guild Hall journey having passed.
         founder_page.locator('#sheet-close').tap()
-        witness_page.locator('#sheet-close').tap()
-        silent_page.locator('#sheet-close').tap()
 
         # The same retained two-round circuit must appear in both contributors'
         # records, while a current member who authored none receives zero.
