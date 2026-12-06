@@ -186,7 +186,8 @@ export async function applyAction(original,action,actor,{now,requestId,actionFin
       if(matches.length!==1)fail('NOT_FOUND','A unique retained study note is required before reviewing it.',404);
       const source=matches[0];
       if(source.actor.id!==who.id||source.actor.role!==who.role)fail('FORBIDDEN','Only the study note author can review their own next check.',403);
-      if(Date.parse(source.at)>=Date.parse(at))fail('INVALID_CHRONOLOGY','A retrieval review must follow its source study note.',409);
+      // The retained event position proves that this review follows its note.
+      // Equal-millisecond timestamps are valid metadata, not an ordering conflict.
       if(world.events.some(e=>e.type==='study-reviewed'&&e.studyId===studyId))fail('STUDY_ALREADY_REVIEWED','This study note already has a retained review; create a new note for another practice cycle.',409);
       const retained=world.creations.find(item=>item.id===source.creationId);
       const version=retained&&(retained.version===source.version?retained:retained.versions.find(item=>item.version===source.version));

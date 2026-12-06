@@ -60,6 +60,14 @@ test('Academy study review accepts equal-millisecond events in retained append o
   assert.equal(reviewEvent.at, studyEvent.at);
   assert.ok(reviewed.world.events.indexOf(studyEvent) < reviewed.world.events.indexOf(reviewEvent));
   assert.equal(await validateWorld(reviewed.world).then(() => true), true);
+
+  const reversed = structuredClone(reviewed.world);
+  const reviewIndex = reversed.events.findIndex(event => event.type === 'study-reviewed');
+  const studyIndex = reversed.events.findIndex(event => event.type === 'study');
+  const [reviewEvent] = reversed.events.splice(reviewIndex, 1);
+  reversed.events.splice(studyIndex, 0, reviewEvent);
+  await assert.rejects(validateWorld(reversed), error => error.code === 'INVALID_WORLD',
+    'retained append order, not timestamp equality, must still bind the review after its note');
 });
 test('repair retains verified v1, stale publication fails and v2 earns only one game reward',async()=>{
   const first=await publish(createWorld({now}));
