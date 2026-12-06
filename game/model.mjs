@@ -186,6 +186,7 @@ export async function applyAction(original,action,actor,{now,requestId,actionFin
       if(matches.length!==1)fail('NOT_FOUND','A unique retained study note is required before reviewing it.',404);
       const source=matches[0];
       if(source.actor.id!==who.id||source.actor.role!==who.role)fail('FORBIDDEN','Only the study note author can review their own next check.',403);
+      if(Date.parse(source.at)>Date.parse(at))fail('INVALID_CHRONOLOGY','A retrieval review cannot predate its source study note.',409);
       // The retained event position proves that this review follows its note.
       // Equal-millisecond timestamps are valid metadata, not an ordering conflict.
       if(world.events.some(e=>e.type==='study-reviewed'&&e.studyId===studyId))fail('STUDY_ALREADY_REVIEWED','This study note already has a retained review; create a new note for another practice cycle.',409);
@@ -1059,7 +1060,7 @@ export async function validateWorld(raw) {
     if(sourceEvents.length!==1||sourceIndex<0||sourceIndex>=reviewIndex||
        source.actor?.id!==e.actor?.id||source.actor?.role!==e.actor?.role||
        source.creationId!==e.creationId||source.version!==e.version||
-       !isStrictTimestamp(source.at))invalid('Study review must follow its author’s matching source note in retained event order.');
+       !isStrictTimestamp(source.at)||Date.parse(source.at)>Date.parse(e.at))invalid('Study review must follow its author’s matching source note in retained event order.');
     const reviewSource=raw.creations.find(c=>c.id===e.creationId);
     const reviewVersions=reviewSource?[...reviewSource.versions,reviewSource].filter(v=>v.version===e.version):[];
     const reviewPublications=publicationsByVersion.get(historyKey(e.creationId,e.version))||[];
