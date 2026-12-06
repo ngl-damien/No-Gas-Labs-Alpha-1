@@ -687,6 +687,9 @@ test('missing or malformed records fail closed to empty activity without inventi
   assert.ok(record.skills.every(skill=>skill.count===0));
   assert.deepEqual(record.inventory,[]);
   assert.deepEqual(record.recentActivity,[]);
+  assert.equal(record.sourceObservationProjectionStatus, 'unavailable',
+    'missing retained history must not be represented as a complete empty Source Observatory');
+  assert.match(record.sourceObservationProjectionReason, /absence cannot be inferred/);
 });
 
 test('character activity fails closed when actor role is missing or unsupported', () => {
