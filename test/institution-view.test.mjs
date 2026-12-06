@@ -957,6 +957,35 @@ test('AOTA Codex fails closed when event or creation history is missing', () => 
   assert.equal(actions.length, 0);
 }));
 
+test('AOTA Codex withholds lifecycle status when any retained event slot is unsafe', () => withDocument(() => {
+  const world = createWorld({
+    id: 'codex-partial-research-history',
+    founderName: 'Founder',
+    now: '2026-11-08T09:00:00.000Z'
+  });
+  let getterCalls = 0;
+  const unsafeEvent = {
+    id: 'unclassified-retained-event',
+    type: 'unclassified-retained-event',
+    at: '2026-11-08T09:00:01.000Z',
+    actor: { id: 'founder-session', role: 'founder' }
+  };
+  Object.defineProperty(unsafeEvent, 'untrusted', {
+    enumerable: true,
+    get() { getterCalls += 1; throw new Error('must not execute'); }
+  });
+  world.events.push(unsafeEvent);
+  world.revision = world.events.length;
+
+  const projection = projectCharterCodex(world, { id: 'founder-session', role: 'founder' });
+  assert.equal(getterCalls, 0);
+  assert.equal(projection.available, false);
+  assert.match(projection.reason, /partial projection/);
+  assert.equal(projection.stages.length, 0);
+  assert.equal(projection.xpDelta, 0);
+  assert.equal(projection.worldMutation, false);
+}));
+
 
 test('AOTA Codex shows actor-scoped author-reported experiment outcomes, including failures, without treating them as verified', () => withDocument(() => {
   const founder = { id: 'shared-session', name: 'Founder', role: 'founder' };
