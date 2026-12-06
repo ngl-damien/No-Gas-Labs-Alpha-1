@@ -1499,6 +1499,9 @@ def inspect_guild_field_satchel_mobile(page, guild_id, expected_event_ids, hidde
         'guildId': guild_id,
         'viewportWidth': viewport_width,
         'retainedItems': len(item_event_ids),
+        'expectedEventIdsVisible': list(expected_event_ids),
+        'withheldPrivateReportEventId': report_event_id,
+        'withheldModerationEventId': moderation_event_id,
         'expectedResearchEventIdsVisible': True,
         'hiddenCommonsBodyRedacted': True,
         'privateReportDetailsWithheld': True,
@@ -2692,6 +2695,8 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
         moderation_event_id = retained_event_id(
             founder_page, 'message-moderated', 'messageId', message_id, founder_before['viewerId']
         )
+        assert isinstance(report_event_id, str) and report_event_id
+        assert isinstance(moderation_event_id, str) and moderation_event_id
         guild_field_satchel = {
             'witness390': inspect_guild_field_satchel_mobile(
                 witness_page, guild_id,
