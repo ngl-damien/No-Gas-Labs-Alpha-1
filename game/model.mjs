@@ -1059,7 +1059,7 @@ export async function validateWorld(raw) {
     if(sourceEvents.length!==1||sourceIndex<0||sourceIndex>=reviewIndex||
        source.actor?.id!==e.actor?.id||source.actor?.role!==e.actor?.role||
        source.creationId!==e.creationId||source.version!==e.version||
-       !isStrictTimestamp(source.at)||Date.parse(source.at)>=Date.parse(e.at))invalid('Study review must follow its author’s matching source note.');
+       !isStrictTimestamp(source.at))invalid('Study review must follow its author’s matching source note in retained event order.');
     const reviewSource=raw.creations.find(c=>c.id===e.creationId);
     const reviewVersions=reviewSource?[...reviewSource.versions,reviewSource].filter(v=>v.version===e.version):[];
     const reviewPublications=publicationsByVersion.get(historyKey(e.creationId,e.version))||[];
