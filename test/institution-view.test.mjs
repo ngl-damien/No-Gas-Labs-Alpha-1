@@ -627,7 +627,7 @@ test('AOTA Codex fails closed on revoked or accessor-backed world collections wi
   assert.equal(revokedProjection.readOnly, true);
   assert.equal(revokedProjection.xpDelta, 0);
   assert.equal(revokedProjection.worldMutation, false);
-  assert.match(revokedProjection.reason, /safely inspectable/i);
+  assert.match(revokedProjection.reason, /safely inspected/i);
 
   const accessorWorld = createWorld({
     id: 'codex-accessor-world',
