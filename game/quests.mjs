@@ -74,7 +74,7 @@ export function findStudyReview(note, events) {
     event.studyId === note.studyId && unique('studyId', note.studyId) &&
     event.creationId === note.creationId && event.version === note.version &&
     event.actor?.id === note.actor.id && event.actor?.role === note.actor.role &&
-    isStrictTimestamp(event.at) && Date.parse(event.at) > Date.parse(note.at) &&
+    isStrictTimestamp(event.at) && Date.parse(event.at) >= Date.parse(note.at) &&
     typeof event.response === 'string' && event.response.trim() &&
     Array.from(event.response).length <= 1000 &&
     typeof event.reflection === 'string' && event.reflection.trim() &&
@@ -1272,7 +1272,7 @@ export function getQuestTrail(world, viewer, options = {}) {
         event.creationId !== source.creationId || event.version !== source.version ||
         sourceIndex < 0 || reviewIndex <= sourceIndex ||
         !isStrictTimestamp(event.at) || !isStrictTimestamp(source.at) ||
-        Date.parse(source.at) >= Date.parse(event.at) ||
+        Date.parse(source.at) > Date.parse(event.at) ||
         typeof event.response !== 'string' || !event.response.trim() || Array.from(event.response).length > 1000 ||
         typeof event.reflection !== 'string' || !event.reflection.trim() || Array.from(event.reflection).length > 1000) return false;
     return hasUniqueEarlierPublication(event.creationId, event.version, event.at, reviewIndex);

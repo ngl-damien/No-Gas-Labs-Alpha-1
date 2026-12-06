@@ -529,7 +529,8 @@ export function projectCharacter(world, viewer, options = {}) {
   const worldXp = Number.isSafeInteger(earnedWorld) ? earnedWorld : 0;
   const level = 1 + Math.floor(xp / LEVEL_SPAN);
 
-  const allSourceObservationRecords = projectSourceObservationRecords(world?.events, world?.creations)
+  const sourceObservationProjection = projectSourceObservationRecords(world?.events, world?.creations);
+  const allSourceObservationRecords = sourceObservationProjection
     .filter(record => record.projectionStatus === 'linked');
   const sourceObservationRecords = allSourceObservationRecords
     .filter(record => record.actor?.id === viewer?.id && record.actor?.role === viewer?.role);
@@ -1349,6 +1350,8 @@ export function projectCharacter(world, viewer, options = {}) {
     fieldItemTransferEventIds,
     forgedSourceEventIds,
     studyCards,
+    sourceObservationProjectionStatus: sourceObservationProjection.projectionStatus,
+    sourceObservationProjectionReason: sourceObservationProjection.projectionReason,
     studyCardTotal,
     studyCardOmittedCount,
     studyCardUnavailableCount,

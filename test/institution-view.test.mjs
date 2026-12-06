@@ -611,6 +611,45 @@ test('AOTA Codex projects all twelve charter stages without awarding progress or
   assert.deepEqual(world, before);
 }));
 
+test('AOTA Codex fails closed on revoked or accessor-backed world collections without invoking getters', () => {
+  const founder = { id: 'damien', name: 'Neophyte Founder', role: 'founder' };
+  const revokedWorld = createWorld({
+    id: 'codex-revoked-world',
+    founderName: 'Neophyte Founder',
+    now: '2026-11-08T09:00:00.000Z'
+  });
+  const revoked = Proxy.revocable([], {});
+  revoked.revoke();
+  revokedWorld.events = revoked.proxy;
+
+  const revokedProjection = projectCharterCodex(revokedWorld, founder);
+  assert.equal(revokedProjection.available, false);
+  assert.equal(revokedProjection.readOnly, true);
+  assert.equal(revokedProjection.xpDelta, 0);
+  assert.equal(revokedProjection.worldMutation, false);
+  assert.match(revokedProjection.reason, /safely inspected/i);
+
+  const accessorWorld = createWorld({
+    id: 'codex-accessor-world',
+    founderName: 'Neophyte Founder',
+    now: '2026-11-08T09:00:00.000Z'
+  });
+  let getterCalls = 0;
+  Object.defineProperty(accessorWorld, 'events', {
+    configurable: true,
+    get() {
+      getterCalls += 1;
+      throw new Error('event history getter must not execute');
+    }
+  });
+  const accessorProjection = projectCharterCodex(accessorWorld, founder);
+  assert.equal(accessorProjection.available, false);
+  assert.equal(accessorProjection.readOnly, true);
+  assert.equal(accessorProjection.xpDelta, 0);
+  assert.equal(accessorProjection.worldMutation, false);
+  assert.equal(getterCalls, 0);
+});
+
 test('AOTA Codex distinguishes same-version Source Observatory follow-up from unrelated experiment evidence', async () => {
   const founder = { id: 'damien', name: 'Damien', role: 'founder' };
   async function buildWorld({ reportUsesSourceVersion }) {
@@ -955,6 +994,35 @@ test('AOTA Codex fails closed when event or creation history is missing', () => 
   assert.match(textOf(root), /lacks a complete event and creation list/);
   assert.equal(walk(root).filter(item => item.dataset?.charterStage).length, 0);
   assert.equal(actions.length, 0);
+}));
+
+test('AOTA Codex withholds lifecycle status when any retained event slot is unsafe', () => withDocument(() => {
+  const world = createWorld({
+    id: 'codex-partial-research-history',
+    founderName: 'Founder',
+    now: '2026-11-08T09:00:00.000Z'
+  });
+  let getterCalls = 0;
+  const unsafeEvent = {
+    id: 'unclassified-retained-event',
+    type: 'unclassified-retained-event',
+    at: '2026-11-08T09:00:01.000Z',
+    actor: { id: 'founder-session', role: 'founder' }
+  };
+  Object.defineProperty(unsafeEvent, 'untrusted', {
+    enumerable: true,
+    get() { getterCalls += 1; throw new Error('must not execute'); }
+  });
+  world.events.push(unsafeEvent);
+  world.revision = world.events.length;
+
+  const projection = projectCharterCodex(world, { id: 'founder-session', role: 'founder' });
+  assert.equal(getterCalls, 0);
+  assert.equal(projection.available, false);
+  assert.match(projection.reason, /partial projection/);
+  assert.equal(projection.stages.length, 0);
+  assert.equal(projection.xpDelta, 0);
+  assert.equal(projection.worldMutation, false);
 }));
 
 
