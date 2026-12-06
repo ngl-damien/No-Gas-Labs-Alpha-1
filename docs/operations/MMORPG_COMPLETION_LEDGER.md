@@ -1776,3 +1776,11 @@ PR #418 code/test head `f9b10ba3734cc365f6c5229c6040843a920ab999` corrects the A
 - **Donor/provenance:** the World Projection Contract still governs the Codex as a read-only projection. RAE's receipt integrity, Mesh/Relay lineage, and Guild authority separation do not make inaccessible history complete. No external donor code copied; RuneUX provenance remains unresolved, and AGP/TownSquare are not claimed as executable integrations.
 - **Authority/state:** no world events, XP, inventory, Founder authority, credentials, trust enrollment, merge, release, deployment, external publication, spending, or permission changes.
 - **Next:** inspect the new branch head and exact-head CI; require the Codex negative regression plus Full Verify, then inspect the resulting Quest Board and Android outcomes without transferring stale checks. Keep Android with Worker A; resume the next unowned G1/G2/G6 player-capability gap after this correction verifies.
+
+
+### Run 20 verification correction — 2026-12-06
+
+- Exact-head Full Verify on `ff8a79fe5e04f546054cb7d462ce698cfee7d0cc` executed 1,460 tests: 1,459 passed, one failed. The sole failure was an existing Codex empty-history assertion expecting the established phrase `lacks a complete event and creation list`; the new fail-closed message had changed that wording. The two new revoked-proxy/accessor regressions passed in that run.
+- Corrected only the unavailable-state reason text in `game/institution-view.mjs` to preserve the existing phrase while clarifying safe inspection. Commit: `7596308ccc9a8af4b0fefaa748d9fcb6b4662463`. No assertion was weakened.
+- The same exact-head Source Archive live-GitHub workflow failed because the server returned `GITHUB_SOURCE_UNAVAILABLE` / HTTP 502 while retrieving its pinned public GitHub file. The failed job was rerun; retry outcome pending at record time. This is an external retrieval failure, not evidence that the Codex change caused it.
+- New correction commit requires a fresh exact-head CI cycle; the 1,459/1,460 result belongs to `ff8a79f`, not the corrected head. Android and other mobile workflows were still running at this observation.
