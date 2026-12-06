@@ -70,7 +70,7 @@ export function projectCharterCodex(world, viewer) {
 
   const collections = inspectCodexCollections(world);
   if (!collections) {
-    return unavailable('The current world snapshot lacks safely inspectable event and creation lists. The Codex is unavailable; missing or accessor-backed history is not treated as empty.');
+    return unavailable('The current world snapshot lacks a complete event and creation list that can be safely inspected. The Codex is unavailable; missing or accessor-backed history is not treated as empty.');
   }
   if (typeof viewer?.id !== 'string' || !viewer.id || !['founder', 'witness'].includes(viewer.role)) {
     return unavailable('A valid Founder or Witness session is required to project actor-scoped activity.');
