@@ -417,11 +417,23 @@ test('accessor-backed array entries and revoked input proxies fail closed withou
   const projected = projectResearchRecords(events, [retainedSource()]);
   assert.equal(getterCalls, 0);
   assert.equal(projected.some(event => event.type === 'moonshot-proposed'), false);
+  assert.equal(projected.projectionStatus, 'partial',
+    'an accessor-backed retained slot must not make the archive look complete');
 
   const revoked = Proxy.revocable([], {});
   revoked.revoke();
   assert.doesNotThrow(() => projectResearchRecords(revoked.proxy, [retainedSource()]));
-  assert.deepEqual(projectResearchRecords(revoked.proxy, [retainedSource()]), []);
+  const unavailableEvents = projectResearchRecords(revoked.proxy, [retainedSource()]);
+  assert.deepEqual(unavailableEvents, []);
+  assert.equal(unavailableEvents.projectionStatus, 'unavailable');
+  assert.match(unavailableEvents.projectionReason, /absence of research cannot be inferred/);
+
+  const unavailableArtifacts = projectResearchRecords([], revoked.proxy);
+  assert.equal(unavailableArtifacts.projectionStatus, 'unavailable');
+  assert.match(unavailableArtifacts.projectionReason, /research linkage cannot be established/);
+
+  const oversized = new Array(100_001);
+  assert.equal(projectResearchRecords(oversized, []).projectionStatus, 'unavailable');
 });
 
 
