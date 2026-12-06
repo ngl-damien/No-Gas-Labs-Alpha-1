@@ -130,15 +130,15 @@ function snapshotArrayEntries(value, maxItems) {
   let descriptors;
   try {
     isArray = Array.isArray(value);
-    if (!isArray) return [];
+    if (!isArray) return null;
     descriptors = Object.getOwnPropertyDescriptors(value);
   } catch {
-    return [];
+    return null;
   }
   const lengthDescriptor = descriptors.length;
   const length = lengthDescriptor && Object.hasOwn(lengthDescriptor, 'value')
     ? lengthDescriptor.value : null;
-  if (!Number.isSafeInteger(length) || length < 0 || length > maxItems) return [];
+  if (!Number.isSafeInteger(length) || length < 0 || length > maxItems) return null;
 
   const ancestors = new WeakSet();
   ancestors.add(value);
@@ -152,6 +152,14 @@ function snapshotArrayEntries(value, maxItems) {
     entries.push(snapshotData(descriptor.value, ancestors, 1));
   }
   return entries;
+}
+
+function researchProjection(records, status, reason = null) {
+  Object.defineProperties(records, {
+    projectionStatus: { value: status, enumerable: false },
+    projectionReason: { value: reason, enumerable: false }
+  });
+  return records;
 }
 
 function countBy(events, field, predicate = () => true) {
@@ -204,6 +212,10 @@ function validReport(event) {
  */
 export function projectResearchRecords(input, retainedCreations = []) {
   const eventEntries = snapshotArrayEntries(input, MAX_EVENT_COUNT);
+  if (!eventEntries) {
+    return researchProjection([], 'unavailable',
+      'The retained event sequence is not a safely inspectable bounded array; absence of research cannot be inferred.');
+  }
   const events = eventEntries.map(entry => entry.value);
   const unsafeEvents = new WeakSet();
   eventEntries.forEach(entry => {
@@ -211,7 +223,12 @@ export function projectResearchRecords(input, retainedCreations = []) {
   });
 
   const creationEntries = snapshotArrayEntries(retainedCreations, MAX_RETAINED_CREATIONS);
+  if (!creationEntries) {
+    return researchProjection([], 'unavailable',
+      'The retained artifact list is not a safely inspectable bounded array; research linkage cannot be established.');
+  }
   const creations = creationEntries.map(entry => entry.value);
+  const inputIsPartial = eventEntries.some(entry => !entry.safe) || creationEntries.some(entry => !entry.safe);
   const unsafeCreations = new WeakSet();
   creationEntries.forEach(entry => {
     if (!entry.safe && entry.value && typeof entry.value === 'object') unsafeCreations.add(entry.value);
@@ -336,7 +353,7 @@ export function projectResearchRecords(input, retainedCreations = []) {
     challengeById.set(event.challengeId, { event, index, report });
   });
 
-  return events
+  const records = events
     .map((event, index) => {
       if (!RESEARCH_TYPES.has(event?.type)) return null;
       const recordSafe = !unsafeEvents.has(event);
@@ -443,6 +460,10 @@ export function projectResearchRecords(input, retainedCreations = []) {
     .filter(Boolean)
     // Keep the Archive newest-first, but order by retained event position rather than clocks.
     .sort((left, right) => right._projection.index - left._projection.index);
+  return researchProjection(records, inputIsPartial ? 'partial' : 'complete',
+    inputIsPartial
+      ? 'One or more retained event or artifact entries could not be inspected completely; displayed records are only a partial projection.'
+      : null);
 }
 
 
