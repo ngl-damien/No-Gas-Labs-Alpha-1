@@ -72,6 +72,10 @@ export function projectCharterCodex(world, viewer) {
   if (!Array.isArray(trail) || !Array.isArray(sourceRecords) || !Array.isArray(researchRecords)) {
     return unavailable('The retained quest or research projection is incomplete. No lifecycle status is inferred.');
   }
+  if (researchRecords.projectionStatus !== 'complete') {
+    return unavailable(researchRecords.projectionReason ||
+      'The retained research history is incomplete. No lifecycle status is inferred.');
+  }
 
   const objective = suffix => trail.find(item => item?.id === viewer.role + '-' + suffix) || null;
   const study = objective('academy-study-note');
