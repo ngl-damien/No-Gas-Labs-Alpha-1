@@ -446,7 +446,7 @@ export function projectPlayerPointerTarget(point, presence, selfPresenceId, came
   let ambiguous = false;
   for (let index = 0; index < count; index += 1) {
     const player = ownDataValue(presence, String(index));
-    if (!player || typeof player !== 'object' || Array.isArray(player)) continue;
+    if (!player || typeof player !== 'object' || isArraySafely(player)) continue;
     const id = ownDataValue(player, 'id');
     const actorId = ownDataValue(player, 'actorId');
     const role = ownDataValue(player, 'role');
