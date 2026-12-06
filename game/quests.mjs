@@ -85,7 +85,7 @@ function readStudyHistory(events) {
       if (!descriptor || !Object.prototype.hasOwnProperty.call(descriptor, 'value')) return null;
       const raw = descriptor.value;
       if (!raw || typeof raw !== 'object') {
-        history.push({ raw, value: null });
+        history.push({ raw, value: null, index });
         continue;
       }
       const read = readStudyRecord(raw, [
@@ -93,7 +93,7 @@ function readStudyHistory(events) {
         'at', 'response', 'reflection'
       ]);
       if (!read.ok) return null;
-      history.push({ raw, value: read.value });
+      history.push({ raw, value: read.value, index });
     }
     return history;
   } catch {
