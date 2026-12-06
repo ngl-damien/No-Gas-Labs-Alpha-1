@@ -2661,6 +2661,44 @@ test('player pointer projection resolves one unambiguous remote avatar and rejec
   ), null, 'unregistered actor roles are not inspectable player sessions');
 });
 
+
+test('player pointer projection skips revoked and accessor-backed presence entries without invoking getters', () => {
+  const camera = { x: 100, y: 200 };
+  const zoom = 0.78;
+  const width = 390;
+  const height = 844;
+  const target = { x: 140, y: 250 };
+  const point = {
+    x: (target.x - camera.x) * zoom + width / 2,
+    y: (target.y - camera.y) * zoom + height / 2
+  };
+  const revoked = Proxy.revocable({}, {});
+  revoked.revoke();
+  let getterCalls = 0;
+  const accessorBacked = Object.defineProperty({}, 'id', {
+    enumerable: true,
+    get() { getterCalls += 1; return 'forged-presence'; }
+  });
+  const valid = {
+    id: 'presence-valid',
+    actorId: 'actor-valid',
+    role: 'witness',
+    name: 'Valid Witness',
+    x: target.x,
+    y: target.y
+  };
+
+  assert.doesNotThrow(() => projectPlayerPointerTarget(
+    point, [revoked.proxy, accessorBacked, valid], 'presence-self',
+    camera, zoom, width, height
+  ));
+  assert.equal(projectPlayerPointerTarget(
+    point, [revoked.proxy, accessorBacked, valid], 'presence-self',
+    camera, zoom, width, height
+  ), 'presence-valid', 'one malformed remote entry must not hide a distinct valid avatar');
+  assert.equal(getterCalls, 0, 'presence inspection must not execute accessor-backed identity fields');
+});
+
 test('nearby player avatars are inspectable using composite actor identity without changing the world', () => {
   const world = { id: 'player-inspection-world', revision: 12, xp: 300, events: [], creations: [] };
   const before = structuredClone(world);
