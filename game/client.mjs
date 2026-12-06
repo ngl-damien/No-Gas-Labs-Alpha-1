@@ -3488,7 +3488,13 @@ function openEvidenceArchive(focusRoleId = null, focusResponseId = null){
     content.append(card);
   }
   content.append(node('h3',{class:'section-title',text:'MOONSHOT RECORDS'}));
-  if(!researchEvents.length)content.append(paragraph('No Moonshot proposals, experiment attempts, challenges, or author responses have been retained yet.','empty-note'));
+  if(researchEvents.projectionStatus==='unavailable'){
+    content.append(paragraph('Research history unavailable: '+researchEvents.projectionReason,'evidence-warning'));
+  }else if(researchEvents.projectionStatus==='partial'){
+    content.append(paragraph('Research history is incomplete: '+researchEvents.projectionReason,'evidence-warning'));
+  }else if(!researchEvents.length){
+    content.append(paragraph('No Moonshot proposals, experiment attempts, challenges, or author responses have been retained yet.','empty-note'));
+  }
 
   const artifactLinkReason=status=>({
     invalid:'the artifact reference is incomplete or malformed',
