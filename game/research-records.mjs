@@ -754,7 +754,17 @@ export function sourceObservationRequestMaterial({
 
 export function projectSourceObservationRecords(eventsInput, creationsInput) {
   const eventEntries = snapshotArrayEntries(eventsInput, MAX_EVENT_COUNT);
+  if (!eventEntries) {
+    return researchProjection([], 'unavailable',
+      'The retained event sequence is not a safely inspectable bounded array; source-observation absence cannot be inferred.');
+  }
   const creationEntries = snapshotArrayEntries(creationsInput, MAX_RETAINED_CREATIONS);
+  if (!creationEntries) {
+    return researchProjection([], 'unavailable',
+      'The retained artifact list is not a safely inspectable bounded array; source-observation linkage cannot be established.');
+  }
+  const inputIsPartial = eventEntries.some(entry => !entry.safe) ||
+    creationEntries.some(entry => !entry.safe);
   const events = eventEntries.map(entry => entry.value);
   const creations = creationEntries.map(entry => entry.value);
   const unsafeEvents = new WeakSet();
@@ -935,5 +945,11 @@ export function projectSourceObservationRecords(eventsInput, creationsInput) {
     }));
   });
   // Preserve this event stream's retained append position; wall-clock timestamps are not its ordering authority.
-  return Object.freeze(records.sort((a, b) => b.historyPosition - a.historyPosition));
+  return Object.freeze(researchProjection(
+    records.sort((a, b) => b.historyPosition - a.historyPosition),
+    inputIsPartial ? 'partial' : 'complete',
+    inputIsPartial
+      ? 'One or more retained event or artifact entries could not be inspected completely; displayed source observations are only a partial projection.'
+      : null
+  ));
 }
