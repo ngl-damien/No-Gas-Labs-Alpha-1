@@ -1454,6 +1454,66 @@ def assert_deliberator_character_record(page, role, expected_rounds, screenshot,
     }
 
 
+def inspect_guild_field_satchel_mobile(page, guild_id, expected_event_ids, hidden_message_event_id,
+                                      report_event_id, moderation_event_id, original_message,
+                                      private_report_details, viewport_width, out):
+    page.set_viewport_size({'width': viewport_width, 'height': 844})
+    if page.locator('#sheet').is_visible():
+        page.locator('#sheet-close').tap()
+    page.locator('#places-button').tap()
+    guild_route = page.get_by_role('button', name='Walk to Guild Hall', exact=True)
+    expect(guild_route).to_be_visible()
+    guild_route.tap()
+    enter_nearby_institution(page, 'guild_hall', 'Guild Hall', 'Guild Hall')
+    expect(page.locator('#sheet-title')).to_have_text('Guild Hall')
+    panel = page.locator(f'#sheet-content [data-guild-field-satchel="{guild_id}"]')
+    expect(panel).to_be_visible()
+
+    before = authoritative_snapshot(page)
+    for event_id in expected_event_ids:
+        expect(panel.locator(f'[data-guild-field-item="{event_id}"]')).to_have_count(1)
+    hidden = panel.locator(f'[data-guild-field-item="{hidden_message_event_id}"]')
+    expect(hidden).to_have_count(1)
+    expect(hidden).to_contain_text('[Message hidden by human moderation.]')
+    expect(hidden).not_to_contain_text(original_message)
+    expect(panel).not_to_contain_text(private_report_details)
+
+    item_event_ids = panel.locator('[data-guild-field-item]').evaluate_all(
+        "rows => rows.map(row => row.dataset.guildFieldItem)"
+    )
+    assert report_event_id not in item_event_ids, 'Private report events are not Guild Field Satchel objects.'
+    assert moderation_event_id not in item_event_ids, 'Moderation decisions are not republished as member work.'
+    assert len(item_event_ids) == len(set(item_event_ids)), 'The Guild Field Satchel must not duplicate retained event identities.'
+
+    after = authoritative_snapshot(page)
+    assert shared_world_snapshot(after) == shared_world_snapshot(before), (
+        'Inspecting the Guild Field Satchel must not mutate the shared world.'
+    )
+    assert after['xp'] == before['xp'], 'Guild Field Satchel inspection awards no XP.'
+    no_overflow = page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+    assert no_overflow, f'Guild Field Satchel overflows at {viewport_width}px.'
+    screenshot = out / f'guild-field-satchel-{viewport_width}.png'
+    page.screenshot(path=str(screenshot), full_page=True)
+    page.locator('#sheet-close').tap()
+    return {
+        'guildId': guild_id,
+        'viewportWidth': viewport_width,
+        'retainedItems': len(item_event_ids),
+        'expectedEventIdsVisible': list(expected_event_ids),
+        'withheldPrivateReportEventId': report_event_id,
+        'withheldModerationEventId': moderation_event_id,
+        'expectedResearchEventIdsVisible': True,
+        'hiddenCommonsBodyRedacted': True,
+        'privateReportDetailsWithheld': True,
+        'reportAndModerationEventsNotRepublished': True,
+        'duplicateEventIds': False,
+        'readOnly': True,
+        'xpDelta': after['xp'] - before['xp'],
+        'noHorizontalOverflow': no_overflow,
+        'screenshot': screenshot.name
+    }
+
+
 def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, out):
     witness_context = browser.new_context(
         viewport={'width': 390, 'height': 844},
@@ -2602,12 +2662,64 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
         founder_page.screenshot(path=str(founder_screenshot), full_page=True)
         witness_page.screenshot(path=str(witness_screenshot), full_page=True)
         silent_page.screenshot(path=str(silent_screenshot), full_page=True)
+        # The Guild Hall's in-world Field Satchel is the shared, read-only index of
+        # current members' retained research and public conversation. A human-hidden
+        # Commons post remains in history but its body and private report stay withheld.
+        original_message = 'HIDDEN COMMONS BODY — retain the event, redact the public text.'
+        private_report_details = 'PRIVATE MODERATION DETAIL — never publish this report.'
+        message_payload = post_action(silent_page, {
+            'type': 'post-message', 'text': original_message,
+            'requestId': 'quest-board-guild-satchel-hidden-post'
+        })
+        message_id = message_payload.get('result', {}).get('messageId')
+        assert isinstance(message_id, str) and message_id
+        message_event_id = retained_event_id(
+            silent_page, 'message-posted', 'messageId', message_id, silent_before['viewerId']
+        )
+        report_payload = post_action(founder_page, {
+            'type': 'report-message', 'messageId': message_id, 'reason': 'privacy',
+            'details': private_report_details,
+            'requestId': 'quest-board-guild-satchel-private-report'
+        })
+        report_id = report_payload.get('result', {}).get('reportId')
+        assert isinstance(report_id, str) and report_id
+        report_event_id = retained_event_id(
+            founder_page, 'message-reported', 'reportId', report_id, founder_before['viewerId']
+        )
+        moderation_payload = post_action(founder_page, {
+            'type': 'moderate-message', 'messageId': message_id,
+            'disposition': 'hide', 'reason': 'privacy',
+            'requestId': 'quest-board-guild-satchel-human-hide'
+        })
+        assert isinstance(moderation_payload.get('result', {}).get('moderationId'), str)
+        moderation_event_id = retained_event_id(
+            founder_page, 'message-moderated', 'messageId', message_id, founder_before['viewerId']
+        )
+        assert isinstance(report_event_id, str) and report_event_id
+        assert isinstance(moderation_event_id, str) and moderation_event_id
+        guild_field_satchel = {
+            'witness390': inspect_guild_field_satchel_mobile(
+                witness_page, guild_id,
+                [source_observation_event_id, challenge_event_id, response_event_id, message_event_id],
+                message_event_id, report_event_id, moderation_event_id,
+                original_message, private_report_details, 390, out
+            ),
+            'silentMember320': inspect_guild_field_satchel_mobile(
+                silent_page, guild_id,
+                [source_observation_event_id, challenge_event_id, response_event_id, message_event_id],
+                message_event_id, report_event_id, moderation_event_id,
+                original_message, private_report_details, 320, out
+            )
+        }
+
         assert not witness_errors, 'Witness browser page errors: ' + json.dumps(witness_errors)
         assert not silent_errors, 'Silent-member browser page errors: ' + json.dumps(silent_errors)
 
+        # inspect_guild_field_satchel_mobile closes the Witness and Silent Member
+        # sheets after each read-only inspection. Only the Founder sheet remains
+        # owned by this caller; tapping the already-closed Witness/Silent controls
+        # would time out despite the Guild Hall journey having passed.
         founder_page.locator('#sheet-close').tap()
-        witness_page.locator('#sheet-close').tap()
-        silent_page.locator('#sheet-close').tap()
 
         # The same retained two-round circuit must appear in both contributors'
         # records, while a current member who authored none receives zero.
@@ -2802,6 +2914,7 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
             },
             'eventSummary': event_summary,
             'contradictionWardDossier': ward_dossier,
+            'guildFieldSatchel': guild_field_satchel,
             'contradictionWardTransfer': {
                 'offerId': transfer_offer['offerId'],
                 'offeredBy': witness_before['viewerId'],
@@ -3842,6 +3955,123 @@ def verify_founder_source_archive_progress(browser, url, out, expected_actor_id,
 
 
 
+def run_armor_bearer_npc_journey(page, out):
+    # Exercise the actual touch-accessible NPC control, not only its resolver.
+    # The first activation routes; the second explicitly talks after arrival.
+    page.bring_to_front()
+    controls = page.locator('[data-world-npc-controls="true"]')
+    bearer = controls.locator('[data-guild-npc-control="armor-bearer"]')
+    bearer.focus()
+    expect(controls).to_be_visible()
+    expect(bearer).to_have_attribute('data-guild-npc-action', 'approach')
+    bearer.tap()
+    page.wait_for_function(
+        """() => document.querySelector('[data-guild-npc-control="armor-bearer"]')?.dataset.guildNpcAction === 'talk'""",
+        timeout=30000
+    )
+    before_talk = authoritative_snapshot(page)
+    expect(bearer).to_have_attribute('data-guild-npc-action', 'talk')
+    bearer.tap()
+    page.wait_for_function(
+        "() => document.querySelector('#sheet-title')?.textContent === 'Forge' && !document.querySelector('#sheet').hidden",
+        timeout=15000
+    )
+    guide = page.locator('#sheet-content [data-armor-bearer-guide="true"]')
+    expect(guide).to_have_count(1)
+    progress = guide.get_attribute('data-armor-bearer-progress')
+    assert progress not in (None, 'unavailable'), (
+        'The Forge guide must expose a validated retained-evidence projection, not an inferred zero.'
+    )
+    evidence_link = guide.locator('[data-armor-bearer-evidence-event]').first
+    expect(evidence_link).to_be_visible()
+    event_id = evidence_link.get_attribute('data-armor-bearer-evidence-event')
+    assert isinstance(event_id, str) and event_id in before_talk['eventIds'], (
+        'The guide evidence link must resolve to an event in the accepted world snapshot.'
+    )
+    after_talk = authoritative_snapshot(page)
+    assert shared_world_snapshot(after_talk) == shared_world_snapshot(before_talk), (
+        'Approaching and talking to the Armor Bearer must not create canonical events, XP, or progress.'
+    )
+    evidence_link.tap()
+    page.wait_for_function(
+        "() => document.querySelector('#sheet-title')?.textContent === 'World Chronicle' && !document.querySelector('#sheet').hidden",
+        timeout=10000
+    )
+    exact_event = page.locator(
+        '#chronicle-entries [data-event-source="world"][data-event-id="world:' + event_id + '"]'
+    )
+    expect(exact_event).to_have_count(1)
+    after_inspection = authoritative_snapshot(page)
+    assert shared_world_snapshot(after_inspection) == shared_world_snapshot(after_talk), (
+        'Opening the linked Chronicle event must remain read-only.'
+    )
+
+    # Exercise the already-approached NPC's Talk -> Forge -> exact Chronicle
+    # path again at the narrow 320px mobile width. This complements the full
+    # approach journey above at 390px without manufacturing a second actor or
+    # changing the retained world history.
+    page.locator('#sheet-close').tap()
+    page.set_viewport_size({'width': 320, 'height': 844})
+    page.wait_for_function("() => window.innerWidth === 320")
+    expect(bearer).to_have_attribute('data-guild-npc-action', 'talk')
+    before_narrow_talk = authoritative_snapshot(page)
+    bearer.tap()
+    page.wait_for_function(
+        "() => document.querySelector('#sheet-title')?.textContent === 'Forge' && !document.querySelector('#sheet').hidden",
+        timeout=15000
+    )
+    narrow_guide = page.locator('#sheet-content [data-armor-bearer-guide="true"]')
+    expect(narrow_guide).to_have_count(1)
+    narrow_link = narrow_guide.locator('[data-armor-bearer-evidence-event]').first
+    expect(narrow_link).to_be_visible()
+    assert narrow_link.get_attribute('data-armor-bearer-evidence-event') == event_id, (
+        'The 320px guide must retain the same exact evidence identity.'
+    )
+    narrow_link.tap()
+    page.wait_for_function(
+        "() => document.querySelector('#sheet-title')?.textContent === 'World Chronicle' && !document.querySelector('#sheet').hidden",
+        timeout=10000
+    )
+    narrow_exact_event = page.locator(
+        '#chronicle-entries [data-event-source="world"][data-event-id="world:' + event_id + '"]'
+    )
+    expect(narrow_exact_event).to_have_count(1)
+    narrow_layout = page.evaluate("""() => ({
+      viewportWidth: window.innerWidth,
+      documentWidth: document.documentElement.scrollWidth
+    })""")
+    assert narrow_layout['documentWidth'] <= narrow_layout['viewportWidth'] + 1, (
+        'The Armor Bearer evidence journey must not overflow at 320px: ' + json.dumps(narrow_layout)
+    )
+    after_narrow_inspection = authoritative_snapshot(page)
+    assert shared_world_snapshot(after_narrow_inspection) == shared_world_snapshot(before_narrow_talk), (
+        'The 320px Talk and Chronicle inspection path must remain read-only.'
+    )
+    narrow_screenshot = out / 'armor-bearer-forge-guide-320.png'
+    page.screenshot(path=str(narrow_screenshot), full_page=True)
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.wait_for_function("() => window.innerWidth === 390")
+    screenshot = out / 'armor-bearer-forge-guide-390.png'
+    page.screenshot(path=str(screenshot), full_page=True)
+    page.locator('#sheet-close').tap()
+    return {
+        'npcApproachAndTalk': True,
+        'forgeOpened': True,
+        'guideProgress': progress,
+        'exactRetainedEventId': event_id,
+        'chronicleOpenedExactEvent': True,
+        'readOnly': True,
+        'xpUnchanged': after_inspection['xp'] == before_talk['xp'] and after_narrow_inspection['xp'] == before_narrow_talk['xp'],
+        'viewportWidth': page.evaluate('() => window.innerWidth'),
+        'narrowViewportWidth': narrow_layout['viewportWidth'],
+        'narrowViewportNoOverflow': True,
+        'narrowViewportExactEventVisible': True,
+        'narrowViewportReadOnly': True,
+        'narrowScreenshot': narrow_screenshot.name,
+        'screenshot': screenshot.name
+    }
+
+
 def run_viewport(browser, url, out, width, source_archive_fixture=None, source_archive_failure=None):
     context = browser.new_context(
         viewport={'width': width, 'height': 844},
@@ -3898,10 +4128,12 @@ def run_viewport(browser, url, out, width, source_archive_fixture=None, source_a
             guild_circuit_result = run_guild_dissent_circuit(
                 browser, page, url, observatory_fixture, out
             )
+            armor_bearer_interaction_result = run_armor_bearer_npc_journey(page, out)
         else:
             fixture = None
             observatory_fixture = None
             guild_circuit_result = None
+            armor_bearer_interaction_result = None
 
         before = authoritative_snapshot(page)
         assert before['viewerRole'] == 'founder'
@@ -4060,6 +4292,7 @@ def run_viewport(browser, url, out, width, source_archive_fixture=None, source_a
             'fixturePublication': fixture,
             'observatoryPublication': observatory_fixture,
             'guildDissentCircuit': guild_circuit_result,
+            'armorBearerNpcJourney': armor_bearer_interaction_result,
             'recordedFounderObjective': bool(fixture),
             'sourceArchiveFixture': source_archive_fixture,
             'sourceArchiveFailure': source_archive_failure,

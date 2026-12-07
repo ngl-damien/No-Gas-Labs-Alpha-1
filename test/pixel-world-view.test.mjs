@@ -1372,7 +1372,8 @@ test('institutional NPCs occupy their service locations and retain bounded advis
   const clerk = LOCAL_NPCS.find(npc => npc.roleId === 'contradiction-clerk');
   const marshal = LOCAL_NPCS.find(npc => npc.roleId === 'combat-marshal');
   const analyst = LOCAL_NPCS.find(npc => npc.roleId === 'source-analyst');
-  assert.equal(LOCAL_NPCS.length, 3);
+  const bearer = LOCAL_NPCS.find(npc => npc.roleId === 'armor-bearer');
+  assert.equal(LOCAL_NPCS.length, 4);
   assert.equal(WORLD_NPCS.length, GUILD_NPCS.length + LOCAL_NPCS.length);
   assert.equal(clerk.roleId, 'contradiction-clerk');
   assert.equal(clerk.routeLocation, 'evidence_archive');
@@ -1434,6 +1435,24 @@ test('institutional NPCs occupy their service locations and retain bounded advis
   assert.ok(analystDistance >= 45 && analystDistance <= 160);
   assert.equal(isWalkable(analyst.x, analyst.y, []), true);
   assert.ok(findRoute({ x: 230, y: 220 }, { x: analyst.x, y: analyst.y + 12 }, []).length > 0);
+  assert.ok(bearer);
+  assert.equal(bearer.routeLocation, 'forge');
+  assert.equal(bearer.npcKind, 'fixed-local');
+  assert.equal(bearer.protocol, 'fixed-local');
+  assert.equal(bearer.interactionRadius, 72);
+  assert.equal(bearer.authority, 'advisory-only');
+  assert.equal(bearer.invokesModel, false);
+  assert.equal(bearer.mayWriteCanonicalState, false);
+  assert.equal(bearer.mayGrantAuthority, false);
+  assert.equal(bearer.mayAwardProgress, false);
+  assert.equal(bearer.mayCertifyTruthOrExecution, false);
+  assert.equal(bearer.locationLabel, 'FORGE');
+  assert.ok(Object.isFrozen(bearer));
+  const forge = PLACES.find(place => place.id === 'forge');
+  const bearerDistance = Math.hypot(forge.x - bearer.x, forge.y - bearer.y);
+  assert.ok(bearerDistance >= 45 && bearerDistance <= 160);
+  assert.equal(isWalkable(bearer.x, bearer.y, []), true);
+  assert.ok(findRoute({ x: 230, y: 220 }, { x: bearer.x, y: bearer.y + 12 }, []).length > 0);
 });
 
 test('quest navigation routes to each institutional NPC but does not auto-interact on arrival', () => {
@@ -2640,6 +2659,44 @@ test('player pointer projection resolves one unambiguous remote avatar and rejec
     point, [{ id: 'bad', actorId: 'bad', role: 'agent', name: 'Unregistered', x: target.x, y: target.y }],
     'presence-self', camera, zoom, width, height
   ), null, 'unregistered actor roles are not inspectable player sessions');
+});
+
+
+test('player pointer projection skips revoked and accessor-backed presence entries without invoking getters', () => {
+  const camera = { x: 100, y: 200 };
+  const zoom = 0.78;
+  const width = 390;
+  const height = 844;
+  const target = { x: 140, y: 250 };
+  const point = {
+    x: (target.x - camera.x) * zoom + width / 2,
+    y: (target.y - camera.y) * zoom + height / 2
+  };
+  const revoked = Proxy.revocable({}, {});
+  revoked.revoke();
+  let getterCalls = 0;
+  const accessorBacked = Object.defineProperty({}, 'id', {
+    enumerable: true,
+    get() { getterCalls += 1; return 'forged-presence'; }
+  });
+  const valid = {
+    id: 'presence-valid',
+    actorId: 'actor-valid',
+    role: 'witness',
+    name: 'Valid Witness',
+    x: target.x,
+    y: target.y
+  };
+
+  assert.doesNotThrow(() => projectPlayerPointerTarget(
+    point, [revoked.proxy, accessorBacked, valid], 'presence-self',
+    camera, zoom, width, height
+  ));
+  assert.equal(projectPlayerPointerTarget(
+    point, [revoked.proxy, accessorBacked, valid], 'presence-self',
+    camera, zoom, width, height
+  ), 'presence-valid', 'one malformed remote entry must not hide a distinct valid avatar');
+  assert.equal(getterCalls, 0, 'presence inspection must not execute accessor-backed identity fields');
 });
 
 test('nearby player avatars are inspectable using composite actor identity without changing the world', () => {

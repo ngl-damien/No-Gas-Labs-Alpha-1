@@ -5317,12 +5317,12 @@ def combat_yard(browser,url,out):
 
 
 
-def combat_yard_shared(browser,out):
+def combat_yard_shared(browser,out,width=390):
     errors=[]
     with tempfile.TemporaryDirectory(prefix='ngl-combat-yard-shared-') as data:
         process,url=launch_server(data)
-        founder=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,accept_downloads=True)
-        witness=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,accept_downloads=True)
+        founder=browser.new_context(viewport={'width':width,'height':844},is_mobile=True,has_touch=True,accept_downloads=True)
+        witness=browser.new_context(viewport={'width':width,'height':844},is_mobile=True,has_touch=True,accept_downloads=True)
         try:
             founder_page=founder.new_page()
             witness_page=witness.new_page()
@@ -5331,11 +5331,13 @@ def combat_yard_shared(browser,out):
                 page.goto(url,wait_until='networkidle')
                 page.locator('#start-shared').click()
                 page.wait_for_function("()=>document.querySelector('#mode-label')?.textContent.includes('Witness')",timeout=15000)
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'shared-world doorway must not overflow the phone viewport'
 
             founder_page.locator('#login-button').click()
             founder_page.locator('#founder-key').fill(KEY)
             founder_page.locator('#verify-founder').click()
             founder_page.wait_for_function("()=>document.querySelector('#mode-label')?.textContent.includes('Founder')",timeout=15000)
+            assert founder_page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'Founder shared-world doorway must not overflow the phone viewport'
 
             def read_state(context):
                 response=context.request.get(url+'api/state',timeout=10000)
@@ -5359,6 +5361,7 @@ def combat_yard_shared(browser,out):
                 page.locator('#places-button').click()
                 walk_to_location(page, "Combat Yard")
                 page.wait_for_selector('[data-combat-yard-panel]',timeout=30000)
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth'), 'shared Combat Yard must not overflow the phone viewport'
                 page.wait_for_function("""async()=> {
                     const response=await fetch('/api/state',{cache:'no-store',credentials:'same-origin'});
                     if(!response.ok)return false;
@@ -5466,9 +5469,9 @@ def combat_yard_shared(browser,out):
             inspect_character(founder_page,founder,'founder')
             inspect_character(witness_page,witness,'witness')
             assert not errors,errors
-            founder_page.screenshot(path=str(out/'combat-yard-shared-mobile.png'))
+            founder_page.screenshot(path=str(out/f'combat-yard-shared-mobile-{width}.png'))
             return {
-                'journey':'combat_yard_shared_mobile','status':'passed',
+                'journey':'combat_yard_shared_mobile','status':'passed','viewport':width,
                 'actors':[{'id':founder_actor['id'],'role':'founder'},{'id':witness_actor['id'],'role':'witness'}],
                 'encounters':2,'retainedCombatEvents':14,'firstVictoryXpPerActor':30,
                 'publicationWorldXp':0,'foreignMoveDenied':True,
@@ -5668,7 +5671,7 @@ def main():
                     for width in [320,390]:record(forge_inventory_mobile(browser,url,out,width))
                     shared_result,shared_position_recovery=shared(browser,url,data,out)
                     record(shared_result)
-                    record(combat_yard_shared(browser,out))
+                    for width in [320,390]:record(combat_yard_shared(browser,out,width))
                     for width in [320,360,412]:record(phone_toolbar_layout(browser,url,width))
                     for width in [320,412]:
                         context=browser.new_context(viewport={'width':width,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce',accept_downloads=True)
