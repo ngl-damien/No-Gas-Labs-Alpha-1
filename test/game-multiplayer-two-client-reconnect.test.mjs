@@ -55,7 +55,7 @@ function makeClient(origin) {
         close() { controller.abort(); },
         async next(expectedType) {
           for (;;) {
-            const boundary = pending.indexOf('\\n\\n');
+            const boundary = pending.indexOf('\n\n');
             if (boundary >= 0) {
               const block = pending.slice(0, boundary);
               pending = pending.slice(boundary + 2);
