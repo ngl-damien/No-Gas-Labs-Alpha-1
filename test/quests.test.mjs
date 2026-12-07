@@ -74,6 +74,11 @@ test('main quest invitation routes to the next evidence-backed institutional obj
   assert.equal(first.title, 'Preserve an earlier version');
   assert.equal(first.action, 'trail');
   assert.deepEqual(first.nextAction, { type: 'creation', id: 'c-1', version: 1 });
+  assert.equal(first.progress, 0);
+  assert.equal(first.target, 1);
+  assert.deepEqual(first.evidenceIds, []);
+  assert.equal(first.evidenceDetailCount, 0);
+  assert.match(first.copy, /Progress 0\/1; 0 retained event\(s\) linked\./);
   assert.equal(first.button, 'Go do this →');
   assert.deepEqual(second, first);
   assert.deepEqual(world, before, 'displaying or selecting the next quest must not mutate world state');
