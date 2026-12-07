@@ -406,8 +406,12 @@ def verify_quest_evidence_chronicle_navigation(page, baseline):
     # The Quest Board sheet summarizes objectives; evidence disclosures are
     # rendered by the persistent in-world quest trail (#quest-trail), not
     # inside the board sheet. Close the board before interacting with that HUD.
-    page.locator('#sheet-close').tap()
-    page.wait_for_function("() => document.querySelector('#sheet').hidden")
+    # The helper is called from two valid states: the 390px path has the
+    # Quest Board open, while the 320px path has just published its fixture
+    # and is already back in the world. Close only an actually open sheet.
+    if page.locator('#sheet').is_visible():
+        page.locator('#sheet-close').tap()
+        page.wait_for_function("() => document.querySelector('#sheet').hidden")
     disclosure = page.locator('#quest-trail .quest-evidence').first
     expect(disclosure).to_have_count(1)
     disclosure.locator('summary').click()
