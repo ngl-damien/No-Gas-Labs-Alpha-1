@@ -3,7 +3,7 @@ import {registerOfflineShell} from './offline-shell.mjs';
 import {createWorld,applyAction,publicWorld,validateWorld} from './model.mjs';
 import {buildSatireIssueBody,readSatireIssueArtifact,findSatireIssuePublication,SATIRE_ISSUE_INTENT_PREFIX,SATIRE_ISSUE_FOLLOW_UP_INTENT_PREFIX,buildGitHubSourceArchiveBody,GITHUB_SOURCE_ARCHIVE_INTENT_PREFIX,GITHUB_SOURCE_ARCHIVE_SERVER_RETRIEVED_LABEL,readGitHubSourceArchiveMetadata} from './artifacts.mjs';
 import {COMBAT_OPPONENTS,projectCombatHistory} from './combat.mjs';
-import {getActiveQuest,getQuestTrail,getLocationAction,isQuestObjectiveActionable,findStudyReview,hasStudyReviewRecord} from './quests.mjs';
+import {getActiveQuest,getQuestTrail,getLocationAction,isQuestObjectiveActionable,findStudyReview,hasStudyReviewRecord,findUniqueQuestEvidenceEvent} from './quests.mjs';
 import {projectCharacter,createFieldItemSourcePager,FIELD_EQUIPMENT_SLOTS,FIELD_ITEM_SOURCE_PAGE_SIZE} from './character-sheet.mjs';
 import {PixelWorldView, GUILD_NPCS, LOCAL_NPCS} from './pixel-world-view.mjs';
 import {ARMOR_BEARER_HANDOFF_GUIDE, projectArmorBearerGuideProgress, resolveGuildNpcWorkbenchDestination, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
@@ -997,6 +997,26 @@ function renderQuestEvidenceEntry(evidence) {
   const entry = node('li');
   entry.append(node('span', { text: facts.join(' · ') }));
   entry.append(node('code', { text: evidence.id }));
+  // Quest evidence is a reference to retained history, not a verdict. Offer
+  // exact Chronicle navigation only when the current accepted world snapshot
+  // contains one unambiguous event with this exact identity.
+  const matchingEvent = findUniqueQuestEvidenceEvent(world?.events, evidence.id);
+  if (matchingEvent) {
+    entry.append(button('Inspect exact event in World Chronicle →',
+      () => openWorldChronicle(evidence.id),
+      {
+        class: 'text-button quest-evidence-chronicle',
+        'data-quest-evidence-chronicle-event': evidence.id,
+        'data-chronicle-event-id': evidence.id,
+        'data-chronicle-source': 'world'
+      }));
+  } else {
+    const notice = node('small', {
+      class: 'quest-evidence-navigation-withheld',
+      text: 'Exact Chronicle navigation withheld: retained event identity is missing or ambiguous.'
+    });
+    entry.append(notice);
+  }
   const retained = world.creations.find(creation => creation.id === evidence.creationId);
   if (retained && Number.isInteger(evidence.version) &&
       [retained, ...(Array.isArray(retained.versions) ? retained.versions : [])]

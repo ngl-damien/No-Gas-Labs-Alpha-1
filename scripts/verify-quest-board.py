@@ -401,6 +401,47 @@ def assert_board(page, role):
     return rows
 
 
+def verify_quest_evidence_chronicle_navigation(page, baseline):
+    """Follow a retained HUD quest-trail event into its exact, read-only Chronicle entry."""
+    # The Quest Board sheet summarizes objectives; evidence disclosures are
+    # rendered by the persistent in-world quest trail (#quest-trail), not
+    # inside the board sheet. Close the board before interacting with that HUD.
+    # The helper is called from two valid states: the 390px path has the
+    # Quest Board open, while the 320px path has just published its fixture
+    # and is already back in the world. Close only an actually open sheet.
+    if page.locator('#sheet').is_visible():
+        page.locator('#sheet-close').tap()
+        page.wait_for_function("() => document.querySelector('#sheet').hidden")
+    disclosure = page.locator('#quest-trail .quest-evidence').first
+    expect(disclosure).to_have_count(1)
+    disclosure.locator('summary').click()
+    link = disclosure.locator('button[data-quest-evidence-chronicle-event]').first
+    expect(link).to_be_visible()
+    event_id = link.get_attribute('data-quest-evidence-chronicle-event')
+    assert isinstance(event_id, str) and event_id in baseline['eventIds'], (
+        'Quest evidence navigation must point to one event in the accepted snapshot.'
+    )
+    link.tap()
+    page.wait_for_function(
+        "() => document.querySelector('#sheet-title')?.textContent === 'World Chronicle' && !document.querySelector('#sheet').hidden",
+        timeout=10000
+    )
+    exact = page.locator(
+        '#chronicle-entries [data-event-source="world"][data-event-id="world:' + event_id + '"]'
+    )
+    expect(exact).to_have_count(1)
+    after = authoritative_snapshot(page)
+    assert shared_world_snapshot(after) == shared_world_snapshot(baseline), (
+        'Opening quest evidence in World Chronicle must not mutate canonical world history.'
+    )
+    assert after['xp'] == baseline['xp'], (
+        'Inspecting quest evidence must not award XP.'
+    )
+    page.locator('#sheet-close').tap()
+    open_quest_board(page)
+    return event_id
+
+
 
 
 def assert_circuit_round_progress(page, role, round_number, progress, complete=False):
@@ -4139,6 +4180,9 @@ def run_viewport(browser, url, out, width, source_archive_fixture=None, source_a
         assert before['viewerRole'] == 'founder'
         open_quest_board(page)
         rows = assert_board(page, 'founder')
+        quest_chronicle_event_id = None
+        if fixture:
+            quest_chronicle_event_id = verify_quest_evidence_chronicle_navigation(page, before)
         assert_circuit_progress(page, 'founder', '4/4' if guild_circuit_result else '0/4', complete=bool(guild_circuit_result))
         founder_first = page.locator('#sheet-content [data-objective-id="founder-first-place"]')
         expect(founder_first).to_have_count(1)
@@ -4192,6 +4236,12 @@ def run_viewport(browser, url, out, width, source_archive_fixture=None, source_a
             assert archive_after['xp'] == archive_before['xp'] + 100, (
                 'Only the existing explicit publication reward may change XP in this fixture setup.'
             )
+            # The 320px path starts with no published creation, so it has no
+            # quest-evidence disclosure yet. Exercise exact Chronicle navigation
+            # only after this real retained publication has supplied one.
+            quest_chronicle_event_id = verify_quest_evidence_chronicle_navigation(page, archive_after)
+            page.locator('#sheet-close').tap()
+            page.wait_for_function("() => document.querySelector('#sheet').hidden")
             source_archive_failure = record_source_archive_failure(page)
             failure_chronicle_result = assert_source_archive_failure_chronicle(
                 page, source_archive_failure, 'founder'
@@ -4294,6 +4344,7 @@ def run_viewport(browser, url, out, width, source_archive_fixture=None, source_a
             'guildDissentCircuit': guild_circuit_result,
             'armorBearerNpcJourney': armor_bearer_interaction_result,
             'recordedFounderObjective': bool(fixture),
+            'questChronicleEventId': quest_chronicle_event_id,
             'sourceArchiveFixture': source_archive_fixture,
             'sourceArchiveFailure': source_archive_failure,
             'sourceArchiveFailureChronicle': failure_chronicle_result,
