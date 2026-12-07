@@ -402,8 +402,13 @@ def assert_board(page, role):
 
 
 def verify_quest_evidence_chronicle_navigation(page, baseline):
-    """Follow one retained quest event into its exact, read-only Chronicle entry."""
-    disclosure = page.locator('#sheet-content .quest-evidence').first
+    """Follow a retained HUD quest-trail event into its exact, read-only Chronicle entry."""
+    # The Quest Board sheet summarizes objectives; evidence disclosures are
+    # rendered by the persistent in-world quest trail (#quest-trail), not
+    # inside the board sheet. Close the board before interacting with that HUD.
+    page.locator('#sheet-close').tap()
+    page.wait_for_function("() => document.querySelector('#sheet').hidden")
+    disclosure = page.locator('#quest-trail .quest-evidence').first
     expect(disclosure).to_have_count(1)
     disclosure.locator('summary').click()
     link = disclosure.locator('button[data-quest-evidence-chronicle-event]').first
