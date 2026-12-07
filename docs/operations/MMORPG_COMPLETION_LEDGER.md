@@ -1,3 +1,16 @@
+## Worker B Run 11 — cross-process durable writer lease acceptance — 2026-12-07
+
+- **Objective:** verify that the existing service-store exclusive writer lease is enforced across independent operating-system processes, not only concurrent callers in one process. This is a bounded G8/G3 recovery prerequisite; it does not claim multi-instance shared storage.
+- **Ancestry:** child of #798 exact head `8b8abfb4e62c5868bbddf07c08d7791f464d0b95`. Branch `test/service-store-cross-process-writer-lease-20261207-run11`. Test commit `f2e5545a5c0232e591293d84d008fb1421ffcd46`; preflight wiring commit `46cfbd251b7dbf8f07203a98e883103ef5ac53ed`.
+- **Changed paths:** `test/service-store-cross-process.test.mjs`, `package.json`, this ledger.
+- **Mechanism inspected:** `game/service-store.mjs` publishes an exclusive `.service.lock` by hard-linking a uniquely created, synced lock inode; an existing lock fails with `SERVICE_LOCKED`. The lock is removed only when the owning lease closes and its inode identity still matches. Commits are serialized within the process and guarded by exact revision progression.
+- **Acceptance test:** parent process opens the store and commits revision 1. A separately spawned Node process attempts to open the same directory and must fail with `SERVICE_LOCKED`. After the owner closes, a fresh Node process must acquire the lease and read revision 1. The test verifies exclusion and recovery across process boundaries without deleting or bypassing a live lock.
+- **Verification:** source and package changes were written through GitHub and will be read back. No local Node/preflight execution is available in this connector session. Hosted exact-head checks are required; no pass is claimed until observed.
+- **Limits:** same host and filesystem, one durable directory, sequential ownership handoff. This does not prove shared storage across hosts, distributed consensus, multi-instance writes, crash-stale-lock recovery, or two distinct human participants.
+- **Authority:** test-only; no production store/server code, canonical world events, XP, inventory, credentials, Founder authority, merge, release, deployment, or spending changed.
+
+---
+
 ## Worker B Run 11 — simultaneous duplicate action delivery acceptance — 2026-12-07
 
 - **Objective:** extend mobile multiplayer reliability coverage from restart/reconnect to concurrent delivery of the same stable action identity.
