@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { getLocationAction, findStudyReview, getQuestTrail, getActiveQuest, isQuestObjectiveActionable, FIELD_ITEM_SOURCE_TYPES } from '../game/quests.mjs';
+import { getLocationAction, findStudyReview, getQuestTrail, getActiveQuest, isQuestObjectiveActionable, findUniqueQuestEvidenceEvent, FIELD_ITEM_SOURCE_TYPES } from '../game/quests.mjs';
 import { projectCharacter, FIELD_EQUIPMENT_SLOTS } from '../game/character-sheet.mjs';
 import { sourceObservationRequestMaterial } from '../game/research-records.mjs';
 import { projectGuildFieldSatchel } from '../game/social.mjs';
@@ -11,6 +11,21 @@ import { buildSatireIssueBody, createArtifact, GITHUB_SOURCE_ARCHIVE_INTENT_PREF
 const founder = { id: 'founder-1', role: 'founder' };
 const witness = { id: 'witness-1', role: 'witness' };
 const empty = { creations: [] };
+
+test('quest Chronicle navigation resolves only one safe retained event identity', () => {
+  const exact = { id: 'event-1', type: 'research-challenged' };
+  assert.strictEqual(findUniqueQuestEvidenceEvent([exact], 'event-1'), exact);
+  assert.equal(findUniqueQuestEvidenceEvent([], 'event-1'), null);
+  assert.equal(findUniqueQuestEvidenceEvent([{ id: 'other' }], 'event-1'), null);
+  assert.equal(findUniqueQuestEvidenceEvent([exact, { id: 'event-1', type: 'different' }], 'event-1'), null);
+  assert.equal(findUniqueQuestEvidenceEvent([exact], ''), null);
+  assert.equal(findUniqueQuestEvidenceEvent([exact], null), null);
+  assert.equal(findUniqueQuestEvidenceEvent({ 0: exact, length: 1 }, 'event-1'), null);
+
+  const accessorBacked = {};
+  Object.defineProperty(accessorBacked, 'id', { get() { throw new Error('must not execute'); } });
+  assert.equal(findUniqueQuestEvidenceEvent([accessorBacked, exact], 'event-1'), null);
+});
 const world = { creations: [
   { id: 'oldest', kind: 'custom', title: 'First place', version: 2, versions: [{ version: 1 }] },
   { id: 'comic-1', kind: 'comic', title: 'Recovered comic', version: 1 },
