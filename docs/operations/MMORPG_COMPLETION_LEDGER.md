@@ -1,3 +1,17 @@
+## Run 11 — Correct Quest Board evidence-navigation acceptance surface — 2026-12-07
+
+- **Worker:** Worker B / Build NGL MMORPG. **PR:** [#801](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/801), exact prior head `d9b76c99ea5fae0923861bf18aa74081f8633dae`; parent #800 exact head `bdac369f0077607fbafa43833feefa85b269f946`.
+- **Fresh baseline:** read root AGENTS, complete shared Ralph protocol, Institutional Charter, Featherstonian Paradox sequentially. Read latest checkpoint and MMORPG completion contract. Local preflight/Node/Playwright execution unavailable through this connector session; manual instruction sequence used. Nested `game/AGENTS.md` and `scripts/AGENTS.md` were not present (404).
+- **Exact-head CI diagnosis on prior #801 head:** Full Verify, Genesis, Browser, Android, PWA, Synthesis, Council, Academy, and Combat workflows passed; Quest Board mobile failed. Retrieved the actual failed job log for run [47852292238](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/47852292238), job `146743852488`. The new acceptance helper searched `#sheet-content .quest-evidence`, but the Quest Board sheet renders objective summaries; the retained evidence disclosure is rendered in the persistent HUD `#quest-trail` by `renderQuestTrail()`. Playwright observed zero matching disclosures. This is an acceptance-script selector/surface mismatch, not evidence of a runtime navigation failure.
+- **Correction:** `scripts/verify-quest-board.py` now closes the Quest Board sheet, waits for it to become hidden, and follows the retained evidence disclosure from `#quest-trail .quest-evidence`. It still verifies exact event identity, exact Chronicle selection, unchanged accepted world snapshot and unchanged XP, then returns to Quest Board. No runtime source or Android-owned path changed.
+- **Commit:** `6dfa0c98a553c8a5fe1940e890bee400a51c6b4d`; changed path `scripts/verify-quest-board.py`. GitHub read-back confirmed the corrected selector and sequence.
+- **Verification boundary:** the corrected head has not yet completed hosted verification. Prior-head Quest Board failure remains preserved; no pass is transferred. The corrected selector is source-read-back verified only.
+- **Limits:** no claim yet that the in-world evidence disclosure exists in the fixture or that the exact Chronicle journey now passes; hosted Quest Board run must establish that. Navigation remains read-only and establishes retained identity, not truth or independent verification.
+- **Authority/integration:** no canonical state, event, XP, inventory, evidence, approval, authority, merge, release, deployment, or spending changed. #801 remains draft/unmerged.
+- **Next:** observe exact-head Quest Board and Full Verify. If the revised journey fails, inspect the new log and correct only an attributable failure; do not weaken identity, state-delta, or XP assertions.
+
+---
+
 ## Run 11 — Quest evidence opens its exact retained Chronicle event — 2026-12-07
 
 - **Worker:** Worker B / Build NGL MMORPG. **PR:** [#801](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/801), draft child of #800. Initial runtime/test head: `14320cd095a28f1b61f9c39217c73c7d5dbda12f`; parent #800 exact head: `bdac369f0077607fbafa43833feefa85b269f946`.
