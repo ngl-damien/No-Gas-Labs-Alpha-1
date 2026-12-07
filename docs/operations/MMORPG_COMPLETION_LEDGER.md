@@ -1,3 +1,15 @@
+## Run 13 — make quest Chronicle navigation work from either sheet state — 2026-12-07
+
+- **Worker:** Worker B / Build NGL MMORPG. **PR:** [#801](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/801). Prior exact head `05710352f664b9031c16d17b5d7fa3fe87121edd`; test correction `5202b94fb0e0b019208edddc2298b24bfd34895c`.
+- **Exact-head failure:** Quest Board mobile [47873891357](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/47873891357), job `146820327318`, failed in the 320px navigation helper before inspecting the disclosure. The fixture publication had returned the player to the world with the sheet already hidden; the helper unconditionally tapped `#sheet-close`, so Playwright timed out because that button was not visible. The prior 320px zero-disclosure failure was resolved by the Run 12 sequencing change; this is a new, narrower test precondition error.
+- **Correction:** `scripts/verify-quest-board.py` now checks whether the sheet is visible before closing it. The same helper supports both valid entry states: 390px enters with Quest Board open; 320px enters from the world immediately after the retained Source Archive publication. It then follows the exact retained event to Chronicle, asserts exact selection, unchanged authoritative world snapshot and unchanged XP, and returns to Quest Board.
+- **Prior exact-head verification:** on `05710352`, Full Verify [47873891263](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/47873891263) passed with hosted preflight `ready`, warnings empty, Node test command exit 0 and report `passed=true`; Genesis [47873891295](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/47873891295), PWA [47873891353](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/47873891353), Council [47873891573](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/47873891573), and Academy [47873891287](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/47873891287) passed. Those results belong to the prior head only. Browser, Android, Synthesis, and Combat were still running at the last observation; no results are transferred to the new head.
+- **Changed paths in this iteration:** `scripts/verify-quest-board.py`; this ledger entry. No runtime or Android-owned source changed.
+- **Verification boundary:** the correction head has not yet completed hosted verification. Local portable preflight, Node, Playwright, and Gradle are unavailable in this connector-only session. Preserve both prior failed attempts and require a new exact-head Quest Board + Full Verify run.
+- **Next:** inspect the next exact-head Quest Board log and 320px/390px receipts. Do not weaken the event identity, exact Chronicle selection, snapshot-equality, or XP-equality assertions.
+
+---
+
 ## Run 12 — sequence quest evidence navigation after a retained event exists — 2026-12-07
 
 - **Worker:** Worker B / Build NGL MMORPG. **PR:** [#801](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/801). Prior exact head `9f0cd9e9d68fd240002ccdf1a78d17f16678a452`; correction commit `3bf21db771680a62fe299f7385c776d027710a9c`.
