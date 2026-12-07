@@ -10,6 +10,33 @@ const rows = value => Array.isArray(value) ? value : [];
 const mine = (entries, viewer) => typeof viewer?.id === 'string' && viewer.id && ['founder', 'witness'].includes(viewer.role)
   ? rows(entries).filter(entry => entry?.actor?.id === viewer.id && entry.actor.role === viewer.role)
   : [];
+/**
+ * Resolve a quest evidence reference to one exact retained event.
+ * Missing, duplicate, malformed, or accessor-backed identities fail closed.
+ * This is identity navigation only; it does not validate the event's claims.
+ */
+export function findUniqueQuestEvidenceEvent(events, eventId) {
+  try {
+    if (!Array.isArray(events) || typeof eventId !== 'string' || !eventId.trim() ||
+        events.length > 100_000) return null;
+    let match = null;
+    for (let index = 0; index < events.length; index += 1) {
+      const slot = Object.getOwnPropertyDescriptor(events, String(index));
+      if (!slot || !Object.prototype.hasOwnProperty.call(slot, 'value')) return null;
+      const event = slot.value;
+      if (!event || typeof event !== 'object') continue;
+      const identity = Object.getOwnPropertyDescriptor(event, 'id');
+      if (!identity) continue;
+      if (!Object.prototype.hasOwnProperty.call(identity, 'value')) return null;
+      if (identity.value !== eventId) continue;
+      if (match) return null;
+      match = event;
+    }
+    return match;
+  } catch {
+    return null;
+  }
+}
 
 function isServerRecheckedSourceArchiveVersion(creation, versionNumber) {
   if (!creation || typeof creation.id !== 'string' ||
