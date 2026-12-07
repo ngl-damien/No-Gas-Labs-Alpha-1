@@ -3,7 +3,7 @@ import {registerOfflineShell} from './offline-shell.mjs';
 import {createWorld,applyAction,publicWorld,validateWorld} from './model.mjs';
 import {buildSatireIssueBody,readSatireIssueArtifact,findSatireIssuePublication,SATIRE_ISSUE_INTENT_PREFIX,SATIRE_ISSUE_FOLLOW_UP_INTENT_PREFIX,buildGitHubSourceArchiveBody,GITHUB_SOURCE_ARCHIVE_INTENT_PREFIX,GITHUB_SOURCE_ARCHIVE_SERVER_RETRIEVED_LABEL,readGitHubSourceArchiveMetadata} from './artifacts.mjs';
 import {COMBAT_OPPONENTS,projectCombatHistory} from './combat.mjs';
-import {getActiveQuest,getQuestTrail,getLocationAction,isQuestObjectiveActionable,findStudyReview,hasStudyReviewRecord} from './quests.mjs';
+import {getActiveQuest,getQuestTrail,getLocationAction,isQuestObjectiveActionable,findStudyReview,hasStudyReviewRecord,findUniqueQuestEvidenceEvent} from './quests.mjs';
 import {projectCharacter,createFieldItemSourcePager,FIELD_EQUIPMENT_SLOTS,FIELD_ITEM_SOURCE_PAGE_SIZE} from './character-sheet.mjs';
 import {PixelWorldView, GUILD_NPCS, LOCAL_NPCS} from './pixel-world-view.mjs';
 import {ARMOR_BEARER_HANDOFF_GUIDE, projectArmorBearerGuideProgress, resolveGuildNpcWorkbenchDestination, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
@@ -1000,10 +1000,8 @@ function renderQuestEvidenceEntry(evidence) {
   // Quest evidence is a reference to retained history, not a verdict. Offer
   // exact Chronicle navigation only when the current accepted world snapshot
   // contains one unambiguous event with this exact identity.
-  const matchingEvents = Array.isArray(world?.events)
-    ? world.events.filter(event => event && event.id === evidence.id)
-    : [];
-  if (matchingEvents.length === 1) {
+  const matchingEvent = findUniqueQuestEvidenceEvent(world?.events, evidence.id);
+  if (matchingEvent) {
     entry.append(button('Inspect exact event in World Chronicle →',
       () => openWorldChronicle(evidence.id),
       {
