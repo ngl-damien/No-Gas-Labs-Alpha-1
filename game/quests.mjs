@@ -273,12 +273,21 @@ export function getActiveQuest(world, viewer, trail = null) {
   }
 
   const canAct = isQuestObjectiveActionable(next);
-  const copy = next.blockedReason || next.interpretation ||
-    `Progress ${next.progress}/${next.target}. Only retained, attributable activity advances this objective; it does not certify the underlying claim.`;
+  const evidenceIds = Object.freeze(
+    [...new Set(Array.isArray(next.evidenceIds) ? next.evidenceIds : [])]
+      .filter(id => typeof id === 'string' && id.trim())
+  );
+  const copy = (next.blockedReason || next.interpretation ||
+    'Only retained, attributable activity advances this objective; it does not certify the underlying claim.') +
+    ` Progress ${next.progress}/${next.target}; ${evidenceIds.length} retained event(s) linked.`;
   return Object.freeze({
     id: next.id,
     title: next.title,
     copy,
+    progress: next.progress,
+    target: next.target,
+    evidenceIds,
+    evidenceDetailCount: next.evidenceDetailCount,
     button: canAct ? 'Go do this →' : 'View quest trail →',
     action: 'trail',
     nextAction: canAct ? next.action : null

@@ -1857,7 +1857,7 @@ test('the active quest keeps the first blocker visible when no unfinished object
   assert.equal(quest.id, 'wait-for-witness');
   assert.equal(quest.button, 'View quest trail →');
   assert.equal(quest.nextAction, null);
-  assert.equal(quest.copy, firstBlocker.blockedReason);
+  assert.equal(quest.copy, firstBlocker.blockedReason + ' Progress 0/1; 0 retained event(s) linked.');
 });
 
 
