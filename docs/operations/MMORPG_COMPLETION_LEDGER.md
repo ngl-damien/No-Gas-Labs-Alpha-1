@@ -1,3 +1,16 @@
+## Worker B Run 11 — simultaneous duplicate action delivery acceptance — 2026-12-07
+
+- **Objective:** extend mobile multiplayer reliability coverage from restart/reconnect to concurrent delivery of the same stable action identity.
+- **Branch:** `test/concurrent-idempotency-same-request-20261207-run11`, child of #797 exact head `5aaddd8fe378893a6deb5f8a120547371a0f4896`. Test commit `2ecc2d38a6cb7c5fb95210ad05f75e75262f2cfb`; preflight wiring commit `577a1a88500787275c35c59d741c6faf76992b0e`.
+- **Changed paths:** `test/game-multiplayer-concurrent-idempotency.test.mjs`, `package.json`, this ledger.
+- **Acceptance behavior:** two simultaneous HTTP submissions from one authenticated session carry identical Commons payload and request ID. Both responses must resolve to the same message ID and world revision; one must identify itself as an idempotent replay; a subsequent independent state read must contain exactly one retained event for that request ID. World revision and XP must not increase from a duplicate consequence.
+- **Preflight:** added the new test path to the explicit CI preflight target list. GitHub content read-back confirmed the test and package change.
+- **Verification:** hosted exact-head checks have not yet run on this branch; no pass is claimed. Local Node/preflight execution is unavailable in this connector session. Parent #797 exact-head six-workflow results are not transferred.
+- **Limits:** one server process, one session, one durable directory. This tests concurrent duplicate delivery, not multiple server processes, multi-instance storage, distinct humans, or physical-device acceptance. If this test exposes a production race, repair only after observing the exact failing assertion and server behavior.
+- **Authority:** test-only; no canonical world state, XP, inventory, credentials, Founder authority, merge, release, deployment, or spending changed.
+
+---
+
 ## Worker B Run 11 — two-client restart/reconnect reconciliation test — 2026-12-07
 
 - **Objective:** extend the existing one-client lost-response restart acceptance into a two-session shared-world recovery journey. This is a test-only child of #796, not a production server change.
