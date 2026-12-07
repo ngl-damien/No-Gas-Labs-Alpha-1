@@ -997,6 +997,28 @@ function renderQuestEvidenceEntry(evidence) {
   const entry = node('li');
   entry.append(node('span', { text: facts.join(' · ') }));
   entry.append(node('code', { text: evidence.id }));
+  // Quest evidence is a reference to retained history, not a verdict. Offer
+  // exact Chronicle navigation only when the current accepted world snapshot
+  // contains one unambiguous event with this exact identity.
+  const matchingEvents = Array.isArray(world?.events)
+    ? world.events.filter(event => event && event.id === evidence.id)
+    : [];
+  if (matchingEvents.length === 1) {
+    entry.append(button('Inspect exact event in World Chronicle →',
+      () => openWorldChronicle(evidence.id),
+      {
+        class: 'text-button quest-evidence-chronicle',
+        'data-quest-evidence-chronicle-event': evidence.id,
+        'data-chronicle-event-id': evidence.id,
+        'data-chronicle-source': 'world'
+      }));
+  } else {
+    const notice = node('small', {
+      class: 'quest-evidence-navigation-withheld',
+      text: 'Exact Chronicle navigation withheld: retained event identity is missing or ambiguous.'
+    });
+    entry.append(notice);
+  }
   const retained = world.creations.find(creation => creation.id === evidence.creationId);
   if (retained && Number.isInteger(evidence.version) &&
       [retained, ...(Array.isArray(retained.versions) ? retained.versions : [])]
