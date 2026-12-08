@@ -651,7 +651,7 @@ def institutional_locations(browser,url,out):
             ('adversary','Adversary','Evidence Archive'),
             ('synthesizer','Synthesis Clerk','Guild Hall'),
             ('tutor','Polymath Tutor','Polymath Academy'),
-            ('contradiction-clerk','The Contradiction Clerk','Guild Hall')
+            ('contradiction-clerk','The Contradiction Clerk','Evidence Archive')
         ]:
             control=page.locator(f'[data-guild-npc-control="{role}"]')
             expect(control).to_have_count(1)
