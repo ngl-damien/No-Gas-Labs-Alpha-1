@@ -1,0 +1,124 @@
+# Observed account/repository snapshot — 2026-12-07T20:10Z (approx, UTC)
+# Produced by: gh CLI + git, executed on a throwaway clone by Perplexity Computer
+# This file is raw evidence. Its bytes are hashed in engine/state.json.
+
+## account repo count (gh repo list --limit 200)
+repo: AI-BI-Intelligence-node-gate
+repo: AI-orchestrator-test
+repo: Alpha-1-Agent-ChatGPT-Trial-Submission
+repo: Alpha-1-Agent-Grok-Trial-Submission
+repo: Alpha-1-Agent-Manus-Trial-Submission
+repo: Alpha-1-Agent-Perplexity-Computer-Trial-Submission
+repo: BroadcastNGL
+repo: BuzzWireNGL
+repo: Damien-Featherstone
+repo: EthosGuardNGL
+repo: EvidenceOS-Inference-Engine
+repo: MaestroNGL
+repo: MoodSync-MVP
+repo: Mythos
+repo: NGL-POLYSYNTH-v1
+repo: NGL-RALPH
+repo: No-Gas-Labs-Alpha-1
+repo: NoGasSlaps-Frontend-v1
+repo: No_Gas_Labs
+repo: No_Gas_Labs-Omnichain_TownSquare
+repo: No_Gas_Labs_Publibuildsec
+repo: No_Gas_Slaps-
+repo: Omnichain_Bridge_wallet
+repo: PulseMonitorNGL
+repo: SonicForgeNGL
+repo: Store
+repo: TaskAgile
+repo: VeritasShieldNGL
+repo: Vibe-_Coding_Protocol
+repo: VoxScriptNGL
+repo: ai-guild-hardened-v0.2
+repo: app
+repo: audit-vault
+repo: believe-in-me
+repo: culling-of-murderous-wizards
+repo: dia-p2e-cockpit
+repo: dollar-receipt
+repo: evidenceos
+repo: featherstone-AI-orchestrator-test
+repo: featherstone-BroadcastNGL
+repo: featherstone-BuzzWireNGL
+repo: featherstone-EthosGuardNGL
+repo: featherstone-MaestroNGL
+repo: featherstone-Mythos
+repo: featherstone-NoGasSlaps-Frontend-v1
+repo: featherstone-No_Gas_Labs-Omnichain_TownSquare
+repo: featherstone-Omnichain_Bridge_wallet
+repo: featherstone-PulseMonitorNGL
+repo: featherstone-SonicForgeNGL
+repo: featherstone-Store
+repo: featherstone-TaskAgile
+repo: featherstone-VeritasShieldNGL
+repo: featherstone-app
+repo: featherstone-dia-p2e-cockpit
+repo: featherstone-flash-loan-arbitrage-sui
+repo: featherstone-flash-loan-dapp
+repo: featherstone-multi-chain-flash-loan-dapp
+repo: featherstone-nextjs-ai-chatbot
+repo: featherstone-no-gas-labs-monorepo
+repo: featherstone-no-gas-labs-profile
+repo: featherstone-no-gas-slaps
+repo: featherstone-no_gas_labs_sui_flashloan
+repo: featherstone-nogaslabs-site
+repo: featherstone-sui-flash-loan-dapp
+repo: featherstone-sui-flash-loan-protocol
+repo: featherstone-sui-flash-loan-system
+repo: featherstone-vibe-coding-protocol
+repo: flash-loan-arbitrage-sui
+repo: flash-loan-dapp
+repo: flashware-monorepo
+repo: multi-chain-flash-loan-dapp
+repo: nextjs-ai-chatbot
+repo: ngl-mesh
+repo: ngl-probe-cooldown-20261029
+repo: ngl-recovery-2026-10-25
+repo: ngl-recovery-manifest
+repo: ngl001-def4us28
+repo: no-gas-labs
+repo: no-gas-labs-audit-monorepo
+repo: no-gas-labs-command-center
+repo: no-gas-labs-execution
+repo: no-gas-labs-governance
+repo: no-gas-labs-monorepo
+repo: no-gas-labs-oracle-mvp-v01
+repo: no-gas-labs-profile
+repo: no-gas-labs-sovereign-forge
+repo: no-gas-labs-system-integration
+repo: no-gas-slaps
+repo: no_gas_labs_sui_flashloan
+repo: nogas-matrix-2026
+repo: nogaslabs-setup-wizard
+repo: nogaslabs-site
+repo: omnichain-faucet-townsquare
+repo: receipt-kit
+repo: recursive-artifact-engine
+repo: sui-flash-loan-dapp
+repo: sui-flash-loan-protocol
+repo: sui-flash-loan-system
+repo: vibe-coding-protocol
+repo: vibe-coding-protocol-v2
+repo: x402Agent
+repo-total: 101
+
+## No-Gas-Labs-Alpha-1 pull requests
+open-prs: 541
+merged-prs: 169
+
+## No-Gas-Labs-Alpha-1 source size at main
+main-sha: bbb71aedb823d89d139081480539f6b013c234ac
+tracked-files: 749
+tracked-lines: 195496
+markdown-docs: 79
+test-files: 69
+
+## MMORPG completion ledger term counts (docs/operations/MMORPG_COMPLETION_LEDGER.md)
+PASS: 152
+IN PROGRESS: 180
+NOT STARTED: 61
+ledger-lines: 1483

@@ -1,0 +1,25 @@
+name: Engine
+
+on:
+  push:
+    paths: ['engine/**', '.github/workflows/engine.yml']
+  pull_request:
+    paths: ['engine/**', '.github/workflows/engine.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Promotion rule and append-only history
+        run: node engine/verify.mjs --run
+      - name: Validator refuses bad records
+        run: node --test engine/verify.test.mjs

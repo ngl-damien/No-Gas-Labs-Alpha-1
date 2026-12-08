@@ -1,3 +1,16 @@
+## Founder Development Engine v0.1 — proposed on branch — 2026-12-07
+
+- **Objective/result:** replace the reviewed seven-record / six-domain specification with a four-file engine plus a mechanically enforced promotion rule, and answer Exercise 001 (progress versus proof) from repository evidence rather than opinion.
+- **Branch/PR:** `engine/v0.1-foundation`; proposed work only. No merge, release, deployment, spend, credential, or permission change. Founder authority unchanged.
+- **Contents:** `engine/HANDOFF.md` (378-word cold-start handoff), `engine/state.json` (claims with evidence class and machine-checkable proof), `engine/journal.md` (append-only), `engine/exercises/001.md` (answered), `engine/BLIND-TEST.md` (four-question acceptance test), `engine/verify.mjs` (validator), `engine/verify.test.mjs` (9 adversarial cases), `engine/evidence/2026-12-07-account-snapshot.txt` (hashed observation snapshot), `.github/workflows/engine.yml`.
+- **Promotion rule:** a `VERIFIED_OBSERVATION` requires proof of type file hash, commit, commit-text, test exit code, or URL status. The validator recomputes hashes, resolves commits, greps committed blobs, executes test proofs with `--run`, and refuses a handoff over 400 words or any rewrite of journal history.
+- **Evidence:** `node engine/verify.mjs --run` exits 0 locally (5 verified claims of 9); `node --test engine/verify.test.mjs` 9/9 pass locally on Node 20. Hosted `Engine` workflow status must be read from its run; it is not claimed here.
+- **Observed counts (point-in-time, hashed):** 101 account repositories; 541 open PRs; 169 merged PRs; 749 tracked files; 195,496 tracked lines; 79 docs; 69 test files. The same snapshot records G9 NOT STARTED and no distinct-human evidence.
+- **Limits:** no blind handoff has been run, so the engine's central hypothesis (H-001) remains untested. The Founder's own answer to Exercise 001 is not recorded anywhere in this repository; it was not invented here. Local bootstrap sequence was followed manually; `npm run agent:preflight` was not executed in this session.
+- **Next:** run the blind test in `engine/BLIND-TEST.md` against a context-free model, score out of four, and record the score before extending the format.
+
+---
+
 ## Founder device evidence — public playable world walkthrough — 2026-11-30
 
 - **Objective/result:** preserve the first Founder-supplied phone recording showing the deployed public Alpha-1 site opened and exercised in an Android browser. The recording shows the launch screen, private-world entry, top-down world/map, movement/navigation controls, Founder Quest 1, and an opened Moonshot Field proposal interface.

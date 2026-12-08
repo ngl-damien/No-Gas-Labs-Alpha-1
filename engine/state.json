@@ -1,0 +1,149 @@
+{
+  "engine": "NGL Founder Development Engine",
+  "version": "0.1.0",
+  "canonical_location": "ngl-damien/No-Gas-Labs-Alpha-1/engine",
+  "updated_utc": "2026-12-07T20:20:00Z",
+  "session": 1,
+  "classes": [
+    "FOUNDER_DECISION",
+    "VERIFIED_OBSERVATION",
+    "INHERITED_CLAIM",
+    "HYPOTHESIS",
+    "ASSISTANT_RECOMMENDATION"
+  ],
+  "progress_rule": "A VERIFIED_OBSERVATION requires machine-checkable proof. Model assertion is never proof.",
+  "claims": [
+    {
+      "id": "C-001",
+      "text": "The committed account snapshot reports 101 repositories under ngl-damien, 541 open pull requests and 169 merged pull requests in No-Gas-Labs-Alpha-1, 749 tracked files, 195496 tracked lines, 79 markdown files under docs/, and 69 test files. The bytes of that snapshot are unchanged since this session recorded it.",
+      "class": "VERIFIED_OBSERVATION",
+      "recorded_utc": "2026-12-07T20:10:00Z",
+      "proof": {
+        "type": "file_sha256",
+        "path": "engine/evidence/2026-12-07-account-snapshot.txt",
+        "sha256": "2de8b51290d0ecf3b5c5a65b4121d7b47482e743995e7e9e0b45302a559849bf"
+      },
+      "limits": "The hash proves byte identity of the recording, not that the gh CLI counts were themselves correct at the moment of recording. The counts are a point-in-time observation, not a standing fact."
+    },
+    {
+      "id": "C-002",
+      "text": "The repository's latest durable checkpoint at commit bbb71ae states that gate G9 is NOT STARTED and that no distinct-human, two-client multiplayer, or Founder-trust evidence exists.",
+      "class": "VERIFIED_OBSERVATION",
+      "recorded_utc": "2026-12-07T20:12:00Z",
+      "proof": {
+        "type": "commit_text",
+        "sha": "bbb71aedb823d89d139081480539f6b013c234ac",
+        "path": "docs/operations/LATEST_CHECKPOINT.md",
+        "contains": "G9 NOT STARTED"
+      },
+      "limits": "Confirms what the checkpoint says, not that the checkpoint is accurate. The checkpoint is itself a claim by a prior agent."
+    },
+    {
+      "id": "C-003",
+      "text": "In No-Gas-Labs-Alpha-1 at this commit, open pull requests outnumber merged pull requests by roughly 3.2 to 1.",
+      "class": "VERIFIED_OBSERVATION",
+      "recorded_utc": "2026-12-07T20:13:00Z",
+      "proof": {
+        "type": "file_sha256",
+        "path": "engine/evidence/2026-12-07-account-snapshot.txt",
+        "sha256": "2de8b51290d0ecf3b5c5a65b4121d7b47482e743995e7e9e0b45302a559849bf"
+      },
+      "limits": "Arithmetic on the recorded counts (541/169). The ratio moves as PRs merge or close; it is dated, not permanent."
+    },
+    {
+      "id": "C-004",
+      "text": "The engine validator at this working tree exits 0, so every VERIFIED_OBSERVATION in this file currently has valid proof.",
+      "class": "VERIFIED_OBSERVATION",
+      "recorded_utc": "2026-12-07T20:20:00Z",
+      "proof": {
+        "type": "test",
+        "command": "node engine/verify.mjs",
+        "exit_code": 0
+      },
+      "limits": "Proves the file is internally consistent and checkable, not that the institution is doing well."
+    },
+    {
+      "id": "C-005",
+      "text": "The Founder designated Perplexity Computer as Project Manager over this repository and all repositories under the account, accountable to the Founder and holding no independent authority.",
+      "class": "FOUNDER_DECISION",
+      "recorded_utc": "2026-11-29T21:00:00Z",
+      "proof": {
+        "type": "commit_text",
+        "sha": "554925af",
+        "path": "PROJECT_MANAGER.md",
+        "contains": "designates **Perplexity Computer**"
+      },
+      "limits": "The designation is recorded, not independently witnessed. It grants coordination, not merge, release, spend, or publish authority."
+    },
+    {
+      "id": "I-001",
+      "text": "Four models (Claude, Grok, Gemini, Meta) reviewed the v0.1 engine specification on 2026-12-07 and converged on: keep the architecture, cut the scale, define verified mechanically, and test with a cold handoff.",
+      "class": "INHERITED_CLAIM",
+      "recorded_utc": "2026-12-07T20:05:00Z",
+      "source": "Founder-pasted transcript in this session. Not committed as an artifact, so not independently checkable.",
+      "limits": "Summary of four texts I did not author and cannot verify. Treat as advice, not evidence."
+    },
+    {
+      "id": "I-002",
+      "text": "The Founder's own answer to Exercise 001 (distinguishing progress from proof) has not been recorded in this repository.",
+      "class": "INHERITED_CLAIM",
+      "recorded_utc": "2026-12-07T20:16:00Z",
+      "source": "Absence in this repository plus a direct question from Claude in the pasted transcript. Absence of a record is weak evidence; the Founder may have answered elsewhere.",
+      "limits": "Do not treat as proof the Founder never answered. Ask before assuming."
+    },
+    {
+      "id": "H-001",
+      "text": "A 350-word HANDOFF.md plus a machine-checked state.json lets an unfamiliar model continue correctly without re-explaining history.",
+      "class": "HYPOTHESIS",
+      "recorded_utc": "2026-12-07T20:18:00Z",
+      "falsified_by": "Any blind-test run where a fresh model gets one of the four questions wrong. That outcome falsifies the file, not the model.",
+      "limits": "Not tested. No baseline exists yet. Until a blind run is scored, this is an untested claim."
+    },
+    {
+      "id": "C-006",
+      "text": "Nine adversarial tests confirm the validator refuses these records: a verified claim with no proof, an edited evidence file behind a hash, an inherited claim relabelled verified, an invented commit, a commit that does not contain the quoted text, an over-long handoff, and a rewritten journal history; appending to the journal is still allowed.",
+      "class": "VERIFIED_OBSERVATION",
+      "recorded_utc": "2026-12-07T20:34:00Z",
+      "proof": {
+        "type": "test",
+        "command": "node --test engine/verify.test.mjs",
+        "exit_code": 0
+      },
+      "limits": "Shows the gate fails closed on the specific mutations tested. It does not show the gate catches every way a record can be wrong; untested mutations are unproven."
+    }
+  ],
+  "founder_decisions": [
+    {
+      "id": "FD-001",
+      "text": "Perplexity Computer is Project Manager, under Founder authority, holding no independent authority.",
+      "date": "2026-11-29",
+      "record": "PROJECT_MANAGER.md at 554925af"
+    }
+  ],
+  "open_questions": [
+    {
+      "id": "Q-001",
+      "question": "What is the Founder's own written answer to Exercise 001?",
+      "why_it_matters": "Every exercise after 001 inherits its definition of proof. If the Founder's definition differs from the mechanical one in this engine, the engine is wrong and must change, not the Founder.",
+      "blocks": "Exercise 002"
+    },
+    {
+      "id": "Q-002",
+      "question": "Which single unproven claim is worth converting into proof next?",
+      "why_it_matters": "541 open PRs and 61 NOT STARTED ledger items mean the binding constraint is selection, not production.",
+      "blocks": "Next action"
+    },
+    {
+      "id": "Q-003",
+      "question": "Does the engine survive a blind handoff?",
+      "why_it_matters": "This is the only proof that the engine works at all.",
+      "blocks": "Any v0.2 format change"
+    }
+  ],
+  "next_action": {
+    "text": "Run the blind handoff test in BLIND-TEST.md against a model with no context, score the four questions, and record the score in journal.md. Do not extend the format before a baseline exists.",
+    "owner": "Founder (paste HANDOFF.md into a fresh chat), then Project Manager (score and record)",
+    "acceptance": "A dated journal entry containing the four answers, the score out of 4, and the specific line of HANDOFF.md that misled the model if it scored below 4."
+  },
+  "amendments": []
+}
