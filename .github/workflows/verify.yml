@@ -42,6 +42,12 @@ jobs:
             .runtime/verification-*/*.json
             .runtime/verification-*/*.stdout.log
             .runtime/verification-*/*.stderr.log
+            # The institutional exercise runs its own repository verification
+            # under exercise/repository/. Preserve those nested reports and logs
+            # so a failure can be diagnosed without access to the ephemeral runner.
+            .runtime/verification-*/**/*.json
+            .runtime/verification-*/**/*.stdout.log
+            .runtime/verification-*/**/*.stderr.log
           if-no-files-found: warn
           include-hidden-files: true
           retention-days: 14
