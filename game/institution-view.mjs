@@ -1042,7 +1042,7 @@ const MAX_SOURCE_OBSERVATION_RESPONSES_PER_CHALLENGE = 10;
  * uniquely linked history; the register preserves the note, dissent, response,
  * exact version and fixed assurance boundary without creating game state.
  */
-function renderSourceObservationResponseQueue(container, world, onOpenArtifact) {
+function renderSourceObservationResponseQueue(container, world, onOpenArtifact, onInspectEvent) {
  container.append(el('h3','SOURCE OBSERVATORY · AUTHOR RESPONSE QUEUE'));
  if (!Array.isArray(world?.events) || !Array.isArray(world?.creations)) {
   const warning=el('p','The Source Observation queue is unavailable because this snapshot lacks a complete event and creation list. It is not being treated as empty.');
@@ -1071,6 +1071,7 @@ function renderSourceObservationResponseQueue(container, world, onOpenArtifact) 
   return;
  }
  const linked=records.filter(record=>record?.projectionStatus==='linked');
+ const identityCoverage=worldEventIdentityCoverage(world);
  const unlinkedCount=records.length-linked.length;
  const pending=[],ambiguous=[];
  let projectedChallengeCount=0,linkedResponseCount=0;
@@ -1108,6 +1109,26 @@ function renderSourceObservationResponseQueue(container, world, onOpenArtifact) 
   card.dataset.orderingBasis='retained-append-position';
   card.dataset.historyPosition=String(position);
   card.append(el('small','WORLD STREAM · APPEND POSITION '+position));
+ };
+ const appendChallengeChronicleLink=(card,challenge)=>{
+  if(typeof onInspectEvent!=='function')return;
+  const eventId=typeof challenge?.id==='string'?challenge.id:'';
+  const position=challenge?.historyPosition;
+  const unique=identityCoverage.complete&&eventId.length>0&&
+   identityCoverage.counts.get(eventId)===1&&Number.isSafeInteger(position)&&position>0;
+  if(unique){
+   const inspect=el('button','Inspect exact challenge in World Chronicle →');
+   inspect.type='button';
+   inspect.className='secondary-button';
+   inspect.dataset.sourceObservationChallengeEvent=eventId;
+   inspect.dataset.eventId=eventId;
+   inspect.onclick=()=>onInspectEvent(eventId);
+   card.append(inspect);
+   return;
+  }
+  const notice=el('small','Exact Chronicle navigation withheld because retained event identity or append position is incomplete.');
+  notice.dataset.sourceObservationChallengeNavigation='withheld';
+  card.append(notice);
  };
  pending.sort(newestFirst);
  ambiguous.sort(newestFirst);
@@ -1148,6 +1169,7 @@ function renderSourceObservationResponseQueue(container, world, onOpenArtifact) 
    inspect.onclick=()=>onOpenArtifact(record.creationId,record.version);
    card.append(inspect);
   }
+  appendChallengeChronicleLink(card,challenge);
   container.append(card);
  }
  if(pending.length>MAX_SOURCE_OBSERVATION_QUEUE_ITEMS) {
@@ -1167,6 +1189,7 @@ function renderSourceObservationResponseQueue(container, world, onOpenArtifact) 
   const warning=el('p','Response history is ambiguous. No response is selected or counted; inspect the retained Chronicle rather than creating another response.');
   warning.className='evidence-warning';
   card.append(warning);
+  appendChallengeChronicleLink(card,challenge);
   container.append(card);
  }
  if(ambiguous.length>MAX_SOURCE_OBSERVATION_QUEUE_ITEMS) {
@@ -1380,7 +1403,7 @@ export function renderEvidenceArchive(container,{world={},kernel=null,kernelUnav
   const warning=el('p','Institutional history count mismatch: the service reports '+kernel.eventCount+' events but delivered '+kernel.events.length+'. Treat this snapshot as incomplete until reconciled.');
   warning.className='evidence-warning';container.append(warning);
  }
- renderSourceObservationResponseQueue(container,world,onOpenArtifact);
+ renderSourceObservationResponseQueue(container,world,onOpenArtifact,onInspectEvent);
  const chronicle=projectChronicle({world,kernel});
  renderTransferRefusalRegister(container,world,chronicle,onInspectEvent);
  const entries=chronicle.entries.filter(entry=>{
