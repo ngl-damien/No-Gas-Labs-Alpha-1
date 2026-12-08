@@ -258,10 +258,12 @@ test('Evidence Archive queues only uniquely linked unanswered Source Observation
   const { world, creationId } = sourceObservationWorld({ claim });
   const before = structuredClone(world);
   const opened = [];
+  const inspected = [];
   const root = element('div');
   renderEvidenceArchive(root, {
     world, shared: true,
-    onOpenArtifact: (id, version) => opened.push([id, version])
+    onOpenArtifact: (id, version) => opened.push([id, version]),
+    onInspectEvent: eventId => inspected.push(eventId)
   });
   const output = textOf(root);
   assert.match(output, /SOURCE OBSERVATORY · AUTHOR RESPONSE QUEUE/);
@@ -296,10 +298,55 @@ test('Evidence Archive queues only uniquely linked unanswered Source Observation
   assert.equal(buttons[0].dataset.creationId, creationId);
   assert.equal(buttons[0].dataset.version, '1');
   buttons[0].onclick();
+  const challengeEventLink = walk(root).find(item => item.dataset?.sourceObservationChallengeEvent);
+  assert.ok(challengeEventLink, 'the challenge queue links to its exact retained Chronicle event');
+  assert.equal(challengeEventLink.dataset.sourceObservationChallengeEvent, 'source-challenge-event');
+  challengeEventLink.onclick();
   assert.deepEqual(opened, [[creationId, 1], [creationId, 1]]);
-  assert.deepEqual(world, before, 'opening the register and docket does not mutate world state');
+  assert.deepEqual(inspected, ['source-challenge-event']);
+  assert.deepEqual(world, before, 'opening the register, docket and Chronicle event does not mutate world state');
 }));
 
+
+
+test('Evidence Archive withholds challenge Chronicle navigation when event IDs are duplicated', () => withDocument(() => {
+  const { world, witness } = sourceObservationWorld();
+  world.events.push({
+    id: 'source-challenge-event', type: 'unrelated-retained-event', actor: witness,
+    at: '2026-10-27T09:04:00.000Z'
+  });
+  const before = structuredClone(world);
+  const root = element('div');
+  const inspected = [];
+  renderEvidenceArchive(root, { world, shared: true, onInspectEvent: id => inspected.push(id) });
+  const card = walk(root).find(item => item.dataset?.recordType === 'SOURCE_OBSERVATION_PENDING_CHALLENGE');
+  assert.ok(card, 'the retained challenge remains visible');
+  assert.equal(walk(card).some(item => item.dataset?.sourceObservationChallengeEvent), false);
+  assert.ok(walk(card).some(item => item.dataset?.sourceObservationChallengeNavigation === 'withheld'));
+  assert.deepEqual(inspected, []);
+  assert.deepEqual(world, before, 'withholding navigation does not alter retained history');
+}));
+
+test('Evidence Archive withholds challenge Chronicle navigation without invoking an accessor-backed event ID', () => withDocument(() => {
+  const { world, witness } = sourceObservationWorld();
+  let getterCalls = 0;
+  const malformed = { type: 'unrelated-retained-event', actor: witness, at: '2026-10-27T09:04:00.000Z' };
+  Object.defineProperty(malformed, 'id', {
+    enumerable: true,
+    get() { getterCalls += 1; return 'source-challenge-event'; }
+  });
+  world.events.push(malformed);
+  const root = element('div');
+  const inspected = [];
+  renderEvidenceArchive(root, { world, shared: true, onInspectEvent: id => inspected.push(id) });
+  const card = walk(root).find(item => item.dataset?.recordType === 'SOURCE_OBSERVATION_PENDING_CHALLENGE');
+  assert.ok(card, 'the retained challenge remains visible');
+  assert.equal(walk(card).some(item => item.dataset?.sourceObservationChallengeEvent), false);
+  assert.ok(walk(card).some(item => item.dataset?.sourceObservationChallengeNavigation === 'withheld'));
+  assert.equal(getterCalls, 0, 'identity inspection never invokes the hostile getter');
+  assert.deepEqual(inspected, []);
+  assert.equal(world.events.length, 4, 'the read-only projection does not alter history');
+}));
 
 test('Evidence Archive challenge queue follows retained append order when challenge timestamps regress', () => withDocument(() => {
   const { world, observationId, creationId } = sourceObservationWorld();
