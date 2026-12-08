@@ -262,14 +262,20 @@ def talk_to_local_npc(page, role_id, institution_name, timeout=30000):
     control = page.locator(f'[data-guild-npc-control="{role_id}"]')
     expect(control).to_have_count(1)
     expect(control).to_be_enabled()
+    # The NPC controls are visually revealed by keyboard focus. Exercise the
+    # authored accessible control rather than dispatching a hidden DOM click.
+    control.focus()
+    expect(control).to_be_visible()
     if control.get_attribute('data-guild-npc-action') != 'talk':
-        control.evaluate("(button)=>button.click()")
+        control.press('Enter')
         page.wait_for_function(
             "roleId => Array.from(document.querySelectorAll('[data-guild-npc-control]')).some(button => button.dataset.guildNpcControl===roleId && button.dataset.guildNpcAction==='talk')",
             arg=role_id,
             timeout=timeout
         )
-    control.evaluate("(button)=>button.click()")
+    expect(control).to_have_attribute('data-guild-npc-action', 'talk')
+    expect(control).to_contain_text('Talk · CLERK')
+    control.press('Enter')
     page.wait_for_function(
         "name => document.querySelector('#sheet-title')?.textContent===name && !document.querySelector('#sheet')?.hidden",
         arg=institution_name,
