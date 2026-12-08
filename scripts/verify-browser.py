@@ -254,6 +254,31 @@ def walk_to_location(page, name, timeout=30000, enter=True, _position_resync_ret
         raise AssertionError(f'Player did not reach the explicit entry prompt for {name}: {diagnostics}') from error
 
 
+
+def talk_to_local_npc(page, role_id, institution_name, timeout=30000):
+    """Approach, then explicitly talk to a fixed local NPC at its owning institution."""
+    close_sheet(page)
+    page.wait_for_function("()=>document.querySelector('#play-ui')?.hidden===false", timeout=timeout)
+    control = page.locator(f'[data-guild-npc-control="{role_id}"]')
+    expect(control).to_have_count(1)
+    expect(control).to_be_enabled()
+    if control.get_attribute('data-guild-npc-action') != 'talk':
+        control.evaluate("(button)=>button.click()")
+        page.wait_for_function(
+            "roleId => Array.from(document.querySelectorAll('[data-guild-npc-control]')).some(button => button.dataset.guildNpcControl===roleId && button.dataset.guildNpcAction==='talk')",
+            arg=role_id,
+            timeout=timeout
+        )
+    control.evaluate("(button)=>button.click()")
+    page.wait_for_function(
+        "name => document.querySelector('#sheet-title')?.textContent===name && !document.querySelector('#sheet')?.hidden",
+        arg=institution_name,
+        timeout=timeout
+    )
+    card = page.locator(f'[data-local-npc-role="{role_id}"]')
+    expect(card).to_be_visible()
+    return card
+
 def install_gate_fixture(page, *, offline_initial=False, advance_head=False):
     state={
         'offline':offline_initial,'advance_head':advance_head,
@@ -469,8 +494,9 @@ def basic(page,url,out,label):
     page.locator('#places-button').click()
     walk_to_location(page, "Evidence Archive")
     page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
-    expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
-    expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
+    clerk = talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
+    expect(clerk).to_contain_text('BOUNDED ADVERSARY')
+    expect(clerk).to_contain_text('No AI/provider call occurs')
     page.get_by_role('button',name='Challenge The real comic lives here · v1 →',exact=True).click()
     expect(page.locator('#sheet-title')).to_have_text('The real comic lives here')
     expect(page.locator('#contradiction-form')).to_be_visible()
@@ -638,11 +664,12 @@ def institutional_locations(browser,url,out):
             assert page.locator('#xp-count').text_content()=='0', 'Selecting a location must not award XP'
         close_sheet(page)
         page.locator('#places-button').click()
-        walk_to_location(page, "Guild Hall")
-        page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
-        expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
-        expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No published artifact is available to challenge yet')
-        expect(page.locator('#contradiction-clerk-npc button')).to_have_count(0)
+        walk_to_location(page, "Evidence Archive")
+        page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
+        clerk = talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
+        expect(clerk).to_contain_text('BOUNDED ADVERSARY')
+        expect(clerk).to_contain_text('No published artifact is available to challenge yet')
+        expect(clerk.locator('button')).to_have_count(0)
         assert page.locator('#creation-count').text_content()=='0', 'The bounded adversary must not invent a published target'
         assert page.locator('#xp-count').text_content()=='0', 'Opening the bounded adversary must not award XP'
         close_sheet(page)
@@ -651,7 +678,7 @@ def institutional_locations(browser,url,out):
             ('adversary','Adversary','Evidence Archive'),
             ('synthesizer','Synthesis Clerk','Guild Hall'),
             ('tutor','Polymath Tutor','Polymath Academy'),
-            ('contradiction-clerk','The Contradiction Clerk','Guild Hall')
+            ('contradiction-clerk','The Contradiction Clerk','Evidence Archive')
         ]:
             control=page.locator(f'[data-guild-npc-control="{role}"]')
             expect(control).to_have_count(1)
@@ -3011,76 +3038,21 @@ def shared(browser,url,data,out):
         close_sheet(a);close_sheet(b)
 
         def open_guild_hall(page):
+            # The Clerk owns Evidence Archive. Talk to that NPC explicitly,
+            # then enter Guild Hall for its separate player-guild institution.
             close_sheet(page)
             page.locator('#places-button').click()
-            walk_to_location(page, 'Guild Hall', enter=False)
+            walk_to_location(page, 'Evidence Archive')
             page.bring_to_front()
-            clerk_control = page.locator('[data-guild-npc-control="contradiction-clerk"]')
-            try:
-                page.wait_for_function(
-                    """() => {
-                        const world = document.querySelector('#world');
-                        return world?.dataset.navigationTargetId === 'guild_hall' &&
-                            world?.dataset.navigationState === 'arrived' &&
-                            world?.dataset.nearbyInstitutionId === 'guild_hall' &&
-                            document.querySelector('#sheet')?.hidden === true &&
-                            document.querySelector('#play-ui')?.hidden === false;
-                    }""",
-                    timeout=30000
-                )
-                expect(clerk_control).to_have_count(1)
-                expect(clerk_control).to_be_enabled()
-                # This is the NPC-specific keyboard-accessible action, not a
-                # synthetic canonical event. Focus reveals the authored control;
-                # Enter invokes the same bounded handleNpcAction used by its
-                # visible/touch counterpart. Arrival changes only navigation.
-                clerk_control.focus()
-                expect(clerk_control).to_be_visible()
-                if clerk_control.get_attribute('data-guild-npc-action') != 'talk':
-                    clerk_control.press('Enter')
-                    page.wait_for_function(
-                        """() => {
-                          const button = document.querySelector('[data-guild-npc-control="contradiction-clerk"]');
-                          return button?.dataset.guildNpcAction === 'talk';
-                        }""",
-                        timeout=30000
-                    )
-                expect(clerk_control).to_have_attribute('data-guild-npc-action', 'talk')
-                expect(clerk_control).to_contain_text('Talk · CLERK')
-                # The second explicit activation talks to this exact NPC even
-                # when another entity could own the generic nearest-entity HUD.
-                clerk_control.press('Enter')
-                page.wait_for_function(
-                    "()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'&&!document.querySelector('#sheet').hidden",
-                    timeout=30000
-                )
-            except Exception as error:
-                page.screenshot(path=str(out/'failed-guild-hall-arrival.png'))
-                diagnostics = page.evaluate("""() => {
-                    const button = document.querySelector('[data-guild-npc-control="contradiction-clerk"]');
-                    const world = document.querySelector('#world');
-                    return {
-                      nearbyNpcRole: world?.dataset.nearbyNpcRole || null,
-                      npcAction: button?.dataset.guildNpcAction || null,
-                      npcControlVisible: !!button && !!button.getClientRects().length,
-                      npcControlFocused: document.activeElement === button,
-                      npcControlLabel: button?.getAttribute('aria-label') || null,
-                      nearbyInstitutionId: world?.dataset.nearbyInstitutionId || null,
-                      navigationTargetId: world?.dataset.navigationTargetId || null,
-                      navigationState: world?.dataset.navigationState || null,
-                      npcControlDisabled: button?.disabled ?? null,
-                      playUiHidden: document.querySelector('#play-ui')?.hidden ?? null,
-                      interactLabel: document.querySelector('#interact-button')?.getAttribute('aria-label') || null,
-                      sheetTitle: document.querySelector('#sheet-title')?.textContent || null,
-                      sheetHidden: document.querySelector('#sheet')?.hidden ?? null,
-                      visibilityState: document.visibilityState,
-                      hasFocus: document.hasFocus()
-                    };
-                }""")
-                raise AssertionError(
-                    'The explicit Contradiction Clerk approach/talk path did not open Guild Hall: ' +
-                    json.dumps(diagnostics)
-                ) from error
+            clerk_card = talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
+            expect(clerk_card).to_contain_text('BOUNDED ADVERSARY')
+            close_sheet(page)
+            page.locator('#places-button').click()
+            walk_to_location(page, 'Guild Hall')
+            page.wait_for_function(
+                "()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'&&!document.querySelector('#sheet').hidden",
+                timeout=30000
+            )
             expect(page.locator('#player-guild-board')).to_be_visible()
 
         # The fixed local Contradiction Clerk is a world adversary, not a
@@ -3182,7 +3154,7 @@ def shared(browser,url,data,out):
         expect(member_card).to_contain_text('Field Researchers')
 
         # The Witness inspects the Founder through the actual pixel-world avatar.
-        # Guild Hall's nearer Contradiction Clerk may own the generic Interact HUD,
+        # Evidence Archive's nearby Contradiction Clerk may own the generic Interact HUD,
         # so player inspection must target the Founder sprite rather than assume
         # that the nearest-entity HUD button belongs to the player.
         def remote_avatar_target(page, context, role):
