@@ -390,10 +390,15 @@ test('answered source challenges leave the response queue but remain in the Chro
     responseText: 'The note is a lead only; retrieval remains outstanding.'
   });
   const root = element('div');
-  renderEvidenceArchive(root, { world, shared: true });
+  const inspected = [];
+  renderEvidenceArchive(root, { world, shared: true, onInspectEvent: id => inspected.push(id) });
 
   const output = textOf(root);
   assert.equal(walk(root).filter(item => item.dataset?.sourceObservationPendingChallenge).length, 0);
+  const archivedChallengeLink = walk(root).find(item => item.dataset?.sourceObservationChallengeEvent);
+  assert.ok(archivedChallengeLink, 'answered dissent remains directly inspectable');
+  archivedChallengeLink.onclick();
+  assert.deepEqual(inspected, ['source-challenge-event']);
   assert.match(output, /No unanswered Source Observation challenges/);
   assert.match(output, /SOURCE OBSERVATION REGISTER/);
   assert.match(output, /AUTHOR RESPONSE RETAINED/);
