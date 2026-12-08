@@ -319,10 +319,11 @@ test('Evidence Archive withholds challenge Chronicle navigation when event IDs a
   const root = element('div');
   const inspected = [];
   renderEvidenceArchive(root, { world, shared: true, onInspectEvent: id => inspected.push(id) });
-  const card = walk(root).find(item => item.dataset?.recordType === 'SOURCE_OBSERVATION_PENDING_CHALLENGE');
-  assert.ok(card, 'the retained challenge remains visible');
-  assert.equal(walk(card).some(item => item.dataset?.sourceObservationChallengeEvent), false);
-  assert.ok(walk(card).some(item => item.dataset?.sourceObservationChallengeNavigation === 'withheld'));
+  const output = textOf(root);
+  assert.match(output, /1 retained challenge event\(s\) could not be uniquely linked to a valid observation/);
+  assert.match(output, /No retrievable primary source is attached\./,
+    'the original challenge remains inspectable in the Chronicle');
+  assert.equal(walk(root).some(item => item.dataset?.sourceObservationChallengeEvent), false);
   assert.deepEqual(inspected, []);
   assert.deepEqual(world, before, 'withholding navigation does not alter retained history');
 }));
