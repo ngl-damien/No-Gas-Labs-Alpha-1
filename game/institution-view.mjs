@@ -1242,6 +1242,7 @@ function renderSourceObservationResponseQueue(container, world, onOpenArtifact, 
    else if(challenge.responseStatus==='ambiguous')item.append(el('p','AMBIGUOUS RESPONSE HISTORY · no response is selected or counted.','evidence-warning'));
    else item.append(el('p','Awaiting the original note author response.'));
    const responses=Array.isArray(challenge.responses)?challenge.responses:[];
+   appendChallengeChronicleLink(item,challenge);
    for(const response of responses.slice(0,MAX_SOURCE_OBSERVATION_RESPONSES_PER_CHALLENGE)) {
     item.append(el('p','Author response · '+(response.actor?.name||response.actor?.id||'unknown actor')+' · '+(response.at||'time unavailable')));
     item.append(el('p',response.responseText));
