@@ -254,6 +254,37 @@ def walk_to_location(page, name, timeout=30000, enter=True, _position_resync_ret
         raise AssertionError(f'Player did not reach the explicit entry prompt for {name}: {diagnostics}') from error
 
 
+
+def talk_to_local_npc(page, role_id, institution_name, timeout=30000):
+    """Approach, then explicitly talk to a fixed local NPC at its owning institution."""
+    close_sheet(page)
+    page.wait_for_function("()=>document.querySelector('#play-ui')?.hidden===false", timeout=timeout)
+    control = page.locator(f'[data-guild-npc-control="{role_id}"]')
+    expect(control).to_have_count(1)
+    expect(control).to_be_enabled()
+    # The NPC controls are visually revealed by keyboard focus. Exercise the
+    # authored accessible control rather than dispatching a hidden DOM click.
+    control.focus()
+    expect(control).to_be_visible()
+    if control.get_attribute('data-guild-npc-action') != 'talk':
+        control.press('Enter')
+        page.wait_for_function(
+            "roleId => Array.from(document.querySelectorAll('[data-guild-npc-control]')).some(button => button.dataset.guildNpcControl===roleId && button.dataset.guildNpcAction==='talk')",
+            arg=role_id,
+            timeout=timeout
+        )
+    expect(control).to_have_attribute('data-guild-npc-action', 'talk')
+    expect(control).to_contain_text('Talk · CLERK')
+    control.press('Enter')
+    page.wait_for_function(
+        "name => document.querySelector('#sheet-title')?.textContent===name && !document.querySelector('#sheet')?.hidden",
+        arg=institution_name,
+        timeout=timeout
+    )
+    card = page.locator(f'[data-local-npc-role="{role_id}"]')
+    expect(card).to_be_visible()
+    return card
+
 def install_gate_fixture(page, *, offline_initial=False, advance_head=False):
     state={
         'offline':offline_initial,'advance_head':advance_head,
@@ -467,10 +498,11 @@ def basic(page,url,out,label):
     expect(page.locator('#xp-count')).to_have_text('300')
     close_sheet(page)
     page.locator('#places-button').click()
-    walk_to_location(page, "Guild Hall")
-    page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
-    expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
-    expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
+    walk_to_location(page, "Evidence Archive")
+    page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
+    clerk = talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
+    expect(clerk).to_contain_text('BOUNDED ADVERSARY')
+    expect(clerk).to_contain_text('No AI/provider call occurs')
     page.get_by_role('button',name='Challenge The real comic lives here · v1 →',exact=True).click()
     expect(page.locator('#sheet-title')).to_have_text('The real comic lives here')
     expect(page.locator('#contradiction-form')).to_be_visible()
@@ -638,11 +670,12 @@ def institutional_locations(browser,url,out):
             assert page.locator('#xp-count').text_content()=='0', 'Selecting a location must not award XP'
         close_sheet(page)
         page.locator('#places-button').click()
-        walk_to_location(page, "Guild Hall")
-        page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
-        expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
-        expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No published artifact is available to challenge yet')
-        expect(page.locator('#contradiction-clerk-npc button')).to_have_count(0)
+        walk_to_location(page, "Evidence Archive")
+        page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
+        clerk = talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
+        expect(clerk).to_contain_text('BOUNDED ADVERSARY')
+        expect(clerk).to_contain_text('No published artifact is available to challenge yet')
+        expect(clerk.locator('button')).to_have_count(0)
         assert page.locator('#creation-count').text_content()=='0', 'The bounded adversary must not invent a published target'
         assert page.locator('#xp-count').text_content()=='0', 'Opening the bounded adversary must not award XP'
         close_sheet(page)
@@ -651,7 +684,7 @@ def institutional_locations(browser,url,out):
             ('adversary','Adversary','Evidence Archive'),
             ('synthesizer','Synthesis Clerk','Guild Hall'),
             ('tutor','Polymath Tutor','Polymath Academy'),
-            ('contradiction-clerk','The Contradiction Clerk','Guild Hall')
+            ('contradiction-clerk','The Contradiction Clerk','Evidence Archive')
         ]:
             control=page.locator(f'[data-guild-npc-control="{role}"]')
             expect(control).to_have_count(1)
@@ -1409,7 +1442,7 @@ def shared(browser,url,data,out):
         assert f'sha256={github_reader_sha256}' in github_reader_citation
         assert len(github_reader_citation)<=500
         assert b.locator('#source-observation-kind').input_value()=='secondary-source'
-        expect(b.locator('[data-source-observation-status]')).to_contain_text('Source class remains your selection')
+        expect(b.locator('[data-source-observation-status]')).to_contain_text('client-reported citation metadata')
         expect(b.locator('[data-source-observation-status]')).to_contain_text('NOT_PERFORMED')
         assert github_reader_requests['count']==1
         assert not b.locator('#sheet').evaluate('(element)=>element.scrollWidth>element.clientWidth'), 'The GitHub source reader must not overflow at 320px'
@@ -1970,10 +2003,10 @@ def shared(browser,url,data,out):
         assert auto_recovered['world']['xp']==auto_xp
         assert auto_recovered['viewer']['id']==auto_actor_id and auto_recovered['viewer']['role']=='witness', 'shared re-entry must preserve the original Witness identity'
         b.unroute('**/api/action',lose_report_response)
-        # Safe retry closes the Journal; reach the bounded adversary through the world Guild Hall.
+        # Safe retry closes the Journal; reach the bounded adversary in the Evidence Archive.
         close_sheet(b);b.locator('#places-button').click()
-        walk_to_location(b, "Guild Hall")
-        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
+        walk_to_location(b, "Evidence Archive")
+        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
         expect(b.get_by_role('button',name='Enter Council Chamber →',exact=True)).to_have_count(1)
@@ -3011,80 +3044,28 @@ def shared(browser,url,data,out):
         close_sheet(a);close_sheet(b)
 
         def open_guild_hall(page):
+            # The Clerk owns Evidence Archive. Talk to that NPC explicitly,
+            # then enter Guild Hall for its separate player-guild institution.
             close_sheet(page)
             page.locator('#places-button').click()
-            walk_to_location(page, 'Guild Hall', enter=False)
+            walk_to_location(page, 'Evidence Archive')
             page.bring_to_front()
-            clerk_control = page.locator('[data-guild-npc-control="contradiction-clerk"]')
-            try:
-                page.wait_for_function(
-                    """() => {
-                        const world = document.querySelector('#world');
-                        return world?.dataset.navigationTargetId === 'guild_hall' &&
-                            world?.dataset.navigationState === 'arrived' &&
-                            world?.dataset.nearbyInstitutionId === 'guild_hall' &&
-                            document.querySelector('#sheet')?.hidden === true &&
-                            document.querySelector('#play-ui')?.hidden === false;
-                    }""",
-                    timeout=30000
-                )
-                expect(clerk_control).to_have_count(1)
-                expect(clerk_control).to_be_enabled()
-                # This is the NPC-specific keyboard-accessible action, not a
-                # synthetic canonical event. Focus reveals the authored control;
-                # Enter invokes the same bounded handleNpcAction used by its
-                # visible/touch counterpart. Arrival changes only navigation.
-                clerk_control.focus()
-                expect(clerk_control).to_be_visible()
-                if clerk_control.get_attribute('data-guild-npc-action') != 'talk':
-                    clerk_control.press('Enter')
-                    page.wait_for_function(
-                        """() => {
-                          const button = document.querySelector('[data-guild-npc-control="contradiction-clerk"]');
-                          return button?.dataset.guildNpcAction === 'talk';
-                        }""",
-                        timeout=30000
-                    )
-                expect(clerk_control).to_have_attribute('data-guild-npc-action', 'talk')
-                expect(clerk_control).to_contain_text('Talk · CLERK')
-                # The second explicit activation talks to this exact NPC even
-                # when another entity could own the generic nearest-entity HUD.
-                clerk_control.press('Enter')
-                page.wait_for_function(
-                    "()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'&&!document.querySelector('#sheet').hidden",
-                    timeout=30000
-                )
-            except Exception as error:
-                page.screenshot(path=str(out/'failed-guild-hall-arrival.png'))
-                diagnostics = page.evaluate("""() => {
-                    const button = document.querySelector('[data-guild-npc-control="contradiction-clerk"]');
-                    const world = document.querySelector('#world');
-                    return {
-                      nearbyNpcRole: world?.dataset.nearbyNpcRole || null,
-                      npcAction: button?.dataset.guildNpcAction || null,
-                      npcControlVisible: !!button && !!button.getClientRects().length,
-                      npcControlFocused: document.activeElement === button,
-                      npcControlLabel: button?.getAttribute('aria-label') || null,
-                      nearbyInstitutionId: world?.dataset.nearbyInstitutionId || null,
-                      navigationTargetId: world?.dataset.navigationTargetId || null,
-                      navigationState: world?.dataset.navigationState || null,
-                      npcControlDisabled: button?.disabled ?? null,
-                      playUiHidden: document.querySelector('#play-ui')?.hidden ?? null,
-                      interactLabel: document.querySelector('#interact-button')?.getAttribute('aria-label') || null,
-                      sheetTitle: document.querySelector('#sheet-title')?.textContent || null,
-                      sheetHidden: document.querySelector('#sheet')?.hidden ?? null,
-                      visibilityState: document.visibilityState,
-                      hasFocus: document.hasFocus()
-                    };
-                }""")
-                raise AssertionError(
-                    'The explicit Contradiction Clerk approach/talk path did not open Guild Hall: ' +
-                    json.dumps(diagnostics)
-                ) from error
+            clerk_card = talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
+            expect(clerk_card).to_contain_text('BOUNDED ADVERSARY')
+            close_sheet(page)
+            page.locator('#places-button').click()
+            walk_to_location(page, 'Guild Hall')
+            page.wait_for_function(
+                "()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'&&!document.querySelector('#sheet').hidden",
+                timeout=30000
+            )
             expect(page.locator('#player-guild-board')).to_be_visible()
 
         # The fixed local Contradiction Clerk is a world adversary, not a
         # collaborator packet. Exercise approach/talk in the shared server world.
+        close_sheet(a)
+        a.locator('#places-button').click()
+        walk_to_location(a, 'Evidence Archive')
         close_sheet(a)
         a.wait_for_function("()=>!document.body.classList.contains('modal-open')&&document.querySelector('#play-ui')?.hidden===false")
         clerk_before_owner=read_state(owner)
@@ -3118,7 +3099,7 @@ def shared(browser,url,data,out):
         assert clerk_after_approach_witness['world']['xp']==clerk_before_witness['world']['xp']
         clerk_control.evaluate("(button)=>button.click()")
         a.wait_for_function(
-            "()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'&&!document.querySelector('#sheet').hidden",
+            "()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'&&!document.querySelector('#sheet').hidden",
             timeout=30000
         )
         clerk_card=a.locator('[data-local-npc-role="contradiction-clerk"]')
@@ -3137,8 +3118,8 @@ def shared(browser,url,data,out):
         assert clerk_after_talk_witness['world']['events']==clerk_after_approach_witness['world']['events']
         assert clerk_after_talk_witness['world']['xp']==clerk_before_witness['world']['xp']
 
-        # The Witness must physically route to Guild Hall and explicitly talk to
-        # the local Clerk before the shared player-guild board is available.
+        # The Witness must talk to the Clerk at Evidence Archive, then enter
+        # Guild Hall for the separate shared player-guild board.
         witness_before_guild_entry=read_state(visitor)
         open_guild_hall(b)
         witness_after_guild_entry=read_state(visitor)
@@ -3182,7 +3163,7 @@ def shared(browser,url,data,out):
         expect(member_card).to_contain_text('Field Researchers')
 
         # The Witness inspects the Founder through the actual pixel-world avatar.
-        # Guild Hall's nearer Contradiction Clerk may own the generic Interact HUD,
+        # Evidence Archive's nearby Contradiction Clerk may own the generic Interact HUD,
         # so player inspection must target the Founder sprite rather than assume
         # that the nearest-entity HUD button belongs to the player.
         def remote_avatar_target(page, context, role):
@@ -4753,7 +4734,7 @@ def shared(browser,url,data,out):
             'contributionCount':len(position_snapshot['world']['contributions']),
             'sourceObservationHandoff':handoff_recovery
         }
-        result={'journey':'two-session-shared','passed':True,'errors':errors,'version':2,'kernelAccepted':2,'sourceObservatoryEmptyState':'Witness read-only wait; Founder-only Observatory recipe entry; both inspections preserve revision and XP','sourceObservationResponseDocket':'pending → exact version → author-only response → answered Chronicle','experimentChallengeAuthorResponse':'original Witness report author → retained challenge reply → lost HTTP response → exact The Relay retry → one event visible to both sessions; no XP or adjudication','guildNpcCollaboratorRelay':'Adversary NPC → source-bound packet → response committed → exact Relay retry → one retained response → next-role quest','walkableContradictionClerk':'fixed local adversary NPC → Guild Hall route → focused protocol card; approach and talk are read-only; explicit player report only','guildCouncilCoverage':'four role-specific retained attempts → collapsed source-bound Council dossier → Character Council skill 4; no XP or state mutation','commonsSocial':'TownSquare post → exact Relay retry → device-local mute/unmute → Witness private report → Founder hide/restore → retained history; no XP','commonsFieldSatchel':'Founder message → actor-scoped retained satchel item → TownSquare return action; Witness sees no foreign item; no XP or world mutation','playerGuildMembership':'Founder creates → Witness joins → occupied guild cannot be disbanded → Witness leaves → Founder closes; four retained events, no XP','offlinePresenceRecovery':offline_presence_recovery,'playerAvatarInspection':{'targetRole':'founder','initialDistance':initial_player_distance,'routedBeforeExplicitInspection':routed_to_founder,'movingTargetReplanned':moving_target_replanned,'targetMovementDuringApproach':round(target_movement,1),'navigationDiscoveriesDuringApproach':approach_discoveries,'positioningDistance':round(positioning_distance,1),'positioningDiscoveries':len(positioning_events),'guildReturnDiscoveries':len(guild_return_events),'input':'pixel-world canvas avatar tap'},'playerGuildLeadership':'offer → decline → cancel → accept; both browser clients observe the retained decline event','sourceObservationHandoff':'downloaded notebook → fresh artifact preview/explicit restore → host review → actor/version-bound Chronicle event → exact replay no-op; no XP','decisionGate':'FOUNDER_NOT_ENROLLED; Founder and Witness readiness visible; Witness evaluation bytes and disposition controls withheld; no world revision or XP change','relayAutoRecovery':'same actor and exact request ID → online replay + shared re-entry replay → one retained report/event/revision; no XP','forgeInventory':'Witness Relay discovery → Forge item → 320px two-session offer/cancel/accept → current owner changes only after recipient acceptance; original creator/source persist; no XP','forgeSourcePagination':pagination_result,'stateReadRetries':state_read_retries['count'],'positionRevisionConflictRecovery':{'recoverableConflictsBeforeControlled':conflicts_before_controlled,'explicitRouteReissuesAfterResync':position_route_reissues,'controlledConflictCount':len(position_conflicts)-conflicts_before_controlled,'unexpectedPresenceErrors':presence_errors,'resynchronizedRevision':after_conflict['viewer']['positionRevision'],'freshMovementRevision':fresh_position_state['viewer']['positionRevision'],'freshMovementPosition':fresh_position_state['viewer']['position']}}
+        result={'journey':'two-session-shared','passed':True,'errors':errors,'version':2,'kernelAccepted':2,'sourceObservatoryEmptyState':'Witness read-only wait; Founder-only Observatory recipe entry; both inspections preserve revision and XP','sourceObservationResponseDocket':'pending → exact version → author-only response → answered Chronicle','experimentChallengeAuthorResponse':'original Witness report author → retained challenge reply → lost HTTP response → exact The Relay retry → one event visible to both sessions; no XP or adjudication','guildNpcCollaboratorRelay':'Adversary NPC → source-bound packet → response committed → exact Relay retry → one retained response → next-role quest','walkableContradictionClerk':'fixed local adversary NPC → Evidence Archive route → explicit approach/talk → focused protocol card; read-only until player report','guildCouncilCoverage':'four role-specific retained attempts → collapsed source-bound Council dossier → Character Council skill 4; no XP or state mutation','commonsSocial':'TownSquare post → exact Relay retry → device-local mute/unmute → Witness private report → Founder hide/restore → retained history; no XP','commonsFieldSatchel':'Founder message → actor-scoped retained satchel item → TownSquare return action; Witness sees no foreign item; no XP or world mutation','playerGuildMembership':'Founder creates → Witness joins → occupied guild cannot be disbanded → Witness leaves → Founder closes; four retained events, no XP','offlinePresenceRecovery':offline_presence_recovery,'playerAvatarInspection':{'targetRole':'founder','initialDistance':initial_player_distance,'routedBeforeExplicitInspection':routed_to_founder,'movingTargetReplanned':moving_target_replanned,'targetMovementDuringApproach':round(target_movement,1),'navigationDiscoveriesDuringApproach':approach_discoveries,'positioningDistance':round(positioning_distance,1),'positioningDiscoveries':len(positioning_events),'guildReturnDiscoveries':len(guild_return_events),'input':'pixel-world canvas avatar tap'},'playerGuildLeadership':'offer → decline → cancel → accept; both browser clients observe the retained decline event','sourceObservationHandoff':'downloaded notebook → fresh artifact preview/explicit restore → host review → actor/version-bound Chronicle event → exact replay no-op; no XP','decisionGate':'FOUNDER_NOT_ENROLLED; Founder and Witness readiness visible; Witness evaluation bytes and disposition controls withheld; no world revision or XP change','relayAutoRecovery':'same actor and exact request ID → online replay + shared re-entry replay → one retained report/event/revision; no XP','forgeInventory':'Witness Relay discovery → Forge item → 320px two-session offer/cancel/accept → current owner changes only after recipient acceptance; original creator/source persist; no XP','forgeSourcePagination':pagination_result,'stateReadRetries':state_read_retries['count'],'positionRevisionConflictRecovery':{'recoverableConflictsBeforeControlled':conflicts_before_controlled,'explicitRouteReissuesAfterResync':position_route_reissues,'controlledConflictCount':len(position_conflicts)-conflicts_before_controlled,'unexpectedPresenceErrors':presence_errors,'resynchronizedRevision':after_conflict['viewer']['positionRevision'],'freshMovementRevision':fresh_position_state['viewer']['positionRevision'],'freshMovementPosition':fresh_position_state['viewer']['position']}}
         return result,recovery
     finally:owner.close();visitor.close()
 
