@@ -3134,6 +3134,10 @@ def shared(browser,url,data,out):
             for event in witness_guild_entry_events
         ), witness_guild_entry_events
 
+        # The Founder client also has to enter Guild Hall; the Clerk's
+        # Evidence Archive conversation does not implicitly open another institution.
+        open_guild_hall(a)
+
         before_guild=read_state(owner)
         witness_guild_before=read_state(visitor)
         assert before_guild['viewer']['role']=='founder'
