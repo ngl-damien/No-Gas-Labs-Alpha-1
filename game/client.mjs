@@ -2970,7 +2970,7 @@ function buildFieldForgeSection(){
   ));
   return section;
 }
-functionfunction buildArmorBearerGuideSection() {
+function buildArmorBearerGuideSection() {
   const guide = ARMOR_BEARER_HANDOFF_GUIDE;
   let progress;
   try {
@@ -3038,7 +3038,8 @@ function openForge(focusRoleId=null){
   content.append(buildFieldKitSection({onChange:refreshForgePanels}));
   content.append(button('Browse published work →',()=>openPublicationHouse(),{class:'list-button'}));
   if(focusRoleId==='armor-bearer') focusLocalNpcWorkbench(content,focusRoleId);
-}n retainedSourceObservatoryTargets(){
+}
+function retainedSourceObservatoryTargets(){
   const events=Array.isArray(world.events)?world.events:[];
   const creations=Array.isArray(world.creations)?world.creations:[];
   const sourceTargets=[];
