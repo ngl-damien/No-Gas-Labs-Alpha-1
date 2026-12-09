@@ -1444,6 +1444,7 @@ def shared(browser,url,data,out):
         assert b.locator('#source-observation-kind').input_value()=='secondary-source'
         expect(b.locator('[data-source-observation-status]')).to_contain_text('client-reported citation metadata')
         expect(b.locator('[data-source-observation-status]')).to_contain_text('NOT_PERFORMED')
+        expect(b.locator('[data-source-observation-status]')).to_contain_text('no XP or authority is granted by this citation action')
         assert github_reader_requests['count']==1
         assert not b.locator('#sheet').evaluate('(element)=>element.scrollWidth>element.clientWidth'), 'The GitHub source reader must not overflow at 320px'
         after_reader=read_state(visitor)
