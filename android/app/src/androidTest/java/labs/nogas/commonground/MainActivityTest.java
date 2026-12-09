@@ -470,19 +470,25 @@ public final class MainActivityTest {
 
     @Test
     public void rendererProcessLossRecreatesOfflineWorldWithoutResettingSavedState() throws Exception {
+        Log.i("NGL-RENDERER-RECOVERY", "01 test-start");
         MainActivity original = activity();
+        Log.i("NGL-RENDERER-RECOVERY", "02 original-activity-acquired");
         awaitPageLoaded(original);
+        Log.i("NGL-RENDERER-RECOVERY", "03 original-page-loaded");
         awaitJavaScript(original,
                 "document.readyState === 'complete' && !!document.getElementById('start-private')");
         evaluate(original, "document.getElementById('start-private').click(); 'started'");
         awaitJavaScript(original, "document.getElementById('play-ui').hidden === false");
+        Log.i("NGL-RENDERER-RECOVERY", "04 private-world-started");
 
         String worldBefore = evaluate(original,
                 "localStorage.getItem('ngl.common-ground.v2')");
         assertTrue("the private world must have a stored local snapshot",
                 worldBefore != null && !"null".equals(worldBefore));
+        Log.i("NGL-RENDERER-RECOVERY", "05 private-snapshot-present");
         evaluate(original,
                 "localStorage.setItem('ngl.android.renderer-recovery', 'persisted'); 'saved'");
+        Log.i("NGL-RENDERER-RECOVERY", "06 recovery-receipt-stored");
 
         assertTrue("hosted Android emulator must support WebView renderer termination",
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
@@ -492,26 +498,33 @@ public final class MainActivityTest {
                 renderer.set(crashed.getWebViewRenderProcess())
         );
         assertTrue("the bundled WebView must expose its renderer process", renderer.get() != null);
+        Log.i("NGL-RENDERER-RECOVERY", "07 first-renderer-observed");
         AtomicReference<Boolean> terminated = new AtomicReference<>(false);
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
                 terminated.set(renderer.get().terminate())
         );
         assertTrue("the test must terminate the actual Chromium renderer", terminated.get());
+        Log.i("NGL-RENDERER-RECOVERY", "08 first-renderer-terminated");
 
         MainActivity recovered = awaitReplacementActivity(original);
+        Log.i("NGL-RENDERER-RECOVERY", "09 replacement-activity-observed");
         assertTrue("renderer recovery must install a fresh WebView",
                 recovered.getGameWebViewForTests() != null &&
                         recovered.getGameWebViewForTests() != crashed);
+        Log.i("NGL-RENDERER-RECOVERY", "10 replacement-webview-installed");
         assertEquals("one automatic renderer recovery is recorded", 1,
                 recovered.getRendererRecoveryAttemptsForTests());
         awaitPageLoaded(recovered);
         awaitJavaScript(recovered,
                 "document.readyState === 'complete' && !!document.getElementById('start-private')");
+        Log.i("NGL-RENDERER-RECOVERY", "11 replacement-document-ready");
 
         assertEquals("appassets DOM storage survives renderer recovery", "\"persisted\"",
                 evaluate(recovered, "localStorage.getItem('ngl.android.renderer-recovery')"));
+        Log.i("NGL-RENDERER-RECOVERY", "12 local-dom-storage-retained");
         assertEquals("renderer recovery must not rewrite the saved world snapshot", worldBefore,
                 evaluate(recovered, "localStorage.getItem('ngl.common-ground.v2')"));
+        Log.i("NGL-RENDERER-RECOVERY", "13 world-snapshot-unchanged");
         assertEquals("the recovered native package remains offline-only",
                 PackageManager.PERMISSION_DENIED,
                 recovered.getPackageManager().checkPermission(
@@ -519,6 +532,7 @@ public final class MainActivityTest {
         if (recovered.isNativeFileBridgeSupportedForTests()) {
             awaitJavaScript(recovered, "window.__nglNativeFileBridgeInstalled === true");
         }
+        Log.i("NGL-RENDERER-RECOVERY", "14 offline-and-bridge-boundaries-checked");
 
         WebView secondCrashed = recovered.getGameWebViewForTests();
         AtomicReference<WebViewRenderProcess> secondRenderer = new AtomicReference<>();
@@ -526,24 +540,31 @@ public final class MainActivityTest {
                 secondRenderer.set(secondCrashed.getWebViewRenderProcess())
         );
         assertTrue("the replacement WebView must expose a renderer process", secondRenderer.get() != null);
+        Log.i("NGL-RENDERER-RECOVERY", "15 second-renderer-observed");
         AtomicReference<Boolean> secondTerminated = new AtomicReference<>(false);
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
                 secondTerminated.set(secondRenderer.get().terminate())
         );
         assertTrue("the second test renderer must terminate", secondTerminated.get());
+        Log.i("NGL-RENDERER-RECOVERY", "16 second-renderer-terminated");
         // Renderer termination is asynchronous. Wait for the native fallback
         // before asserting that the unusable WebView has been detached.
         android.widget.TextView retry = awaitTextViewWithText(recovered, "Retry game");
+        Log.i("NGL-RENDERER-RECOVERY", "17 bounded-fallback-visible");
         assertTrue("the bounded fallback must not retain the dead WebView",
                 recovered.getGameWebViewForTests() == null);
+        Log.i("NGL-RENDERER-RECOVERY", "18 dead-webview-detached");
 
         InstrumentationRegistry.getInstrumentation().runOnMainSync(retry::performClick);
         MainActivity retried = awaitReplacementActivity(recovered);
+        Log.i("NGL-RENDERER-RECOVERY", "19 manual-retry-activity-observed");
         assertEquals("manual retry resets the automatic recovery budget", 0,
                 retried.getRendererRecoveryAttemptsForTests());
         awaitPageLoaded(retried);
+        Log.i("NGL-RENDERER-RECOVERY", "20 manual-retry-page-loaded");
         assertEquals("manual retry still retains the local recovery receipt", "\"persisted\"",
                 evaluate(retried, "localStorage.getItem('ngl.android.renderer-recovery')"));
+        Log.i("NGL-RENDERER-RECOVERY", "21 recovery-receipt-retained-test-complete");
     }
 
     @Test
