@@ -1444,6 +1444,7 @@ def shared(browser,url,data,out):
         assert b.locator('#source-observation-kind').input_value()=='secondary-source'
         expect(b.locator('[data-source-observation-status]')).to_contain_text('client-reported citation metadata')
         expect(b.locator('[data-source-observation-status]')).to_contain_text('NOT_PERFORMED')
+        expect(b.locator('[data-source-observation-status]')).to_contain_text('no XP or authority is granted by this citation action')
         assert github_reader_requests['count']==1
         assert not b.locator('#sheet').evaluate('(element)=>element.scrollWidth>element.clientWidth'), 'The GitHub source reader must not overflow at 320px'
         after_reader=read_state(visitor)
@@ -1864,7 +1865,7 @@ def shared(browser,url,data,out):
             count_phrase(map_notes,'linked Source Observation note','linked Source Observation notes')+', '+
             count_phrase(map_dissent,'linked dissent challenge','linked dissent challenges')+', '+
             count_phrase(map_responses,'linked author response','linked author responses')+', '+
-            '0 pending author responses and 0 retained records requiring review'
+            '0 pending author responses, and 0 retained records requiring review'
         )
         expect(a.locator('#world')).to_have_attribute(
             'aria-label',
@@ -3132,6 +3133,10 @@ def shared(browser,url,data,out):
             event.get('actor',{}).get('id')==witness_before_guild_entry['viewer']['id']
             for event in witness_guild_entry_events
         ), witness_guild_entry_events
+
+        # The Founder client also has to enter Guild Hall; the Clerk's
+        # Evidence Archive conversation does not implicitly open another institution.
+        open_guild_hall(a)
 
         before_guild=read_state(owner)
         witness_guild_before=read_state(visitor)
