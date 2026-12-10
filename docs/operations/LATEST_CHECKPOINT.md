@@ -4056,3 +4056,13 @@ G6 remains IN PROGRESS. Android acceptance remains unresolved; no physical-devic
 - **Continuity note:** Worker runs recorded 2026-11-21 through 2026-11-29 remain on unmerged branches and open PRs (#770–#775 at this writing). This checkpoint does not merge, evaluate, or validate them; their evidence status is unchanged.
 - **Pages:** The live site remains in legacy branch mode serving the deleted `pages/founders-day-2026-10-18` source. The `publish-phone-pwa` deploy job is blocked pending Founder authorization to switch Pages to workflow deployment. No deployment is claimed.
 - **Boundaries:** G9 remains NOT STARTED; no release beyond the existing `alpha-1` tag, no deployment, no physical-device acceptance, no distinct-human proof, and no Founder authority change occurred in this record.
+
+
+## Build NGL MMORPG — latest run handoff — 2026-12-09
+
+- Current PR chain: #812 → #811 → #810 → canonical main. Browser assertion correction commit `5eb9740c4451481df026bdb2bb858fc1484ed58b`; PR #812 remains draft.
+- Fresh Browser log [48438371097](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/48438371097) shows prior Evidence Archive corrections succeeded; next failure was stale Source Observation copy at `scripts/verify-browser.py:1412`. Test now checks rendered “client-reported citation metadata” while retaining `secondary-source`, `NOT_PERFORMED`, no-fetch, no-mutation and mobile-overflow assertions. GitHub source read-back confirms the change; no local Playwright run.
+- Fresh Android log [48438371006](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/48438371006) executed 15 tests; two acceptance failures: legitimate discovery event invalidated whole-snapshot equality, and Founder Gate label expectation was stale (“Enter Decision Chamber” vs actual “Enter Founder Gate”). Navigation state itself reached `decision_chamber`; creation and XP remained zero. Hand off to #792 owner; no Android source change here.
+- New exact-head workflow results for commit `5eb9740...` not yet returned. Do not claim verification.
+- No merge, release, deployment, XP/inventory/state mutation, credential/permission change or Founder authority transition. Manual governing docs read sequentially; portable preflight/local execution unavailable. Initial inspection preceded bootstrap, so procedural compliance partial.
+- Next: exact-head Browser/Full Verify/Genesis; Android owner selectively carries the two reviewed test corrections onto current main without weakening retained-event, zero-XP or recovery assertions.
