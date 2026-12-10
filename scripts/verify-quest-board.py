@@ -2963,7 +2963,7 @@ def open_armor_bearer_workbench(page, role, baseline, out, suffix):
     expect(card).to_have_attribute('data-armor-bearer-guide', 'true')
     expect(card.locator('h3')).to_have_text('THE ARMOR BEARER · FOUR-STEP HANDOFF')
     expect(card).to_contain_text('FIXED LOCAL GUIDE · ADVISORY ONLY')
-    expect(card).to_contain_text('No model')
+    expect(card).to_contain_text('no model')
     expect(card).to_contain_text('cannot forge, equip, offer, accept, transfer, award XP')
     steps = card.locator('[data-armor-bearer-step]')
     expect(steps).to_have_count(4)
