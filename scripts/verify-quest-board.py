@@ -2889,6 +2889,123 @@ def open_source_analyst_workbench(page, baseline, expected_progress='0/2'):
     }
 
 
+def open_armor_bearer_workbench(page, role, baseline, out, suffix):
+    # The Quest Board already exposes the actor-scoped retained delivery objective.
+    # Reading it is not progression; the guide must agree with this exact projection.
+    objective = page.locator(
+        f'#sheet-content [data-objective-id="{role}-armor-bearer-delivery"]'
+    )
+    expect(objective).to_have_count(1)
+    progress_text = objective.inner_text()
+    if page.locator('#sheet').is_visible():
+        page.locator('#sheet-close').tap()
+        expect(page.locator('#sheet')).to_be_hidden()
+
+    control = page.locator('[data-guild-npc-control="armor-bearer"]')
+    expect(control).to_have_count(1)
+    # Focusing reveals the mobile NPC-control tray; activating its Approach
+    # action then invokes the real world route. Focus alone never moves the player.
+    control.evaluate('(button) => button.focus()')
+    expect(control).to_be_visible()
+    expect(control).to_have_attribute('data-guild-npc-action', 'approach')
+    control.tap()
+    page.wait_for_function(
+        """() => {
+          const world = document.querySelector('#world');
+          const control = document.querySelector('[data-guild-npc-control="armor-bearer"]');
+          return world?.dataset.nearbyNpcRole === 'armor-bearer' &&
+            control?.dataset.guildNpcAction === 'talk';
+        }""",
+        timeout=45000
+    )
+    routed = authoritative_snapshot(page)
+    route_details = page.evaluate("""async () => {
+      const response = await fetch('/api/state', { cache: 'no-store', credentials: 'same-origin' });
+      if (!response.ok) throw new Error('Armor Bearer route state read failed: ' + response.status);
+      const dto = await response.json();
+      return (dto.world?.events || []).map(event => ({
+        id: event.id, type: event.type, actorId: event.actor?.id, actorRole: event.actor?.role
+      }));
+    }""")
+    before_ids = set(baseline['eventIds'])
+    route_events = [event for event in route_details if event['id'] not in before_ids]
+    assert all(event['type'] == 'discover' and event['actorId'] == baseline['viewerId']
+               and event['actorRole'] == role for event in route_events), (
+        'Approaching the Forge may append only this actor’s legitimate discovery event(s); '
+        'it must not create quest, item, approval, or authority events: ' + json.dumps(route_events)
+    )
+    assert routed['xp'] == baseline['xp'], 'Walking to the Armor Bearer must award no XP.'
+    assert routed['creationVersions'] == baseline['creationVersions'], (
+        'Walking to the Armor Bearer must not create or publish an artifact.'
+    )
+    assert routed['revision'] - baseline['revision'] == len(route_events), (
+        'Any navigation revision must be accounted for by its exact retained discovery event(s).'
+    )
+
+    control.tap()
+    page.wait_for_function(
+        """() => {
+          const sheet = document.querySelector('#sheet');
+          const title = document.querySelector('#sheet-title');
+          const card = document.querySelector('#sheet-content [data-local-npc-role="armor-bearer"]');
+          return sheet && !sheet.hidden && title?.textContent === 'Forge' &&
+            card && document.activeElement === card;
+        }""",
+        timeout=10000
+    )
+    after_talk = authoritative_snapshot(page)
+    assert after_talk == routed, (
+        'Talking to the fixed-local Armor Bearer must be read-only: no event, XP, '
+        'creation version, inventory, or authority mutation.'
+    )
+    card = page.locator('#sheet-content [data-local-npc-role="armor-bearer"]')
+    expect(card).to_have_count(1)
+    expect(card).to_have_attribute('data-armor-bearer-guide', 'true')
+    expect(card.locator('h3')).to_have_text('THE ARMOR BEARER · FOUR-STEP HANDOFF')
+    expect(card).to_contain_text('FIXED LOCAL GUIDE · ADVISORY ONLY')
+    expect(card).to_contain_text('no model')
+    expect(card).to_contain_text('cannot forge, equip, offer, accept, transfer, award XP')
+    steps = card.locator('[data-armor-bearer-step]')
+    expect(steps).to_have_count(4)
+    progress = card.get_attribute('data-armor-bearer-progress')
+    assert progress in ('0', '1', '2', '3', '4'), (
+        'The guide must expose a valid retained progress projection, not invent a value: ' + repr(progress)
+    )
+    assert f'{progress}/4' in progress_text, (
+        'The Forge guide and actor-scoped Quest Board must display the same retained objective progress. '
+        f'guide={progress}/4 board={progress_text!r}'
+    )
+    statuses = [steps.nth(index).get_attribute('data-step-status') for index in range(4)]
+    assert statuses[:int(progress)] == ['complete'] * int(progress)
+    if int(progress) < 4:
+        assert statuses[int(progress)] in ('next', 'blocked')
+        assert statuses[int(progress) + 1:] == ['pending'] * (3 - int(progress))
+    evidence_links = card.locator('[data-armor-bearer-evidence-event]')
+    evidence_ids = evidence_links.evaluate_all(
+        "(links) => links.map(link => link.getAttribute('data-armor-bearer-evidence-event'))"
+    )
+    assert len(evidence_ids) == int(progress) and len(set(evidence_ids)) == len(evidence_ids), (
+        'Only unique retained evidence IDs may be linked from completed guide steps.'
+    )
+    screenshot = out / ('armor-bearer-guide-' + role + '-' + suffix + '.png')
+    page.screenshot(path=str(screenshot), full_page=True)
+    return {
+        'npcId': 'local-npc-armor-bearer',
+        'owningInstitution': 'forge',
+        'routeReadOnlyExceptAppendOnlyDiscovery': True,
+        'routeDiscoveryEventIds': [event['id'] for event in route_events],
+        'talkReadOnly': True,
+        'cardFocused': True,
+        'noModelCall': True,
+        'progressMatchesQuestBoard': True,
+        'progress': progress + '/4',
+        'stepStatuses': statuses,
+        'retainedEvidenceEventIds': evidence_ids,
+        'xpDeltaFromApproachAndTalk': 0,
+        'screenshot': screenshot.name
+    }
+
+
 def run_source_archive_quest_chain(page, role, archive, out, suffix):
     actor = authoritative_snapshot(page)
     assert actor['viewerRole'] == role, 'Source Archive quest must run as the intended actor.'
@@ -3607,9 +3724,20 @@ def run_source_archive_quest_chain(page, role, archive, out, suffix):
     assert final_board_after['xp'] == chain_start['xp'], (
         'Source Archive proposal/report/predicate activity must not award XP.'
     )
+    armor_bearer_guide = open_armor_bearer_workbench(
+        page, role, final_board_after, out, suffix
+    )
+    page.locator('#sheet-close').tap()
+    open_quest_board(page)
+    assert_board(page, role)
+    after_guide_board_read = authoritative_snapshot(page)
+    assert after_guide_board_read == final_board_after, (
+        'Closing the Armor Bearer guide and returning to the Quest Board must remain read-only.'
+    )
     screenshot = out / ('source-archive-quest-' + role + '-' + suffix + '.png')
     page.screenshot(path=str(screenshot), full_page=True)
     return {
+        'armorBearerGuide': armor_bearer_guide,
         'actorRole': role,
         'actorId': actor['viewerId'],
         'archiveCreationId': archive['creationId'],

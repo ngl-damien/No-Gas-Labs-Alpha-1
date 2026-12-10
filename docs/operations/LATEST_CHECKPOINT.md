@@ -1,3 +1,25 @@
+## Worker B checkpoint — Armor Bearer mobile encounter — 2026-12-10T02:14-06:00
+
+- Current branch: `test/armor-bearer-forge-guide-mobile-20261209-run11`; current code/test commit `6bb14a78825232e43e93831ec457ce0a9d8c60da`. Two test-only commits: `822a758` activates the actual Approach action; `6bb14a7` corrects the case-sensitive rendered-copy assertion.
+- Exact-head Genesis `48502974125` PASS. Full Verify `48502974089`, Quest Board `48502974134`, Browser `48502974102`, Android `48502974228`, Synthesis `48502974131`, and Combat Yard `48502974113` were running at checkpoint time. No result inferred from running checks.
+- On prior head `822a758`, Full Verify, Genesis, Synthesis and Combat Yard passed; Quest Board reached the guide but failed on `No model` versus rendered `no model`; Browser retained the Contradiction Clerk/Guild Hall locator failure; Android had two stale navigation acceptance failures. Detailed exact-head handoffs are in #813 comment `7579716008`, #812 comment `7579716685`, and #792 comment `7579717404`.
+- Donor review: RAE receipt/grant replay, Decision Chamber authority separation, offline-shell origin guard, and field-item ownership-period projection inspected. Receipts prove byte identity, not truth; grants remain distinct from evidence; offline contexts fail closed; item progression follows retained ownership-period events.
+- Root governing documents read sequentially. Local portable preflight unavailable; hosted preflight observed on prior candidate. `scripts/AGENTS.md`, `docs/AGENTS.md`, and `docs/operations/AGENTS.md` absent on branch (404).
+- Draft proposal only. No runtime, canonical state, XP, inventory, authority, credentials, permissions, merge, release or deployment changed. Next: obtain terminal exact-head Quest Board and Full Verify results; keep Browser/Android repairs in their separate ownership lanes.
+
+---
+
+## Worker B checkpoint — Armor Bearer Forge encounter acceptance — 2026-12-09T22:16-06:00
+
+- **Objective:** make the fixed-local Armor Bearer a tested player encounter, not merely a registered NPC and unit-tested route.
+- **Proposed work:** [PR #813](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/813), child of #811, branch `test/armor-bearer-forge-guide-mobile-20261209-run11`. The mobile Quest Board journey now approaches the Armor Bearer, explicitly talks, verifies the Forge workbench and four-step guide, checks actor-scoped progress parity with the Quest Board, validates unique Chronicle evidence links, and enforces no XP or canonical mutation from Talk/inspection. Only the legitimate discovery event(s) from movement are permitted.
+- **Code/test commit:** `0bb1024a50dd1f579a3a655f2781b86ba0a930f7`; latest branch head before this checkpoint update: `df280160023cfca3dbc6254dbed5c21dbeff172b`. Main baseline `d3eea0b68a729a2ea4ff7b8043d3c23ad17f0c35); comparison at the last source read was 13 ahead / 0 behind, merge base main. Two changed paths: Quest Board mobile acceptance script and MMORPG completion ledger.
+- **Verification:** exact-head workflow discovery returned no runs for the current proposal. No local preflight, Node, Python/Playwright, Gradle, emulator, or physical-device execution was available. Status is proposed/implemented in source, not tested/hosted-verified/integrated.
+- **Related blocker handoff:** #812 Browser still times out in the shared-world Contradiction Clerk journey because the remaining assertion expects Guild Hall while the fixed-local Clerk belongs to Evidence Archive. Its Android run assembled the APK, then the instrumentation process aborted during `nativeExportQueueBoundsBytesAndMessageCount` after three earlier tests passed; JUnit failure body is empty and cause remains unknown. Handoff: [#812 comment 7574874063](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/812#issuecomment-7574874063).
+- **Authority:** no runtime/world/XP/inventory/Founder authority changes; no merge, release, deployment, external publication, or credential/permission change. Draft PR only. Next: obtain exact-head Quest Board mobile, Full Verify, and Genesis results; investigate only attributable failures.
+
+---
+
 ## Build NGL MMORPG — current-main Armor Bearer Forge guide — 2026-12-09T21:11Z
 
 - **Canonical baseline:** `main` at `d3eea0b68a729a2ea4ff7b8043d3c23ad17f0c35`. Re-read root `AGENTS.md`, complete shared scheduler protocol, Institutional Charter and Featherstonian Paradox sequentially before restarting repository inspection. Nested `game/AGENTS.md`, `test/AGENTS.md`, and `docs/operations/AGENTS.md` were not present (404). Local portable preflight and local Node/Playwright/Gradle are unavailable in this connector-only session; no local test result is claimed.
