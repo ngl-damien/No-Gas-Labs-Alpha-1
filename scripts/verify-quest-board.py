@@ -2903,7 +2903,12 @@ def open_armor_bearer_workbench(page, role, baseline, out, suffix):
 
     control = page.locator('[data-guild-npc-control="armor-bearer"]')
     expect(control).to_have_count(1)
+    # Focusing reveals the mobile NPC-control tray; activating its Approach
+    # action then invokes the real world route. Focus alone never moves the player.
     control.evaluate('(button) => button.focus()')
+    expect(control).to_be_visible()
+    expect(control).to_have_attribute('data-guild-npc-action', 'approach')
+    control.tap()
     page.wait_for_function(
         """() => {
           const world = document.querySelector('#world');
