@@ -1,4 +1,15 @@
-NaN## Worker B checkpoint — Armor Bearer Forge encounter acceptance — 2026-12-09T22:16-06:00
+## Worker B checkpoint — Armor Bearer mobile encounter — 2026-12-10T02:14-06:00
+
+- Current branch: `test/armor-bearer-forge-guide-mobile-20261209-run11`; current code/test commit `6bb14a78825232e43e93831ec457ce0a9d8c60da`. Two test-only commits: `822a758` activates the actual Approach action; `6bb14a7` corrects the case-sensitive rendered-copy assertion.
+- Exact-head Genesis `48502974125` PASS. Full Verify `48502974089`, Quest Board `48502974134`, Browser `48502974102`, Android `48502974228`, Synthesis `48502974131`, and Combat Yard `48502974113` were running at checkpoint time. No result inferred from running checks.
+- On prior head `822a758`, Full Verify, Genesis, Synthesis and Combat Yard passed; Quest Board reached the guide but failed on `No model` versus rendered `no model`; Browser retained the Contradiction Clerk/Guild Hall locator failure; Android had two stale navigation acceptance failures. Detailed exact-head handoffs are in #813 comment `7579716008`, #812 comment `7579716685`, and #792 comment `7579717404`.
+- Donor review: RAE receipt/grant replay, Decision Chamber authority separation, offline-shell origin guard, and field-item ownership-period projection inspected. Receipts prove byte identity, not truth; grants remain distinct from evidence; offline contexts fail closed; item progression follows retained ownership-period events.
+- Root governing documents read sequentially. Local portable preflight unavailable; hosted preflight observed on prior candidate. `scripts/AGENTS.md`, `docs/AGENTS.md`, and `docs/operations/AGENTS.md` absent on branch (404).
+- Draft proposal only. No runtime, canonical state, XP, inventory, authority, credentials, permissions, merge, release or deployment changed. Next: obtain terminal exact-head Quest Board and Full Verify results; keep Browser/Android repairs in their separate ownership lanes.
+
+---
+
+## Worker B checkpoint — Armor Bearer Forge encounter acceptance — 2026-12-09T22:16-06:00
 
 - **Objective:** make the fixed-local Armor Bearer a tested player encounter, not merely a registered NPC and unit-tested route.
 - **Proposed work:** [PR #813](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/813), child of #811, branch `test/armor-bearer-forge-guide-mobile-20261209-run11`. The mobile Quest Board journey now approaches the Armor Bearer, explicitly talks, verifies the Forge workbench and four-step guide, checks actor-scoped progress parity with the Quest Board, validates unique Chronicle evidence links, and enforces no XP or canonical mutation from Talk/inspection. Only the legitimate discovery event(s) from movement are permitted.
