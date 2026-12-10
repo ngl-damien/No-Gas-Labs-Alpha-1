@@ -1,4 +1,4 @@
-## Worker B checkpoint — Armor Bearer Forge encounter acceptance — 2026-12-09T22:16-06:00
+NaN## Worker B checkpoint — Armor Bearer Forge encounter acceptance — 2026-12-09T22:16-06:00
 
 - **Objective:** make the fixed-local Armor Bearer a tested player encounter, not merely a registered NPC and unit-tested route.
 - **Proposed work:** [PR #813](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/813), child of #811, branch `test/armor-bearer-forge-guide-mobile-20261209-run11`. The mobile Quest Board journey now approaches the Armor Bearer, explicitly talks, verifies the Forge workbench and four-step guide, checks actor-scoped progress parity with the Quest Board, validates unique Chronicle evidence links, and enforces no XP or canonical mutation from Talk/inspection. Only the legitimate discovery event(s) from movement are permitted.
