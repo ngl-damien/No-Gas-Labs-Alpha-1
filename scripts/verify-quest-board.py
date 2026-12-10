@@ -3722,6 +3722,13 @@ def run_source_archive_quest_chain(page, role, archive, out, suffix):
     armor_bearer_guide = open_armor_bearer_workbench(
         page, role, final_board_after, out, suffix
     )
+    page.locator('#sheet-close').tap()
+    open_quest_board(page)
+    assert_board(page, role)
+    after_guide_board_read = authoritative_snapshot(page)
+    assert after_guide_board_read == final_board_after, (
+        'Closing the Armor Bearer guide and returning to the Quest Board must remain read-only.'
+    )
     screenshot = out / ('source-archive-quest-' + role + '-' + suffix + '.png')
     page.screenshot(path=str(screenshot), full_page=True)
     return {
