@@ -200,7 +200,7 @@ test('registered NPCs resolve to their exact supported in-game workbench', () =>
     npcRoleId: 'armor-bearer'
   }), {
     npcId: bearer.id,
-    roleId: 'armor-bearer',
+    roleId: bearer.roleId,
     institutionId: 'forge',
     name: bearer.name,
     npcKind: 'fixed-local',
