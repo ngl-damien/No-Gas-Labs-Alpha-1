@@ -318,3 +318,52 @@ test('Armor Bearer guide refuses to invent progress from malformed or mismatched
     assert.equal(projection.steps.length, 0);
   }
 });
+
+test('Armor Bearer guide rejects unsafe event references and never invokes accessor properties', () => {
+  const unavailable = milestone => {
+    const projection = projectArmorBearerGuideProgress(milestone);
+    assert.equal(projection.available, false);
+    assert.equal(projection.progress, null);
+    assert.equal(projection.steps.length, 0);
+  };
+
+  for (const evidenceId of [' event-1', 'event-1 ', 'event/1', '__proto__']) {
+    unavailable({
+      id: 'founder-armor-bearer-delivery',
+      target: 4,
+      progress: 1,
+      complete: false,
+      evidenceIds: [evidenceId]
+    });
+  }
+
+  let reads = 0;
+  const hostileMilestone = Object.defineProperties({
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    complete: false,
+    evidenceIds: ['forge-event-1'],
+    blockedReason: null
+  }, {
+    progress: {
+      enumerable: true,
+      get() { reads += 1; return 1; }
+    }
+  });
+  unavailable(hostileMilestone);
+  assert.equal(reads, 0);
+
+  const hostileEvidence = [];
+  Object.defineProperty(hostileEvidence, '0', {
+    enumerable: true,
+    get() { reads += 1; return 'forge-event-1'; }
+  });
+  unavailable({
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    progress: 1,
+    complete: false,
+    evidenceIds: hostileEvidence
+  });
+  assert.equal(reads, 0);
+});
