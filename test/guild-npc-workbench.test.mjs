@@ -181,7 +181,6 @@ test('local NPC focus fails closed when the card query or focus operation is una
   assert.equal(focusLocalNpcWorkbench(root, 'contradiction-clerk'), false);
 });
 
-
 test('registered NPCs resolve to their exact supported in-game workbench', () => {
   for (const npc of WORLD_NPCS) {
     const route = resolveGuildNpcWorkbenchDestination({
@@ -201,7 +200,7 @@ test('registered NPCs resolve to their exact supported in-game workbench', () =>
     npcRoleId: 'armor-bearer'
   }), {
     npcId: bearer.id,
-    roleId: bearer.roleId,
+    roleId: 'armor-bearer',
     institutionId: 'forge',
     name: bearer.name,
     npcKind: 'fixed-local',
@@ -216,7 +215,6 @@ test('registered NPCs resolve to their exact supported in-game workbench', () =>
     npcRoleId: 'armor-bearer'
   }), null);
 });
-
 
 test('the Armor Bearer is a fixed Forge guide for the source-bound four-step handoff', () => {
   const bearer = LOCAL_NPCS.find(npc => npc.roleId === 'armor-bearer');
@@ -240,7 +238,6 @@ test('the Armor Bearer is a fixed Forge guide for the source-bound four-step han
   assert.equal(resolveGuildNpcWorkbench({ id: 'guild_hall', npcRoleId: 'armor-bearer' }), null);
 });
 
-
 test('the Armor Bearer Forge guide exposes the four exact retained handoff steps without authority', () => {
   const guide = ARMOR_BEARER_HANDOFF_GUIDE;
   assert.ok(Object.isFrozen(guide));
@@ -262,7 +259,6 @@ test('the Armor Bearer Forge guide exposes the four exact retained handoff steps
   assert.match(guide.boundary, /cannot forge, equip, offer, accept, transfer, award XP, certify ownership, or grant NGL authority/);
   assert.match(guide.boundary, /Actor IDs identify sessions, not distinct humans or legal title/);
 });
-
 
 test('Armor Bearer guide progress is projected only from a complete, ordered evidence prefix', () => {
   const partial = projectArmorBearerGuideProgress({
@@ -317,4 +313,53 @@ test('Armor Bearer guide refuses to invent progress from malformed or mismatched
     assert.equal(projection.progress, null);
     assert.equal(projection.steps.length, 0);
   }
+});
+
+test('Armor Bearer guide rejects unsafe event references and never invokes accessor properties', () => {
+  const unavailable = milestone => {
+    const projection = projectArmorBearerGuideProgress(milestone);
+    assert.equal(projection.available, false);
+    assert.equal(projection.progress, null);
+    assert.equal(projection.steps.length, 0);
+  };
+
+  for (const evidenceId of [' event-1', 'event-1 ', 'event/1', '__proto__']) {
+    unavailable({
+      id: 'founder-armor-bearer-delivery',
+      target: 4,
+      progress: 1,
+      complete: false,
+      evidenceIds: [evidenceId]
+    });
+  }
+
+  let reads = 0;
+  const hostileMilestone = Object.defineProperties({
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    complete: false,
+    evidenceIds: ['forge-event-1'],
+    blockedReason: null
+  }, {
+    progress: {
+      enumerable: true,
+      get() { reads += 1; return 1; }
+    }
+  });
+  unavailable(hostileMilestone);
+  assert.equal(reads, 0);
+
+  const hostileEvidence = [];
+  Object.defineProperty(hostileEvidence, '0', {
+    enumerable: true,
+    get() { reads += 1; return 'forge-event-1'; }
+  });
+  unavailable({
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    progress: 1,
+    complete: false,
+    evidenceIds: hostileEvidence
+  });
+  assert.equal(reads, 0);
 });
