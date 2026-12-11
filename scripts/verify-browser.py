@@ -3093,7 +3093,14 @@ def shared(browser,url,data,out):
         assert clerk_after_talk_owner['world']['xp']==clerk_before_owner['world']['xp']
         assert clerk_after_talk_witness['world']['revision']==clerk_after_talk_owner['world']['revision']
         assert clerk_after_talk_witness['world']['xp']==clerk_before_witness['world']['xp']
-        assert clerk_after_talk_witness['world']['events']==clerk_after_talk_owner['world']['events']
+        witness_observed_clerk_events=assert_navigation_only_discovers(
+            clerk_before_witness,clerk_after_talk_witness,'Founder Clerk visit as observed by Witness'
+        )
+        assert all(
+            event.get('actor',{}).get('id')==clerk_before_owner['viewer']['id'] and
+            event.get('locationId') in allowed_clerk_discoveries
+            for event in witness_observed_clerk_events
+        ), witness_observed_clerk_events
 
         # The Witness independently visits the Clerk at Evidence Archive, then
         # enters Guild Hall before the shared player-guild board is exercised.
