@@ -181,6 +181,7 @@ test('local NPC focus fails closed when the card query or focus operation is una
   assert.equal(focusLocalNpcWorkbench(root, 'contradiction-clerk'), false);
 });
 
+
 test('registered NPCs resolve to their exact supported in-game workbench', () => {
   for (const npc of WORLD_NPCS) {
     const route = resolveGuildNpcWorkbenchDestination({
@@ -216,6 +217,7 @@ test('registered NPCs resolve to their exact supported in-game workbench', () =>
   }), null);
 });
 
+
 test('the Armor Bearer is a fixed Forge guide for the source-bound four-step handoff', () => {
   const bearer = LOCAL_NPCS.find(npc => npc.roleId === 'armor-bearer');
   assert.ok(bearer);
@@ -238,6 +240,7 @@ test('the Armor Bearer is a fixed Forge guide for the source-bound four-step han
   assert.equal(resolveGuildNpcWorkbench({ id: 'guild_hall', npcRoleId: 'armor-bearer' }), null);
 });
 
+
 test('the Armor Bearer Forge guide exposes the four exact retained handoff steps without authority', () => {
   const guide = ARMOR_BEARER_HANDOFF_GUIDE;
   assert.ok(Object.isFrozen(guide));
@@ -259,6 +262,7 @@ test('the Armor Bearer Forge guide exposes the four exact retained handoff steps
   assert.match(guide.boundary, /cannot forge, equip, offer, accept, transfer, award XP, certify ownership, or grant NGL authority/);
   assert.match(guide.boundary, /Actor IDs identify sessions, not distinct humans or legal title/);
 });
+
 
 test('Armor Bearer guide progress is projected only from a complete, ordered evidence prefix', () => {
   const partial = projectArmorBearerGuideProgress({
