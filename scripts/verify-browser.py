@@ -2032,14 +2032,14 @@ def shared(browser,url,data,out):
         close_sheet(b);b.locator('#places-button').click()
         walk_to_location(b, "Evidence Archive", enter=False)
         b.wait_for_function(
-            \"\"\"() => {
+            """() => {
                 const world = document.querySelector('#world');
                 return world?.dataset.navigationTargetId === 'evidence_archive' &&
                     world?.dataset.navigationState === 'arrived' &&
                     world?.dataset.nearbyInstitutionId === 'evidence_archive' &&
                     document.querySelector('#sheet')?.hidden === true &&
                     document.querySelector('#play-ui')?.hidden === false;
-            }\"\"\",
+            }""",
             timeout=30000
         )
         clerk_control=b.locator('[data-guild-npc-control="contradiction-clerk"]')
@@ -2049,9 +2049,9 @@ def shared(browser,url,data,out):
             clerk_control.focus()
             clerk_control.press('Enter')
             b.wait_for_function(
-                \"\"\"() => document.querySelector(
+                """() => document.querySelector(
                     '[data-guild-npc-control="contradiction-clerk"]'
-                )?.dataset.guildNpcAction === 'talk'\"\\"\",
+                )?.dataset.guildNpcAction === 'talk'""",
                 timeout=30000
             )
         expect(clerk_control).to_have_attribute('data-guild-npc-action','talk')
