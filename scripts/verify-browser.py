@@ -3059,6 +3059,10 @@ def shared(browser,url,data,out):
                 expect(page.locator('[data-collaborator-role="contradiction-clerk"]')).to_have_count(0)
                 close_sheet(page)
 
+            # A prior visit may leave the institution sheet open; its backdrop
+            # intercepts the Places button. Normalize the sheet state for both
+            # the Clerk and guild-board legs before opening the route list.
+            close_sheet(page)
             page.locator('#places-button').click()
             walk_to_location(page, 'Guild Hall')
             page.bring_to_front()
