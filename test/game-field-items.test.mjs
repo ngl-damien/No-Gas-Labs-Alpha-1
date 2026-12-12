@@ -470,3 +470,16 @@ test('field-item reducer ignores sender, wrong-recipient, and out-of-order decli
   assert.equal(outOfOrderDecline.offers.get('offer-1').status, 'offered');
   assert.equal(outOfOrderDecline.activeOffersByItem.get('item-1'), 'offer-1');
 });
+
+
+test('field-item source projection rejects accessor-backed retained events without invoking getters', () => {
+  let getterCalls = 0;
+  const unsafeEvent = { type: 'discover', actor: witness, at: t1, locationId: 'river' };
+  Object.defineProperty(unsafeEvent, 'id', {
+    enumerable: true,
+    get() { getterCalls += 1; return 'forged-discovery'; }
+  });
+  const projected = projectValidFieldItemSourceEventIds({ events: [unsafeEvent] });
+  assert.equal(getterCalls, 0, 'projection must inspect data descriptors, not execute retained accessors');
+  for (const ids of Object.values(projected)) assert.equal(ids.size, 0);
+});
