@@ -467,7 +467,7 @@ def basic(page,url,out,label):
     expect(page.locator('#xp-count')).to_have_text('300')
     close_sheet(page)
     page.locator('#places-button').click()
-    walk_to_location(page, "Evidence Archive")
+    walk_to_location(page, "Evidence Archive", enter=False)
     page.wait_for_function(
         """() => {
             const world = document.querySelector('#world');
