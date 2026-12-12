@@ -325,3 +325,22 @@ test('combat projection rejects missing or duplicate identities anywhere in reta
     code: 'INVALID_COMBAT_HISTORY'
   });
 });
+
+
+test('revoked retained history arrays fail closed with the combat history error', () => {
+  const history = Proxy.revocable(victoryEvents(), {});
+  history.revoke();
+
+  assert.throws(() => projectCombatHistory(history.proxy), {
+    code: 'INVALID_COMBAT_HISTORY'
+  });
+});
+
+test('revoked retained event records fail closed instead of leaking a Proxy TypeError', () => {
+  const revoked = Proxy.revocable({ id: 'revoked-event' }, {});
+  revoked.revoke();
+
+  assert.throws(() => projectCombatHistory([revoked.proxy]), {
+    code: 'INVALID_COMBAT_HISTORY'
+  });
+});
