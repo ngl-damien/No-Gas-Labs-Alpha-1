@@ -344,3 +344,20 @@ test('revoked retained event records fail closed instead of leaking a Proxy Type
     code: 'INVALID_COMBAT_HISTORY'
   });
 });
+
+
+test('retained event inspection failures during projection become INVALID_COMBAT_HISTORY', () => {
+  const retained = Proxy.revocable({ id: 'hostile-event', type: 'unrelated' }, {
+    get(target, property, receiver) {
+      if (property === 'type') {
+        retained.revoke();
+        return 'unrelated';
+      }
+      return Reflect.get(target, property, receiver);
+    }
+  });
+
+  assert.throws(() => projectCombatHistory([retained.proxy]), {
+    code: 'INVALID_COMBAT_HISTORY'
+  });
+});
