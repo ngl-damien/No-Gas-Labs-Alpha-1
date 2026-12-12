@@ -21,6 +21,11 @@ function snapshotRetainedData(value, active = new WeakSet(), depth = 0) {
           !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value > 100000) {
         return INVALID_RETAINED_VALUE;
       }
+      const ownKeys = Reflect.ownKeys(value);
+      if (ownKeys.length !== lengthDescriptor.value + 1 ||
+          !ownKeys.every(key => key === 'length' ||
+            (typeof key === 'string' && /^(0|[1-9]\\d*)$/.test(key) &&
+              Number(key) < lengthDescriptor.value))) return INVALID_RETAINED_VALUE;
       const snapshot = [];
       for (let index = 0; index < lengthDescriptor.value; index += 1) {
         const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
