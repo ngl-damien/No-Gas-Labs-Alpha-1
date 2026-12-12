@@ -3157,6 +3157,13 @@ def shared(browser,url,data,out):
             for event in witness_guild_entry_events
         ), witness_guild_entry_events
 
+        # The Witness journey above establishes shared membership visibility. The Founder
+        # performs guild creation, so the Founder client must also be physically at Guild Hall.
+        close_sheet(a)
+        a.locator('#places-button').click()
+        walk_to_location(a, 'Guild Hall')
+        a.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'&&!document.querySelector('#sheet').hidden")
+
         before_guild=read_state(owner)
         witness_guild_before=read_state(visitor)
         assert before_guild['viewer']['role']=='founder'
