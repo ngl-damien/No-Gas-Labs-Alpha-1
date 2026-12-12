@@ -5589,9 +5589,11 @@ def chronicle_mobile_pagination(browser,url,out):
         expect(cards).to_have_count(5)
         expect(status).to_have_text(f"Showing 41–45 of 45 matching retained entries (filtered from {len(expected)}).")
         expect(older).to_be_disabled()
-        search.fill('event-45')
+        exact_targets=[entry['id'] for entry in expected if entry['id'].endswith('-event-45')]
+        assert len(exact_targets)==1, f'Chronicle fixture must expose exactly one complete event-45 ID; found {exact_targets!r}.'
+        search.fill(exact_targets[0])
         expect(cards).to_have_count(1)
-        assert cards.first.get_attribute('data-event-id').endswith('-event-45'), 'Exact Chronicle search did not locate the retained event ID.'
+        assert cards.first.get_attribute('data-event-id')==exact_targets[0], 'Exact Chronicle search did not return the complete retained event ID.'
         expect(status).to_have_text(f"Showing 1–1 of 1 matching retained entries (filtered from {len(expected)}).")
         search.fill('not-a-real-retained-event')
         expect(cards).to_have_count(0)
