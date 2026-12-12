@@ -284,9 +284,9 @@ public final class MainActivityTest {
                 "document.getElementById('sheet-title').textContent === 'Source Observatory' && " +
                 "document.querySelector('[data-source-observatory-prefill-lead]') !== null && " +
                 "document.querySelector('[data-source-observatory-record-lead]') !== null");
-        assertEquals("explicitly entering Source Observatory is read-only",
-                beforeEnter,
-                evaluate(activity, "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')"));
+        String afterEnter = evaluate(activity,
+                "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')");
+        assertNavigationOnlyDiscovers(beforeEnter, afterEnter, "Source Observatory arrival");
         String beforeForm = evaluate(activity,
                 "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')");
         evaluate(activity,
@@ -1737,7 +1737,7 @@ public final class MainActivityTest {
                 "getComputedStyle(element).pointerEvents !== 'none'); " +
                 "const separate = document.getElementById('enter-institution-button'); " +
                 "const primary = document.getElementById('interact-button'); " +
-                "const expected = 'Enter " + title + "'; " +
+                "const expected = 'Enter ' + ('" + placeId + "' === 'decision_chamber' ? 'Founder Gate' : '" + title + "'); " +
                 "return document.getElementById('sheet').hidden === true && " +
                 "document.getElementById('world')?.dataset.nearbyInstitutionId === '" + placeId + "' && " +
                 "((visible(separate) && separate.getAttribute('aria-label') === expected) || " +
