@@ -1409,7 +1409,7 @@ def shared(browser,url,data,out):
         assert f'sha256={github_reader_sha256}' in github_reader_citation
         assert len(github_reader_citation)<=500
         assert b.locator('#source-observation-kind').input_value()=='secondary-source'
-        expect(b.locator('[data-source-observation-status]')).to_contain_text('Source class remains your selection')
+        expect(b.locator('[data-source-observation-status]')).to_contain_text('client-reported citation metadata')
         expect(b.locator('[data-source-observation-status]')).to_contain_text('NOT_PERFORMED')
         assert github_reader_requests['count']==1
         assert not b.locator('#sheet').evaluate('(element)=>element.scrollWidth>element.clientWidth'), 'The GitHub source reader must not overflow at 320px'
@@ -1831,11 +1831,11 @@ def shared(browser,url,data,out):
             count_phrase(map_notes,'linked Source Observation note','linked Source Observation notes')+', '+
             count_phrase(map_dissent,'linked dissent challenge','linked dissent challenges')+', '+
             count_phrase(map_responses,'linked author response','linked author responses')+', '+
-            '0 pending author responses and 0 retained records requiring review'
+            '0 pending author responses, and 0 retained records requiring review'
         )
         expect(a.locator('#world')).to_have_attribute(
             'aria-label',
-            re.compile(re.escape(expected_map_accessibility))
+            re.compile(r'.*' + re.escape(expected_map_accessibility) + r'.*', re.DOTALL)
         )
         expect(b.locator('#world')).to_have_attribute('data-source-observation-counts','unavailable')
         expect(a.locator('#source-observations')).to_contain_text(challenge_text)
