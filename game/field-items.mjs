@@ -24,7 +24,7 @@ function snapshotRetainedData(value, active = new WeakSet(), depth = 0) {
       const ownKeys = Reflect.ownKeys(value);
       if (ownKeys.length !== lengthDescriptor.value + 1 ||
           !ownKeys.every(key => key === 'length' ||
-            (typeof key === 'string' && /^(0|[1-9]\\d*)$/.test(key) &&
+            (typeof key === 'string' && /^(0|[1-9]\d*)$/.test(key) &&
               Number(key) < lengthDescriptor.value))) return INVALID_RETAINED_VALUE;
       const snapshot = [];
       for (let index = 0; index < lengthDescriptor.value; index += 1) {
