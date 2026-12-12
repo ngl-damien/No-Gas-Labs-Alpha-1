@@ -367,3 +367,23 @@ test('Armor Bearer guide rejects unsafe event references and never invokes acces
   });
   assert.equal(reads, 0);
 });
+
+
+test('Armor Bearer guide fails closed when its evidence array is a revoked proxy', () => {
+  const revoked = Proxy.revocable([], {});
+  revoked.revoke();
+
+  assert.doesNotThrow(() => {
+    const projection = projectArmorBearerGuideProgress({
+      id: 'founder-armor-bearer-delivery',
+      target: 4,
+      progress: 0,
+      complete: false,
+      evidenceIds: revoked.proxy
+    });
+    assert.equal(projection.available, false);
+    assert.equal(projection.progress, null);
+    assert.equal(projection.complete, false);
+    assert.equal(projection.steps.length, 0);
+  });
+});
