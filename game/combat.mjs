@@ -45,8 +45,11 @@ const validStatuses = new Set(['active', 'victory', 'defeat', 'draw', 'retreated
 const validMoves = new Set(['wait', 'feint', 'guard', 'strike', 'retreat']);
 const actorKey = actor => JSON.stringify([actor.id, actor.role]);
 const sameActor = (left, right) => left?.id === right?.id && left?.role === right?.role;
+const domainErrors = new WeakSet();
 const fail = (code, message) => {
-  throw Object.assign(new Error(message), { code });
+  const error = Object.assign(new Error(message), { code });
+  domainErrors.add(error);
+  throw error;
 };
 
 function isArraySafely(value) {
@@ -282,6 +285,7 @@ export function projectCombatHistory(events) {
     return winsByActor.get(key);
   };
 
+  try {
   for (const event of events) {
     if (event?.type !== 'combat-encounter-started' && event?.type !== 'combat-move-resolved') continue;
     const actor = normalizeActor(event.actor);
@@ -339,6 +343,10 @@ export function projectCombatHistory(events) {
         at: timestamp
       }));
     }
+  }
+  } catch (error) {
+    if (domainErrors.has(error)) throw error;
+    fail('INVALID_COMBAT_HISTORY', 'Retained combat history could not be projected safely.');
   }
 
   return Object.freeze({
