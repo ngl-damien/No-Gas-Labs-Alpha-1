@@ -1,3 +1,15 @@
+## Worker B checkpoint — Combat retained-event projection hardening — 2026-12-12T15:30Z
+
+**Runtime/test head:** `63d81e85eae0615e7c20cdf5548187a85133d813` on [PR #824](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/824), draft/unmerged; canonical main `d3eea0b68a729a2ea4ff7b8043d3c23ad17f0c35` unchanged. A further documentation commit on this branch records the run in `docs/operations/MMORPG_COMPLETION_LEDGER.md` (commit `845a592dcd735b4c10b236f3a4bf18fa3ce4446d`).
+
+**Player-facing reliability improvement:** Combat Yard retained-history projection now converts unexpected event-property/iterator inspection failures during its second pass into `INVALID_COMBAT_HISTORY`, while preserving deliberate combat domain errors using a private WeakSet marker. Regression covers an event Proxy that passes the identity scan and revokes itself during projection. Source/test paths: `game/combat.mjs`, `test/game-combat.test.mjs`.
+
+**Exact runtime/test-head CI:** Full Verify 48992146165 PASS; Genesis 48992146044 PASS; Combat Yard mobile 48992146031 PASS; PWA 48992145998 PASS. Browser 48992146046 FAILs the inherited mainline Clerk locator journey (expects `BOUNDED ADVERSARY` in the wrong location); this is separate from the combat change and the reviewed correction is proposed on #822. Android 48992146066 had passed hosted portable preflight and SDK/Java setup but remained in Gradle setup at last observation; no terminal APK/emulator result claimed. Local preflight/Node/Playwright/Gradle unavailable in this connector session.
+
+No combat rules, XP/reward semantics, event append, inventory, canonical player state, credentials, permissions, Founder authority, merge, release or deployment changed. No physical-device or multiplayer acceptance established. Next: obtain terminal Android result, coordinate Browser baseline with #822, independently correct/verify #819's over-escaped XP regex, and reconcile features on one exact integration candidate.
+
+---
+
 ## Founder device evidence — public playable world walkthrough — 2026-11-30
 
 - **Objective/result:** preserve the first Founder-supplied phone recording showing the deployed public Alpha-1 site opened and exercised in an Android browser. The recording shows the launch screen, private-world entry, top-down world/map, movement/navigation controls, Founder Quest 1, and an opened Moonshot Field proposal interface.
