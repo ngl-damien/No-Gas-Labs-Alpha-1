@@ -1466,7 +1466,7 @@ def shared(browser,url,data,out):
         assert f'sha256={github_reader_sha256}' in github_reader_citation
         assert len(github_reader_citation)<=500
         assert b.locator('#source-observation-kind').input_value()=='secondary-source'
-        expect(b.locator('[data-source-observation-status]')).to_contain_text('Source class remains your selection')
+        expect(b.locator('[data-source-observation-status]')).to_contain_text('Reader-generated or saved-local citation copied into the author-entered source field')
         expect(b.locator('[data-source-observation-status]')).to_contain_text('NOT_PERFORMED')
         assert github_reader_requests['count']==1
         assert not b.locator('#sheet').evaluate('(element)=>element.scrollWidth>element.clientWidth'), 'The GitHub source reader must not overflow at 320px'
@@ -1888,7 +1888,7 @@ def shared(browser,url,data,out):
             count_phrase(map_notes,'linked Source Observation note','linked Source Observation notes')+', '+
             count_phrase(map_dissent,'linked dissent challenge','linked dissent challenges')+', '+
             count_phrase(map_responses,'linked author response','linked author responses')+', '+
-            '0 pending author responses and 0 retained records requiring review'
+            '0 pending author responses, and 0 retained records requiring review'
         )
         expect(a.locator('#world')).to_have_attribute(
             'aria-label',
@@ -2027,12 +2027,46 @@ def shared(browser,url,data,out):
         assert auto_recovered['world']['xp']==auto_xp
         assert auto_recovered['viewer']['id']==auto_actor_id and auto_recovered['viewer']['role']=='witness', 'shared re-entry must preserve the original Witness identity'
         b.unroute('**/api/action',lose_report_response)
-        # Safe retry closes the Journal; reach the bounded adversary through the world Guild Hall.
+        # The fixed local Contradiction Clerk is stationed in Evidence Archive.
+        # Approach and talk there; Guild Hall remains the separate guild-board destination.
         close_sheet(b);b.locator('#places-button').click()
-        walk_to_location(b, "Guild Hall")
-        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
+        walk_to_location(b, "Evidence Archive", enter=False)
+        b.wait_for_function(
+            """() => {
+                const world = document.querySelector('#world');
+                return world?.dataset.navigationTargetId === 'evidence_archive' &&
+                    world?.dataset.navigationState === 'arrived' &&
+                    world?.dataset.nearbyInstitutionId === 'evidence_archive' &&
+                    document.querySelector('#sheet')?.hidden === true &&
+                    document.querySelector('#play-ui')?.hidden === false;
+            }""",
+            timeout=30000
+        )
+        clerk_control=b.locator('[data-guild-npc-control="contradiction-clerk"]')
+        expect(clerk_control).to_have_count(1)
+        expect(clerk_control).to_be_enabled()
+        if clerk_control.get_attribute('data-guild-npc-action')!='talk':
+            clerk_control.focus()
+            clerk_control.press('Enter')
+            b.wait_for_function(
+                """() => document.querySelector(
+                    '[data-guild-npc-control="contradiction-clerk"]'
+                )?.dataset.guildNpcAction === 'talk'""",
+                timeout=30000
+            )
+        expect(clerk_control).to_have_attribute('data-guild-npc-action','talk')
+        clerk_control.press('Enter')
+        b.wait_for_function(
+            "()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'&&!document.querySelector('#sheet').hidden",
+            timeout=30000
+        )
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
+        close_sheet(b)
+        b.locator('#places-button').click()
+        walk_to_location(b, "Guild Hall")
+        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
+        expect(b.locator('#player-guild-board')).to_be_visible()
         expect(b.get_by_role('button',name='Enter Council Chamber →',exact=True)).to_have_count(1)
         b.get_by_role('button',name='Challenge The shared observatory · v1 →',exact=True).click()
         b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='The shared observatory'")
