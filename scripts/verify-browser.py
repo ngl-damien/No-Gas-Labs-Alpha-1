@@ -467,8 +467,38 @@ def basic(page,url,out,label):
     expect(page.locator('#xp-count')).to_have_text('300')
     close_sheet(page)
     page.locator('#places-button').click()
-    walk_to_location(page, "Evidence Archive")
-    page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
+    walk_to_location(page, "Evidence Archive", enter=False)
+    page.wait_for_function(
+        """() => {
+            const world = document.querySelector('#world');
+            return world?.dataset.navigationTargetId === 'evidence_archive' &&
+                world?.dataset.navigationState === 'arrived' &&
+                world?.dataset.nearbyInstitutionId === 'evidence_archive' &&
+                document.querySelector('#sheet')?.hidden === true &&
+                document.querySelector('#play-ui')?.hidden === false;
+        }""",
+        timeout=30000
+    )
+    clerk_control = page.locator('[data-guild-npc-control="contradiction-clerk"]')
+    expect(clerk_control).to_have_count(1)
+    expect(clerk_control).to_be_enabled()
+    clerk_control.focus()
+    expect(clerk_control).to_be_visible()
+    if clerk_control.get_attribute('data-guild-npc-action') != 'talk':
+        clerk_control.press('Enter')
+        page.wait_for_function(
+            """() => document.querySelector(
+                '[data-guild-npc-control="contradiction-clerk"]'
+            )?.dataset.guildNpcAction === 'talk'""",
+            timeout=30000
+        )
+    expect(clerk_control).to_have_attribute('data-guild-npc-action', 'talk')
+    expect(clerk_control).to_contain_text('Talk · CLERK')
+    clerk_control.press('Enter')
+    page.wait_for_function(
+        "()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'&&!document.querySelector('#sheet').hidden",
+        timeout=30000
+    )
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
     page.get_by_role('button',name='Challenge The real comic lives here · v1 →',exact=True).click()
@@ -638,8 +668,35 @@ def institutional_locations(browser,url,out):
             assert page.locator('#xp-count').text_content()=='0', 'Selecting a location must not award XP'
         close_sheet(page)
         page.locator('#places-button').click()
-        walk_to_location(page, "Guild Hall")
-        page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
+        walk_to_location(page, "Evidence Archive", enter=False)
+        page.wait_for_function(
+            """() => {
+                const world = document.querySelector('#world');
+                return world?.dataset.navigationTargetId === 'evidence_archive' &&
+                    world?.dataset.navigationState === 'arrived' &&
+                    world?.dataset.nearbyInstitutionId === 'evidence_archive' &&
+                    document.querySelector('#sheet')?.hidden === true &&
+                    document.querySelector('#play-ui')?.hidden === false;
+            }""",
+            timeout=30000
+        )
+        clerk_control = page.locator('[data-guild-npc-control="contradiction-clerk"]')
+        expect(clerk_control).to_have_count(1)
+        expect(clerk_control).to_be_enabled()
+        clerk_control.focus()
+        if clerk_control.get_attribute('data-guild-npc-action') != 'talk':
+            clerk_control.press('Enter')
+            page.wait_for_function(
+                """() => document.querySelector(
+                    '[data-guild-npc-control="contradiction-clerk"]'
+                )?.dataset.guildNpcAction === 'talk'""",
+                timeout=30000
+            )
+        clerk_control.press('Enter')
+        page.wait_for_function(
+            "()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'&&!document.querySelector('#sheet').hidden",
+            timeout=30000
+        )
         expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
         expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No published artifact is available to challenge yet')
         expect(page.locator('#contradiction-clerk-npc button')).to_have_count(0)
@@ -651,7 +708,7 @@ def institutional_locations(browser,url,out):
             ('adversary','Adversary','Evidence Archive'),
             ('synthesizer','Synthesis Clerk','Guild Hall'),
             ('tutor','Polymath Tutor','Polymath Academy'),
-            ('contradiction-clerk','The Contradiction Clerk','Guild Hall')
+            ('contradiction-clerk','The Contradiction Clerk','Evidence Archive')
         ]:
             control=page.locator(f'[data-guild-npc-control="{role}"]')
             expect(control).to_have_count(1)
