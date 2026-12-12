@@ -483,3 +483,16 @@ test('field-item source projection rejects accessor-backed retained events witho
   assert.equal(getterCalls, 0, 'projection must inspect data descriptors, not execute retained accessors');
   for (const ids of Object.values(projected)) assert.equal(ids.size, 0);
 });
+
+
+test('field-item source projection rejects accessor-backed world collections without invoking getters', () => {
+  let getterCalls = 0;
+  const unsafeWorld = {};
+  Object.defineProperty(unsafeWorld, 'events', {
+    enumerable: true,
+    get() { getterCalls += 1; return []; }
+  });
+  const projected = projectValidFieldItemSourceEventIds(unsafeWorld);
+  assert.equal(getterCalls, 0, 'world collection accessors must not execute during projection');
+  for (const ids of Object.values(projected)) assert.equal(ids.size, 0);
+});
