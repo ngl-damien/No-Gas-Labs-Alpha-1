@@ -1787,8 +1787,10 @@ test("Chronicle ignores untrusted event-supplied combat outcome and XP fields", 
   assert.equal(entry.category, "COMBAT YARD");
   assert.match(entry.summary, /encounter remains active/i);
   assert.doesNotMatch(entry.summary, /victory/i);
-  assert.doesNotMatch(entry.summary, /\\b999\\s+game XP\\b/i);
-  assert.doesNotMatch(entry.detail, /\\b999\\s+XP\\b/i);
+  assert.match("999 game XP", /\b999\s+game XP\b/i);
+  assert.match("999 XP", /\b999\s+XP\b/i);
+  assert.doesNotMatch(entry.summary, /\b999\s+game XP\b/i);
+  assert.doesNotMatch(entry.detail, /\b999\s+XP\b/i);
 });
 
 test("Chronicle fails closed for malformed combat history instead of displaying a forged victory", async () => {
