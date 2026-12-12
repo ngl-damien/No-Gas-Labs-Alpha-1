@@ -2027,12 +2027,46 @@ def shared(browser,url,data,out):
         assert auto_recovered['world']['xp']==auto_xp
         assert auto_recovered['viewer']['id']==auto_actor_id and auto_recovered['viewer']['role']=='witness', 'shared re-entry must preserve the original Witness identity'
         b.unroute('**/api/action',lose_report_response)
-        # Safe retry closes the Journal; reach the bounded adversary through the world Guild Hall.
+        # The fixed local Contradiction Clerk is stationed in Evidence Archive.
+        # Approach and talk there; Guild Hall remains the separate guild-board destination.
         close_sheet(b);b.locator('#places-button').click()
-        walk_to_location(b, "Guild Hall")
-        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
+        walk_to_location(b, "Evidence Archive", enter=False)
+        b.wait_for_function(
+            \"\"\"() => {
+                const world = document.querySelector('#world');
+                return world?.dataset.navigationTargetId === 'evidence_archive' &&
+                    world?.dataset.navigationState === 'arrived' &&
+                    world?.dataset.nearbyInstitutionId === 'evidence_archive' &&
+                    document.querySelector('#sheet')?.hidden === true &&
+                    document.querySelector('#play-ui')?.hidden === false;
+            }\"\"\",
+            timeout=30000
+        )
+        clerk_control=b.locator('[data-guild-npc-control="contradiction-clerk"]')
+        expect(clerk_control).to_have_count(1)
+        expect(clerk_control).to_be_enabled()
+        if clerk_control.get_attribute('data-guild-npc-action')!='talk':
+            clerk_control.focus()
+            clerk_control.press('Enter')
+            b.wait_for_function(
+                \"\"\"() => document.querySelector(
+                    '[data-guild-npc-control="contradiction-clerk"]'
+                )?.dataset.guildNpcAction === 'talk'\"\\"\",
+                timeout=30000
+            )
+        expect(clerk_control).to_have_attribute('data-guild-npc-action','talk')
+        clerk_control.press('Enter')
+        b.wait_for_function(
+            "()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'&&!document.querySelector('#sheet').hidden",
+            timeout=30000
+        )
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
+        close_sheet(b)
+        b.locator('#places-button').click()
+        walk_to_location(b, "Guild Hall")
+        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
+        expect(b.locator('#player-guild-board')).to_be_visible()
         expect(b.get_by_role('button',name='Enter Council Chamber →',exact=True)).to_have_count(1)
         b.get_by_role('button',name='Challenge The shared observatory · v1 →',exact=True).click()
         b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='The shared observatory'")
