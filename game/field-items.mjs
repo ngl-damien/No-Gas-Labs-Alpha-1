@@ -3,6 +3,74 @@ import { projectResearchRecords, projectSourceObservationRecords } from './resea
 import { validateRetainedCollaboratorResponse } from './collaborator-response.mjs';
 
 const rows = value => Array.isArray(value) ? value : [];
+const FIELD_ITEM_WORLD_COLLECTIONS = Object.freeze([
+  'events', 'creations', 'discoveries', 'contributions', 'reports', 'methods'
+]);
+const INVALID_RETAINED_VALUE = Symbol('invalid-retained-value');
+
+function snapshotRetainedData(value, active = new WeakSet(), depth = 0) {
+  if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+  if (typeof value === 'number') return Number.isFinite(value) ? value : INVALID_RETAINED_VALUE;
+  if (typeof value !== 'object' || depth > 40 || active.has(value)) return INVALID_RETAINED_VALUE;
+  active.add(value);
+  try {
+    if (Array.isArray(value)) {
+      if (Object.getPrototypeOf(value) !== Array.prototype) return INVALID_RETAINED_VALUE;
+      const lengthDescriptor = Object.getOwnPropertyDescriptor(value, 'length');
+      if (!lengthDescriptor || !Object.hasOwn(lengthDescriptor, 'value') ||
+          !Number.isSafeInteger(lengthDescriptor.value) || lengthDescriptor.value > 100000) {
+        return INVALID_RETAINED_VALUE;
+      }
+      const ownKeys = Reflect.ownKeys(value);
+      if (ownKeys.length !== lengthDescriptor.value + 1 ||
+          !ownKeys.every(key => key === 'length' ||
+            (typeof key === 'string' && /^(0|[1-9]\d*)$/.test(key) &&
+              Number(key) < lengthDescriptor.value))) return INVALID_RETAINED_VALUE;
+      const snapshot = [];
+      for (let index = 0; index < lengthDescriptor.value; index += 1) {
+        const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+        if (!descriptor || !descriptor.enumerable || !Object.hasOwn(descriptor, 'value')) {
+          return INVALID_RETAINED_VALUE;
+        }
+        const entry = snapshotRetainedData(descriptor.value, active, depth + 1);
+        if (entry === INVALID_RETAINED_VALUE) return INVALID_RETAINED_VALUE;
+        snapshot.push(entry);
+      }
+      return snapshot;
+    }
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) return INVALID_RETAINED_VALUE;
+    const descriptors = Object.getOwnPropertyDescriptors(value);
+    const snapshot = Object.create(null);
+    for (const key of Reflect.ownKeys(descriptors)) {
+      if (typeof key !== 'string') return INVALID_RETAINED_VALUE;
+      const descriptor = descriptors[key];
+      if (!descriptor.enumerable || !Object.hasOwn(descriptor, 'value')) {
+        return INVALID_RETAINED_VALUE;
+      }
+      const entry = snapshotRetainedData(descriptor.value, active, depth + 1);
+      if (entry === INVALID_RETAINED_VALUE) return INVALID_RETAINED_VALUE;
+      snapshot[key] = entry;
+    }
+    return snapshot;
+  } finally {
+    active.delete(value);
+  }
+}
+
+function snapshotFieldItemWorld(world) {
+  if (!world || typeof world !== 'object') return null;
+  const snapshot = Object.create(null);
+  for (const key of FIELD_ITEM_WORLD_COLLECTIONS) {
+    const descriptor = Object.getOwnPropertyDescriptor(world, key);
+    if (!descriptor) continue;
+    if (!descriptor.enumerable || !Object.hasOwn(descriptor, 'value')) return null;
+    const value = snapshotRetainedData(descriptor.value);
+    if (value === INVALID_RETAINED_VALUE) return null;
+    snapshot[key] = value;
+  }
+  return snapshot;
+}
 const SAFE_ID = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const safeId = value => typeof value === 'string' && SAFE_ID.test(value) &&
   !['constructor', 'prototype', '__proto__'].includes(value);
@@ -163,7 +231,10 @@ export function projectValidFieldItemSourceEventIds(world) {
     Object.keys(FIELD_ITEM_SOURCE_TYPES).map(slotId => [slotId, new Set()])
   ));
   try {
-    const history = rows(world?.events);
+    const snapshot = snapshotFieldItemWorld(world);
+    if (!snapshot) return empty;
+    world = snapshot;
+    const history = rows(world.events);
     const eventCounts = uniqueEventCounts(history);
     const positionByEvent = new Map(history.map((event, index) => [event, index]));
     const { retainedByVersion, matchedPublicationIds } =
