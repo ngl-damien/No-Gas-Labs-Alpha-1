@@ -26,6 +26,14 @@ export const ARMOR_BEARER_HANDOFF_GUIDE = Object.freeze({
   boundary: 'Talking to this guide is read-only. It invokes no model and cannot forge, equip, offer, accept, transfer, award XP, certify ownership, or grant NGL authority. Actor IDs identify sessions, not distinct humans or legal title; source provenance is not proof of truth.'
 });
 
+function isArraySafely(value) {
+  try {
+    return Array.isArray(value);
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Convert the existing quest-trail projection into a display-only four-step guide.
  * Missing or inconsistent evidence stays unavailable; it is never guessed as zero.
@@ -44,7 +52,7 @@ export function projectArmorBearerGuideProgress(milestone) {
     return unavailable('The retained Armor Bearer objective is not available for this character.');
   }
   if (target !== 4 || !Number.isSafeInteger(progress) || progress < 0 || progress > 4 ||
-      !Array.isArray(evidenceIds) || ownDataValue(evidenceIds, 'length') !== progress ||
+      !isArraySafely(evidenceIds) || ownDataValue(evidenceIds, 'length') !== progress ||
       complete !== (progress === 4)) {
     return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
   }
