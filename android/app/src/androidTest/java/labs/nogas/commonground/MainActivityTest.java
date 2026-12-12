@@ -554,23 +554,23 @@ public final class MainActivityTest {
         // loadDataWithBaseURL creates a data: document, not a real same-origin
         // sibling. The app blocks non-entry navigation; test the exact native
         // bridge gate inputs rather than treating an opaque data URL as proof.
-        assertTrue(MainActivity.isTrustedGameDocumentForTests(MainActivity.GAME_URL));
-        assertFalse(MainActivity.isTrustedGameDocumentForTests(siblingUrl));
-        assertTrue(MainActivity.isTrustedGameDocumentForTests(
+        assertTrue("canonical game URL must pass the exact-document gate: " + MainActivity.GAME_URL, MainActivity.isTrustedGameDocumentForTests(MainActivity.GAME_URL));
+        assertFalse("sibling asset path must not inherit native bridge trust: " + siblingUrl, MainActivity.isTrustedGameDocumentForTests(siblingUrl));
+        assertTrue("canonical URL + exact app origin + main frame must be trusted", MainActivity.isTrustedGameDocumentForTests(
                 MainActivity.GAME_URL, origin, true));
-        assertFalse(MainActivity.isTrustedGameDocumentForTests(
+        assertFalse("sibling path must be rejected even with correct origin and main frame", MainActivity.isTrustedGameDocumentForTests(
                 siblingUrl, origin, true));
-        assertFalse(MainActivity.isTrustedGameDocumentForTests(
+        assertFalse("foreign source origin must be rejected", MainActivity.isTrustedGameDocumentForTests(
                 MainActivity.GAME_URL, "https://example.org", true));
-        assertFalse(MainActivity.isTrustedGameDocumentForTests(
+        assertFalse("subframe must be rejected", MainActivity.isTrustedGameDocumentForTests(
                 MainActivity.GAME_URL, origin, false));
-        assertFalse(MainActivity.isTrustedGameDocumentForTests(
+        assertFalse("non-default source-origin port must be rejected", MainActivity.isTrustedGameDocumentForTests(
                 MainActivity.GAME_URL, origin + ":444", true));
-        assertFalse(MainActivity.isTrustedGameDocumentForTests(
+        assertFalse("non-default document port must be rejected", MainActivity.isTrustedGameDocumentForTests(
                 "https://" + MainActivity.APP_HOST + ":444/assets/game/index.html", origin, true));
-        assertFalse(MainActivity.isTrustedGameDocumentForTests(
+        assertFalse("insecure HTTP document must be rejected", MainActivity.isTrustedGameDocumentForTests(
                 "http://" + MainActivity.APP_HOST + "/assets/game/index.html", origin, true));
-        assertFalse(MainActivity.isTrustedGameDocumentForTests(
+        assertFalse("missing source origin must be rejected", MainActivity.isTrustedGameDocumentForTests(
                 MainActivity.GAME_URL, null, true));
     }
 
