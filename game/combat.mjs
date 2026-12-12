@@ -286,64 +286,64 @@ export function projectCombatHistory(events) {
   };
 
   try {
-  for (const event of events) {
-    if (event?.type !== 'combat-encounter-started' && event?.type !== 'combat-move-resolved') continue;
-    const actor = normalizeActor(event.actor);
-    const timestamp = normalizeTimestamp(event.at);
-    // Retained array position defines the combat sequence. Timestamps are
-    // individually validated metadata, never an ordering authority.
-    const key = actorKey(actor);
-
-    if (event.type === 'combat-encounter-started') {
-      if (typeof event.encounterId !== 'string' || !event.encounterId ||
-          encounters.has(event.encounterId)) {
-        fail('INVALID_COMBAT_HISTORY', 'Combat encounter identities must be unique and non-empty.');
+    for (const event of events) {
+      if (event?.type !== 'combat-encounter-started' && event?.type !== 'combat-move-resolved') continue;
+      const actor = normalizeActor(event.actor);
+      const timestamp = normalizeTimestamp(event.at);
+      // Retained array position defines the combat sequence. Timestamps are
+      // individually validated metadata, never an ordering authority.
+      const key = actorKey(actor);
+  
+      if (event.type === 'combat-encounter-started') {
+        if (typeof event.encounterId !== 'string' || !event.encounterId ||
+            encounters.has(event.encounterId)) {
+          fail('INVALID_COMBAT_HISTORY', 'Combat encounter identities must be unique and non-empty.');
+        }
+        if (activeByActor.has(key)) {
+          fail('COMBAT_ALREADY_ACTIVE', 'An actor cannot start a second encounter while one is active.');
+        }
+        const opponent = opponentFor(event.opponentId);
+        const priorOpponent = COMBAT_OPPONENTS[opponent.tier - 2];
+        if (priorOpponent && !getWins(key).has(priorOpponent.id)) {
+          fail('COMBAT_OPPONENT_LOCKED', 'The previous Combat Yard opponent must be defeated first.');
+        }
+        const encounter = createCombatEncounter({
+          encounterId: event.encounterId,
+          actor,
+          opponentId: event.opponentId,
+          at: timestamp
+        });
+        encounters.set(encounter.id, encounter);
+        activeByActor.set(key, encounter.id);
+        continue;
       }
-      if (activeByActor.has(key)) {
-        fail('COMBAT_ALREADY_ACTIVE', 'An actor cannot start a second encounter while one is active.');
+  
+      const encounter = encounters.get(event.encounterId);
+      if (!encounter || !sameActor(encounter.actor, actor) ||
+          activeByActor.get(key) !== encounter.id) {
+        fail('INVALID_COMBAT_HISTORY', 'A combat move must belong to its actor’s active retained encounter.');
       }
-      const opponent = opponentFor(event.opponentId);
-      const priorOpponent = COMBAT_OPPONENTS[opponent.tier - 2];
-      if (priorOpponent && !getWins(key).has(priorOpponent.id)) {
-        fail('COMBAT_OPPONENT_LOCKED', 'The previous Combat Yard opponent must be defeated first.');
+      const resolved = resolveCombatMove(encounter, actor, event.move, timestamp);
+      encounters.set(encounter.id, resolved.encounter);
+      if (resolved.encounter.status !== 'active') activeByActor.delete(key);
+  
+      if (resolved.encounter.status === 'victory') {
+        const wins = getWins(key);
+        const firstWin = !wins.has(encounter.opponentId);
+        wins.add(encounter.opponentId);
+        const xpAwarded = firstWin ? opponentFor(encounter.opponentId).xp : 0;
+        xpByActor.set(key, (xpByActor.get(key) || 0) + xpAwarded);
+        victoryRecords.push(Object.freeze({
+          encounterId: encounter.id,
+          eventId: event.id,
+          actor: Object.freeze(actor),
+          opponentId: encounter.opponentId,
+          firstWin,
+          xpAwarded,
+          at: timestamp
+        }));
       }
-      const encounter = createCombatEncounter({
-        encounterId: event.encounterId,
-        actor,
-        opponentId: event.opponentId,
-        at: timestamp
-      });
-      encounters.set(encounter.id, encounter);
-      activeByActor.set(key, encounter.id);
-      continue;
     }
-
-    const encounter = encounters.get(event.encounterId);
-    if (!encounter || !sameActor(encounter.actor, actor) ||
-        activeByActor.get(key) !== encounter.id) {
-      fail('INVALID_COMBAT_HISTORY', 'A combat move must belong to its actor’s active retained encounter.');
-    }
-    const resolved = resolveCombatMove(encounter, actor, event.move, timestamp);
-    encounters.set(encounter.id, resolved.encounter);
-    if (resolved.encounter.status !== 'active') activeByActor.delete(key);
-
-    if (resolved.encounter.status === 'victory') {
-      const wins = getWins(key);
-      const firstWin = !wins.has(encounter.opponentId);
-      wins.add(encounter.opponentId);
-      const xpAwarded = firstWin ? opponentFor(encounter.opponentId).xp : 0;
-      xpByActor.set(key, (xpByActor.get(key) || 0) + xpAwarded);
-      victoryRecords.push(Object.freeze({
-        encounterId: encounter.id,
-        eventId: event.id,
-        actor: Object.freeze(actor),
-        opponentId: encounter.opponentId,
-        firstWin,
-        xpAwarded,
-        at: timestamp
-      }));
-    }
-  }
   } catch (error) {
     if (domainErrors.has(error)) throw error;
     fail('INVALID_COMBAT_HISTORY', 'Retained combat history could not be projected safely.');
