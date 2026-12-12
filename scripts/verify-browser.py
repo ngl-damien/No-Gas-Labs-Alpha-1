@@ -468,7 +468,37 @@ def basic(page,url,out,label):
     close_sheet(page)
     page.locator('#places-button').click()
     walk_to_location(page, "Evidence Archive")
-    page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
+    page.wait_for_function(
+        """() => {
+            const world = document.querySelector('#world');
+            return world?.dataset.navigationTargetId === 'evidence_archive' &&
+                world?.dataset.navigationState === 'arrived' &&
+                world?.dataset.nearbyInstitutionId === 'evidence_archive' &&
+                document.querySelector('#sheet')?.hidden === true &&
+                document.querySelector('#play-ui')?.hidden === false;
+        }""",
+        timeout=30000
+    )
+    clerk_control = page.locator('[data-guild-npc-control="contradiction-clerk"]')
+    expect(clerk_control).to_have_count(1)
+    expect(clerk_control).to_be_enabled()
+    clerk_control.focus()
+    expect(clerk_control).to_be_visible()
+    if clerk_control.get_attribute('data-guild-npc-action') != 'talk':
+        clerk_control.press('Enter')
+        page.wait_for_function(
+            """() => document.querySelector(
+                '[data-guild-npc-control="contradiction-clerk"]'
+            )?.dataset.guildNpcAction === 'talk'""",
+            timeout=30000
+        )
+    expect(clerk_control).to_have_attribute('data-guild-npc-action', 'talk')
+    expect(clerk_control).to_contain_text('Talk · CLERK')
+    clerk_control.press('Enter')
+    page.wait_for_function(
+        "()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'&&!document.querySelector('#sheet').hidden",
+        timeout=30000
+    )
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
     page.get_by_role('button',name='Challenge The real comic lives here · v1 →',exact=True).click()
