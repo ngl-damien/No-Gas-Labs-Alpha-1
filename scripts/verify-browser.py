@@ -2068,6 +2068,23 @@ def shared(browser,url,data,out):
         b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
         expect(b.locator('#player-guild-board')).to_be_visible()
         expect(b.get_by_role('button',name='Enter Council Chamber →',exact=True)).to_have_count(1)
+        # Read-only failure context: distinguish missing accepted creation data from
+        # a stale or incomplete Guild Hall projection. Keep the exact challenge
+        # assertion below unchanged; do not synthesize or refresh world state.
+        guild_snapshot=read_state(visitor)
+        guild_world=guild_snapshot.get('world',{}) if isinstance(guild_snapshot,dict) else {}
+        guild_clerk=b.locator('#contradiction-clerk-npc')
+        guild_diag={
+            'viewer':guild_snapshot.get('viewer') if isinstance(guild_snapshot,dict) else None,
+            'worldRevision':guild_world.get('revision'),
+            'creations':[{'id':item.get('id'),'title':item.get('title'),'version':item.get('version')} for item in guild_world.get('creations',[]) if isinstance(item,dict)][:20],
+            'retainedEventIds':[item.get('id') for item in guild_world.get('events',[]) if isinstance(item,dict)][:50],
+            'sheetTitle':b.locator('#sheet-title').inner_text() if b.locator('#sheet-title').count() else None,
+            'clerkVisible':guild_clerk.count()>0,
+            'clerkText':guild_clerk.inner_text()[:1200] if guild_clerk.count()>0 else None,
+            'challengeButtons':guild_clerk.get_by_role('button').all_text_contents()[:20] if guild_clerk.count()>0 else []
+        }
+        print('NGL-SHARED-GUILD-CHALLENGE-DIAG '+json.dumps(guild_diag,sort_keys=True,default=str),flush=True)
         b.get_by_role('button',name='Challenge The shared observatory · v1 →',exact=True).click()
         b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='The shared observatory'")
         expect(b.locator('#contradiction-form')).to_be_visible()
