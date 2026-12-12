@@ -49,6 +49,14 @@ const fail = (code, message) => {
   throw Object.assign(new Error(message), { code });
 };
 
+function isArraySafely(value) {
+  try {
+    return Array.isArray(value);
+  } catch {
+    return false;
+  }
+}
+
 function normalizeActor(actor) {
   if (!actor || typeof actor.id !== 'string' || !actor.id.trim() ||
       actor.id.trim() !== actor.id || Array.from(actor.id).length > 128 ||
@@ -251,14 +259,18 @@ export function resolveCombatMove(encounterInput, actorInput, move, at) {
  * (actor ID, role, opponent) earns the fixed XP once.
  */
 export function projectCombatHistory(events) {
-  if (!Array.isArray(events)) fail('INVALID_COMBAT_HISTORY', 'Combat history must be an event array.');
+  if (!isArraySafely(events)) fail('INVALID_COMBAT_HISTORY', 'Combat history must be an event array.');
   const eventIds = new Set();
-  for (const event of events) {
-    if (!event || typeof event !== 'object' || Array.isArray(event) ||
-        typeof event.id !== 'string' || !event.id || eventIds.has(event.id)) {
-      fail('INVALID_COMBAT_HISTORY', 'Retained event IDs must be globally unique and non-empty.');
+  try {
+    for (const event of events) {
+      if (!event || typeof event !== 'object' || isArraySafely(event) ||
+          typeof event.id !== 'string' || !event.id || eventIds.has(event.id)) {
+        fail('INVALID_COMBAT_HISTORY', 'Retained event IDs must be globally unique and non-empty.');
+      }
+      eventIds.add(event.id);
     }
-    eventIds.add(event.id);
+  } catch {
+    fail('INVALID_COMBAT_HISTORY', 'Retained combat history could not be inspected safely.');
   }
   const encounters = new Map();
   const activeByActor = new Map();
