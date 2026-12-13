@@ -2062,30 +2062,12 @@ def shared(browser,url,data,out):
         )
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
-        close_sheet(b)
-        b.locator('#places-button').click()
-        walk_to_location(b, "Guild Hall")
-        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
-        expect(b.locator('#player-guild-board')).to_be_visible()
-        expect(b.get_by_role('button',name='Enter Council Chamber →',exact=True)).to_have_count(1)
-        # Read-only failure context: distinguish missing accepted creation data from
-        # a stale or incomplete Guild Hall projection. Keep the exact challenge
-        # assertion below unchanged; do not synthesize or refresh world state.
-        guild_snapshot=read_state(visitor)
-        guild_world=guild_snapshot.get('world',{}) if isinstance(guild_snapshot,dict) else {}
-        guild_clerk=b.locator('#contradiction-clerk-npc')
-        guild_diag={
-            'viewer':guild_snapshot.get('viewer') if isinstance(guild_snapshot,dict) else None,
-            'worldRevision':guild_world.get('revision'),
-            'creations':[{'id':item.get('id'),'title':item.get('title'),'version':item.get('version')} for item in guild_world.get('creations',[]) if isinstance(item,dict)][:20],
-            'retainedEventIds':[item.get('id') for item in guild_world.get('events',[]) if isinstance(item,dict)][:50],
-            'sheetTitle':b.locator('#sheet-title').inner_text() if b.locator('#sheet-title').count() else None,
-            'clerkVisible':guild_clerk.count()>0,
-            'clerkText':guild_clerk.inner_text()[:1200] if guild_clerk.count()>0 else None,
-            'challengeButtons':guild_clerk.get_by_role('button').all_text_contents()[:20] if guild_clerk.count()>0 else []
-        }
-        print('NGL-SHARED-GUILD-CHALLENGE-DIAG '+json.dumps(guild_diag,sort_keys=True,default=str),flush=True)
-        b.get_by_role('button',name='Challenge The shared observatory · v1 →',exact=True).click()
+        # The Clerk's challenge queue belongs to Evidence Archive, where the
+        # bounded adversary was just opened. Guild Hall is a separate player-guild
+        # destination and must not be used as a proxy for the Clerk workbench.
+        challenge_button=b.get_by_role('button',name='Challenge The shared observatory · v1 →',exact=True)
+        expect(challenge_button).to_be_visible()
+        challenge_button.click()
         b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='The shared observatory'")
         expect(b.locator('#contradiction-form')).to_be_visible()
         b.locator('#contradiction-claim').fill('The receipt proves the claim is true.')
@@ -2100,6 +2082,13 @@ def shared(browser,url,data,out):
         assert 'REPORT ONLY — NOT A VERDICT' in structured[0]['text']
         assert 'no AI/provider call or independent observation occurred' in structured[0]['text']
         assert challenge_snapshot['world']['xp']==100, 'A structured report must not award XP'
+        # Verify Guild Hall as its own institutional destination after the
+        # Evidence Archive challenge has been submitted.
+        close_sheet(b);b.locator('#places-button').click()
+        walk_to_location(b, "Guild Hall")
+        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
+        expect(b.locator('#player-guild-board')).to_be_visible()
+        expect(b.get_by_role('button',name='Enter Council Chamber →',exact=True)).to_have_count(1)
         # TownSquare makes the retained report a navigable world object, not a detached dashboard row.
         close_sheet(b);b.locator('#journal-button').click()
         b.locator('#institution-projects').click()
