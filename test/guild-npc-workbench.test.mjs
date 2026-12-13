@@ -304,6 +304,51 @@ test('Armor Bearer guide progress is projected only from a complete, ordered evi
   assert.deepEqual(complete.steps.map(step => step.status), ['complete', 'complete', 'complete', 'complete']);
 });
 
+test('Armor Bearer guide rejects accessor-backed and revoked projection inputs without throwing', () => {
+  let reads = 0;
+  const accessorMilestone = {
+    target: 4, progress: 1, complete: false, evidenceIds: ['forge-event']
+  };
+  Object.defineProperty(accessorMilestone, 'id', {
+    enumerable: true,
+    get() { reads += 1; return 'founder-armor-bearer-delivery'; }
+  });
+  const accessorEvidence = ['forge-event'];
+  Object.defineProperty(accessorEvidence, '0', {
+    configurable: true,
+    enumerable: true,
+    get() { reads += 1; return 'forge-event'; }
+  });
+  const evidenceAccessorMilestone = {
+    id: 'founder-armor-bearer-delivery', target: 4, progress: 1,
+    complete: false, evidenceIds: accessorEvidence
+  };
+  const revokedMilestone = Proxy.revocable({
+    id: 'founder-armor-bearer-delivery', target: 4, progress: 1,
+    complete: false, evidenceIds: ['forge-event']
+  }, {});
+  const revokedEvidence = Proxy.revocable(['forge-event'], {});
+  const revokedEvidenceMilestone = {
+    id: 'founder-armor-bearer-delivery', target: 4, progress: 1,
+    complete: false, evidenceIds: revokedEvidence.proxy
+  };
+  revokedMilestone.revoke();
+  revokedEvidence.revoke();
+
+  for (const input of [
+    accessorMilestone,
+    evidenceAccessorMilestone,
+    revokedMilestone.proxy,
+    revokedEvidenceMilestone
+  ]) {
+    const result = projectArmorBearerGuideProgress(input);
+    assert.equal(result.available, false);
+    assert.equal(result.progress, null);
+    assert.equal(result.steps.length, 0);
+  }
+  assert.equal(reads, 0, 'projection must not invoke caller-controlled getters');
+});
+
 test('Armor Bearer guide refuses to invent progress from malformed or mismatched evidence', () => {
   for (const milestone of [
     null,
