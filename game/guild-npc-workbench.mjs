@@ -42,8 +42,9 @@ function readOwnData(object, key) {
 }
 
 function snapshotGuideMilestone(milestone) {
-  if (!milestone || typeof milestone !== 'object' || Array.isArray(milestone)) return null;
+  if (!milestone || typeof milestone !== 'object') return null;
   try {
+    if (Array.isArray(milestone)) return null;
     const prototype = Object.getPrototypeOf(milestone);
     if (prototype !== Object.prototype && prototype !== null) return null;
   } catch {
