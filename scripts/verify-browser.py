@@ -469,6 +469,11 @@ def basic(page,url,out,label):
     page.locator('#places-button').click()
     walk_to_location(page, "Guild Hall")
     page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
+    expect(page.locator('#contradiction-clerk-npc')).to_have_count(0)
+    close_sheet(page)
+    page.locator('#places-button').click()
+    walk_to_location(page, "Evidence Archive")
+    page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
     page.get_by_role('button',name='Challenge The real comic lives here · v1 →',exact=True).click()
@@ -640,6 +645,11 @@ def institutional_locations(browser,url,out):
         page.locator('#places-button').click()
         walk_to_location(page, "Guild Hall")
         page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
+        expect(page.locator('#contradiction-clerk-npc')).to_have_count(0)
+        close_sheet(page)
+        page.locator('#places-button').click()
+        walk_to_location(page, "Evidence Archive")
+        page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
         expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
         expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No published artifact is available to challenge yet')
         expect(page.locator('#contradiction-clerk-npc button')).to_have_count(0)
@@ -651,7 +661,7 @@ def institutional_locations(browser,url,out):
             ('adversary','Adversary','Evidence Archive'),
             ('synthesizer','Synthesis Clerk','Guild Hall'),
             ('tutor','Polymath Tutor','Polymath Academy'),
-            ('contradiction-clerk','The Contradiction Clerk','Guild Hall')
+            ('contradiction-clerk','The Contradiction Clerk','Evidence Archive')
         ]:
             control=page.locator(f'[data-guild-npc-control="{role}"]')
             expect(control).to_have_count(1)
