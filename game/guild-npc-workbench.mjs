@@ -42,7 +42,13 @@ function readOwnData(object, key) {
 }
 
 function snapshotGuideMilestone(milestone) {
-  if (!milestone || (typeof milestone !== 'object' && typeof milestone !== 'function')) return null;
+  if (!milestone || typeof milestone !== 'object' || Array.isArray(milestone)) return null;
+  try {
+    const prototype = Object.getPrototypeOf(milestone);
+    if (prototype !== Object.prototype && prototype !== null) return null;
+  } catch {
+    return null;
+  }
   const id = readOwnData(milestone, 'id');
   const target = readOwnData(milestone, 'target');
   const progress = readOwnData(milestone, 'progress');
