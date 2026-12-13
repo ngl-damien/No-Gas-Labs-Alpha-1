@@ -349,6 +349,38 @@ test('Armor Bearer guide rejects accessor-backed and revoked projection inputs w
   assert.equal(reads, 0, 'projection must not invoke caller-controlled getters');
 });
 
+test('Armor Bearer guide rejects non-record milestone containers before reading fields', () => {
+  const arrayRecord = [];
+  Object.assign(arrayRecord, {
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    progress: 1,
+    complete: false,
+    evidenceIds: ['forge-event']
+  });
+  const functionRecord = Object.assign(function milestone() {}, {
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    progress: 1,
+    complete: false,
+    evidenceIds: ['forge-event']
+  });
+  const customPrototypeRecord = Object.assign(Object.create({ inherited: true }), {
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    progress: 1,
+    complete: false,
+    evidenceIds: ['forge-event']
+  });
+  for (const input of [arrayRecord, functionRecord, customPrototypeRecord]) {
+    const result = projectArmorBearerGuideProgress(input);
+    assert.equal(result.available, false);
+    assert.equal(result.progress, null);
+    assert.equal(result.complete, false);
+    assert.deepEqual(result.steps, []);
+  }
+});
+
 test('Armor Bearer guide refuses to invent progress from malformed or mismatched evidence', () => {
   for (const milestone of [
     null,
