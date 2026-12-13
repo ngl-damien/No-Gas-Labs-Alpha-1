@@ -30,14 +30,65 @@ export const ARMOR_BEARER_HANDOFF_GUIDE = Object.freeze({
  * Convert the existing quest-trail projection into a display-only four-step guide.
  * Missing or inconsistent evidence stays unavailable; it is never guessed as zero.
  */
+function readOwnData(object, key) {
+  try {
+    const descriptor = Object.getOwnPropertyDescriptor(object, key);
+    return descriptor && Object.hasOwn(descriptor, 'value')
+      ? { available: true, value: descriptor.value }
+      : { available: false, value: undefined };
+  } catch {
+    return { available: false, value: undefined };
+  }
+}
+
+function snapshotGuideMilestone(milestone) {
+  if (!milestone || (typeof milestone !== 'object' && typeof milestone !== 'function')) return null;
+  const id = readOwnData(milestone, 'id');
+  const target = readOwnData(milestone, 'target');
+  const progress = readOwnData(milestone, 'progress');
+  const complete = readOwnData(milestone, 'complete');
+  const evidence = readOwnData(milestone, 'evidenceIds');
+  const blocked = readOwnData(milestone, 'blockedReason');
+  if (![id, target, progress, complete, evidence].every(item => item.available) ||
+      (blocked.available === false && (() => {
+        try { return Object.hasOwn(milestone, 'blockedReason'); } catch { return true; }
+      })())) return null;
+  let length;
+  try {
+    if (!Array.isArray(evidence.value)) return null;
+    const descriptor = Object.getOwnPropertyDescriptor(evidence.value, 'length');
+    if (!descriptor || !Object.hasOwn(descriptor, 'value')) return null;
+    length = descriptor.value;
+  } catch {
+    return null;
+  }
+  if (!Number.isSafeInteger(length) || length < 0 || length > 4) return null;
+  const evidenceIds = [];
+  for (let index = 0; index < length; index += 1) {
+    const entry = readOwnData(evidence.value, String(index));
+    if (!entry.available) return null;
+    evidenceIds.push(entry.value);
+  }
+  return {
+    id: id.value,
+    target: target.value,
+    progress: progress.value,
+    complete: complete.value,
+    evidenceIds,
+    blockedReason: blocked.available ? blocked.value : null
+  };
+}
+
 export function projectArmorBearerGuideProgress(milestone) {
   const unavailable = reason => Object.freeze({
     available: false, progress: null, complete: false, blockedReason: null, reason,
     steps: Object.freeze([])
   });
-  if (!milestone || !['founder-armor-bearer-delivery', 'witness-armor-bearer-delivery'].includes(milestone.id)) {
+  const snapshot = snapshotGuideMilestone(milestone);
+  if (!snapshot || !['founder-armor-bearer-delivery', 'witness-armor-bearer-delivery'].includes(snapshot.id)) {
     return unavailable('The retained Armor Bearer objective is not available for this character.');
   }
+  milestone = snapshot;
   const evidenceIds = milestone.evidenceIds;
   if (milestone.target !== 4 || !Number.isSafeInteger(milestone.progress) ||
       milestone.progress < 0 || milestone.progress > 4 || !Array.isArray(evidenceIds) ||
