@@ -5,6 +5,7 @@ import { COLLABORATOR_ROLES, compactCollaboratorSourceRecord, projectCollaborato
 import { projectResearchRecords } from '../game/research-records.mjs';
 import { createHash } from 'node:crypto';
 import { projectCollaboratorResponseWorldObjects } from '../game/collaborator-world-objects.mjs';
+import { validateCollaboratorResponse } from '../game/collaborator-response.mjs';
 
 const founder = { id: 'founder-1', role: 'founder' };
 const witness = { id: 'witness-1', role: 'witness' };
@@ -653,10 +654,55 @@ test('quest trail does not unlock research progress from incomplete or unattribu
 });
 
 
+function collaboratorResponseForRole(role, payload) {
+  if (role === 'archivist') return {
+    eventChainFindings: [], claims: [], linkageIssues: [], unknowns: [], nextChecks: []
+  };
+  if (role === 'adversary') return {
+    targetEventId: payload.inputRecords.find(record => record.type === 'experiment-reported')?.eventId || payload.inputRefs[0],
+    challengeType: 'missing-evidence',
+    challengeDraft: 'The retained report needs an independently reproducible measurement.',
+    distinctnessAssessment: 'This challenge is scoped to the exact retained report.',
+    duplicateOfEventIds: [],
+    counterexample: '',
+    evidenceNeeded: ['Retain the procedure settings and measured result.'],
+    unknowns: ['Independent reproduction remains unobserved.']
+  };
+  if (role === 'synthesizer') return {
+    scope: {
+      moonshotId: payload.targetMoonshotId,
+      includedEventIds: payload.inputRefs,
+      omittedEventIds: payload.omittedEventIds
+    },
+    recordedSupport: [{
+      sourceEventIds: [payload.inputRefs[0]],
+      statement: 'The retained proposal records a falsifiable question.'
+    }],
+    contradictions: [],
+    dissentPreserved: payload.inputRecords
+      .filter(record => record.type === 'experiment-challenged')
+      .map(record => record.eventId),
+    unknowns: [],
+    nextDiscriminatingExperiment: {
+      procedure: 'Repeat the stated procedure while retaining every setting.',
+      outcome: 'Record the observed result without inferring truth.'
+    }
+  };
+  return {
+    concepts: ['falsifiable hypotheses'],
+    prerequisites: ['retained observations'],
+    explanation: 'A falsifier is an observation that would contradict the hypothesis under the stated conditions.',
+    questions: ['What observation would count against the claim?'],
+    answerKey: ['A reproducible counterexample under the stated conditions.'],
+    whatRemainsUnproven: ['This response is not evidence that the experiment ran.']
+  };
+}
+
 function collaboratorArchiveEvent({
   world, id, role, actor = founder, responseId = 'response-' + id,
-  validationStatus = 'valid-for-human-review', at = '2026-10-28T17:04:00.000Z',
-  sourceEventIds = null
+  validationStatus = null, validationReason = undefined,
+  at = '2026-10-28T17:04:00.000Z',
+  sourceEventIds = null, responseText: suppliedResponseText = null
 }) {
   // Fixtures use the same packet builder as the runtime. Witness packets see
   // the same redacted event slice as publicWorld(); their revision remains the
@@ -670,7 +716,7 @@ function collaboratorArchiveEvent({
   assert.ok(packet, 'the fixture world must provide a source-bound Tutor packet');
   const payload = JSON.parse(packet.packetJson);
   if (payload.role !== role) payload.role = role;
-  let refs = sourceEventIds ?? [...payload.inputRefs];
+  const refs = sourceEventIds ?? [...payload.inputRefs];
   if (sourceEventIds) {
     const projectedById = new Map(projectResearchRecords(packetWorld.events, packetWorld.creations)
       .map(record => [record.id, record]));
@@ -690,7 +736,13 @@ function collaboratorArchiveEvent({
   const packetJson = payload.role === role && sourceEventIds === null
     ? packet.packetJson
     : JSON.stringify(payload);
-  const responseText = JSON.stringify({ externalText: 'Untrusted response retained for human review.' });
+  const responseRole = ['archivist', 'adversary', 'synthesizer', 'tutor'].includes(role) ? role : 'tutor';
+  const responseText = suppliedResponseText ?? JSON.stringify(
+    validationStatus === 'rejected' ? {} : collaboratorResponseForRole(responseRole, payload)
+  );
+  const validation = validateCollaboratorResponse(packet, responseText);
+  const recordedValidationStatus = validationStatus ?? validation.status;
+  const recordedValidationReason = validationReason === undefined ? validation.reason : validationReason;
   const receipt = value => ({
     algorithm: 'sha256',
     digest: createHash('sha256').update(value, 'utf8').digest('hex'),
@@ -700,8 +752,8 @@ function collaboratorArchiveEvent({
     id, type: 'collaborator-response-recorded', responseId, role, moonshotId: 'moon-1',
     sourceEventIds: refs, packetJson, packetReceipt: receipt(packetJson),
     responseText, responseReceipt: receipt(responseText),
-    validationStatus,
-    validationReason: validationStatus === 'rejected' ? 'RESPONSE_SCHEMA_OR_SCOPE_INVALID' : null,
+    validationStatus: recordedValidationStatus,
+    validationReason: recordedValidationReason,
     validator: 'ngl.collaborator-response.v1',
     actor, at,
     semantics: 'Preserved external text; no truth, execution, approval or authority claim.'
@@ -720,6 +772,14 @@ function refreshPacketReceipt(event) {
     algorithm: 'sha256',
     digest: createHash('sha256').update(event.packetJson, 'utf8').digest('hex'),
     size: new TextEncoder().encode(event.packetJson).length
+  };
+}
+
+function refreshResponseReceipt(event) {
+  event.responseReceipt = {
+    algorithm: 'sha256',
+    digest: createHash('sha256').update(event.responseText, 'utf8').digest('hex'),
+    size: new TextEncoder().encode(event.responseText).length
   };
 }
 
@@ -760,6 +820,33 @@ test('Guild Hall role-coverage quest counts only source-bound folios and routes 
   assert.equal(current.complete, true);
   assert.equal(current.action, null);
   assert.deepEqual(current.evidence.map(item => item.collaboratorRole), COLLABORATOR_ROLES.map(role => role.id));
+});
+
+test('Guild Hall quest evidence recomputes response status and preserves a forged-valid response as rejected activity', () => {
+  const world = experimentQuestWorld();
+  const event = appendCollaboratorArchive(world, {
+    id: 'forged-valid-response',
+    role: 'tutor',
+    validationStatus: 'valid-for-human-review',
+    validationReason: null,
+    responseText: JSON.stringify({ externalText: 'This response does not satisfy the Tutor schema.' })
+  });
+  refreshResponseReceipt(event);
+
+  const [folio] = projectCollaboratorResponseWorldObjects(world);
+  assert.equal(folio.validationStatus, 'rejected');
+  assert.equal(folio.validationReason, 'RESPONSE_SCHEMA_OR_SCOPE_INVALID');
+  assert.equal(folio.recordedValidationStatus, 'valid-for-human-review');
+  assert.equal(folio.recomputedValidationStatus, 'rejected');
+  assert.equal(folio.validationMismatch, true);
+
+  const coverage = getQuestTrail(world, founder)
+    .find(item => item.id === 'founder-guild-council-coverage');
+  assert.equal(coverage.progress, 1,
+    'preserving the response attempt remains activity progress, not a correctness award');
+  assert.equal(coverage.evidence[0].validationStatus, 'rejected');
+  assert.equal(coverage.evidence[0].recordedValidationStatus, 'valid-for-human-review');
+  assert.equal(coverage.evidence[0].validationMismatch, true);
 });
 
 test('Guild Hall role coverage rejects unknown roles, other actors, malformed receipts, invalid statuses and ambiguous IDs', () => {
@@ -1218,4 +1305,155 @@ test('Contradiction encounters reject a role-label change that reuses the report
   assert.equal(milestone.progress, 0);
   assert.equal(milestone.complete, false);
   assert.match(milestone.blockedReason, /Another actor must retain a valid experiment report/);
+});
+
+
+test('player-guild objective follows current actor membership and fails closed on ambiguous history', () => {
+  const founderActor = { id: founder.id, name: 'Damien', role: founder.role };
+  const witnessActor = { id: witness.id, name: 'Witness', role: witness.role };
+  const created = {
+    id: 'guild-created-quest', type: 'guild-created', actor: founderActor,
+    at: '2026-10-28T18:00:00.000Z', guildId: 'guild-quest-1',
+    name: 'Field Researchers', charter: 'Compare observations and preserve dissent.',
+    semantics: 'Membership is not evidence, authority, XP or approval.'
+  };
+  const joined = {
+    id: 'guild-joined-quest', type: 'guild-joined', actor: witnessActor,
+    at: '2026-10-28T18:01:00.000Z', guildId: 'guild-quest-1',
+    semantics: 'Membership is not evidence, authority, XP or approval.'
+  };
+  const left = {
+    id: 'guild-left-quest', type: 'guild-left', actor: witnessActor,
+    at: '2026-10-28T18:02:00.000Z', guildId: 'guild-quest-1',
+    semantics: 'Membership is reversible.'
+  };
+  const disbanded = {
+    id: 'guild-disbanded-quest', type: 'guild-disbanded', actor: founderActor,
+    at: '2026-10-28T18:03:00.000Z', guildId: 'guild-quest-1',
+    semantics: 'Closed guild history remains retained.'
+  };
+  const world = {
+    id: 'player-guild-quest-world', revision: 0, creations: [], events: [],
+    discoveries: [], contributions: [], reports: []
+  };
+  const objective = (actor) => getQuestTrail(world, actor)
+    .find(item => item.id === actor.role + '-player-guild-membership');
+
+  const founderOpen = objective(founder);
+  assert.equal(founderOpen.complete, false);
+  assert.deepEqual(founderOpen.action, { type: 'location', id: 'guild_hall' });
+  assert.equal(founderOpen.progress, 0);
+
+  world.events.push(created);
+  world.revision += 1;
+  const founderJoined = objective(founder);
+  assert.equal(founderJoined.complete, true);
+  assert.equal(founderJoined.progress, 1);
+  assert.deepEqual(founderJoined.evidenceIds, [created.id]);
+  assert.match(founderJoined.interpretation, /not proof of distinct humans/i);
+
+  world.events.push(joined);
+  world.revision += 1;
+  const witnessJoined = objective(witness);
+  assert.equal(witnessJoined.complete, true);
+  assert.deepEqual(witnessJoined.evidenceIds, [joined.id]);
+
+  world.events.push(left);
+  world.revision += 1;
+  const witnessLeft = objective(witness);
+  assert.equal(witnessLeft.complete, false);
+  assert.deepEqual(witnessLeft.action, { type: 'location', id: 'guild_hall' });
+
+  world.events.push(disbanded);
+  world.revision += 1;
+  const founderDisbanded = objective(founder);
+  assert.equal(founderDisbanded.complete, false);
+  assert.deepEqual(founderDisbanded.action, { type: 'location', id: 'guild_hall' });
+
+  const ambiguous = {
+    ...world,
+    events: [created, { ...created, name: 'Duplicate history' }]
+  };
+  const blocked = getQuestTrail(ambiguous, founder)
+    .find(item => item.id === 'founder-player-guild-membership');
+  assert.equal(blocked.complete, false);
+  assert.equal(blocked.action, null);
+  assert.match(blocked.blockedReason, /ambiguous or invalid/i);
+});
+
+test('Commons quest is actor-bound, routes to the real location, and survives human moderation', () => {
+  const founderActor = { id: founder.id, name: 'Damien', role: founder.role };
+  const witnessActor = { id: witness.id, name: 'Witness', role: witness.role };
+  const world = {
+    id: 'commons-quest-world', revision: 0, creations: [], events: [],
+    discoveries: [], contributions: [], reports: [], methods: []
+  };
+  const objective = actor => getQuestTrail(world, actor)
+    .find(item => item.id === actor.role + '-commons-message');
+
+  const founderOpen = objective(founder);
+  assert.equal(founderOpen.complete, false);
+  assert.equal(founderOpen.progress, 0);
+  assert.deepEqual(founderOpen.action, { type: 'location', id: 'commons' });
+
+  const witnessPost = {
+    id: 'commons-post-witness', type: 'message-posted', actor: witnessActor,
+    at: '2026-10-28T19:00:00.000Z', messageId: 'commons-message-witness',
+    channel: 'commons', text: 'A Witness statement.'
+  };
+  world.events.push(witnessPost);
+  world.revision += 1;
+  assert.equal(objective(founder).complete, false, 'another actor cannot complete the Founder objective');
+  const witnessDone = objective(witness);
+  assert.equal(witnessDone.complete, true);
+  assert.equal(witnessDone.progress, 1);
+  assert.deepEqual(witnessDone.evidenceIds, [witnessPost.id]);
+  assert.match(witnessDone.interpretation, /not evidence, truth, approval, authority or XP/);
+  assert.match(witnessDone.interpretation, /hide public text without erasing/);
+
+  const founderPost = {
+    id: 'commons-post-founder', type: 'message-posted', actor: founderActor,
+    at: '2026-10-28T19:01:00.000Z', messageId: 'commons-message-founder',
+    channel: 'commons', text: 'A Founder statement.'
+  };
+  world.events.push(founderPost);
+  world.revision += 1;
+  const founderDone = objective(founder);
+  assert.equal(founderDone.complete, true);
+  assert.deepEqual(founderDone.evidenceIds, [founderPost.id]);
+
+  const hiddenHistory = {
+    ...world,
+    events: [...world.events, {
+      id: 'commons-report-witness', type: 'message-reported', actor: founderActor,
+      at: '2026-10-28T19:02:00.000Z', reportId: 'commons-report-witness-id',
+      messageId: witnessPost.messageId, reason: 'privacy', details: 'Please review this post.'
+    }, {
+      id: 'commons-hide-witness', type: 'message-moderated', actor: founderActor,
+      at: '2026-10-28T19:03:00.000Z', moderationId: 'commons-moderation-witness-id',
+      messageId: witnessPost.messageId, disposition: 'hide', reason: 'privacy'
+    }]
+  };
+  const stillRecorded = getQuestTrail(hiddenHistory, witness)
+    .find(item => item.id === 'witness-commons-message');
+  assert.equal(stillRecorded.complete, true);
+  assert.deepEqual(stillRecorded.evidenceIds, [witnessPost.id]);
+
+  const duplicateMessageId = {
+    ...world,
+    events: [...world.events, { ...witnessPost, id: 'commons-post-witness-duplicate' }]
+  };
+  const ambiguous = getQuestTrail(duplicateMessageId, witness)
+    .find(item => item.id === 'witness-commons-message');
+  assert.equal(ambiguous.complete, false);
+  assert.deepEqual(ambiguous.action, { type: 'location', id: 'commons' });
+
+  const malformed = {
+    ...world,
+    events: [{ ...witnessPost, text: 'x'.repeat(281) }]
+  };
+  const rejected = getQuestTrail(malformed, witness)
+    .find(item => item.id === 'witness-commons-message');
+  assert.equal(rejected.complete, false);
+  assert.deepEqual(rejected.action, { type: 'location', id: 'commons' });
 });
