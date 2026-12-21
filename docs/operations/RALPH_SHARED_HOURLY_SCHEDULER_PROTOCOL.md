@@ -138,3 +138,8 @@ The loop continues for the full useful execution budget of each run: rehydrate â
 Before claiming work, inspect other agents' latest durable results and active branches/PRs across the relevant repository portfolio. A branch/PR is a coordination claim, not a correctness guarantee. If a global work registry is unavailable, coordinate through durable branch/PR records and explicit handoffs; never pretend a global lock exists. Re-observe before resuming stale claims.
 
 Where available, run the portable preflight (npm run agent:preflight) with every intended target path and the latest checkpoint path. Preserve its machine-readable receipt. The receipt hashes the exact instruction/checkpoint bytes read; it does not prove comprehension, correctness, or execution. If the preflight is unavailable in another repository, follow the manual entry sequence and record that limitation rather than skipping instructions.
+
+
+## Pull-request delivery gate
+
+Every proposed change must use the repository PR template and pass the `NGL PR delivery evidence` workflow. Read `docs/operations/PR_DELIVERY_STEERING.md`. GAMEPLAY requires changed player-facing `game/` code and an automated test; CHECKPOINT is operations documentation only and never counts as gameplay. Report exact-head verification and limitations. The workflow is not a merge lock while main is unprotected: an administrator must require its status check and the active rule must be independently re-read before claiming enforcement at merge time.

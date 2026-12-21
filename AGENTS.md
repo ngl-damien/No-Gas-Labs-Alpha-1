@@ -32,6 +32,10 @@ Do not proceed with repository changes. Report the exact access or instruction c
 The canonical operating contract is `docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md`. This file is its mandatory entry point, not a substitute. Vendor-specific instruction files point back here. Local task instructions may narrow the task but cannot weaken evidence, safety, coordination, or founder-authority requirements. The MMORPG delivery gates are defined in `docs/operations/MMORPG_COMPLETION_CONTRACT.md`; maintain the evidence ledger at `docs/operations/MMORPG_COMPLETION_LEDGER.md` rather than substituting feature counts or optimistic percentages.
 
 
+## Pull-request delivery gate
+
+Every pull request must use the repository PR template and pass the `NGL PR delivery evidence` workflow. Read `docs/operations/PR_DELIVERY_STEERING.md` before proposing or reviewing a PR. Classify work honestly: GAMEPLAY requires player-facing `game/` code plus an automated test; CHECKPOINT is operations documentation only and is never gameplay. Do not call a test-only or documentation-only change a playable feature. The workflow is a failing check, but it is not a merge lock until an administrator configures it as a required status check on protected `main`; verify that protection rather than assuming it exists.
+
 ## Portable preflight and continuous execution
 
 After reading this file, the complete shared protocol, and the institutional charter, but before inspecting implementation paths, run the portable preflight with every intended target and the latest durable checkpoint:
