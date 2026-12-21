@@ -1,0 +1,30 @@
+{
+  "schema": "ngl.agent-run.v1",
+  "worker": "GitHub Copilot",
+  "timestamp": "2026-12-21T02:13:24Z",
+  "repository": "ngl-damien/No-Gas-Labs-Alpha-1",
+  "objective": "Execute the requested #9 batch of 22 main-target PR merges in order, validating mergeability and CI before each merge.",
+  "preflight": {
+    "status": "ready",
+    "receipt": "artifacts/agent-runs/copilot-2026-12-21-merge-batch.json"
+  },
+  "baseline": {
+    "worktree": "clean except for this run's generated preflight receipt",
+    "latest_checkpoint_reviewed": "docs/operations/LATEST_CHECKPOINT.md",
+    "latest_checkpoint_observation": "The checkpoint's latest entries are dated 2026-11-29; it records historical integration and an authorization boundary for Pages deployment."
+  },
+  "result": {
+    "merged": 0,
+    "blocked_at": 49,
+    "reason": "PR #49 is open and mergeable (CLEAN), and its four reported checks pass on head 0a92d5000c435bc5e4e18672dd9851ba3f0e0d86, but it is still a draft. No PR was promoted from draft or merged.",
+    "requested_batch_observation": "All 22 requested PRs are open drafts. The open-PR listing reports CLEAN for some and UNSTABLE for others; later PRs were not individually checked because the first PR is not ready to merge.",
+    "external_changes": "None"
+  },
+  "evidence": [
+    "PR #49: https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/49",
+    "Genesis Evidence Invariant verify checks: https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/40266927662/job/121391243052 and https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/40266930726/job/121391253446",
+    "verify workflow world-projection checks: https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/40266927646/job/121391242859 and https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/40266930664/job/121391252876",
+    "Commands: gh pr view 49 --json number,title,state,isDraft,baseRefName,headRefName,headRefOid,mergeStateStatus,reviewDecision,statusCheckRollup,url; gh pr checks 49"
+  ],
+  "next_action": "Have the PR owner confirm readiness and mark #49 ready for review/merge; then recheck its current head and checks before proceeding with the batch."
+}
