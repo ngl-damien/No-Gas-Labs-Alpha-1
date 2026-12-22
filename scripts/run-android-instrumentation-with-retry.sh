@@ -23,7 +23,7 @@ collect_android_diagnostics() {
   # Keep runner output bounded while preserving process, WebView and emulator-GPU failures.
   printf '\n--- crash-relevant logcat (last 2500 lines, at most 250 matches) ---\n'
   adb logcat -d -v threadtime -t 2500 2>&1 \
-    | grep -E -i 'FATAL EXCEPTION|Fatal signal|SIGSEGV|AndroidRuntime|Process .*died|chromium|WebView|ColorBuffer|EGL|OpenGL|SurfaceFlinger|libc|ActivityTaskManager|labs\.nogas\.commonground' \
+    | grep -E -i 'NGL-ROUNDTRIP-DIAG|NGL-RESTORE-DIAG|FATAL EXCEPTION|Fatal signal|SIGSEGV|AndroidRuntime|Process .*died|chromium|WebView|ColorBuffer|EGL|OpenGL|SurfaceFlinger|libc|ActivityTaskManager|labs\.nogas\.commonground' \
     | tail -n 250 || true
 
   printf '\n--- connected Android test XML summaries ---\n'
