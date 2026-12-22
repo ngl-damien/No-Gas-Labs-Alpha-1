@@ -395,3 +395,34 @@ test('Armor Bearer guide refuses to invent progress from malformed or mismatched
     assert.equal(projection.steps.length, 0);
   }
 });
+
+
+test('Armor Bearer guide fails closed when a milestone prototype trap throws before field inspection', () => {
+  let descriptorReads = 0;
+  const hostile = new Proxy({
+    id: 'founder-armor-bearer-delivery',
+    target: 4,
+    progress: 1,
+    complete: false,
+    evidenceIds: ['forge-event']
+  }, {
+    getPrototypeOf() {
+      throw new Error('prototype inspection denied');
+    },
+    getOwnPropertyDescriptor(target, key) {
+      descriptorReads += 1;
+      return Reflect.getOwnPropertyDescriptor(target, key);
+    }
+  });
+
+  const result = projectArmorBearerGuideProgress(hostile);
+  assert.deepEqual(result, {
+    available: false,
+    progress: null,
+    complete: false,
+    blockedReason: null,
+    reason: 'The retained Armor Bearer objective is not available for this character.',
+    steps: []
+  });
+  assert.equal(descriptorReads, 0, 'field descriptors must not be inspected after prototype validation fails');
+});
