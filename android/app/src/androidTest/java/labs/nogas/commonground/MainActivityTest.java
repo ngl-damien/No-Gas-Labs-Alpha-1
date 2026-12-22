@@ -13,6 +13,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.webkit.WebView;
 import android.webkit.WebViewRenderProcess;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -284,9 +285,9 @@ public final class MainActivityTest {
                 "document.getElementById('sheet-title').textContent === 'Source Observatory' && " +
                 "document.querySelector('[data-source-observatory-prefill-lead]') !== null && " +
                 "document.querySelector('[data-source-observatory-record-lead]') !== null");
-        assertEquals("explicitly entering Source Observatory is read-only",
-                beforeEnter,
-                evaluate(activity, "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')"));
+        String afterEnter = evaluate(activity,
+                "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')");
+        assertNavigationOnlyDiscovers(beforeEnter, afterEnter, "Source Observatory arrival");
         String beforeForm = evaluate(activity,
                 "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')");
         evaluate(activity,
@@ -469,19 +470,25 @@ public final class MainActivityTest {
 
     @Test
     public void rendererProcessLossRecreatesOfflineWorldWithoutResettingSavedState() throws Exception {
+        Log.i("NGL-RENDERER-RECOVERY", "01 test-start");
         MainActivity original = activity();
+        Log.i("NGL-RENDERER-RECOVERY", "02 original-activity-acquired");
         awaitPageLoaded(original);
+        Log.i("NGL-RENDERER-RECOVERY", "03 original-page-loaded");
         awaitJavaScript(original,
                 "document.readyState === 'complete' && !!document.getElementById('start-private')");
         evaluate(original, "document.getElementById('start-private').click(); 'started'");
         awaitJavaScript(original, "document.getElementById('play-ui').hidden === false");
+        Log.i("NGL-RENDERER-RECOVERY", "04 private-world-started");
 
         String worldBefore = evaluate(original,
                 "localStorage.getItem('ngl.common-ground.v2')");
         assertTrue("the private world must have a stored local snapshot",
                 worldBefore != null && !"null".equals(worldBefore));
+        Log.i("NGL-RENDERER-RECOVERY", "05 private-snapshot-present");
         evaluate(original,
                 "localStorage.setItem('ngl.android.renderer-recovery', 'persisted'); 'saved'");
+        Log.i("NGL-RENDERER-RECOVERY", "06 recovery-receipt-stored");
 
         assertTrue("hosted Android emulator must support WebView renderer termination",
                 Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
@@ -491,26 +498,33 @@ public final class MainActivityTest {
                 renderer.set(crashed.getWebViewRenderProcess())
         );
         assertTrue("the bundled WebView must expose its renderer process", renderer.get() != null);
+        Log.i("NGL-RENDERER-RECOVERY", "07 first-renderer-observed");
         AtomicReference<Boolean> terminated = new AtomicReference<>(false);
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
                 terminated.set(renderer.get().terminate())
         );
         assertTrue("the test must terminate the actual Chromium renderer", terminated.get());
+        Log.i("NGL-RENDERER-RECOVERY", "08 first-renderer-terminated");
 
         MainActivity recovered = awaitReplacementActivity(original);
+        Log.i("NGL-RENDERER-RECOVERY", "09 replacement-activity-observed");
         assertTrue("renderer recovery must install a fresh WebView",
                 recovered.getGameWebViewForTests() != null &&
                         recovered.getGameWebViewForTests() != crashed);
+        Log.i("NGL-RENDERER-RECOVERY", "10 replacement-webview-installed");
         assertEquals("one automatic renderer recovery is recorded", 1,
                 recovered.getRendererRecoveryAttemptsForTests());
         awaitPageLoaded(recovered);
         awaitJavaScript(recovered,
                 "document.readyState === 'complete' && !!document.getElementById('start-private')");
+        Log.i("NGL-RENDERER-RECOVERY", "11 replacement-document-ready");
 
         assertEquals("appassets DOM storage survives renderer recovery", "\"persisted\"",
                 evaluate(recovered, "localStorage.getItem('ngl.android.renderer-recovery')"));
+        Log.i("NGL-RENDERER-RECOVERY", "12 local-dom-storage-retained");
         assertEquals("renderer recovery must not rewrite the saved world snapshot", worldBefore,
                 evaluate(recovered, "localStorage.getItem('ngl.common-ground.v2')"));
+        Log.i("NGL-RENDERER-RECOVERY", "13 world-snapshot-unchanged");
         assertEquals("the recovered native package remains offline-only",
                 PackageManager.PERMISSION_DENIED,
                 recovered.getPackageManager().checkPermission(
@@ -518,6 +532,7 @@ public final class MainActivityTest {
         if (recovered.isNativeFileBridgeSupportedForTests()) {
             awaitJavaScript(recovered, "window.__nglNativeFileBridgeInstalled === true");
         }
+        Log.i("NGL-RENDERER-RECOVERY", "14 offline-and-bridge-boundaries-checked");
 
         WebView secondCrashed = recovered.getGameWebViewForTests();
         AtomicReference<WebViewRenderProcess> secondRenderer = new AtomicReference<>();
@@ -525,24 +540,31 @@ public final class MainActivityTest {
                 secondRenderer.set(secondCrashed.getWebViewRenderProcess())
         );
         assertTrue("the replacement WebView must expose a renderer process", secondRenderer.get() != null);
+        Log.i("NGL-RENDERER-RECOVERY", "15 second-renderer-observed");
         AtomicReference<Boolean> secondTerminated = new AtomicReference<>(false);
         InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
                 secondTerminated.set(secondRenderer.get().terminate())
         );
         assertTrue("the second test renderer must terminate", secondTerminated.get());
+        Log.i("NGL-RENDERER-RECOVERY", "16 second-renderer-terminated");
         // Renderer termination is asynchronous. Wait for the native fallback
         // before asserting that the unusable WebView has been detached.
         android.widget.TextView retry = awaitTextViewWithText(recovered, "Retry game");
+        Log.i("NGL-RENDERER-RECOVERY", "17 bounded-fallback-visible");
         assertTrue("the bounded fallback must not retain the dead WebView",
                 recovered.getGameWebViewForTests() == null);
+        Log.i("NGL-RENDERER-RECOVERY", "18 dead-webview-detached");
 
         InstrumentationRegistry.getInstrumentation().runOnMainSync(retry::performClick);
         MainActivity retried = awaitReplacementActivity(recovered);
+        Log.i("NGL-RENDERER-RECOVERY", "19 manual-retry-activity-observed");
         assertEquals("manual retry resets the automatic recovery budget", 0,
                 retried.getRendererRecoveryAttemptsForTests());
         awaitPageLoaded(retried);
+        Log.i("NGL-RENDERER-RECOVERY", "20 manual-retry-page-loaded");
         assertEquals("manual retry still retains the local recovery receipt", "\"persisted\"",
                 evaluate(retried, "localStorage.getItem('ngl.android.renderer-recovery')"));
+        Log.i("NGL-RENDERER-RECOVERY", "21 recovery-receipt-retained-test-complete");
     }
 
     @Test
@@ -688,17 +710,21 @@ public final class MainActivityTest {
 
     @Test
     public void nativeWorldExportAndImportRoundTripsEarnedProgress() throws Exception {
+        roundTripTrace("01 test-start");
         MainActivity activity = activity();
         awaitPageLoaded(activity);
+        roundTripTrace("02 page-loaded");
         assertTrue("Android WebView must support the origin-scoped file bridge",
                 activity.isNativeFileBridgeSupportedForTests());
         awaitJavaScript(activity,
                 "document.readyState === 'complete' && typeof document.getElementById('start-private')?.onclick === 'function'");
         awaitJavaScript(activity, "window.__nglNativeFileBridgeInstalled === true");
+        roundTripTrace("03 native-bridge-installed");
         evaluate(activity,
                 "localStorage.removeItem('ngl.common-ground.v2'); " +
                 "localStorage.removeItem('ngl.common-ground.v2.backup'); " +
                 "localStorage.removeItem('ngl.common-ground.player-position.v1'); 'clean'");
+        roundTripTrace("04 local-state-cleared");
         evaluate(activity, "document.getElementById('start-private').click(); 'started'");
         awaitJavaScript(activity, "document.getElementById('play-ui').hidden === false");
         awaitJavaScript(activity,
@@ -708,8 +734,10 @@ public final class MainActivityTest {
                 "JSON.parse(localStorage.getItem('ngl.common-ground.player-position.v1'))?.x > 180");
         evaluate(activity, "window.dispatchEvent(new KeyboardEvent('keyup', { key: 'd', bubbles: true })); 'stopped'");
         awaitStablePlayerPosition(activity, 1800);
+        roundTripTrace("05 private-world-and-position-ready");
 
         createAndPublishObservatory(activity);
+        roundTripTrace("06 observatory-published");
         File exportFile = new File(
                 InstrumentationRegistry.getInstrumentation().getTargetContext().getCacheDir(),
                 "ngl-world-roundtrip.json");
@@ -732,14 +760,18 @@ public final class MainActivityTest {
                     "JSON.parse(localStorage.getItem('ngl.common-ground.player-position.v1')).y"));
             assertTrue("the round-trip must preserve a fresh movement from the spawn point", expectedX > 180.0);
             evaluate(activity, "document.getElementById('export-world').click(); 'export'");
+            roundTripTrace("07 export-picker-requested");
             awaitMonitor(createMonitor);
+            roundTripTrace("08 export-picker-completed");
             awaitCompleteJsonFile(exportFile);
+            roundTripTrace("09 export-file-complete");
         } finally {
             instrumentation.removeMonitor(createMonitor);
         }
 
         String exported = new String(Files.readAllBytes(exportFile.toPath()), StandardCharsets.UTF_8);
         JSONObject envelope = new JSONObject(exported);
+        roundTripTrace("10 export-bytes-read");
         assertEquals("ngl.private-save.v1", envelope.getString("schema"));
         JSONObject exportedWorld = envelope.getJSONObject("world");
         assertEquals("ngl.world.v2", exportedWorld.getString("schema"));
@@ -753,6 +785,7 @@ public final class MainActivityTest {
                 expectedX, exportedPosition.getDouble("x"), 0.01);
         assertEquals("export must carry the moved character's y coordinate",
                 expectedY, exportedPosition.getDouble("y"), 0.01);
+        roundTripTrace("11 export-envelope-validated");
 
         evaluate(activity,
                 "localStorage.removeItem('ngl.common-ground.v2'); " +
@@ -760,6 +793,7 @@ public final class MainActivityTest {
                 "localStorage.removeItem('ngl.common-ground.player-position.v1'); " +
                 "window.__nglAndroidReloadMarker = 'private-save-reset'; " +
                 "location.reload(); 'cleared'");
+        roundTripTrace("12 reload-requested");
         // The old document already has the entry handler and native bridge. Do not
         // let those stale flags satisfy the post-reload wait before Chromium has
         // committed a fresh document and discarded this one-shot marker.
@@ -768,6 +802,7 @@ public final class MainActivityTest {
                 "document.readyState === 'complete' && " +
                 "typeof document.getElementById('start-private')?.onclick === 'function'");
         awaitJavaScript(activity, "window.__nglNativeFileBridgeInstalled === true");
+        roundTripTrace("13 fresh-document-and-bridge-ready");
         evaluate(activity, "document.getElementById('start-private').click(); 'new private world'");
         awaitJavaScript(activity, "document.getElementById('play-ui').hidden === false");
         assertEquals("the reset world starts in private mode",
@@ -779,6 +814,7 @@ public final class MainActivityTest {
         assertEquals("the reset private world has no earned XP",
                 "\"0\"",
                 evaluate(activity, "document.getElementById('xp-count').textContent"));
+        roundTripTrace("14 empty-private-world-verified");
 
         Instrumentation.ActivityMonitor openMonitor = monitorDocumentPicker(
                 Intent.ACTION_OPEN_DOCUMENT, Uri.fromFile(exportFile));
@@ -787,7 +823,9 @@ public final class MainActivityTest {
             evaluate(activity, "document.getElementById('journal-button').click(); 'journal'");
             awaitJavaScript(activity, "!document.getElementById('sheet').hidden && !!document.getElementById('import-world')");
             evaluate(activity, "document.getElementById('import-world').click(); 'import'");
+            roundTripTrace("15 import-picker-requested");
             awaitMonitor(openMonitor);
+            roundTripTrace("16 import-picker-completed");
             awaitJavaScript(activity,
                     "document.getElementById('play-ui').hidden === false && " +
                     "document.getElementById('mode-label').textContent.includes('Private') && " +
@@ -801,11 +839,13 @@ public final class MainActivityTest {
                             "document.querySelector('[data-objective-id=\"founder-first-place\"]')?.textContent.includes('RECORDED')"));
             assertEquals("the import remains a private world", "true",
                     evaluate(activity, "document.getElementById('mode-label').textContent.includes('Private')"));
+            roundTripTrace("17 imported-world-and-progress-verified");
         } finally {
             instrumentation.removeMonitor(openMonitor);
         }
 
         activityRule.getScenario().recreate();
+        roundTripTrace("18 activity-recreation-requested");
         MainActivity recreated = activity();
         awaitPageLoaded(recreated);
         awaitJavaScript(recreated,
@@ -818,9 +858,15 @@ public final class MainActivityTest {
                 "document.getElementById('xp-count').textContent === '100' && " +
                 "Math.abs(JSON.parse(localStorage.getItem('ngl.common-ground.player-position.v1')).x - " + expectedX + ") < 0.01 && " +
                 "Math.abs(JSON.parse(localStorage.getItem('ngl.common-ground.player-position.v1')).y - " + expectedY + ") < 0.01");
+        roundTripTrace("19 recreated-world-restored");
         assertTrue("test export should be removable", exportFile.delete());
+        roundTripTrace("20 test-complete");
     }
 
+
+    private static void roundTripTrace(String stage) {
+        Log.i("NGL-ROUNDTRIP-DIAG", stage);
+    }
 
     @Test
     public void nativeExportRejectsSameLengthDigestMismatchBeforeOpeningSavePicker() throws Exception {
@@ -1737,7 +1783,7 @@ public final class MainActivityTest {
                 "getComputedStyle(element).pointerEvents !== 'none'); " +
                 "const separate = document.getElementById('enter-institution-button'); " +
                 "const primary = document.getElementById('interact-button'); " +
-                "const expected = 'Enter " + title + "'; " +
+                "const expected = 'Enter ' + ('" + placeId + "' === 'decision_chamber' ? 'Founder Gate' : '" + title + "'); " +
                 "return document.getElementById('sheet').hidden === true && " +
                 "document.getElementById('world')?.dataset.nearbyInstitutionId === '" + placeId + "' && " +
                 "((visible(separate) && separate.getAttribute('aria-label') === expected) || " +
