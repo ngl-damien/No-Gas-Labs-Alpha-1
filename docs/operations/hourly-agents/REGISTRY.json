@@ -10,8 +10,8 @@
       "do_not_delete": true,
       "steer_via": "github",
       "charter": "inspect fresh state, rank improvements, re-inspect, implement on safe branch, verify/repair, persist checkpoint",
-      "last_observed_run": "2632cd6b-7888-8329-820e-885683a168e3",
-      "current_pr_focus": "#392 bounded PWA Cache Storage recovery (exact head 669dbc180fe9422acd00388913b41f57257c0670; Verify/Genesis/Browser/Synthesis/Android PASS; emulator 7/7)"
+      "last_observed_run": "Run 18 — 2026-12-01; main bbb71aedb823d89d139081480539f6b013c234ac. Rechecked #766 exact head 8f4f536c8ae85a499361c6b294c336291d12516d: Genesis 46752769524 and Verify 46752769553 PASS; Browser 46752769473 FAIL at stale Guild Hall Contradiction Clerk locator; Android 46752769664 FAIL 15 tests/3 failures, captured Founder Gate label mismatch Enter Decision Chamber vs Enter Founder Gate; only one failure body exposed. #780 open/draft private-save work, #777 open/draft Armor Bearer guide, #778 open/draft no current-head workflows returned. Founder trust NOT_ENROLLED; live signed decision route fail-closed. See Run 18 record WORKER_A_RUN_018_2026-12-01.md.",
+      "current_pr_focus": "Worker A steering PR #766, branch docs/worker-a-run8-steering-refresh-20261127; final Run 18 head 6897aa0b820f869323409b7e27d543f51e151e24. Compare against current main bbb71aedb823d89d139081480539f6b013c234ac: diverged, 20 ahead / 5 behind, merge base 21677d88cb027f3d16adacf92dbdd0ec08e96dbd; GitHub reports mergeable=false. Keep draft; no rebase/merge. Run 18 checkpoint WORKER_A_RUN_018_2026-12-01.md. Local preflight/tests unavailable in connector-only session."
     },
     {
       "id": "6ac307e1e9bc8191ae21d22f94743802",
