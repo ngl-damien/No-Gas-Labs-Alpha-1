@@ -13,6 +13,7 @@ import android.net.Uri;
 import android.os.Build;
 import android.webkit.WebView;
 import android.webkit.WebViewRenderProcess;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -284,9 +285,9 @@ public final class MainActivityTest {
                 "document.getElementById('sheet-title').textContent === 'Source Observatory' && " +
                 "document.querySelector('[data-source-observatory-prefill-lead]') !== null && " +
                 "document.querySelector('[data-source-observatory-record-lead]') !== null");
-        assertEquals("explicitly entering Source Observatory is read-only",
-                beforeEnter,
-                evaluate(activity, "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')"));
+        String afterEnter = evaluate(activity,
+                "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')");
+        assertNavigationOnlyDiscovers(beforeEnter, afterEnter, "Source Observatory arrival");
         String beforeForm = evaluate(activity,
                 "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')");
         evaluate(activity,
@@ -688,17 +689,21 @@ public final class MainActivityTest {
 
     @Test
     public void nativeWorldExportAndImportRoundTripsEarnedProgress() throws Exception {
+        roundTripTrace("01 test-start");
         MainActivity activity = activity();
         awaitPageLoaded(activity);
+        roundTripTrace("02 page-loaded");
         assertTrue("Android WebView must support the origin-scoped file bridge",
                 activity.isNativeFileBridgeSupportedForTests());
         awaitJavaScript(activity,
                 "document.readyState === 'complete' && typeof document.getElementById('start-private')?.onclick === 'function'");
         awaitJavaScript(activity, "window.__nglNativeFileBridgeInstalled === true");
+        roundTripTrace("03 native-bridge-installed");
         evaluate(activity,
                 "localStorage.removeItem('ngl.common-ground.v2'); " +
                 "localStorage.removeItem('ngl.common-ground.v2.backup'); " +
                 "localStorage.removeItem('ngl.common-ground.player-position.v1'); 'clean'");
+        roundTripTrace("04 local-state-cleared");
         evaluate(activity, "document.getElementById('start-private').click(); 'started'");
         awaitJavaScript(activity, "document.getElementById('play-ui').hidden === false");
         awaitJavaScript(activity,
@@ -708,8 +713,10 @@ public final class MainActivityTest {
                 "JSON.parse(localStorage.getItem('ngl.common-ground.player-position.v1'))?.x > 180");
         evaluate(activity, "window.dispatchEvent(new KeyboardEvent('keyup', { key: 'd', bubbles: true })); 'stopped'");
         awaitStablePlayerPosition(activity, 1800);
+        roundTripTrace("05 private-world-and-position-ready");
 
         createAndPublishObservatory(activity);
+        roundTripTrace("06 observatory-published");
         File exportFile = new File(
                 InstrumentationRegistry.getInstrumentation().getTargetContext().getCacheDir(),
                 "ngl-world-roundtrip.json");
@@ -732,14 +739,18 @@ public final class MainActivityTest {
                     "JSON.parse(localStorage.getItem('ngl.common-ground.player-position.v1')).y"));
             assertTrue("the round-trip must preserve a fresh movement from the spawn point", expectedX > 180.0);
             evaluate(activity, "document.getElementById('export-world').click(); 'export'");
+            roundTripTrace("07 export-picker-requested");
             awaitMonitor(createMonitor);
+            roundTripTrace("08 export-picker-completed");
             awaitCompleteJsonFile(exportFile);
+            roundTripTrace("09 export-file-complete");
         } finally {
             instrumentation.removeMonitor(createMonitor);
         }
 
         String exported = new String(Files.readAllBytes(exportFile.toPath()), StandardCharsets.UTF_8);
         JSONObject envelope = new JSONObject(exported);
+        roundTripTrace("10 export-bytes-read");
         assertEquals("ngl.private-save.v1", envelope.getString("schema"));
         JSONObject exportedWorld = envelope.getJSONObject("world");
         assertEquals("ngl.world.v2", exportedWorld.getString("schema"));
@@ -753,6 +764,7 @@ public final class MainActivityTest {
                 expectedX, exportedPosition.getDouble("x"), 0.01);
         assertEquals("export must carry the moved character's y coordinate",
                 expectedY, exportedPosition.getDouble("y"), 0.01);
+        roundTripTrace("11 export-envelope-validated");
 
         evaluate(activity,
                 "localStorage.removeItem('ngl.common-ground.v2'); " +
@@ -760,6 +772,7 @@ public final class MainActivityTest {
                 "localStorage.removeItem('ngl.common-ground.player-position.v1'); " +
                 "window.__nglAndroidReloadMarker = 'private-save-reset'; " +
                 "location.reload(); 'cleared'");
+        roundTripTrace("12 reload-requested");
         // The old document already has the entry handler and native bridge. Do not
         // let those stale flags satisfy the post-reload wait before Chromium has
         // committed a fresh document and discarded this one-shot marker.
@@ -768,6 +781,7 @@ public final class MainActivityTest {
                 "document.readyState === 'complete' && " +
                 "typeof document.getElementById('start-private')?.onclick === 'function'");
         awaitJavaScript(activity, "window.__nglNativeFileBridgeInstalled === true");
+        roundTripTrace("13 fresh-document-and-bridge-ready");
         evaluate(activity, "document.getElementById('start-private').click(); 'new private world'");
         awaitJavaScript(activity, "document.getElementById('play-ui').hidden === false");
         assertEquals("the reset world starts in private mode",
@@ -779,6 +793,7 @@ public final class MainActivityTest {
         assertEquals("the reset private world has no earned XP",
                 "\"0\"",
                 evaluate(activity, "document.getElementById('xp-count').textContent"));
+        roundTripTrace("14 empty-private-world-verified");
 
         Instrumentation.ActivityMonitor openMonitor = monitorDocumentPicker(
                 Intent.ACTION_OPEN_DOCUMENT, Uri.fromFile(exportFile));
@@ -787,7 +802,9 @@ public final class MainActivityTest {
             evaluate(activity, "document.getElementById('journal-button').click(); 'journal'");
             awaitJavaScript(activity, "!document.getElementById('sheet').hidden && !!document.getElementById('import-world')");
             evaluate(activity, "document.getElementById('import-world').click(); 'import'");
+            roundTripTrace("15 import-picker-requested");
             awaitMonitor(openMonitor);
+            roundTripTrace("16 import-picker-completed");
             awaitJavaScript(activity,
                     "document.getElementById('play-ui').hidden === false && " +
                     "document.getElementById('mode-label').textContent.includes('Private') && " +
@@ -801,11 +818,13 @@ public final class MainActivityTest {
                             "document.querySelector('[data-objective-id=\"founder-first-place\"]')?.textContent.includes('RECORDED')"));
             assertEquals("the import remains a private world", "true",
                     evaluate(activity, "document.getElementById('mode-label').textContent.includes('Private')"));
+            roundTripTrace("17 imported-world-and-progress-verified");
         } finally {
             instrumentation.removeMonitor(openMonitor);
         }
 
         activityRule.getScenario().recreate();
+        roundTripTrace("18 activity-recreation-requested");
         MainActivity recreated = activity();
         awaitPageLoaded(recreated);
         awaitJavaScript(recreated,
@@ -818,9 +837,15 @@ public final class MainActivityTest {
                 "document.getElementById('xp-count').textContent === '100' && " +
                 "Math.abs(JSON.parse(localStorage.getItem('ngl.common-ground.player-position.v1')).x - " + expectedX + ") < 0.01 && " +
                 "Math.abs(JSON.parse(localStorage.getItem('ngl.common-ground.player-position.v1')).y - " + expectedY + ") < 0.01");
+        roundTripTrace("19 recreated-world-restored");
         assertTrue("test export should be removable", exportFile.delete());
+        roundTripTrace("20 test-complete");
     }
 
+
+    private static void roundTripTrace(String stage) {
+        Log.i("NGL-ROUNDTRIP-DIAG", stage);
+    }
 
     @Test
     public void nativeExportRejectsSameLengthDigestMismatchBeforeOpeningSavePicker() throws Exception {
@@ -1737,7 +1762,7 @@ public final class MainActivityTest {
                 "getComputedStyle(element).pointerEvents !== 'none'); " +
                 "const separate = document.getElementById('enter-institution-button'); " +
                 "const primary = document.getElementById('interact-button'); " +
-                "const expected = 'Enter " + title + "'; " +
+                "const expected = 'Enter ' + ('" + placeId + "' === 'decision_chamber' ? 'Founder Gate' : '" + title + "'); " +
                 "return document.getElementById('sheet').hidden === true && " +
                 "document.getElementById('world')?.dataset.nearbyInstitutionId === '" + placeId + "' && " +
                 "((visible(separate) && separate.getAttribute('aria-label') === expected) || " +

@@ -1680,6 +1680,62 @@ test('Academy study and review objectives require the publication event to prece
 
 
 
+test('Academy review projection follows append order when study and review share one timestamp', () => {
+  const world = academyQuestWorld(true);
+  const study = world.events.find(event => event.type === 'study');
+  const review = world.events.find(event => event.type === 'study-reviewed');
+  review.at = study.at;
+
+  assert.equal(findStudyReview(study, world.events)?.reviewId, review.reviewId);
+  const trail = getQuestTrail(world, founder);
+  assert.equal(trail.find(item => item.id === 'founder-academy-study-note').complete, true);
+  assert.equal(trail.find(item => item.id === 'founder-academy-study-review').complete, true);
+});
+
+test('Academy study review lookup fails closed on revoked and accessor-backed history without invoking getters', () => {
+  const note = {
+    id: 'study-safe-note', studyId: 'study-safe', creationId: 'source-safe',
+    version: 1, at: '2026-10-28T16:00:00.000Z',
+    actor: { id: 'witness-safe', role: 'witness' }
+  };
+  const review = {
+    id: 'review-safe-event', type: 'study-reviewed', reviewId: 'review-safe',
+    studyId: 'study-safe', creationId: 'source-safe', version: 1,
+    at: '2026-10-28T16:00:00.000Z',
+    actor: { id: 'witness-safe', role: 'witness' },
+    response: 'Rechecked the retained source.',
+    reflection: 'The independent check remains outstanding.'
+  };
+
+  const revoked = Proxy.revocable([note, review], {});
+  revoked.revoke();
+  assert.equal(findStudyReview(note, revoked.proxy), null);
+
+  let getterCalls = 0;
+  const accessorHistory = [note, review];
+  Object.defineProperty(accessorHistory, '1', {
+    configurable: true,
+    enumerable: true,
+    get() {
+      getterCalls += 1;
+      return review;
+    }
+  });
+  assert.equal(findStudyReview(note, accessorHistory), null);
+  assert.equal(getterCalls, 0);
+
+  let noteGetterCalls = 0;
+  const accessorNote = { ...note };
+  Object.defineProperty(accessorNote, 'studyId', {
+    configurable: true,
+    get() {
+      noteGetterCalls += 1;
+      return 'study-safe';
+    }
+  });
+  assert.equal(findStudyReview(accessorNote, [note, review]), null);
+  assert.equal(noteGetterCalls, 0);
+});
 test('main quest stops repeating the generic task when every current objective has a retained record', () => {
   const founderWorld = {
     creations: [{ id: 'first' }, { id: 'second' }],

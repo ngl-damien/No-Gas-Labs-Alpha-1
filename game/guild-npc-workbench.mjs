@@ -1,3 +1,88 @@
+/**
+ * Fixed, read-only player guidance for the source-bound Armor Bearer chain.
+ * These labels describe the validated event sequence; they do not perform it.
+ */
+export const ARMOR_BEARER_HANDOFF_GUIDE = Object.freeze({
+  title: 'THE ARMOR BEARER · FOUR-STEP HANDOFF',
+  introduction: 'Carry one source-bound field item through the same four retained actions. The guide explains the sequence; players perform every action themselves.',
+  steps: Object.freeze([
+    Object.freeze({
+      title: 'Forge a source-bound field item',
+      detail: 'Choose an earlier retained activity as the source. The forged item must keep its exact source-event link.'
+    }),
+    Object.freeze({
+      title: 'Equip that exact item as bearer',
+      detail: 'Equip the same item while you own it. An equip from an earlier ownership period cannot satisfy a later handoff.'
+    }),
+    Object.freeze({
+      title: 'Offer it to the named recipient and obtain acceptance',
+      detail: 'Offer that exact item to one named session actor. Only the designated recipient accepting that exact offer records the transfer; refusals, cancellations and failed attempts remain in Chronicle and do not count.'
+    }),
+    Object.freeze({
+      title: 'Recipient equips the transferred item',
+      detail: 'After acceptance, the designated recipient must equip the same transferred item. The bearer cannot perform this step for them.'
+    })
+  ]),
+  boundary: 'Talking to this guide is read-only. It invokes no model and cannot forge, equip, offer, accept, transfer, award XP, certify ownership, or grant NGL authority. Actor IDs identify sessions, not distinct humans or legal title; source provenance is not proof of truth.'
+});
+
+/**
+ * Convert the existing quest-trail projection into a display-only four-step guide.
+ * Missing or inconsistent evidence stays unavailable; it is never guessed as zero.
+ */
+export function projectArmorBearerGuideProgress(milestone) {
+  const unavailable = reason => Object.freeze({
+    available: false, progress: null, complete: false, blockedReason: null, reason,
+    steps: Object.freeze([])
+  });
+  // Read only own data properties: a malformed or caller-supplied accessor must
+  // not execute while the player merely inspects this read-only guide.
+  const id = ownDataValue(milestone, 'id');
+  const target = ownDataValue(milestone, 'target');
+  const progress = ownDataValue(milestone, 'progress');
+  const complete = ownDataValue(milestone, 'complete');
+  const evidenceIds = ownDataValue(milestone, 'evidenceIds');
+  if (!['founder-armor-bearer-delivery', 'witness-armor-bearer-delivery'].includes(id)) {
+    return unavailable('The retained Armor Bearer objective is not available for this character.');
+  }
+  let evidenceLength;
+  try {
+    if (!Array.isArray(evidenceIds)) return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
+    evidenceLength = ownDataValue(evidenceIds, 'length');
+  } catch {
+    return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
+  }
+  if (target !== 4 || !Number.isSafeInteger(progress) ||
+      progress < 0 || progress > 4 || !Number.isSafeInteger(evidenceLength) ||
+      evidenceLength !== progress || complete !== (progress === 4)) {
+    return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
+  }
+  const orderedEvidenceIds = [];
+  for (let index = 0; index < evidenceLength; index += 1) {
+    const eventId = ownDataValue(evidenceIds, String(index));
+    if (typeof eventId !== 'string' || !eventId.trim()) {
+      return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
+    }
+    orderedEvidenceIds.push(eventId);
+  }
+  if (new Set(orderedEvidenceIds).size !== orderedEvidenceIds.length) {
+    return unavailable('Retained Armor Bearer evidence is incomplete or inconsistent; inspect the Chronicle before proceeding.');
+  }
+  const rawBlockedReason = ownDataValue(milestone, 'blockedReason');
+  const blockedReason = typeof rawBlockedReason === 'string' && rawBlockedReason.trim()
+    ? rawBlockedReason.trim() : null;
+  return Object.freeze({
+    available: true, progress, complete,
+    blockedReason, reason: null,
+    steps: Object.freeze(ARMOR_BEARER_HANDOFF_GUIDE.steps.map((step, index) => Object.freeze({
+      ...step,
+      status: index < progress ? 'complete'
+        : index === progress ? blockedReason ? 'blocked' : 'next' : 'pending',
+      evidenceEventId: orderedEvidenceIds[index] || null
+    })))
+  });
+}
+
 import { GUILD_NPCS, LOCAL_NPCS, WORLD_NPCS } from './pixel-world-view.mjs';
 
 function ownDataValue(object, key) {
@@ -28,6 +113,19 @@ export function resolveGuildNpcWorkbench(interaction) {
     name: npc.name,
     npcKind: npc.npcKind
   });
+}
+
+/**
+ * Resolve a validated NPC to a client workbench that actually exists.
+ * The destination is derived from the fixed world catalogue, never caller text.
+ */
+const SUPPORTED_NPC_WORKBENCH_DESTINATIONS = new Set([
+  'combat_yard', 'moonshot_field', 'forge', 'evidence_archive', 'academy', 'guild_hall'
+]);
+export function resolveGuildNpcWorkbenchDestination(interaction) {
+  const workbench = resolveGuildNpcWorkbench(interaction);
+  if (!workbench || !SUPPORTED_NPC_WORKBENCH_DESTINATIONS.has(workbench.institutionId)) return null;
+  return Object.freeze({ ...workbench, destination: workbench.institutionId });
 }
 
 /**

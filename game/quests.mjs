@@ -35,52 +35,126 @@ function isRecognizedSourceArchiveVersion(creation, versionNumber) {
     typeof version.receipt?.digest === 'string' && /^[a-f0-9]{64}$/.test(version.receipt.digest);
 }
 
+const STUDY_HISTORY_LIMIT = 100_000;
+
+function readOwnStudyValue(value, key) {
+  if (!value || typeof value !== 'object') return { ok: false };
+  try {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (!descriptor) return { ok: true, value: undefined };
+    if (!Object.prototype.hasOwnProperty.call(descriptor, 'value')) return { ok: false };
+    return { ok: true, value: descriptor.value };
+  } catch {
+    return { ok: false };
+  }
+}
+
+function readStudyActor(actor) {
+  if (actor === undefined || actor === null) return { ok: true, value: undefined };
+  const id = readOwnStudyValue(actor, 'id');
+  const role = readOwnStudyValue(actor, 'role');
+  if (!id.ok || !role.ok) return { ok: false };
+  return { ok: true, value: { id: id.value, role: role.value } };
+}
+
+function readStudyRecord(value, fields) {
+  if (!value || typeof value !== 'object') return { ok: false };
+  const record = {};
+  for (const field of fields) {
+    const read = readOwnStudyValue(value, field);
+    if (!read.ok) return { ok: false };
+    record[field] = read.value;
+  }
+  const actorValue = readOwnStudyValue(value, 'actor');
+  if (!actorValue.ok) return { ok: false };
+  const actor = readStudyActor(actorValue.value);
+  if (!actor.ok) return { ok: false };
+  record.actor = actor.value;
+  return { ok: true, value: record };
+}
+
+function readStudyHistory(events) {
+  try {
+    if (!Array.isArray(events)) return null;
+    const lengthDescriptor = Object.getOwnPropertyDescriptor(events, 'length');
+    const length = lengthDescriptor?.value;
+    if (!Number.isSafeInteger(length) || length < 0 || length > STUDY_HISTORY_LIMIT) return null;
+    const history = [];
+    for (let index = 0; index < length; index += 1) {
+      const descriptor = Object.getOwnPropertyDescriptor(events, String(index));
+      if (!descriptor || !Object.prototype.hasOwnProperty.call(descriptor, 'value')) return null;
+      const raw = descriptor.value;
+      if (!raw || typeof raw !== 'object') {
+        history.push({ raw, value: null, index });
+        continue;
+      }
+      const read = readStudyRecord(raw, [
+        'type', 'id', 'studyId', 'reviewId', 'creationId', 'version',
+        'at', 'response', 'reflection'
+      ]);
+      if (!read.ok) return null;
+      history.push({ raw, value: read.value, index });
+    }
+    return history;
+  } catch {
+    return null;
+  }
+}
+
+function readStudyNote(note) {
+  const read = readStudyRecord(note, ['id', 'studyId', 'creationId', 'version', 'at']);
+  return read.ok ? read.value : null;
+}
+
 /** Find one unambiguous review that follows and remains bound to this exact study note. */
 export function findStudyReview(note, events) {
+  const studyNote = readStudyNote(note);
+  const history = readStudyHistory(events);
   const identifier = value => typeof value === 'string' &&
     /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/.test(value) &&
     !['constructor', 'prototype', '__proto__'].includes(value);
-  if (!identifier(note?.id) || !identifier(note?.studyId) || !identifier(note?.creationId) ||
-      !Number.isSafeInteger(note?.version) || note.version < 1 ||
-      !isStrictTimestamp(note?.at) ||
-      !identifier(note?.actor?.id) || !['founder', 'witness'].includes(note.actor.role)) return null;
+  if (!studyNote || !history ||
+      !identifier(studyNote.id) || !identifier(studyNote.studyId) || !identifier(studyNote.creationId) ||
+      !Number.isSafeInteger(studyNote.version) || studyNote.version < 1 ||
+      !isStrictTimestamp(studyNote.at) ||
+      !identifier(studyNote.actor?.id) || !['founder', 'witness'].includes(studyNote.actor.role)) return null;
 
-  const history = rows(events);
-  const sourceMatches = history.filter(event => event?.type === 'study' && event.studyId === note.studyId);
+  const sourceMatches = history
+    .map((entry, index) => ({ ...entry, index }))
+    .filter(entry => entry.value?.type === 'study' && entry.value.studyId === studyNote.studyId);
   if (sourceMatches.length !== 1) return null;
   const source = sourceMatches[0];
-  if (source.id !== note.id || source.creationId !== note.creationId ||
-      source.version !== note.version || source.at !== note.at ||
-      source.actor?.id !== note.actor.id || source.actor?.role !== note.actor.role) return null;
-  const sourceIndex = history.indexOf(source);
-  if (sourceIndex < 0) return null;
-  const positionByEvent = new Map(history.map((event, index) => [event, index]));
+  const sourceRecord = source.value;
+  if (sourceRecord.id !== studyNote.id || sourceRecord.creationId !== studyNote.creationId ||
+      sourceRecord.version !== studyNote.version || sourceRecord.at !== studyNote.at ||
+      sourceRecord.actor?.id !== studyNote.actor.id || sourceRecord.actor?.role !== studyNote.actor.role) return null;
 
-  const reviews = history.filter(event => event?.type === 'study-reviewed');
   const counts = { id: new Map(), reviewId: new Map(), studyId: new Map() };
-  for (const event of history) {
-    if (typeof event?.id === 'string') counts.id.set(event.id, (counts.id.get(event.id) || 0) + 1);
-    if (event?.type === 'study-reviewed') {
+  for (const { value } of history) {
+    if (typeof value?.id === 'string') counts.id.set(value.id, (counts.id.get(value.id) || 0) + 1);
+    if (value?.type === 'study-reviewed') {
       for (const field of ['reviewId', 'studyId']) {
-        const value = event[field];
-        if (typeof value === 'string') counts[field].set(value, (counts[field].get(value) || 0) + 1);
+        const fieldValue = value[field];
+        if (typeof fieldValue === 'string') counts[field].set(fieldValue, (counts[field].get(fieldValue) || 0) + 1);
       }
     }
   }
   const unique = (field, value) => counts[field].get(value) === 1;
-  const candidates = reviews.filter(event =>
-    identifier(event?.id) && unique('id', event.id) && positionByEvent.get(event) > sourceIndex &&
-    identifier(event?.reviewId) && unique('reviewId', event.reviewId) &&
-    event.studyId === note.studyId && unique('studyId', note.studyId) &&
-    event.creationId === note.creationId && event.version === note.version &&
-    event.actor?.id === note.actor.id && event.actor?.role === note.actor.role &&
-    isStrictTimestamp(event.at) && Date.parse(event.at) > Date.parse(note.at) &&
-    typeof event.response === 'string' && event.response.trim() &&
-    Array.from(event.response).length <= 1000 &&
-    typeof event.reflection === 'string' && event.reflection.trim() &&
-    Array.from(event.reflection).length <= 1000
-  );
-  return candidates.length === 1 ? candidates[0] : null;
+  const candidates = history.filter(entry => {
+    const event = entry.value;
+    return event?.type === 'study-reviewed' &&
+      identifier(event.id) && unique('id', event.id) && entry.index > source.index &&
+      identifier(event.reviewId) && unique('reviewId', event.reviewId) &&
+      event.studyId === studyNote.studyId && unique('studyId', studyNote.studyId) &&
+      event.creationId === studyNote.creationId && event.version === studyNote.version &&
+      event.actor?.id === studyNote.actor.id && event.actor?.role === studyNote.actor.role &&
+      isStrictTimestamp(event.at) && Date.parse(event.at) >= Date.parse(studyNote.at) &&
+      typeof event.response === 'string' && event.response.trim() &&
+      Array.from(event.response).length <= 1000 &&
+      typeof event.reflection === 'string' && event.reflection.trim() &&
+      Array.from(event.reflection).length <= 1000;
+  });
+  return candidates.length === 1 ? candidates[0].raw : null;
 }
 /** Detect a retained review attempt even when it cannot safely satisfy the note. */
 export function hasStudyReviewRecord(note, events) {
@@ -1272,7 +1346,7 @@ export function getQuestTrail(world, viewer, options = {}) {
         event.creationId !== source.creationId || event.version !== source.version ||
         sourceIndex < 0 || reviewIndex <= sourceIndex ||
         !isStrictTimestamp(event.at) || !isStrictTimestamp(source.at) ||
-        Date.parse(source.at) >= Date.parse(event.at) ||
+        Date.parse(source.at) > Date.parse(event.at) ||
         typeof event.response !== 'string' || !event.response.trim() || Array.from(event.response).length > 1000 ||
         typeof event.reflection !== 'string' || !event.reflection.trim() || Array.from(event.reflection).length > 1000) return false;
     return hasUniqueEarlierPublication(event.creationId, event.version, event.at, reviewIndex);

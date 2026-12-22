@@ -1786,8 +1786,12 @@ test("Chronicle ignores untrusted event-supplied combat outcome and XP fields", 
   const entry = projectChronicle({ world }).entries.find(item => item.eventType === "combat-move-resolved");
   assert.equal(entry.category, "COMBAT YARD");
   assert.match(entry.summary, /encounter remains active/i);
-  assert.doesNotMatch(entry.summary, /victory|999/i);
-  assert.doesNotMatch(entry.detail, /999/);
+  assert.doesNotMatch(entry.summary, /victory/i);
+  assert.equal(
+    entry.detail,
+    `Encounter: ${started.result.encounterId} · Move: feint · Turn: 1 · Phase: windup → strike · Damage: player 0, opponent 0 · Remaining HP: player 100, opponent 44 · Status: active`,
+    "untrusted outcome and XP fields must not alter the validated move receipt",
+  );
 });
 
 test("Chronicle fails closed for malformed combat history instead of displaying a forged victory", async () => {

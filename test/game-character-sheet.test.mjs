@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import {projectCharacter,projectFieldItemSourcePage,createFieldItemSourcePager,FIELD_ITEM_SOURCE_PAGE_SIZE} from '../game/character-sheet.mjs';
 import { getQuestTrail } from '../game/quests.mjs';
 import { createWorld, applyAction, publicWorld } from '../game/model.mjs';
-import {sourceObservationRequestMaterial} from '../game/research-records.mjs';
+import {sourceObservationRequestMaterial, projectSourceObservationRecords} from '../game/research-records.mjs';
 
 const founder={id:'f-1',role:'founder'};
 const witness={id:'w-1',role:'witness'};
@@ -687,6 +687,37 @@ test('missing or malformed records fail closed to empty activity without inventi
   assert.ok(record.skills.every(skill=>skill.count===0));
   assert.deepEqual(record.inventory,[]);
   assert.deepEqual(record.recentActivity,[]);
+  assert.equal(record.sourceObservationProjectionStatus, 'unavailable',
+    'missing retained history must not be represented as a complete empty Source Observatory');
+  assert.match(record.sourceObservationProjectionReason, /absence cannot be inferred/);
+});
+
+test('Source Observatory distinguishes unavailable and partial history from complete emptiness', () => {
+  const revokedEvents = Proxy.revocable([], {});
+  revokedEvents.revoke();
+  const unavailableEvents = projectSourceObservationRecords(revokedEvents.proxy, []);
+  assert.deepEqual(unavailableEvents, []);
+  assert.equal(unavailableEvents.projectionStatus, 'unavailable');
+  assert.match(unavailableEvents.projectionReason, /absence cannot be inferred/);
+
+  const revokedCreations = Proxy.revocable([], {});
+  revokedCreations.revoke();
+  const unavailableCreations = projectSourceObservationRecords([], revokedCreations.proxy);
+  assert.deepEqual(unavailableCreations, []);
+  assert.equal(unavailableCreations.projectionStatus, 'unavailable');
+  assert.match(unavailableCreations.projectionReason, /linkage cannot be established/);
+
+  let getterCalls = 0;
+  const partialEvents = [null];
+  Object.defineProperty(partialEvents, '0', {
+    enumerable: true,
+    configurable: true,
+    get() { getterCalls += 1; return null; }
+  });
+  const partial = projectSourceObservationRecords(partialEvents, []);
+  assert.deepEqual(partial, []);
+  assert.equal(partial.projectionStatus, 'partial');
+  assert.equal(getterCalls, 0);
 });
 
 test('character activity fails closed when actor role is missing or unsupported', () => {
