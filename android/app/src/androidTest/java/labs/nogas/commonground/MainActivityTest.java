@@ -10,7 +10,9 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.webkit.WebView;
+import android.webkit.WebViewRenderProcess;
 import android.view.View;
 import android.view.ViewGroup;
 
@@ -272,22 +274,20 @@ public final class MainActivityTest {
 
         evaluate(activity,
                 "document.querySelector('[data-project-state-record-lead=\"pullRequests\"]').click(); 'prepare lead'");
-        // Reaching Source Observatory is navigation only. The player must
-        // explicitly use the nearby interaction control to enter the workbench.
+        // Navigation can legitimately append a landmark-discovery record (for
+        // example, Overlook) while the player approaches Source Observatory.
+        // Wait until arrival is complete before taking the baseline: the assertion
+        // below is specifically about the explicit workbench-entry action, not travel.
         awaitJavaScript(activity,
-                "document.getElementById('sheet').hidden === true && " +
-                "document.getElementById('world')?.dataset.nearbyInstitutionId === 'source_observatory' && " +
-                "((document.getElementById('enter-institution-button') && !document.getElementById('enter-institution-button').hidden && document.getElementById('enter-institution-button').getAttribute('aria-label') === 'Enter Source Observatory') || " +
-                "document.getElementById('interact-button')?.getAttribute('aria-label') === 'Enter Source Observatory')");
+                "document.querySelector('#world')?.dataset.navigationTargetId === 'source_observatory' && " +
+                "document.querySelector('#world')?.dataset.navigationState === 'arrived' && " +
+                "document.querySelector('#world')?.dataset.nearbyInstitutionId === 'source_observatory' && " +
+                "document.querySelector('#sheet')?.hidden === true");
+        // Reaching Source Observatory is navigation only. Enter through the
+        // same visibility-checked control helper used by the backup/restore journey.
         String beforeEnter = evaluate(activity,
                 "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')");
-        String separateEntry = evaluate(activity,
-                "document.getElementById('enter-institution-button') && !document.getElementById('enter-institution-button').hidden ? 'true' : 'false'");
-        if ("true".equals(separateEntry)) {
-            evaluate(activity, "document.getElementById('enter-institution-button').click(); 'enter Source Observatory'");
-        } else {
-            evaluate(activity, "document.getElementById('interact-button').click(); 'enter Source Observatory'");
-        }
+        enterNearbyInstitution(activity, "source_observatory", "Source Observatory");
         awaitJavaScript(activity,
                 "!document.getElementById('sheet').hidden && " +
                 "document.getElementById('sheet-title').textContent === 'Source Observatory' && " +
@@ -474,6 +474,84 @@ public final class MainActivityTest {
         assertEquals("the stable appassets origin retains DOM storage across activity recreation",
                 "\"persisted\"",
                 evaluate(recreated, "localStorage.getItem('ngl.android.shell-smoke')"));
+    }
+
+    @Test
+    public void rendererProcessLossRecreatesOfflineWorldWithoutResettingSavedState() throws Exception {
+        MainActivity original = activity();
+        awaitPageLoaded(original);
+        awaitJavaScript(original,
+                "document.readyState === 'complete' && !!document.getElementById('start-private')");
+        evaluate(original, "document.getElementById('start-private').click(); 'started'");
+        awaitJavaScript(original, "document.getElementById('play-ui').hidden === false");
+
+        String worldBefore = evaluate(original,
+                "localStorage.getItem('ngl.common-ground.v2')");
+        assertTrue("the private world must have a stored local snapshot",
+                worldBefore != null && !"null".equals(worldBefore));
+        evaluate(original,
+                "localStorage.setItem('ngl.android.renderer-recovery', 'persisted'); 'saved'");
+
+        assertTrue("hosted Android emulator must support WebView renderer termination",
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q);
+        WebView crashed = original.getGameWebViewForTests();
+        AtomicReference<WebViewRenderProcess> renderer = new AtomicReference<>();
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
+                renderer.set(crashed.getWebViewRenderProcess())
+        );
+        assertTrue("the bundled WebView must expose its renderer process", renderer.get() != null);
+        AtomicReference<Boolean> terminated = new AtomicReference<>(false);
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
+                terminated.set(renderer.get().terminate())
+        );
+        assertTrue("the test must terminate the actual Chromium renderer", terminated.get());
+
+        MainActivity recovered = awaitReplacementActivity(original);
+        assertTrue("renderer recovery must install a fresh WebView",
+                recovered.getGameWebViewForTests() != null &&
+                        recovered.getGameWebViewForTests() != crashed);
+        assertEquals("one automatic renderer recovery is recorded", 1,
+                recovered.getRendererRecoveryAttemptsForTests());
+        awaitPageLoaded(recovered);
+        awaitJavaScript(recovered,
+                "document.readyState === 'complete' && !!document.getElementById('start-private')");
+
+        assertEquals("appassets DOM storage survives renderer recovery", "\"persisted\"",
+                evaluate(recovered, "localStorage.getItem('ngl.android.renderer-recovery')"));
+        assertEquals("renderer recovery must not rewrite the saved world snapshot", worldBefore,
+                evaluate(recovered, "localStorage.getItem('ngl.common-ground.v2')"));
+        assertEquals("the recovered native package remains offline-only",
+                PackageManager.PERMISSION_DENIED,
+                recovered.getPackageManager().checkPermission(
+                        android.Manifest.permission.INTERNET, recovered.getPackageName()));
+        if (recovered.isNativeFileBridgeSupportedForTests()) {
+            awaitJavaScript(recovered, "window.__nglNativeFileBridgeInstalled === true");
+        }
+
+        WebView secondCrashed = recovered.getGameWebViewForTests();
+        AtomicReference<WebViewRenderProcess> secondRenderer = new AtomicReference<>();
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
+                secondRenderer.set(secondCrashed.getWebViewRenderProcess())
+        );
+        assertTrue("the replacement WebView must expose a renderer process", secondRenderer.get() != null);
+        AtomicReference<Boolean> secondTerminated = new AtomicReference<>(false);
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
+                secondTerminated.set(secondRenderer.get().terminate())
+        );
+        assertTrue("the second test renderer must terminate", secondTerminated.get());
+        // Renderer termination is asynchronous. Wait for the native fallback
+        // before asserting that the unusable WebView has been detached.
+        android.widget.TextView retry = awaitTextViewWithText(recovered, "Retry game");
+        assertTrue("the bounded fallback must not retain the dead WebView",
+                recovered.getGameWebViewForTests() == null);
+
+        InstrumentationRegistry.getInstrumentation().runOnMainSync(retry::performClick);
+        MainActivity retried = awaitReplacementActivity(recovered);
+        assertEquals("manual retry resets the automatic recovery budget", 0,
+                retried.getRendererRecoveryAttemptsForTests());
+        awaitPageLoaded(retried);
+        assertEquals("manual retry still retains the local recovery receipt", "\"persisted\"",
+                evaluate(retried, "localStorage.getItem('ngl.android.renderer-recovery')"));
     }
 
     @Test
@@ -949,7 +1027,7 @@ public final class MainActivityTest {
                 "button.getAttribute('aria-label') === 'Walk to Founder Gate').click(); 'walk'");
 
         // The map route only approaches the institution; entering the Founder Gate is explicit.
-        enterNearbyInstitution(activity, "decision_chamber", "Decision Chamber");
+        enterNearbyInstitution(activity, "decision_chamber", "Decision Chamber", "Enter Founder Gate");
         awaitJavaScript(activity,
                 "document.getElementById('sheet').getAttribute('role') === 'dialog' && " +
                 "document.getElementById('sheet').getAttribute('aria-modal') === 'true' && " +
@@ -1562,6 +1640,46 @@ public final class MainActivityTest {
         return result.get();
     }
 
+    private android.widget.TextView awaitTextViewWithText(MainActivity activity, String expected) throws Exception {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(30);
+        while (System.nanoTime() < deadline) {
+            AtomicReference<android.widget.TextView> found = new AtomicReference<>();
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() ->
+                    found.set(findTextViewWithText(
+                            activity.findViewById(android.R.id.content), expected
+                    ))
+            );
+            if (found.get() != null) return found.get();
+            Thread.sleep(100);
+        }
+        throw new AssertionError("Timed out waiting for native recovery text: " + expected);
+    }
+
+    private android.widget.TextView findTextViewWithText(View view, String expected) {
+        if (view instanceof android.widget.TextView) {
+            android.widget.TextView text = (android.widget.TextView) view;
+            if (expected.contentEquals(text.getText())) return text;
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int index = 0; index < group.getChildCount(); index++) {
+                android.widget.TextView match = findTextViewWithText(group.getChildAt(index), expected);
+                if (match != null) return match;
+            }
+        }
+        return null;
+    }
+
+    private MainActivity awaitReplacementActivity(MainActivity previous) throws Exception {
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(30);
+        while (System.nanoTime() < deadline) {
+            MainActivity current = activity();
+            if (current != null && current != previous && !current.isDestroyed()) return current;
+            Thread.sleep(100);
+        }
+        throw new AssertionError("Activity did not recreate after WebView renderer loss");
+    }
+
     private void awaitPageLoaded(MainActivity activity) throws Exception {
         // Hosted Android emulators can expose a usable WebView before Chromium reaches 100%.
         // Keep the initial-load wait bounded, but align it with the JavaScript readiness ceiling.
@@ -1613,19 +1731,35 @@ public final class MainActivityTest {
     }
 
     private void enterNearbyInstitution(MainActivity activity, String placeId, String title) throws Exception {
+        enterNearbyInstitution(activity, placeId, title, "Enter " + title);
+    }
+
+    private void enterNearbyInstitution(MainActivity activity, String placeId, String title, String entryLabel) throws Exception {
         // Activity recreation may restore the exact workbench. Reuse that visible state rather
         // than requiring a second arrival/entry gesture or treating it as a fresh interaction.
         String alreadyOpen = evaluate(activity,
                 "!document.getElementById('sheet').hidden && " +
                 "document.getElementById('sheet-title').textContent === '" + title + "' ? 'true' : 'false'");
         if ("true".equals(alreadyOpen)) return;
+        // aria-labels can be updated before a control is actually rendered or tappable.
+        // Wait for the same visibility boundary used by the browser acceptance helper.
         awaitJavaScript(activity,
-                "document.getElementById('sheet').hidden === true && " +
+                "(() => { " +
+                "const visible = element => Boolean(element && !element.hidden && !element.disabled && " +
+                "element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden' && " +
+                "getComputedStyle(element).pointerEvents !== 'none'); " +
+                "const separate = document.getElementById('enter-institution-button'); " +
+                "const primary = document.getElementById('interact-button'); " +
+                "const expected = " + JSONObject.quote(entryLabel) + "; " +
+                "return document.getElementById('sheet').hidden === true && " +
                 "document.getElementById('world')?.dataset.nearbyInstitutionId === '" + placeId + "' && " +
-                "((document.getElementById('enter-institution-button') && !document.getElementById('enter-institution-button').hidden && document.getElementById('enter-institution-button').getAttribute('aria-label')?.startsWith('Enter ') === true) || " +
-                "document.getElementById('interact-button')?.getAttribute('aria-label')?.startsWith('Enter ') === true)");
+                "((visible(separate) && separate.getAttribute('aria-label') === expected) || " +
+                "(visible(primary) && primary.getAttribute('aria-label') === expected)); " +
+                "})()");
         String separateEntry = evaluate(activity,
-                "document.getElementById('enter-institution-button') && !document.getElementById('enter-institution-button').hidden ? 'true' : 'false'");
+                "(() => { const element = document.getElementById('enter-institution-button'); " +
+                "return Boolean(element && !element.hidden && !element.disabled && element.getClientRects().length > 0 && " +
+                "getComputedStyle(element).visibility !== 'hidden' && getComputedStyle(element).pointerEvents !== 'none') ? 'true' : 'false'; })()");
         if ("true".equals(separateEntry)) {
             evaluate(activity, "document.getElementById('enter-institution-button').click(); 'enter " + placeId + "'");
         } else {
@@ -1645,11 +1779,30 @@ public final class MainActivityTest {
                         catch { return null; }
                       };
                       const world = read('ngl.common-ground.v2');
+                      const worldCanvas = document.getElementById('world');
+                      const enterButton = document.getElementById('enter-institution-button');
+                      const interactButton = document.getElementById('interact-button');
+                      const visible = element => Boolean(element && !element.hidden && !element.disabled &&
+                        element.getClientRects().length > 0 &&
+                        getComputedStyle(element).visibility !== 'hidden' &&
+                        getComputedStyle(element).pointerEvents !== 'none');
                       return JSON.stringify({
                         readyState: document.readyState,
                         modalOpen: document.body.classList.contains('modal-open'),
                         sheetHidden: document.getElementById('sheet')?.hidden ?? null,
                         sheetTitle: document.getElementById('sheet-title')?.textContent ?? null,
+                        navigationTargetId: worldCanvas?.dataset.navigationTargetId ?? null,
+                        navigationState: worldCanvas?.dataset.navigationState ?? null,
+                        nearbyInstitutionId: worldCanvas?.dataset.nearbyInstitutionId ?? null,
+                        enterInstitutionButton: enterButton ? {
+                          hidden: enterButton.hidden, disabled: enterButton.disabled, visible: visible(enterButton),
+                          institutionId: enterButton.dataset.institutionId ?? null,
+                          ariaLabel: enterButton.getAttribute('aria-label')
+                        } : null,
+                        interactButton: interactButton ? {
+                          hidden: interactButton.hidden, disabled: interactButton.disabled, visible: visible(interactButton),
+                          ariaLabel: interactButton.getAttribute('aria-label')
+                        } : null,
                         portalHidden: document.getElementById('portal')?.hidden ?? null,
                         artifactInputReady: document.getElementById('artifact-frame')?.dataset.nglInputReady ?? null,
                         nativeBridgeReady: window.__nglNativeFileBridgeInstalled === true,
