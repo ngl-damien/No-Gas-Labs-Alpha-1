@@ -17,10 +17,15 @@ class FounderPullRequestGateTests(unittest.TestCase):
     def setUp(self):
         self.pull = {
             "created_at": "2026-11-28T00:00:01Z",
-            "body": "\n\n".join(
-                heading + "\nSubstantive evidence-backed content."
-                for heading in REQUIRED_SECTIONS
-            ),
+            "body": "\n\n".join((
+                "## Founder-facing outcome\nNo new user-facing capability was delivered; this PR records governance controls.",
+                "## Evidence and verification\nVerified PR record: https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/838",
+                "## What remains / limitations\nWorkers remain blocked pending required merges.",
+                "## Next action\nResolve checks before merge.",
+                "## Above-and-Beyond self-audit\nRelevance, initiative, execution, verification, leverage, and continuity reviewed.",
+                "## Preflight and continuity\nCanonical relay: docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md; status blocked pending merge.",
+                "## Work classification\nGOVERNANCE-ONLY; no user-facing capability delivered."
+            )),
         }
         self.paths = [RELAY_PATH, "src/example.mjs"]
 
