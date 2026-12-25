@@ -4,8 +4,8 @@
 **Directive ID:** NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24  
 **Version:** 1.0  
 **Issued:** 2026-12-24  
-**Status:** FOUNDER-DIRECTED; PENDING ALPHA-1 MAINLINE; TARGET BOOTSTRAP BLOCKED  
-**Authority provenance:** Transcription of the Founder's explicit direction in the ChatGPT session dated 2026-12-24. This repository record is not a cryptographic signature or independent identity proof.
+**Status:** FOUNDER-DIRECTED; PENDING ALPHA-1 MAINLINE; GREENFIELD ROOT-INSTRUCTIONS PR PENDING MERGE  
+**Authority provenance:** The Founder explicitly authorized creation of Greenfield's initial root `AGENTS.md` in the ChatGPT session dated 2026-12-24. This repository record transcribes that bounded authorization; it is not a cryptographic signature or independent identity proof.
 
 ## 1. The routing decision
 
@@ -67,26 +67,31 @@ After Phase A, the **first repository operation in Greenfield** must be to fetch
 - If `AGENTS.md` exists, read it completely. Then follow its exact sequential bootstrap, including any canonical protocol it names, in the order it specifies.
 - Do not inspect the README, branches, commits, source, issues, pull requests, tests, workflows or any other Greenfield path before its root instructions have been read.
 - If root `AGENTS.md` returns 404, is unreadable, or cannot be verified in full, record `BLOCKED_MISSING_ROOT_AGENTS` (or the precise access error) in the worker's state and stop all Greenfield inspection and changes.
-- Do not create, replace or guess Greenfield's governing instructions as a workaround. That requires a separate Founder-authorized bootstrap decision.
+- **Founder-authorized bootstrap exception (2026-12-24):** The Founder has now explicitly authorized creating only the initial Greenfield root `AGENTS.md` on a dedicated branch and submitting it as a pull request. This authorization does not include merging that PR or changing any other target file as part of the bootstrap action. After the file exists on the proposal branch, it must be fetched and read in full before any other Greenfield path is inspected. The scheduled workers remain blocked until the root instructions are merged to Greenfield `main`; they must restart the target bootstrap from `main` after that merge.
 - Do not fall back to Alpha-1 product work while Greenfield is blocked.
 
 Once Greenfield's complete bootstrap is satisfied, read its latest durable checkpoint, current default-branch head, applicable nested instructions, active branches/PRs, exact-head checks and the other worker's latest Greenfield handoff. Establish a fresh baseline before substantive work.
 
 ## 4. Current target-bootstrap finding
 
-**Observed 2026-12-24:** The GitHub repository `ngl-damien/Greenfield-Foundation-` exists, is public, and reports `main` as its default branch. Fetching its root `AGENTS.md` returned HTTP 404.
+**Initial observation — 2026-12-24:** The GitHub repository `ngl-damien/Greenfield-Foundation-` exists, is public, and reports `main` as its default branch. Fetching root `AGENTS.md` on `main` returned HTTP 404.
+
+**Founder authorization and bounded bootstrap — 2026-12-24:** The Founder explicitly authorized creating only the initial root `AGENTS.md`. It was created on branch `governance/founder-approved-bootstrap-20261224`, commit `4bdbbcf74c9caa4de178e669f72e9ff8cbe7210e`, and submitted as [Greenfield PR #1](https://github.com/ngl-damien/Greenfield-Foundation-/pull/1). PR #1 is open, non-draft, mergeable, and unmerged at the latest observation. Its diff contains only `AGENTS.md`.
+
+**Target bootstrap performed on the proposal branch:** The new `AGENTS.md` was fetched and read in full before any other Greenfield path. Then `README.md`, `ARCHITECTURE.md`, and `IMPLEMENTATION-PLAN.md` were read in full, in order. `PROJECT_MANAGER.md` returned HTTP 404. The root directory listing on the proposal branch contains only those three existing project documents plus the new `AGENTS.md`; no nested `AGENTS.md`, checkpoint, continuity relay, tests, or CI workflow was found. No application source or build implementation was inspected.
 
 Therefore:
 
-- Greenfield source inspection: **NOT PERFORMED**.
-- Greenfield branch/commit inspection: **NOT PERFORMED**.
-- Greenfield writes: **NONE**.
-- Greenfield root instructions: **MISSING / NOT READ**.
-- Both workers' initial transition state: **BLOCKED_TARGET_BOOTSTRAP**.
+- Greenfield root instructions on proposal branch: **CREATED, FETCHED, AND READ IN FULL**.
+- Greenfield default-branch root instructions: **STILL MISSING** until PR #1 is merged.
+- Greenfield project-document bootstrap on proposal branch: **READ**.
+- Greenfield application source inspection: **NOT PERFORMED**.
+- Greenfield source/build/test/workflow writes: **NONE**; the only write is the authorized root `AGENTS.md` on the proposal branch.
+- Both scheduled workers' initial transition state: **BLOCKED_TARGET_AGENTS_PENDING_MERGE**. Their seed state files remain unchanged and are not edited by this run.
 
-The connected GitHub identity's repository listing showed administrative/push access. That does not independently establish that each scheduled worker's execution environment has equivalent access.
+The connected GitHub identity has administrative/push access. That does not independently establish that each scheduled worker's execution environment has equivalent access.
 
-This blocker must be resolved before either worker can perform substantive work in Greenfield.
+The scheduled workers must remain blocked until PR #1 is merged to Greenfield `main`, then repeat the complete target bootstrap against the merged default-branch state.
 
 ## 5. Worker responsibilities after Greenfield bootstrap
 
