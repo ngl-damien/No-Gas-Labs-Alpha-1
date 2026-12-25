@@ -3,7 +3,7 @@
 **Status:** Proposed canonical operating record and handoff mechanism  
 **Proposed canonical path:** `docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md`  
 **Initial record:** Relay v1 · 2026-11-27
-**Latest revision:** Relay v2.2 · 2026-11-27  
+**Latest revision:** Relay v2.7 · 2026-12-24  
 **Authority:** Neophyte Founder  
 **Purpose:** Preserve transferable institutional state between agents, assistants, sessions, and execution cycles.
 
@@ -430,4 +430,35 @@ This addendum supersedes the earlier current-state snapshot in section 9 without
 - **Local execution:** NOT RUN; clone failed DNS resolution for github.com.
 - **Legacy overlaps:** PR #321 (steering/registry) and PR #778 (relay) remain open, stale and unmerged; neither was copied or integrated.
 - **Next:** obtain exact-head checks; resolve the inherited Founder Gate defect without weakening it; obtain Greenfield root instructions; merge the routing PR; initialize per-worker state branches; then have the Founder re-enable both hourly tasks.
+
+### Relay v2.7 — 2026-12-24 — Founder-authorized Greenfield root bootstrap
+
+**Founder decision:** The Founder explicitly answered yes to the bounded request: create the initial Founder-approved root `AGENTS.md` in `ngl-damien/Greenfield-Foundation-`. This authorizes creation of that one file on a dedicated branch and submission for review; it does not authorize merging the PR or changing other Greenfield files.
+
+**Target repository and bootstrap sequence:** Greenfield repository metadata confirms public, default branch `main`, and administrative/push permission for the connected GitHub identity. The root `AGENTS.md` on `main` returned HTTP 404. A dedicated branch `governance/founder-approved-bootstrap-20261224` was created from main commit `fd4207a86bebb71dc8d84758f8874f6abc9e4b7c`. The initial root `AGENTS.md` was created there in commit `4bdbbcf74c9caa4de178e669f72e9ff8cbe7210e`, fetched back, and read in full before any other Greenfield path was inspected.
+
+**Project documents read after root instructions:** `README.md`, `ARCHITECTURE.md`, and `IMPLEMENTATION-PLAN.md` were each read in full, in order. They specify a native Android C++17 custom-rendered Founder workspace, hosted AI (initially OpenRouter-compatible), secure GitHub reading, proposal/diff review, and explicit approval-gated writes to non-default branches. They explicitly reject WebView/PWA/Kotlin/Compose absent a new Founder decision. `PROJECT_MANAGER.md` returned 404. Root listing on the proposal branch contains only `AGENTS.md`, `README.md`, `ARCHITECTURE.md`, and `IMPLEMENTATION-PLAN.md`; no nested `AGENTS.md`, checkpoint, continuity relay, test suite, or CI workflow was found. No application source or build implementation was inspected.
+
+**Greenfield PR:** Created [Greenfield PR #1](https://github.com/ngl-damien/Greenfield-Foundation-/pull/1), open, non-draft, mergeable, unmerged, base `main`, head `4bdbbcf74c9caa4de178e669f72e9ff8cbe7210e`. Its diff contains only `AGENTS.md`. No test/build was run because the inspected repository has no test or CI entry point and the change is instructions-only. The default branch still lacks `AGENTS.md` until PR #1 is merged.
+
+**Alpha-1 steering proposal:** PR [#838](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/838) is being updated on its existing branch to record the Founder-authorized bootstrap exception and Greenfield PR #1. It remains a separate draft proposal and must be merged to Alpha-1 `main` before the scheduled workers can discover the directive. No scheduled task prompt or recurrence was changed.
+
+**State management:** The two seed worker state files remain untouched because they are single-writer records owned by Worker A and Worker B. Their `BLOCKED_TARGET_BOOTSTRAP` status remains appropriate until Greenfield root instructions are merged to `main` and Alpha-1's steering directive is merged to `main`. The dedicated worker state branches must not be initialized from an unmerged Alpha-1 proposal. Both saved tasks were last observed paused/disabled with hourly recurrence; no reactivation was performed.
+
+**What remains blocked:** The workers cannot yet perform substantive Greenfield work. The two independent mainline prerequisites are (1) Greenfield PR #1 merge, then a fresh target bootstrap against Greenfield `main`; and (2) Alpha-1 PR #838 merge, making the transition directive discoverable from Alpha-1 `main`. After both, initialize and verify each worker's own state branch under the manifest's exact-blob-SHA and single-writer rules. The Founder must separately re-enable the existing hourly tasks without changing recurrence.
+
+**No consequential action:** No merge, release, deployment, external publication, spending, credential/permission change, task prompt edit, schedule change, task reactivation, key/trust operation, or application source modification occurred. Additional cost: $0.
+
+### Current relay state supersession — 2026-12-24 — Greenfield bootstrap authorized and proposed
+
+This addendum supersedes the earlier current-state snapshot without rewriting historical entries.
+
+- **Greenfield root instructions:** created and fully read on dedicated proposal branch `governance/founder-approved-bootstrap-20261224`, commit `4bdbbcf74c9caa4de178e669f72e9ff8cbe7210e`; PR #1 is open, non-draft, mergeable, unmerged. Default branch `main` remains without `AGENTS.md`.
+- **Greenfield product definition:** README, architecture and implementation plan read after root AGENTS. The stated architecture is native Android C++17 custom rendering; no WebView/PWA/Kotlin/Compose absent a new Founder decision. This is the repository's stated target, not a verified implemented application.
+- **Greenfield project-state gaps:** `PROJECT_MANAGER.md`, checkpoint, continuity relay, nested AGENTS, tests and CI workflow were not found in the inspected root/repository search. No source code was inspected.
+- **Alpha-1 transition:** PR #838 remains draft/open/unmerged; its directive and manifest are being amended to reflect the explicit Founder bootstrap authorization and PR #1. It is not live until merged to Alpha-1 `main`.
+- **Worker state:** A/B seed state files are unchanged and remain blocked pending both mainline prerequisites. Their separate state branches are not initialized.
+- **Automations:** both existing tasks remain paused/disabled with hourly recurrence. Prompts and schedules remain unchanged.
+- **Next:** review/merge Greenfield PR #1; merge Alpha-1 PR #838 after review; repeat the target bootstrap from Greenfield `main`; initialize and test each single-writer worker state branch; then have the Founder re-enable both hourly tasks.
+
 
