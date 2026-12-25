@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 
 from scripts.founder_protocol_gate import (
     RELAY_PATH, REQUIRED_SECTIONS, evaluate_pull_request,
-    git_file_at_revision, missing_or_empty_sections, relay_history_is_append_only,
+    git_file_at_revision, missing_or_empty_sections, relay_history_is_append_only, section_content,
 )
 
 
@@ -28,6 +28,11 @@ class FounderPullRequestGateTests(unittest.TestCase):
             )),
         }
         self.paths = [RELAY_PATH, "src/example.mjs"]
+
+    def test_section_content_extracts_heading_with_whitespace(self):
+        body = "## Evidence and verification  \nExact evidence: https://github.com/example/project/pull/1\n\n## What remains / limitations\nBlocked."
+        self.assertIn("Exact evidence", section_content(body, "## Evidence and verification"))
+        self.assertNotIn("Blocked.", section_content(body, "## Evidence and verification"))
 
     def test_complete_new_pr_record_and_relay_pass(self):
         result = evaluate_pull_request(self.pull, self.paths, relay_history_valid=True)
