@@ -4,7 +4,7 @@
 **Directive ID:** NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24  
 **Version:** 1.0  
 **Issued:** 2026-12-24  
-**Status:** ACTIVE DIRECTIVE; TARGET BOOTSTRAP BLOCKED  
+**Status:** FOUNDER-DIRECTED; PENDING ALPHA-1 MAINLINE; TARGET BOOTSTRAP BLOCKED  
 **Authority provenance:** Transcription of the Founder's explicit direction in the ChatGPT session dated 2026-12-24. This repository record is not a cryptographic signature or independent identity proof.
 
 ## 1. The routing decision
@@ -115,7 +115,7 @@ Each worker has a separate, single-writer state record:
 - Worker A: `WORKER_A_STATE.json`
 - Worker B: `WORKER_B_STATE.json`
 
-The initial records on Alpha-1 `main` are seed states. After this directive is merged into Alpha-1 `main`, each worker maintains its own state on the dedicated branch named in the manifest. Do not create or update these branches from an unmerged PR branch.
+Once this PR is merged, the initial records on Alpha-1 `main` are seed states. After this directive is merged into Alpha-1 `main`, each worker maintains its own state on the dedicated branch named in the manifest. Do not create or update these branches from an unmerged PR branch.
 
 State rules:
 
