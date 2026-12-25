@@ -87,7 +87,7 @@ def missing_or_empty_sections(body):
 
 def section_content(markdown, heading):
     body = strip_fenced_code_blocks(markdown if isinstance(markdown, str) else "")
-    match = re.search(r"(?m)^" + re.escape(heading) + r"[ \\t]*$", body)
+    match = re.search(r"(?m)^" + re.escape(heading) + r"[ \t]*$", body)
     if match is None:
         return ""
     next_heading = re.search(r"(?m)^##\s+", body[match.end():])
