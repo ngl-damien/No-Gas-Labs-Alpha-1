@@ -38,7 +38,12 @@
       "task_title": "NGL Repository Stutter-Step Loop",
       "state_path": "docs/operations/hourly-agents/WORKER_A_STATE.json",
       "state_branch": "state/greenfield-transition-worker-a",
-      "run_records_path": "docs/operations/hourly-agents/run-records/worker-a"
+      "run_records_path": "docs/operations/hourly-agents/run-records/worker-a",
+      "identity_rule": {
+        "preferred": "TASK_ID",
+        "fallback": "EXACT_SAVED_TASK_TITLE",
+        "ambiguous": "STOP_NO_ROUTING"
+      }
     },
     {
       "worker": "B",
@@ -46,7 +51,12 @@
       "task_title": "Build NGL MMORPG",
       "state_path": "docs/operations/hourly-agents/WORKER_B_STATE.json",
       "state_branch": "state/greenfield-transition-worker-b",
-      "run_records_path": "docs/operations/hourly-agents/run-records/worker-b"
+      "run_records_path": "docs/operations/hourly-agents/run-records/worker-b",
+      "identity_rule": {
+        "preferred": "TASK_ID",
+        "fallback": "EXACT_SAVED_TASK_TITLE",
+        "ambiguous": "STOP_NO_ROUTING"
+      }
     }
   ],
   "supersedes": [
