@@ -1,0 +1,161 @@
+# Founder-Directed Repository Transition
+## Alpha-1 bootstrap → Greenfield Foundation work
+
+**Directive ID:** NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24  
+**Version:** 1.0  
+**Issued:** 2026-12-24  
+**Status:** ACTIVE DIRECTIVE; TARGET BOOTSTRAP BLOCKED  
+**Authority provenance:** Transcription of the Founder's explicit direction in the ChatGPT session dated 2026-12-24. This repository record is not a cryptographic signature or independent identity proof.
+
+## 1. The routing decision
+
+The two existing hourly scheduled tasks retain their saved prompts and identities. Their saved prompts currently direct substantive work to `ngl-damien/No-Gas-Labs-Alpha-1`. The Founder has now directed that this repository target be superseded for these two tasks:
+
+| Worker | Existing task ID | Preserved responsibility |
+|---|---|---|
+| Worker A — NGL Repository Stutter-Step Loop | `6ac6c77de7ac81918e446a49ea330eb6` | Institutional continuity, repository reliability, governance, cross-cutting blockers and integration |
+| Worker B — Build NGL MMORPG | `6ac307e1e9bc8191ae21d22f94743802` | Primary MMORPG gameplay, world/runtime, player capability and completion ledger |
+
+**New routing:**
+
+- `ngl-damien/No-Gas-Labs-Alpha-1` is the mandatory bootstrap, steering and transition-state control plane.
+- `ngl-damien/Greenfield-Foundation-` is the sole substantive work repository for these two workers.
+- Alpha-1 is not a fallback product-development target. After reading the transition directive, neither worker may continue Alpha-1 gameplay or general repository improvement merely because its old prompt names Alpha-1.
+- The task prompts themselves are not to be edited. The routing change is discovered in Alpha-1 on every run.
+
+This is a narrow repository-target change. It does not erase or replace either worker's mission, role, evidence requirements, zero-additional-cost constraint, collaboration rules, security boundaries or Founder authority.
+
+## 2. Precedence and scope
+
+For the two exact task IDs above, this directive supersedes:
+
+1. The old saved prompt's instruction to perform substantive work in `ngl-damien/No-Gas-Labs-Alpha-1`.
+2. Any older Alpha-1 worker-steering text that still identifies Alpha-1 as the active product-development destination.
+3. Any stale registry status that conflicts with the actual saved automation state observed by the current Automations record.
+
+It does **not** supersede:
+
+- Alpha-1 root `AGENTS.md` or its sequential bootstrap.
+- The complete Alpha-1 shared scheduler protocol, Institutional Charter, Featherstonian Paradox, continuity relay or Above-and-Beyond Protocol.
+- Greenfield's own root `AGENTS.md`, canonical protocol, nested instructions or repository-specific safeguards once they are available.
+- The Founder's protected decision rights or any prohibition on unauthorized merges, releases, deployments, spending, publication, credential/permission changes or irreversible actions.
+
+If this directive is absent from Alpha-1 `main`, unreadable, internally inconsistent, or has a different directive ID/status than the manifest, do not infer that a PR branch is authoritative. Stop and report the discrepancy.
+
+## 3. Mandatory sequence on every scheduled execution
+
+The old task prompt starts the worker in Alpha-1. Use that fact as the bootstrap path, not as permission to keep working there.
+
+### Phase A — Alpha-1 bootstrap and steering
+
+1. Read Alpha-1 root `AGENTS.md` alone as the first repository operation.
+2. Read the complete Alpha-1 `docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md` alone as the second repository operation.
+3. Read the complete Institutional Charter.
+4. Read the complete Featherstonian Paradox.
+5. Read the complete Universal Institutional Continuity Relay.
+6. Read the complete Neophyte Founder Above-and-Beyond Protocol.
+7. Before inspecting any further Alpha-1 repository state, read this directive, `TRANSITION_MANIFEST.json`, `WORKER_A_STATE.json`, and `WORKER_B_STATE.json`.
+8. Read the latest state on the two worker-owned state branches if those branches exist. The manifest on Alpha-1 `main` remains authoritative for routing; state branches are only operational records.
+9. Verify the task ID matches one of the two named workers. If it does not, this directive does not authorize a routing change for that task.
+
+Do not parallelize the six governing-document reads. Discard any observations made before completing the sequence.
+
+### Phase B — Greenfield target bootstrap
+
+After Phase A, the **first repository operation in Greenfield** must be to fetch and read its root `AGENTS.md` alone.
+
+- If `AGENTS.md` exists, read it completely. Then follow its exact sequential bootstrap, including any canonical protocol it names, in the order it specifies.
+- Do not inspect the README, branches, commits, source, issues, pull requests, tests, workflows or any other Greenfield path before its root instructions have been read.
+- If root `AGENTS.md` returns 404, is unreadable, or cannot be verified in full, record `BLOCKED_MISSING_ROOT_AGENTS` (or the precise access error) in the worker's state and stop all Greenfield inspection and changes.
+- Do not create, replace or guess Greenfield's governing instructions as a workaround. That requires a separate Founder-authorized bootstrap decision.
+- Do not fall back to Alpha-1 product work while Greenfield is blocked.
+
+Once Greenfield's complete bootstrap is satisfied, read its latest durable checkpoint, current default-branch head, applicable nested instructions, active branches/PRs, exact-head checks and the other worker's latest Greenfield handoff. Establish a fresh baseline before substantive work.
+
+## 4. Current target-bootstrap finding
+
+**Observed 2026-12-24:** The GitHub repository `ngl-damien/Greenfield-Foundation-` exists, is public, and reports `main` as its default branch. Fetching its root `AGENTS.md` returned HTTP 404.
+
+Therefore:
+
+- Greenfield source inspection: **NOT PERFORMED**.
+- Greenfield branch/commit inspection: **NOT PERFORMED**.
+- Greenfield writes: **NONE**.
+- Greenfield root instructions: **MISSING / NOT READ**.
+- Both workers' initial transition state: **BLOCKED_TARGET_BOOTSTRAP**.
+
+The connected GitHub identity's repository listing showed administrative/push access. That does not independently establish that each scheduled worker's execution environment has equivalent access.
+
+This blocker must be resolved before either worker can perform substantive work in Greenfield.
+
+## 5. Worker responsibilities after Greenfield bootstrap
+
+### Worker A
+
+Owns Greenfield's cross-cutting repository reliability, institutional governance, continuity, security/evidence boundaries, integration blockers and recovery mechanisms. Does not duplicate Worker B's gameplay implementation.
+
+### Worker B
+
+Owns Greenfield's MMORPG gameplay and player-facing capability: world/runtime, coherent player loops, progression, persistence, multiplayer, content and the MMORPG completion ledger.
+
+### Shared requirements
+
+- Both workers read the other worker's latest state and handoff before selecting work.
+- Worker A does not become a second gameplay implementer; Worker B does not become the owner of institution-wide governance.
+- A worker receiving a handoff independently re-observes current Greenfield state before acting.
+- Proposed branches and PRs are not mainline capability.
+- Alpha-1 is used only for bootstrap, this directive, worker state and transition handoffs. No Alpha-1 product implementation is authorized by this transition.
+
+## 6. Durable state and restart management
+
+The machine-readable routing authority is `TRANSITION_MANIFEST.json`. Workers must not modify it.
+
+Each worker has a separate, single-writer state record:
+
+- Worker A: `WORKER_A_STATE.json`
+- Worker B: `WORKER_B_STATE.json`
+
+The initial records on Alpha-1 `main` are seed states. After this directive is merged into Alpha-1 `main`, each worker maintains its own state on the dedicated branch named in the manifest. Do not create or update these branches from an unmerged PR branch.
+
+State rules:
+
+1. Each worker may update only its own state branch and state file.
+2. Other-worker state is read-only.
+3. Never commit transition-state updates directly to Alpha-1 `main` or to Greenfield `main`.
+4. Use the exact current file blob SHA for every state update. This is optimistic concurrency control. If the update conflicts, reread and reconcile; never force-update or overwrite another run.
+5. Each execution receives a unique `run_id`. Store one immutable run record under the worker's run-record directory and point to it from the current state.
+6. Run records are append-only. Corrections are new records that identify the superseded claim; do not rewrite history.
+7. A state update records at least: directive ID/version, worker ID, run ID, start/end time, phase, status, Alpha-1 directive/manifest refs, Greenfield root-instruction result, verified Greenfield head (if bootstrap succeeded), work branch/PR, exact tests/CI, checkpoint, handoff, blockers and next action.
+8. The worker's `lease` is advisory but must be updated using the same exact-blob-SHA concurrency rule. If another run has an unexpired lease, do not duplicate it. If a lease expires while the prior run's completion cannot be established, mark `RECOVERY_REQUIRED`; do not assume the prior run stopped.
+9. A failed or interrupted run resumes from the latest verified state and immutable run record. It does not replay a completed write blindly.
+10. The shared directive/manifest is changed only through a Founder-authorized Alpha-1 pull request.
+
+The worker-state lifecycle is:
+
+`NOT_STARTED → ALPHA_BOOTSTRAP → STEERING_READ → TARGET_BOOTSTRAP → TARGET_READY → WORKING → VERIFYING → HANDOFF`
+
+A missing target instruction, conflicting directive, access failure, stale lease or unreconciled state moves the worker to `BLOCKED` or `RECOVERY_REQUIRED`. Do not mark the transition complete merely because the directive was read.
+
+## 7. Verification, authority and stop conditions
+
+- A model assertion is never sufficient evidence that the state it describes is correct.
+- Verify the exact Greenfield branch/commit before and after work.
+- Record source refs, commit SHAs, tests, exact-head CI and limitations.
+- Distinguish target bootstrap, code implementation, tests, CI, merge, deployment, release and Founder acceptance.
+- Do not merge, release, deploy, publish externally, spend, change credentials/permissions, delete branches or perform irreversible actions without applicable explicit Founder authorization.
+- If Greenfield remains blocked, preserve the blocker and do no substantive work in Alpha-1 or Greenfield.
+
+## 8. Activation gates
+
+The routing is ready for operational use only when all of the following are true:
+
+1. This directive and manifest are present on Alpha-1 `main`.
+2. Greenfield has a readable root `AGENTS.md`, and the complete target bootstrap has been followed.
+3. Both worker state records can be read and updated safely on their dedicated state branches.
+4. The Founder has re-enabled the two currently paused scheduled tasks, preserving their existing hourly recurrence.
+
+The existing tasks were observed as **paused/disabled** on 2026-12-24. Their recurrence remains hourly, but no hourly execution will occur while they remain disabled. This directive does not silently reactivate them or change their schedules.
+
+Until all gates are satisfied, report the exact blocker. Never claim that the hourly transition is operational merely because the Alpha-1 steering files exist.
+
+**Founder direction in one sentence:** enter Alpha-1 to discover and validate the steering mechanism every run; then do the actual work in Greenfield, with persistent per-worker state and no Alpha-1 fallback.
