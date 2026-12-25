@@ -3,7 +3,7 @@
 **Status:** Proposed canonical operating record and handoff mechanism  
 **Proposed canonical path:** `docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md`  
 **Initial record:** Relay v1 · 2026-11-27
-**Latest revision:** Relay v2.7 · 2026-12-24  
+**Latest revision:** Relay v2.8 · 2026-12-24  
 **Authority:** Neophyte Founder  
 **Purpose:** Preserve transferable institutional state between agents, assistants, sessions, and execution cycles.
 
@@ -460,5 +460,29 @@ This addendum supersedes the earlier current-state snapshot without rewriting hi
 - **Worker state:** A/B seed state files are unchanged and remain blocked pending both mainline prerequisites. Their separate state branches are not initialized.
 - **Automations:** both existing tasks remain paused/disabled with hourly recurrence. Prompts and schedules remain unchanged.
 - **Next:** review/merge Greenfield PR #1; merge Alpha-1 PR #838 after review; repeat the target bootstrap from Greenfield `main`; initialize and test each single-writer worker state branch; then have the Founder re-enable both hourly tasks.
+
+### Relay v2.8 — 2026-12-24 — Bootstrap-exception regression correction
+
+**Exact-head failure observed:** On Alpha-1 transition head `0eb07db474c4ef05745248850a15158ef75df4bd`, Full Verify run [51692096506](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51692096506) failed one Node test out of 1,487. The failing test was `transition directive preserves the bootstrap stop and forbids Alpha-1 fallback`; it still asserted the pre-authorization rule that Greenfield governing instructions must never be created. The Founder has now explicitly authorized the one-file root `AGENTS.md` bootstrap, so the test had become stale. The failure was attributable to the changed directive/test contract, not a production source defect.
+
+**Test correction:** Updated `test/hourly-agent-transition.test.mjs` to assert the bounded Founder-authorized exception, require that the scheduled workers remain blocked until Greenfield `main` contains the root instructions, require that no merge or other target write is authorized, and preserve the no-Alpha-1-fallback assertion. The regression also checks the manifest's `BLOCKED_ROOT_AGENTS_PR_PENDING_MERGE` state and the explicit false values for merge and other target writes. The stale assertion forbidding all AGENTS creation was removed. The test file was fetched back after the update.
+
+**Other exact-head checks on the prior head:** Genesis [51692096526](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51692096526) PASS. Founder Protocol Gate [51692096508](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51692096508) failed the inherited `test_complete_new_pr_record_and_relay_pass` Python fixture (24/25 pass; `AssertionError: 'fail' != 'pass'` at `test/test_founder_protocol_gate.py:29`). This is the same inherited Alpha-1 gate-validator defect recorded in v2.6; it was not modified here. Browser [51692096546](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51692096546) was still running at the last observation. The current branch head after the test correction is `75d8ac115d5b5156951f414a3e60738b5e620af9`; exact-head workflows had not yet appeared at this append. Do not transfer previous-head results to it.
+
+**Worker coordination:** Re-read Worker B's latest relevant PR #830 and its handoff comments. Worker B owns the Armor Bearer guide's hostile-input hardening; the work is limited to the read-only projection and tests. Its historical exact-head Verify/Genesis passes do not resolve its inherited Browser/Android failures or establish native-device acceptance. No Worker B-owned paths were changed.
+
+**Current activation status:** Greenfield PR #1 remains open, non-draft, mergeable, unmerged, with exactly one changed file (`AGENTS.md`). Greenfield `main` still returns HTTP 404 for root `AGENTS.md`. Alpha-1 PR #838 remains draft/open/unmerged. Both scheduled tasks remain paused/disabled with hourly recurrence; prompts and schedules are unchanged. Worker state files remain untouched and blocked.
+
+**No consequential action:** No merge, release, deployment, external publication, spending, credential/permission change, prompt or schedule edit, task reactivation, key/trust operation, application source change, or Greenfield source write occurred. Additional cost: $0.
+
+### Current relay state supersession — 2026-12-24 — Bootstrap exception test corrected
+
+- **Greenfield PR #1:** open, non-draft, mergeable, unmerged; exact head `4bdbbcf74c9caa4de178e669f72e9ff8cbe7210e`; only `AGENTS.md` changed. Greenfield `main` still lacks the file.
+- **Alpha-1 PR #838:** current transition branch head `75d8ac115d5b5156951f414a3e60738b5e620af9`; draft/open/unmerged. Exact-head workflows have not yet appeared. Compare against current Alpha-1 main before any further claim.
+- **Prior-head regression:** Verify failed one stale test because it prohibited the now Founder-authorized one-file bootstrap. The test was updated to assert the precise exception and keep workers blocked until target `main` is bootstrapped. New exact-head verification is pending.
+- **Inherited gate defect:** Founder Protocol Gate continues to fail its existing `test_complete_new_pr_record_and_relay_pass` Python fixture; not repaired or weakened by this transition.
+- **Worker roles:** Worker A cross-cutting governance; Worker B MMORPG gameplay. Worker B's latest inspected handoff is PR #830; no collision.
+- **Worker states and automations:** both seed state files unchanged; both tasks paused/disabled with hourly recurrence; no prompts or schedules changed.
+- **Next:** verify the exact current Alpha-1 head; review/merge Greenfield PR #1 and Alpha-1 PR #838 separately; re-bootstrap Greenfield from `main`; initialize each single-writer state branch only after the transition directive is on Alpha-1 `main`; Founder reactivation remains a separate step.
 
 
