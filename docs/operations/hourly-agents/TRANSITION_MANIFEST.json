@@ -3,7 +3,7 @@
   "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
   "directive_version": "1.0",
   "issued_on": "2026-12-24",
-  "status": "ACTIVE_WITH_TARGET_BOOTSTRAP_BLOCKER",
+  "status": "FOUNDER_DIRECTED_PENDING_MAINLINE_AND_TARGET_BOOTSTRAP",
   "authority_provenance": {
     "source": "Founder-authored direction in the current ChatGPT session, transcribed into this repository artifact",
     "cryptographic_signature": "NOT_PRESENT",
