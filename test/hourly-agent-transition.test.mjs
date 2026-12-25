@@ -50,12 +50,18 @@ test("Alpha-1 root instructions and shared protocol require transition discovery
   }
 });
 
-test("transition directive preserves the bootstrap stop and forbids Alpha-1 fallback", async () => {
+test("transition directive preserves the bootstrap stop and only the Founder-authorized AGENTS exception", async () => {
   const directive = await read("docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md");
+  const manifest = JSON.parse(await read("docs/operations/hourly-agents/TRANSITION_MANIFEST.json"));
   assert.match(directive, /first repository operation in Greenfield/);
   assert.match(directive, /BLOCKED_MISSING_ROOT_AGENTS/);
+  assert.match(directive, /Founder-authorized bootstrap exception/);
+  assert.match(directive, /does not include merging that PR or changing any other Greenfield files/);
+  assert.match(directive, /scheduled workers remain blocked until the root instructions are merged to Greenfield/);
   assert.match(directive, /Do not fall back to Alpha-1 product work/);
-  assert.match(directive, /Do not create, replace or guess Greenfield's governing instructions/);
+  assert.equal(manifest.repositories.substantive_work_target.bootstrap_status, "BLOCKED_ROOT_AGENTS_PR_PENDING_MERGE");
+  assert.equal(manifest.repositories.substantive_work_target.founder_authorization.merge_authorized, false);
+  assert.equal(manifest.repositories.substantive_work_target.founder_authorization.other_target_writes_authorized, false);
 });
 
 test("the legacy registry retains both existing task identities", async () => {
