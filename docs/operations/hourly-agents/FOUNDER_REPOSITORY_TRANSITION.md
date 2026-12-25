@@ -87,7 +87,7 @@ Therefore:
 - Greenfield project-document bootstrap on proposal branch: **READ**.
 - Greenfield application source inspection: **NOT PERFORMED**.
 - Greenfield source/build/test/workflow writes: **NONE**; the only write is the authorized root `AGENTS.md` on the proposal branch.
-- Both scheduled workers' initial transition state: **BLOCKED_TARGET_AGENTS_PENDING_MERGE**. Their seed state files remain unchanged and are not edited by this run.
+- Both scheduled workers' seed state files remain **BLOCKED_TARGET_BOOTSTRAP** and unchanged; this run does not write another worker's single-writer state. The manifest's target bootstrap status is **BLOCKED_ROOT_AGENTS_PR_PENDING_MERGE**.
 
 The connected GitHub identity has administrative/push access. That does not independently establish that each scheduled worker's execution environment has equivalent access.
 
