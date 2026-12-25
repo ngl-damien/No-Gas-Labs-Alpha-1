@@ -56,7 +56,7 @@ The old task prompt starts the worker in Alpha-1. Use that fact as the bootstrap
 6. Read the complete Neophyte Founder Above-and-Beyond Protocol.
 7. Before inspecting any further Alpha-1 repository state, read this directive, `TRANSITION_MANIFEST.json`, `WORKER_A_STATE.json`, and `WORKER_B_STATE.json`.
 8. Read the latest state on the two worker-owned state branches if those branches exist. The manifest on Alpha-1 `main` remains authoritative for routing; state branches are only operational records.
-9. Verify the task ID matches one of the two named workers. If it does not, this directive does not authorize a routing change for that task.
+9. Identify the scheduled worker by its task ID when the runtime exposes it. If the ID is not exposed, match the exact saved task title in the manifest. If neither identity is available, or the match is ambiguous, stop and report; never guess.
 
 Do not parallelize the six governing-document reads. Discard any observations made before completing the sequence.
 
