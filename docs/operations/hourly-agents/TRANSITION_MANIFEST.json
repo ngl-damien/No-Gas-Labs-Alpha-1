@@ -3,7 +3,7 @@
   "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
   "directive_version": "1.0",
   "issued_on": "2026-12-24",
-  "status": "FOUNDER_DIRECTED_PENDING_MAINLINE_AND_TARGET_BOOTSTRAP",
+  "status": "FOUNDER_DIRECTED_PENDING_ALPHA_MAINLINE_AND_GREENFIELD_AGENTS_MERGE",
   "authority_provenance": {
     "source": "Founder-authored direction in the current ChatGPT session, transcribed into this repository artifact",
     "cryptographic_signature": "NOT_PRESENT",
@@ -19,16 +19,27 @@
       "full_name": "ngl-damien/Greenfield-Foundation-",
       "default_branch": "main",
       "root_instructions_path": "AGENTS.md",
-      "bootstrap_status": "BLOCKED_MISSING_ROOT_AGENTS",
+      "bootstrap_status": "BLOCKED_ROOT_AGENTS_PR_PENDING_MERGE",
       "root_agents_observation": {
         "observed_on": "2026-12-24",
-        "result": "HTTP_404",
-        "protocol_status": "NOT_READ_BLOCKED",
-        "source_inspection": "NOT_PERFORMED",
-        "branch_inspection": "NOT_PERFORMED",
-        "writes": "NONE"
+        "result": "PR_OPEN_PENDING_MERGE",
+        "protocol_status": "CREATED_AND_READ_IN_FULL_ON_PROPOSAL_BRANCH",
+        "source_inspection": "PROJECT_DOCUMENTS_ONLY_AFTER_ROOT_AGENTS_READ",
+        "branch_inspection": "PROPOSAL_BRANCH_ONLY",
+        "writes": "ROOT_AGENTS_MD_ONLY_ON_DEDICATED_BRANCH",
+        "proposal_branch": "governance/founder-approved-bootstrap-20261224",
+        "proposal_commit": "4bdbbcf74c9caa4de178e669f72e9ff8cbe7210e",
+        "pull_request_number": 1,
+        "pull_request_url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/1",
+        "default_branch_status": "ROOT_AGENTS_MISSING_UNTIL_PR_MERGE"
       },
-      "worker_access": "NOT_INDEPENDENTLY_VERIFIED"
+      "worker_access": "NOT_INDEPENDENTLY_VERIFIED",
+      "founder_authorization": {
+        "observed_on": "2026-12-24",
+        "scope": "CREATE_INITIAL_ROOT_AGENTS_MD_ON_DEDICATED_BRANCH_AND_SUBMIT_PULL_REQUEST",
+        "merge_authorized": false,
+        "other_target_writes_authorized": false
+      }
     }
   },
   "workers": [
@@ -105,7 +116,7 @@
   },
   "activation_gates": [
     "Directive and manifest merged to Alpha-1 main",
-    "Greenfield root AGENTS.md present and complete target bootstrap satisfied",
+    "Greenfield root AGENTS.md merged to main and complete target bootstrap repeated against main",
     "Both worker state branches initialized and verified",
     "Founder re-enables the two existing hourly tasks without changing recurrence"
   ]
