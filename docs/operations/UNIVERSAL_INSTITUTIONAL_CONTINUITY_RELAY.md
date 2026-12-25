@@ -3,7 +3,7 @@
 **Status:** Proposed canonical operating record and handoff mechanism  
 **Proposed canonical path:** `docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md`  
 **Initial record:** Relay v1 · 2026-11-27
-**Latest revision:** Relay v2.8 · 2026-12-24  
+**Latest revision:** Relay v2.2 · 2026-11-27  
 **Authority:** Neophyte Founder  
 **Purpose:** Preserve transferable institutional state between agents, assistants, sessions, and execution cycles.
 
@@ -486,3 +486,28 @@ This addendum supersedes the earlier current-state snapshot without rewriting hi
 - **Next:** verify the exact current Alpha-1 head; review/merge Greenfield PR #1 and Alpha-1 PR #838 separately; re-bootstrap Greenfield from `main`; initialize each single-writer state branch only after the transition directive is on Alpha-1 `main`; Founder reactivation remains a separate step.
 
 
+
+
+### Relay v2.9 — 2026-12-24 — Append-only current-state reconciliation and Founder Gate parser repair
+
+**Objective:** Resolve the continuity relay integrity conflict without weakening the Founder Protocol Gate or rewriting prior relay history.
+
+**Adjudication:** The canonical relay requires both (a) a concise current-state index and (b) a dated append-only handoff log. The Founder Protocol Gate independently requires the proposed relay bytes to preserve the complete base-branch file as an exact prefix. These requirements are compatible: do not edit the original header or historical/current-state snapshot in place. Preserve all existing bytes and append a dated current-state supersession block that explicitly identifies the superseded snapshot and becomes the latest state. The most recent supersession block is the authoritative current-state index; earlier sections remain preserved historical records. The original header's “Latest revision” line is retained byte-for-byte as part of the immutable base record; the newest appended Relay heading, not an in-place header edit, establishes the later revision.
+
+**Observed gate defect:** On prior transition head `df791b3cb9563364062902ee29e068f3263c49fa`, Founder Protocol Gate run [51692852275](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51692852275) failed its live PR-body validation despite the Python fixture and preflight suites passing. Its log reported the required PR sections as missing because `section_content()` used an over-escaped horizontal-whitespace expression (`r"[ \\t]*$"`), unlike the correctly escaped equivalent in `missing_or_empty_sections()`. This was a parser defect, not missing content in the PR record.
+
+**Repairs:** Corrected `section_content()` to use the same literal space/tab character class as the tested section parser. Added a focused regression test proving section extraction accepts trailing heading whitespace and stops at the next section. Changes are in commits `f593c16c1e68627fd252c610225656e92570882c` (gate parser) and `a753c141f0f879d67873a5de10dff6c624f2c906` (regression test). The pre-existing 25-test suite and 42-test preflight suite passed on the preceding head; the new test and all hosted checks must be observed on the new exact head before any merge decision.
+
+**Relay integrity repair:** Restored the original base-branch header line exactly and confirmed programmatically that the resulting branch relay begins with every byte of the Alpha-1 `main` relay. All earlier branch additions, supersession records and handoffs are retained unchanged. This v2.9 entry is appended after them; no earlier relay entry is edited or deleted. The Founder Protocol Gate's append-only predicate remains unchanged and fail-closed.
+
+**Current state supersession — 2026-12-24 — Greenfield transition remains blocked pending verification and approval**
+
+- **Greenfield target bootstrap:** PR [#1](https://github.com/ngl-damien/Greenfield-Foundation-/pull/1) adds only root `AGENTS.md` on a dedicated branch; it remains open, non-draft, mergeable and unmerged at last observation. Greenfield `main` does not yet contain the file. The Founder authorized creation/submission of this one file, not merging or other target writes.
+- **Alpha-1 steering:** PR [#838](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/838) remains open/draft/unmerged. Its current branch includes the transition directive, manifest, separate blocked worker-state seeds, registry continuity, regression tests and this append-only relay history. No merge has occurred.
+- **Founder Gate:** The previous exact-head live PR-record failure was traced to the parser defect above and corrected. The exact-head rerun is required. The relay append-only validator itself is unchanged; the relay is now structured to satisfy it.
+- **Worker state:** Worker A and Worker B state seeds remain separate, single-writer and blocked. Neither state branch has been initialized.
+- **Automations:** Both saved task IDs remain paused/disabled with hourly recurrence. Saved prompts, recurrence and enable state have not been changed.
+- **Next:** verify the exact new Alpha-1 head across Founder Protocol Gate, Full Verify, Genesis and Browser Acceptance. If all required checks pass and PR state remains as expected, merge Greenfield PR #1 and Alpha-1 PR #838 under the Founder's explicit authorization; then re-bootstrap Greenfield from `main`, initialize and verify the two worker-owned state branches, and separately request Founder approval to reactivate the existing hourly tasks.
+- **Authority and limitations:** No PR has been merged; no task has been reactivated; no worker state has been written; no product implementation, release, deployment, spending, credential/permission change or external publication occurred. Local execution remains unavailable; hosted exact-head evidence is authoritative for the pending checks.
+
+**Handoff:** The next agent must read this complete relay, verify that the latest appended supersession remains accurate against live PRs and workflow runs, and preserve the append-only invariant on every future update. Do not edit the original header or prior sections to make them look current; append a new supersession record instead.
