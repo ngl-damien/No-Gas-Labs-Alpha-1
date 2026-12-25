@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+  "directive_version": "1.0",
+  "issued_on": "2026-12-24",
+  "status": "ACTIVE_WITH_TARGET_BOOTSTRAP_BLOCKER",
+  "authority_provenance": {
+    "source": "Founder-authored direction in the current ChatGPT session, transcribed into this repository artifact",
+    "cryptographic_signature": "NOT_PRESENT",
+    "note": "This records the explicit instruction received in this session; it is not independent identity proof."
+  },
+  "repositories": {
+    "bootstrap_and_steering": {
+      "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
+      "default_branch": "main",
+      "role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY"
+    },
+    "substantive_work_target": {
+      "full_name": "ngl-damien/Greenfield-Foundation-",
+      "default_branch": "main",
+      "root_instructions_path": "AGENTS.md",
+      "bootstrap_status": "BLOCKED_MISSING_ROOT_AGENTS",
+      "root_agents_observation": {
+        "observed_on": "2026-12-24",
+        "result": "HTTP_404",
+        "protocol_status": "NOT_READ_BLOCKED",
+        "source_inspection": "NOT_PERFORMED",
+        "branch_inspection": "NOT_PERFORMED",
+        "writes": "NONE"
+      },
+      "worker_access": "NOT_INDEPENDENTLY_VERIFIED"
+    }
+  },
+  "workers": [
+    {
+      "worker": "A",
+      "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+      "task_title": "NGL Repository Stutter-Step Loop",
+      "state_path": "docs/operations/hourly-agents/WORKER_A_STATE.json",
+      "state_branch": "state/greenfield-transition-worker-a",
+      "run_records_path": "docs/operations/hourly-agents/run-records/worker-a"
+    },
+    {
+      "worker": "B",
+      "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+      "task_title": "Build NGL MMORPG",
+      "state_path": "docs/operations/hourly-agents/WORKER_B_STATE.json",
+      "state_branch": "state/greenfield-transition-worker-b",
+      "run_records_path": "docs/operations/hourly-agents/run-records/worker-b"
+    }
+  ],
+  "supersedes": [
+    "Worker A saved prompt: substantive target ngl-damien/No-Gas-Labs-Alpha-1",
+    "Worker B saved prompt: substantive target ngl-damien/No-Gas-Labs-Alpha-1",
+    "Legacy STUTTER_STEP_STEERING.md repository-target statements that conflict with this directive",
+    "Legacy FORENSIC_AUDIT_STEERING.md repository-target statements that conflict with this directive"
+  ],
+  "preserves": [
+    "Worker A and Worker B identities and task IDs",
+    "Worker A governance/reliability responsibility",
+    "Worker B MMORPG gameplay responsibility",
+    "Evidence and provenance requirements",
+    "Founder authority and protected decision boundaries",
+    "Zero-additional-cost constraint where present in the saved task",
+    "No merge, release, deployment or irreversible action without authorization"
+  ],
+  "state_management": {
+    "shared_manifest_mutability": "FOUNDER_AUTHORIZED_CHANGE_ONLY",
+    "per_worker_state_single_writer": true,
+    "direct_main_state_writes": false,
+    "state_update_strategy": "Exact current blob SHA optimistic concurrency; reread and reconcile on conflict; never force-update",
+    "lease_ttl_minutes": 55,
+    "stale_lease_policy": "RECOVERY_REQUIRED_UNTIL_PRIOR_RUN_COMPLETION_IS_ESTABLISHED",
+    "immutable_run_records": true,
+    "run_id_required": true,
+    "state_branches_created_after_directive_is_on_main": true,
+    "state_branches_are_product_branches": false
+  },
+  "scheduler_observation": {
+    "observed_on": "2026-12-24",
+    "recurrence": "HOURLY",
+    "worker_a": {
+      "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+      "enabled": false,
+      "status": "PAUSED"
+    },
+    "worker_b": {
+      "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+      "enabled": false,
+      "status": "PAUSED"
+    },
+    "prompt_modified": false,
+    "schedule_modified": false,
+    "reactivation": "FOUNDER_ACTION_REQUIRED"
+  },
+  "activation_gates": [
+    "Directive and manifest merged to Alpha-1 main",
+    "Greenfield root AGENTS.md present and complete target bootstrap satisfied",
+    "Both worker state branches initialized and verified",
+    "Founder re-enables the two existing hourly tasks without changing recurrence"
+  ]
+}
