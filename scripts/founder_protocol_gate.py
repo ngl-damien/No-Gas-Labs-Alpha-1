@@ -90,7 +90,7 @@ def section_content(markdown, heading):
     match = re.search(r"(?m)^" + re.escape(heading) + r"[ \\t]*$", body)
     if match is None:
         return ""
-    next_heading = re.search(r"(?m)^##\\s+", body[match.end():])
+    next_heading = re.search(r"(?m)^##\s+", body[match.end():])
     end = match.end() + next_heading.start() if next_heading else len(body)
     return body[match.end():end].strip()
 
@@ -151,7 +151,7 @@ def evaluate_pull_request(pull, changed_paths, relay_history_valid=None):
         if not re.search(r"no new (?:user-facing |playable |game |runtime )?(?:game )?capability", outcome, re.IGNORECASE):
             failures.append("governance/documentation/blocked work must state plainly that no user-facing capability was delivered")
     elif classification in ("USER-CAPABILITY", "RUNTIME"):
-        if not re.search(r"\\b(can now|can use|can open|can install|can play|can see|now supports)\\b", outcome, re.IGNORECASE):
+        if not re.search(r"\b(can now|can use|can open|can install|can play|can see|now supports)\b", outcome, re.IGNORECASE):
             failures.append("Founder-facing outcome must state what the Founder/player can now do")
         if not has_product_code:
             failures.append("USER-CAPABILITY/RUNTIME classification requires a changed product/runtime path")
@@ -165,11 +165,11 @@ def evaluate_pull_request(pull, changed_paths, relay_history_valid=None):
 
     evidence = sections["## Evidence and verification"]
     exact_evidence = bool(re.search(
-        r"https://github\\.com/[^/\\s]+/[^/\\s]+/(?:actions/runs/\\d+|commit/[0-9a-f]{40}|pull/\\d+)",
+        r"https://github\.com/[^/\s]+/[^/\s]+/(?:actions/runs/\d+|commit/[0-9a-f]{40}|pull/\d+)",
         evidence,
         re.IGNORECASE,
     ))
-    honest_nonexecution = bool(re.search(r"\\bNOT RUN\\b.{20,}", evidence, re.IGNORECASE | re.DOTALL))
+    honest_nonexecution = bool(re.search(r"\bNOT RUN\b.{20,}", evidence, re.IGNORECASE | re.DOTALL))
     if not (exact_evidence or honest_nonexecution):
         failures.append("Evidence and verification must contain an exact GitHub evidence link or an explicit NOT RUN reason")
 
@@ -181,7 +181,7 @@ def evaluate_pull_request(pull, changed_paths, relay_history_valid=None):
     continuity = sections["## Preflight and continuity"].lower()
     if RELAY_PATH.lower() not in continuity:
         failures.append("preflight and continuity section must identify the canonical relay path")
-    if not re.search(r"\\b(ready|blocked|not run)\\b", continuity):
+    if not re.search(r"\b(ready|blocked|not run)\b", continuity):
         failures.append("preflight and continuity section must state ready, blocked, or not run")
 
     relay_updated = RELAY_PATH in changed
