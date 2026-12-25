@@ -3,7 +3,7 @@
 **Status:** Proposed canonical operating record and handoff mechanism  
 **Proposed canonical path:** `docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md`  
 **Initial record:** Relay v1 · 2026-11-27
-**Latest revision:** Relay v2.6 · 2026-12-24  
+**Latest revision:** Relay v2.7 · 2026-12-24  
 **Authority:** Neophyte Founder  
 **Purpose:** Preserve transferable institutional state between agents, assistants, sessions, and execution cycles.
 
@@ -146,21 +146,22 @@ The current state is a concise index to the latest verified facts. The log prese
 
 ### Current relay state
 
-- **Relay version:** 2.6 (this entry is a proposed Alpha-1 branch update until its PR is reviewed and merged).
+- **Relay version:** 2.7 (proposed on PR #838; not yet on Alpha-1 main).
 - **Last updated:** 2026-12-24.
 - **Last agent:** ChatGPT execution agent — read both actual saved hourly tasks first, rehydrated Alpha-1 governance, inspected the existing steering mechanism, attempted the required isolated Greenfield root-instructions read, and prepared a Founder-directed transition proposal.
 - **Objective:** Make Alpha-1 the mandatory bootstrap/steering control plane and Greenfield Foundation the substantive work repository for the two existing hourly workers, without editing their saved prompts or changing their hourly recurrence.
-- **Current transition artifact:** `docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md`, with `TRANSITION_MANIFEST.json`, `WORKER_A_STATE.json`, and `WORKER_B_STATE.json`. The directive is Founder-directed but pending Alpha-1 mainline integration; do not treat its feature branch as the live steering source.
+- **Current transition artifact:** `docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md`, with `TRANSITION_MANIFEST.json`, `WORKER_A_STATE.json`, and `WORKER_B_STATE.json`, proposed in draft PR [#838](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/838). Current head `450a9555fa735bec0790cf3f537fbff70fc41889`, 13 ahead / 0 behind current main. The directive is Founder-directed but pending Alpha-1 mainline integration; do not treat its feature branch as the live steering source.
 - **Worker identities preserved:** Worker A task ID `6ac6c77de7ac81918e446a49ea330eb6`; Worker B task ID `6ac307e1e9bc8191ae21d22f94743802`. Existing registry identities were not changed.
 - **Saved automation state:** both tasks still have hourly recurrence but are currently paused/disabled. No prompt, schedule, or enable-state change was made. They will not execute until re-enabled by the Founder.
 - **Greenfield bootstrap blocker:** repository `ngl-damien/Greenfield-Foundation-` exists, is public, and reports default branch `main`; the isolated root `AGENTS.md` fetch returned HTTP 404. No other Greenfield path, branch, commit, source, or test was inspected; no Greenfield write occurred. Target protocol/bootstrap is therefore NOT READ / BLOCKED. The connected GitHub identity's admin/push permission does not establish scheduled-worker access.
-- **Initial per-worker state:** both seed records are `BLOCKED_TARGET_BOOTSTRAP`, phase `TARGET_BOOTSTRAP`, with blocker `GREENFIELD_ROOT_AGENTS_MISSING`; each has its own dedicated future state branch and single-writer rule. No state branch has yet been created because the directive is not on main.
+- **Initial per-worker state:** both seed records are `BLOCKED_TARGET_BOOTSTRAP`, phase `TARGET_BOOTSTRAP`, with blocker `GREENFIELD_ROOT_AGENTS_MISSING`; each has its own dedicated future state branch and single-writer rule. The manifest now supports exact saved task-title matching if the runtime does not expose a task ID. No state branch has yet been created because the directive is not on main.
 - **Required resume sequence:** review/merge the Alpha-1 transition PR; supply or separately authorize valid Greenfield root instructions; verify each worker can read/update its dedicated state branch; then have the Founder re-enable both existing hourly tasks without changing recurrence.
 - **Alpha-1 current main at inspection:** `add99429ca72070dc81e1b606af170864e6a64d0`. Main `LATEST_CHECKPOINT.md` still opens with Worker B Run 272 dated 2026-12-14 and its older baseline; it is not a fresh current-main checkpoint. It was not rewritten because open checkpoint/integration PRs own overlapping records.
 - **Latest recorded game handoffs retained as historical context:** Worker B PR #833 exact head `87263448588efaaff75f0a773e2ff5c4067129f7` had Full Verify and Genesis PASS but Browser FAIL at the inherited Guild Hall Contradiction Clerk locator. Worker A PR #835 exact head `644aad677d1b3fa3523f2194ab30f652b7005734` had Full Verify and Genesis PASS, Browser FAIL at that locator, and Android FAIL at WebView load progress 70. These are Alpha-1 proposals and do not authorize Alpha-1 work after transition.
 - **Existing steering collision:** PR #321 remains open/draft and touches the legacy Worker A/Worker B steering files and registry. Its referenced branch head `5bd5a49c5c562606d24e02890b7f94eb38d6e1c9` compares 9 ahead / 1,349 behind current main, merge base `cc317d49c8fdf003c78aa40f38a177095019066e`. Do not merge/rebase it or copy its stale state wholesale. The new directive uses separate paths and supersedes conflicting legacy routing.
 - **Relay overlap:** PR #778 remains open/draft and also changes this relay, but its referenced head `6ff884029ccb8ae9d5f32d69e9e70d6deb2fc513` compares 13 ahead / 335 behind current main, merge base `ad18dd8dcb10e9ee0219ecab185e6137d8faa5cb`. This branch appends a distinct 2026-12-24 transition record on current main; reconcile the stale PR #778 relay proposal before any merge.
 - **Other checkpoint ownership:** PR #248 changes `LATEST_CHECKPOINT.md`, package/preflight and governance tests; multiple current game PRs also carry checkpoint edits. No competing checkpoint rewrite was created.
+- **Current-head verification:** Full Verify and Genesis passed on previous head `b49012a4b8ea107d4d7b74dc1eab5d8064eb8b1d`; Founder Protocol Gate failed on its inherited Python test; Browser Acceptance was still running. The current head `450a9555fa735bec0790cf3f537fbff70fc41889` adds the task-title identity fallback; exact-head CI was not yet observed at this relay update.
 - **Authority and limits:** no Greenfield source work, no task prompt edit, no schedule change, no task reactivation, no merge, rebase, release, deployment, publication, spending, credential/permission change, or Founder-reserved action. The transition is not operational yet.
 
 ## 10. Append-only relay log
@@ -421,4 +422,12 @@ The directive explicitly supersedes only the old saved prompts' Alpha-1 substant
 **Verification limits:** no local checkout/runtime was available through the connected GitHub interface, so no local preflight or Node test run is claimed. Exact-head hosted CI must be inspected after the PR is created. This is a governance/steering proposal, not an operational migration: it must first be merged to Alpha-1 main; Greenfield root instructions must then be supplied/authorized; worker state branches must be initialized; and the Founder must re-enable the two paused tasks. No merge, task reactivation, schedule change, prompt edit, Greenfield source inspection/write, release, deployment, external publication, spending, or credential/permission change occurred.
 
 **Open overlapping proposal:** PR #778 also appends this relay but is based on a branch 13 ahead / 335 behind current main. Its unmerged v2.6/v2.7 entries are not mainline state. This append is based on current main; reconcile that stale proposal before any integration decision.
+
+### Relay v2.7 — 2026-12-24 — Exact task-title identity fallback and head correction
+
+The transition manifest and directive were tightened after reviewing the runtime identity requirement: a scheduled worker must identify itself by exact task ID when exposed, or by exact saved task title if the runtime does not expose the ID. If neither is available or the match is ambiguous, it stops rather than guessing. The regression test now asserts this fallback.
+
+Current PR #838 head is `450a9555fa735bec0790cf3f537fbff70fc41889`, 13 commits ahead / 0 behind Alpha-1 main `add99429ca72070dc81e1b606af170864e6a64d0`. The previous head `b49012a4b8ea107d4d7b74dc1eab5d8064eb8b1d` had Full Verify and Genesis PASS, Founder Protocol Gate FAIL (the inherited `test_complete_new_pr_record_and_relay_pass` defect), and Browser Acceptance still IN_PROGRESS at last observation. Those results are prior-head evidence only and are not transferred to the new head. No exact-head workflow for `450a9555fa735bec0790cf3f537fbff70fc41889` was observed at this append.
+
+The local clone attempt failed because the environment could not resolve `github.com`; local preflight and local tests remain NOT RUN. The PR remains draft/open/unmerged. Greenfield root `AGENTS.md` remains HTTP 404; both worker states remain `BLOCKED_TARGET_BOOTSTRAP`; both automations remain paused/disabled with hourly recurrence. No target write, prompt edit, schedule change, task reactivation, merge, release, deployment, publication, spend, credential/permission change or Founder-reserved action occurred.
 
