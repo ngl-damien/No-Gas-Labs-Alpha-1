@@ -56,7 +56,7 @@ test("transition directive preserves the bootstrap stop and only the Founder-aut
   assert.match(directive, /first repository operation in Greenfield/);
   assert.match(directive, /BLOCKED_MISSING_ROOT_AGENTS/);
   assert.match(directive, /Founder-authorized bootstrap exception/);
-  assert.match(directive, /does not include merging that PR or changing any other Greenfield files/);
+  assert.match(directive, /does not include merging that PR or changing any other target file as part of the bootstrap action/);
   assert.match(directive, /scheduled workers remain blocked until the root instructions are merged to Greenfield/);
   assert.match(directive, /Do not fall back to Alpha-1 product work/);
   assert.equal(manifest.repositories.substantive_work_target.bootstrap_status, "BLOCKED_ROOT_AGENTS_PR_PENDING_MERGE");
