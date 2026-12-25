@@ -20,6 +20,7 @@ test("Founder transition manifest routes both existing task IDs to Greenfield", 
       ["B", "6ac307e1e9bc8191ae21d22f94743802"]
     ]
   );
+  assert.deepEqual(manifest.workers.map((worker) => worker.identity_rule.fallback), ["EXACT_SAVED_TASK_TITLE", "EXACT_SAVED_TASK_TITLE"]);
   assert.equal(manifest.state_management.direct_main_state_writes, false);
   assert.equal(manifest.state_management.per_worker_state_single_writer, true);
 });
