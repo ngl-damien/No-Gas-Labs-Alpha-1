@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_RECORD",
+  "run_id": "NGL-WA-2026-12-27-SCHED-20261227T173954Z-02",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "invocation": "AUTOMATION_RUNTIME_EXECUTION; EXACT_TASK_TITLE_MATCHED; SCHEDULE_OCCURRENCE_CORRELATION_NOT_INDEPENDENTLY_ESTABLISHED",
+  "timestamps": {
+    "started_at": "2026-12-27T17:43:15Z",
+    "completed_at": "2026-12-27T17:49:00Z"
+  },
+  "routing": {
+    "control_plane": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "target": "ngl-damien/Greenfield-Foundation-",
+    "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+    "worker_b_state_read_only": true
+  },
+  "objective": "Advance the native Android ICRH validation path by resolving demonstrated hosted-runner blockers without touching Worker B gameplay or the active Android application source.",
+  "bootstrap": {
+    "alpha1_governing_documents": [
+      "AGENTS.md",
+      "RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "INSTITUTIONAL-CHARTER.md",
+      "FEATHERSTONIAN-PARADOX.md",
+      "UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (full read was not independently completed in this invocation; inherited full-read status not relied upon)",
+      "NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "FOUNDER_REPOSITORY_TRANSITION.md",
+      "TRANSITION_MANIFEST.json",
+      "WORKER_A_STATE.json",
+      "WORKER_B_STATE.json"
+    ],
+    "greenfield_documents": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "ICRH/PROTOCOL.md",
+      "ICRH/reference/README.md",
+      "proposed PR #6 LATEST_CHECKPOINT.md",
+      "proposed PR #6 CONTINUITY_RELAY.md"
+    ],
+    "absent": [
+      "PROJECT_MANAGER.md (404)",
+      "main LATEST_CHECKPOINT.md (404)",
+      "main CONTINUITY_RELAY.md absent from main tree",
+      ".github/AGENTS.md (404)",
+      ".github/workflows/AGENTS.md (404)"
+    ],
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "local_preflight": "NOT RUN; connector-only environment"
+  },
+  "selected_work": [
+    {
+      "rank": 1,
+      "task": "Resolve Android emulator runner KVM access",
+      "status": "VERIFIED_IN_PARENT_CHILD_PR",
+      "branch": "fix/android-ci-kvm-permissions-20261227-run01",
+      "commit": "9f9151476c1156786673e37d257e771d6a3096b2",
+      "pr": 7,
+      "verification": {
+        "run": 52139857189,
+        "kvm_preflight": "PASS",
+        "emulator_start": "PASS",
+        "instrumentation": "FAILED_BEFORE_TESTS_DUE_TO_MAVEN_CENTRAL_HTTP_429"
+      }
+    },
+    {
+      "rank": 2,
+      "task": "Retry only transient Maven Central HTTP 429 dependency-resolution failures",
+      "status": "IMPLEMENTED_PROPOSED",
+      "branch": "fix/android-ci-maven-429-retry-20261227-run02",
+      "commit": "58c7a427396d8e3ec65a99f4c28f6e6970c59836",
+      "pr": 8,
+      "verification": {
+        "run": 52147304273,
+        "status": "IN_PROGRESS",
+        "kvm_preflight": "PASS",
+        "emulator_start": "PASS",
+        "instrumentation": "IN_PROGRESS",
+        "apk_assembly": "PENDING",
+        "checksum": "PENDING",
+        "artifact_upload": "PENDING"
+      }
+    }
+  ],
+  "additional_verification": {
+    "pr3": {
+      "head": "174ed30bf35a66006add696ec5b4f32f50891c77",
+      "run": 52139957154,
+      "result": "PASS",
+      "tests": "36/36",
+      "observed_concurrency_tests": [
+        "test_sqlite_concurrent_conflicting_package_imports_are_atomic",
+        "test_sqlite_concurrent_connections_deduplicate_same_package_ingestion",
+        "test_sqlite_concurrent_connections_deduplicate_the_same_event"
+      ],
+      "local_execution": "NOT_RUN"
+    }
+  },
+  "security_priority": {
+    "pr16": {
+      "state": "CLOSED_UNMERGED",
+      "head": "a82eff969608caa15775408a8e71a864e2bca3c5"
+    },
+    "pr18": {
+      "state": "CLOSED_MERGED",
+      "merge_commit": "213f3b5c7771da24b36f9ce6ebdde871d22e4602"
+    },
+    "disposition": "Historical PR16 self-signing issue is superseded; do not revive. Founder trust custody/enrollment and live signed decision route remain separate Founder-controlled blockers."
+  },
+  "work": [
+    "Inspected live Greenfield main, branches, open PRs #2-#8, current Actions runs, PR #3 concurrency tests, PR #5 Android failure logs, PR #7 KVM patch, and Alpha-1 Worker A/B state.",
+    "Confirmed PR #7 KVM permission change passed and emulator boot succeeded on exact head, then Maven Central HTTP 429 blocked instrumentation.",
+    "Created child PR #8 with bounded retries only for explicit Maven HTTP 429 dependency-fetch errors; other Gradle failures fail immediately. The workflow change is on a safe child branch and read back."
+  ],
+  "limits": [
+    "PR #8 exact-head workflow is still running; instrumentation result and APK artifact are not yet known.",
+    "No local YAML/Gradle/test execution; no physical Android device acceptance.",
+    "No edits to PR #5 app source or Worker B PR #4 gameplay.",
+    "No merge, release, deployment, external publication, spending, credentials/permissions, key/trust operation, or scheduler mutation."
+  ],
+  "next_action": "Poll exact-head run 52147304273. Require Android instrumentation, APK assembly, SHA-256, and artifact upload to pass before claiming the native ICRH bridge is verified. Diagnose any new failure from exact logs; do not merge.",
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "external_publication": false,
+    "credentials_or_permissions": false,
+    "key_or_trust_operation": false,
+    "scheduler_change": false
+  }
+}
