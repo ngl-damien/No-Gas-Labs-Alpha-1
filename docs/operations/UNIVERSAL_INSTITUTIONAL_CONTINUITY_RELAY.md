@@ -544,3 +544,40 @@ The first hosted Founder Protocol Gate attempt for PR [#839](https://github.com/
 The PR description has now been updated with the required sections, a governance-only work classification, exact evidence links, a candid local-test NOT RUN statement, all six self-audit standards, and the canonical relay path/status. The body edit alone did not create a new workflow run for the updated event payload. A small append-only checkpoint/relay commit is being used to trigger a fresh synchronize event so the gate can evaluate the corrected body on the same PR head lineage.
 
 No application source, worker state, task prompt, schedule, enable state, or protected setting was changed. The corrected Founder Protocol Gate result remains pending.
+
+
+### Current relay state supersession — 2026-12-27 — Worker A manual run 03
+
+This supersedes earlier current-state snapshots only where newer exact evidence is stated. All previous relay history remains unchanged.
+
+#### Greenfield current state
+- **PR #2 — native Android shell/checkpoint:** source head `0315bc7c3f03b02900598141e726304476c9cbd6` passed exact-head Android workflow [52119064577](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52119064577). Artifact `17980107334`, 509,142 bytes, archive SHA-256 `4cb5576aa111ae3ce4cbb04241e453a2968d26675e46de1c02b8ad32101e0805`. Worker A appended this run's continuity checkpoint; new documentation-only head `54da66fedfe15ab2544d8bcab5ce2bcb45fd7c52` has Android workflow [52138116871](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52138116871) **QUEUED**. No result transfers from the preceding source head to this checkpoint head.
+- **PR #3 — ICRH reference:** branch `fix/icrh-json-boundary-validation-20261227-run1`, current head `76767a8527aaa582b3e1876e12affd65e266f7a9`. Canonical JSON v1 now explicitly restricts values to JSON null, booleans, Unicode scalar strings, arrays, string-keyed objects, and signed safe integers in [-(2^53-1), +(2^53-1)]. Floats, non-string keys, Python-only containers, invalid Unicode scalar strings, and out-of-range integers are rejected. Shared vectors cover integer boundaries and Unicode scalar key ordering. Exact-head ICRH workflow [52137880933](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52137880933) is **QUEUED**; no pass is inferred. Local Python tests were NOT RUN. This profile is not RFC 8785/JCS and is not yet implemented in native C++.
+- **PR #4 — MMORPG runtime:** Worker B owns the branch and gameplay/event-store implementation. Latest observed head `d40da0f31cf755950fc3ee19cafb8f2cdd67307e`; exact-head workflow [52137665469](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52137665469) **PASS**. Worker B's current scheduled occurrence was observed in progress. Worker A made no PR #4 source changes and did not update Worker B's state. The branch remains draft/unmerged; no Android integration or complete MMORPG acceptance is established.
+
+#### Alpha-1 steering/acceptance state
+- PR #840 remains open, draft, unmerged at `5ccb887cdaf2d40b1584b60e5c9d4c9f43f56c21`; no runtime source or gate was changed.
+- Founder Protocol Gate [52118128132], Genesis Evidence Invariant [52118128077], and Full Verify [52118128079] **PASS**.
+- Browser Acceptance [52118128062] **FAIL**: the prior browser journeys passed, but `#player-guild-board` never became visible within the 30-second wait.
+- Android Alpha-1 [52118128102] **FAIL**: APK assembly passed; five instrumentation tests completed; `privateSynthesisClerkSnapshotLeadBecomesLocalObservationWithoutXp` is the first recorded failure with an empty XML failure element, followed by instrumentation process crash. Repeated ADB exit-code-1 errors were logged; no Java fatal exception or native crash stack was retained. Causal root cause remains UNKNOWN.
+- Exact-head failure analysis was appended in [PR #840 comment 8125070047](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/840#issuecomment-8125070047).
+
+#### Worker and scheduler state
+- Worker A state branch: `state/greenfield-transition-worker-a`, revision 10, advisory lease held by `NGL-WA-2026-12-27-MANUAL-03` during this handoff preparation. The immutable run record and lease release will be committed at closeout.
+- Worker B state branch: `state/greenfield-transition-worker-b`, revision 13 at the last read; read-only to Worker A. The latest observed PR #4 head is newer than the head recorded in that state; Worker A leaves that state untouched while Worker B's run is active.
+- Read-only Automation peeks show both exact saved task IDs enabled/active with hourly recurrence. Worker A's latest scheduled occurrence (`f3b896c5-e984-8321-86f8-b799860f1dad`) was recorded completed at 15:38:34Z for the 15:39:54Z schedule. Worker B's occurrence (`75029956-9c28-8329-9443-03c3bb5fb875`) was still in progress for 16:14Z. This user-invoked run is not correlated to either scheduled occurrence. No prompt or recurrence was changed.
+
+#### Self-audit, deviations, and next action
+- The first operations in this manual run queried PR/workflow metadata before the required Alpha-1 mainline bootstrap. Those observations were discarded; the complete sequential bootstrap was restarted against Alpha-1 `main`, followed by Greenfield's root instructions, README, architecture, implementation plan, ICRH protocol, and checkpoint. The initial ordering deviation remains recorded and is not erased.
+- Nested `docs/AGENTS.md`, `docs/operations/AGENTS.md`, `ICRH/AGENTS.md`, `ICRH/reference/AGENTS.md`, and relevant native-app instruction probes returned 404; no more-specific instructions were present at those paths.
+- No local Python/C++/Android execution was available. Hosted results are limited to the exact runs stated above. No merge, release, deployment, external publication, spending, credential/permission change, key/trust operation, destructive action, or scheduler mutation occurred. Additional cash cost: $0.
+- Next: poll PR #3 run 52137880933 and PR #2 run 52138116871. If PR #3 passes, use its versioned vectors as the specification for a separately tested native conformance adapter; do not connect it to Founder-authorized actions. Worker B retains PR #4 ownership. Keep all PRs unmerged for Founder review.
+
+
+### Post-close correction — Worker B state and scheduler completion — 2026-12-27
+
+The Worker B state branch was re-read after the prior entry was appended. Its actual revision at this later read is **16**, not revision 13 as stated in the earlier snapshot; its advisory lease is `NONE`. Worker A did not modify Worker B's state or branch.
+
+The read-only Automation peek also supersedes the earlier in-progress status: Worker B's scheduled occurrence `75029956-9c28-8329-9443-03c3bb5fb875`, scheduled for 16:14Z, is now recorded **completed** at 16:34:39.341131Z, with chat reference `6b313e20-2924-83e8-941e-08b74d773dc1`. The hourly task remains enabled/active. Worker A's last recorded scheduled occurrence remains completed; this manual invocation is not correlated to it.
+
+This is a dated correction to the preceding status snapshot, not a change to Worker B's work or authority.

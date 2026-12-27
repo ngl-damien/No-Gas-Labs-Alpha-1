@@ -4,7 +4,7 @@
 **Directive ID:** NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24  
 **Version:** 1.0  
 **Issued:** 2026-12-24  
-**Status:** FOUNDER-DIRECTED; ALPHA-1 MAINLINE VERIFIED; GREENFIELD ROOT AGENTS MERGED; WORKER STATE AND TASK REACTIVATION PENDING  
+**Status:** FOUNDER-DIRECTED; ALPHA-1 MAINLINE VERIFIED; GREENFIELD ROOT AGENTS MERGED; WORKER STATES INITIALIZED; BOTH TASKS OBSERVED ACTIVE; GREENFIELD CHECKPOINT/RELAY PROPOSAL OPEN  
 **Authority provenance:** The Founder explicitly authorized creation of Greenfield's initial root `AGENTS.md` in the ChatGPT session dated 2026-12-24. This repository record transcribes that bounded authorization; it is not a cryptographic signature or independent identity proof.
 
 ## 1. The routing decision
@@ -220,3 +220,47 @@ Alpha-1 is the bootstrap/steering control plane only. These acceptance failures 
 4. Keep Alpha-1 product/runtime work parked. Do not merge this reconciliation PR, reactivate tasks, or perform other protected actions without the applicable Founder authorization.
 
 **Audit boundary:** No worker state, saved prompt, schedule, enable state, Greenfield source, credential, permission, deployment, or product runtime was changed by this audit. Additional cash cost: $0.
+
+
+## 10. Operational state reconciliation — 2026-12-27
+
+This section supersedes the operationally stale portions of section 9 and the corresponding observations in the initial manifest. It does not rewrite the original Founder authorization or seed-state history.
+
+### Current worker state branches
+
+Read-only exact-branch reads now confirm both dedicated worker state branches exist in both Alpha-1 and Greenfield:
+
+| Worker | Alpha-1 state revision | Greenfield state revision | Lease at closeout |
+|---|---:|---:|---|
+| A — NGL Repository Stutter-Step Loop | 18 | 5 | NONE |
+| B — Build NGL MMORPG | 16 | 1 | NONE |
+
+Worker A updated only its own state and immutable run records. Worker B's state and PR #4 remain read-only to Worker A. The revision-0 seed files on Alpha-1 main remain unchanged; operational state is maintained on the dedicated single-writer branches.
+
+### Current saved-task state
+
+Read-only Automation peeks by the exact task IDs in this directive confirm:
+
+- Worker A task `6ac6c77de7ac81918e446a49ea330eb6`: enabled, active, hourly. Latest observed occurrence `09da84a5-0608-832c-92a1-7b3a4120408d` was still recorded in progress at the last peek; correlation to Worker A run `NGL-WA-2026-12-27-SCHED-09da84a5-01` is unverified.
+- Worker B task `6ac307e1e9bc8191ae21d22f94743802`: enabled, active, hourly. Latest observed occurrence `75029956-9c28-8329-9443-03c3bb5fb875` completed at `2026-12-27T16:34:39.341131Z`.
+- No task prompt, recurrence, or enable state was changed by this reconciliation. The prior claim that the tasks were disabled/paused is superseded by these exact-ID reads; no reactivation action was required or performed.
+
+### Greenfield bootstrap and current work
+
+- Greenfield `main` is `a3af93c3d77300e418a844014c61de9c30c3c58a`; root `AGENTS.md`, README, architecture, implementation plan, ICRH protocol and reference README were read in sequence.
+- `PROJECT_MANAGER.md` and root `LATEST_CHECKPOINT.md` are absent on main. A project checkpoint is present on the PR #2 branch; the project continuity relay/checkpoint proposal is PR #6. These proposals remain open/draft/unmerged and are not mainline governance.
+- PR #2 head `f99a3b5d4dc0178254c82b7500926fa5062c2070`: Android build run 52138786742 PASS; hosted APK SHA-256 `e2c755c130c2f16e35ef0ab63a84d48c6e1abf94793b94b40ff1a4b66c9c4a86`.
+- PR #3 head `6c051ccf7da101c3f78fda4f9d85003ddeff72b6`: ICRH Reference Tests run 52138632350 PASS, 34/34 including C++17 host conformance.
+- PR #4 head `d40da0f31cf755950fc3ee19cafb8f2cdd67307e`: World Runtime run 52137665469 PASS, CTest 2/2; Worker B-owned.
+- PR #5 head `f6019e02a2aa2070c361b809abfca3122ccdfa03`: Python reference run 52139214418 PASS, 8/8. Android run 52139214430 FAILED before instrumentation because the hosted runner user lacked `/dev/kvm` access; x86_64 emulator required hardware acceleration. Instrumentation and APK assembly were skipped. A diagnostic comment was posted at https://github.com/ngl-damien/Greenfield-Foundation-/pull/5#issuecomment-8125379052. PR #5 owner is not established; no app/workflow path was edited.
+- PR #6 is the existing Worker A continuity proposal and remains open/draft/unmerged. No PR was merged or released.
+
+### Current operational disposition
+
+The transition routing prerequisites are now observed satisfied: directive/manifest on Alpha-1 main; Greenfield root/project bootstrap complete; both worker state branches initialized and readable; both exact saved tasks enabled/active hourly. The transition is operational for routing, but Greenfield mainline checkpoint/relay adoption and PR #5 Android instrumentation remain pending. Do not conflate routing activation with product completion or Android acceptance.
+
+The machine-readable manifest has been updated on this Founder-authorized Alpha-1 PR branch to record these exact observations. It does not change worker roles, task prompts, schedules, enable states, access, or Founder authority. This PR remains a proposal until Founder review/merge.
+
+### Audit boundary
+
+No merge, release, deployment, external publication, spending, credential/permission change, key/trust operation, destructive action, task prompt/schedule/enable mutation, or Worker B state/branch modification occurred. Additional cash cost: $0.
