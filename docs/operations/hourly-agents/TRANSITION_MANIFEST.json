@@ -173,7 +173,7 @@
     "Directive and manifest merged to Alpha-1 main",
     "Greenfield root AGENTS.md merged to main and complete target bootstrap repeated against main",
     "Both worker state branches initialized and verified",
-    "Founder re-enables the two existing hourly tasks without changing recurrence"
+    "Both existing hourly tasks are confirmed enabled/active by exact task ID, with hourly recurrence preserved; no task mutation is performed by this reconciliation"
   ],
   "worker_state_observation": {
     "observed_on": "2026-12-27",
