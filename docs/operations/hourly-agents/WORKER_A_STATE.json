@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 6,
+  "state_revision": 7,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "GREENFIELD_REFERENCE_CI_PASS; PR2_CHECKPOINT_BUILD_IN_PROGRESS; ALPHA1_ACCEPTANCE_IN_PROGRESS",
-  "phase": "AWAITING_HOSTED_ACCEPTANCE",
+  "transition_status": "GREENFIELD_PR2_PR3_PR4_HOSTED_CI_PASS; ALPHA1_ACCEPTANCE_IN_PROGRESS",
+  "phase": "AWAITING_ALPHA1_ACCEPTANCE",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -98,13 +98,11 @@
       "number": 2,
       "head": "13cf0e4cec9b848a87bc0b15f46f517f78b21414",
       "workflow_run": 52118212565,
-      "result": "IN_PROGRESS",
-      "prior_exact_head_pass": {
-        "head": "73058cd5779b2aa7a18b6a2a3dab0e42a4ecccde",
-        "workflow_run": 52117624536,
-        "artifact_id": 17978404538,
-        "archive_sha256": "e20d752194827c5f731c2b77d9bdc2d871ec8a57dc2ed6cb8c6cbcc0bd6bdf5d"
-      }
+      "result": "PASS",
+      "artifact_id": 17980130141,
+      "artifact_size_bytes": 509140,
+      "archive_sha256": "14633e8723d56aa83dd675b8758a7b87075673b6981d810f1b039c55232cead9",
+      "device_acceptance": "NOT_ESTABLISHED"
     },
     "greenfield_mmorpg_pr": {
       "number": 4,
@@ -145,13 +143,27 @@
   "last_handoff": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/840#issuecomment-8121898628",
   "blockers": [
     "ALPHA1_PR840_BROWSER_ACCEPTANCE_AND_ANDROID_ALPHA1_NOT_TERMINAL_ON_HEAD_5ccb887",
-    "GREENFIELD_PR2_CHECKPOINT_HEAD_13cf0e4_ANDROID_BUILD_IN_PROGRESS",
     "GREENFIELD_MAIN_HAS_NO_CHECKPOINT_ON_MAIN; ROOT_CHECKPOINT_EXISTS_ONLY_ON_UNMERGED_PR2_BRANCH",
     "ICRH_SQLITE_REFERENCE_PERSISTENCE_NOT_INTEGRATED_IN_NATIVE_ANDROID_APPLICATION",
     "MMORPG_REFERENCE_REMAINS_DRAFT; EVIDENCE_VERIFIER_FIXTURE_NOT_PRODUCTION_AUTHENTICATION; JOURNAL_UNBOUNDED_READ_AND_NO_FSYNC_OR_CROSS_PROCESS_LOCK",
     "ALPHA1_TRANSITION_MANIFEST_HAS_STALE_BRANCH_AND_SCHEDULER_OBSERVATIONS; SHARED_FOUNDER_CONTROLLED; NOT_MODIFIED",
-    "INITIAL_BOOTSTRAP_ORDER_DEVIATION_RECORDED; REQUIRED_DOCUMENT_SEQUENCE_REPEATED_BEFORE_SOURCE_EDITS"
+    "INITIAL_BOOTSTRAP_ORDER_DEVIATION_RECORDED; REQUIRED_DOCUMENT_SEQUENCE REPEATED BEFORE SOURCE EDITS"
   ],
-  "next_action": "Poll Greenfield PR #2 Android run 52118212565 and Alpha-1 PR #840 Browser 52118128062 and Android 52118128102. If Browser fails, inspect the new Guild Hall diagnostics before any further test-only correction. Keep PRs #2, #3, #4 and #840 unmerged for Founder review. Do not modify either automation schedule or prompt.",
-  "last_run_record_blob_sha": "2be78792699a58651915e14c38a40325aca1a1c0"
+  "next_action": "Poll Alpha-1 PR #840 Browser Acceptance run 52118128062 and Android Alpha-1 run 52118128102 on head 5ccb887cdaf2d40b1584b60e5c9d4c9f43f56c21. Full Verify, Genesis and Founder Gate now pass. If Browser fails, inspect the new Guild Hall diagnostics before any further test-only correction. Keep PRs unmerged and do not modify automation prompts or schedules.",
+  "last_run_record_blob_sha": "2be78792699a58651915e14c38a40325aca1a1c0",
+  "post_close_observation": {
+    "observed_at": "2026-12-27T13:52:23.335Z",
+    "note": "PR #2 exact-head Android workflow completed after immutable run record MANUAL-02 was written.",
+    "pr2_head": "13cf0e4cec9b848a87bc0b15f46f517f78b21414",
+    "pr2_workflow_run": 52118212565,
+    "pr2_result": "PASS",
+    "pr2_artifact_id": 17980130141,
+    "pr2_archive_sha256": "14633e8723d56aa83dd675b8758a7b87075673b6981d810f1b039c55232cead9",
+    "alpha1_head": "5ccb887cdaf2d40b1584b60e5c9d4c9f43f56c21",
+    "alpha1_founder_gate": "PASS",
+    "alpha1_genesis": "PASS",
+    "alpha1_full_verify": "PASS",
+    "alpha1_browser": "IN_PROGRESS",
+    "alpha1_android": "IN_PROGRESS"
+  }
 }
