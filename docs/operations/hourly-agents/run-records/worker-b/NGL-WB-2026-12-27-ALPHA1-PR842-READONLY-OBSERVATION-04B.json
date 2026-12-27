@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "record_type": "READ_ONLY_REPOSITORY_OBSERVATION_ADDENDUM",
+  "run_id": "NGL-WB-2026-12-27-GREENFIELD-WORLD-CHRONICLE-04",
+  "addendum_id": "NGL-WB-2026-12-27-ALPHA1-PR842-READONLY-OBSERVATION-04B",
+  "observed_on": "2026-12-27",
+  "routing": {
+    "repository": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "product_edits": false,
+    "pr_edits": false,
+    "reason": "The current task prompt names Alpha-1, but the governing Founder Repository Transition routes substantive MMORPG implementation to Greenfield and restricts Alpha-1 to control-plane work absent a new explicit routing change. This was a read-only status revalidation."
+  },
+  "pull_request": {
+    "number": 842,
+    "url": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/842",
+    "base_head": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+    "status": "OPEN_DRAFT_UNMERGED",
+    "scope": "Evidence-linked Armor Bearer Forge NPC, Quest Board mobile acceptance, browser and Android acceptance"
+  },
+  "exact_head_workflows": {
+    "founder_protocol_gate_final": {"run": 52144038216, "result": "SUCCESS"},
+    "verify": {"run": 52144003108, "result": "SUCCESS"},
+    "genesis_evidence_invariant": {"run": 52144003128, "result": "SUCCESS"},
+    "pwa_publication": {"run": 52144003097, "result": "SUCCESS"},
+    "academy": {"run": 52144003103, "result": "SUCCESS"},
+    "combat_yard": {"run": 52144003117, "result": "SUCCESS"},
+    "council_chamber": {"run": 52144003134, "result": "SUCCESS"},
+    "synthesis_clerk": {"run": 52144003133, "result": "SUCCESS"},
+    "browser_acceptance": {
+      "run": 52144003114,
+      "result": "FAILURE",
+      "job": 161239379670,
+      "observed_failure": "Expected #contradiction-clerk-npc to contain BOUNDED ADVERSARY; locator did not resolve."
+    },
+    "quest_board_mobile": {
+      "run": 52144003143,
+      "result": "FAILURE",
+      "job": 161239276302,
+      "observed_failure": "Expected refusal-inspection locator for retained transfer-refusal event event-6c92494d-c365-4242-a767-257d6a262e32; observed count 0."
+    },
+    "android_alpha1": {
+      "run": 52144003125,
+      "result": "FAILURE",
+      "job": 161239279381,
+      "observed_failures": [
+        "privateSynthesisClerkSnapshotLeadBecomesLocalObservationWithoutXp expected explicit Source Observatory entry to be read-only; an Overlook discovery event was appended, increasing revision.",
+        "rendererProcessLossRecreatesOfflineWorldWithoutResettingSavedState failed with an empty JUnit failure body; instrumentation process crashed after 8 of 15 tests."
+      ],
+      "root_cause": "UNKNOWN_FOR_RENDERER_PROCESS_CRASH"
+    },
+    "founder_gate_history": {
+      "initial_failure": 52144003121,
+      "later_success": 52144038216,
+      "current_disposition": "PASS; later exact-head gate result supersedes initial gate-format failure"
+    }
+  },
+  "interpretation": {
+    "passed_checks_are_exact_head_only": true,
+    "three_remaining_acceptance_failures": [
+      "browser contradiction-clerk locator",
+      "quest-board retained refusal-inspection locator",
+      "android source-observatory unexpected discovery and renderer-process crash"
+    ],
+    "no_physical_device_acceptance": true,
+    "no_merge_or_deployment": true
+  }
+}
