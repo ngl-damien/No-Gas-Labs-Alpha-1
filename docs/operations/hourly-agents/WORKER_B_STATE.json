@@ -5,7 +5,7 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 15,
+  "state_revision": 16,
   "state_branch": "state/greenfield-transition-worker-b",
   "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; PR4_EVENT_STORE_FSYNC_AND_CROSS_PROCESS_LOCKING_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_PASS; FOUNDER_SCOPED_ALPHA1_PR842_GAMEPLAY_CANDIDATE_OPEN; EXACT_HEAD_CI_PARTIAL",
   "phase": "HANDOFF",
@@ -48,7 +48,7 @@
   "last_run": {
     "run_id": "NGL-WB-2026-12-27-ALPHA1-ARMOR-BEARER-05",
     "observed_on": "2026-12-27",
-    "status": "CANDIDATE_OPEN; EXACT_HEAD_CI_PARTIAL; SIX_CHECKS_PASS; FIVE_CHECKS_PENDING",
+    "status": "CANDIDATE_OPEN; EXACT_HEAD_CI_PARTIAL; SIX_CHECKS_PASS; FIVE_CHECKS_PENDING; HANDOFF_POSTED",
     "commit_head": "eb9057509e5aee755939da87968e5b4241a4653c",
     "alpha1_pr": 842,
     "alpha1_branch": "feat/armor-bearer-forge-guide-current-main-20261227-run3",
@@ -120,7 +120,8 @@
       ],
       "android_apk_assembly": "PASS",
       "android_emulator_journey": "IN_PROGRESS"
-    }
+    },
+    "pr_comment_id": 8125113735
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-ALPHA1-ARMOR-BEARER-05.json",
   "last_checkpoint": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/842",
