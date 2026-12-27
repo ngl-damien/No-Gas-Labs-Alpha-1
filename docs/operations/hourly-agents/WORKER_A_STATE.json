@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 22,
+  "state_revision": 23,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "GREENFIELD_ACTIVE; ANDROID_CI_KVM_RESOLVED; MAVEN_429_RETRY_PROPOSAL_UNDER_VERIFICATION",
-  "phase": "WORKING",
+  "transition_status": "GREENFIELD_ANDROID_CI_COMPILE_BLOCKER_IDENTIFIED; PR8_FAILED_EXACT_HEAD; OWNER_HANDOFF",
+  "phase": "HANDOFF",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -22,10 +22,10 @@
     "target_protocol_status": "GREENFIELD_ROOT_AND_PROJECT_DOCS_AND_ICRH_PROTOCOL_READ; CHECKPOINT_AND_RELAY_RECONCILED",
     "source_inspection": "PR2_PR3_PR4_PR5_EXACT_HEAD_AND_CI_RECONCILED",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
-    "work_branch": "docs/worker-a-continuity-relay-20261227-run004",
-    "work_pr": 6,
-    "work_head": "b553bdd3a4002db93c06da903340b0f56ad5f209",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED"
+    "work_branch": "fix/android-ci-maven-429-retry-20261227-run02",
+    "work_pr": 8,
+    "work_head": "58c7a427396d8e3ec65a99f4c28f6e6970c59836",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; EXACT_HEAD_ANDROID_RUN_FAILED_AT_JAVA_COMPILATION"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
@@ -39,30 +39,33 @@
     "schedule_modified": false
   },
   "lease": {
-    "status": "ACTIVE",
-    "run_id": "NGL-WA-2026-12-27-SCHED-20261227T173954Z-02",
-    "claimed_at": "2026-12-27T17:43:15Z",
-    "expires_at": "2026-12-27T18:38:15Z"
+    "status": "NONE",
+    "run_id": null,
+    "claimed_at": null,
+    "expires_at": null,
+    "released_at": "2026-12-27T17:51:00Z"
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-27-SCHED-20261227T173954Z-02",
-    "status": "IN_PROGRESS",
+    "status": "COMPLETED_WITH_OWNER_BLOCKER",
     "invocation": "SCHEDULED_AUTOMATION_RUNTIME; EXACT_TASK_TITLE_MATCHED; SCHEDULE_OCCURRENCE_CORRELATION_NOT_INDEPENDENTLY_ESTABLISHED",
-    "result": "BOOTSTRAP_RECONCILED; GREENFIELD_PR7_KVM_FIX_VERIFIED_BY_EXACT_HEAD_CI_STEP; PR8_MAVEN_429_RETRY_PROPOSAL_OPEN; EXACT_HEAD_CI_IN_PROGRESS",
-    "started_at": "2026-12-27T17:43:15Z"
+    "result": "PR7_KVM_AND_EMULATOR_STEPS_PASS; PR8_EXACT_HEAD_FAILS_AT_ANDROID_JAVA_COMPILATION_ON_UNSUPPORTED_JSONOBJECT_KEYSET; PR5_OWNER_UNKNOWN; DIAGNOSTIC_HANDOFF_POSTED",
+    "completed_at": "2026-12-27T17:51:00Z",
+    "process_deviation": "Mandatory Alpha-1 relay and Worker B state were read after initial repository inspection and implementation had begun; this is recorded in the append-only correction."
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-09da84a5-01.json",
-  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
-  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/5#issuecomment-8125379052",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-20261227T173954Z-02.json",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/8",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/5#issuecomment-8126656200",
   "blockers": [
-    "PR5_ANDROID_EMULATOR_STARTUP_FAILS_BECAUSE_HOSTED_RUNNER_USER_LACKS_DEV_KVM_PERMISSION; INSTRUMENTATION_NOT_RUN",
-    "PR5_BRANCH_OWNER_NOT_ESTABLISHED; DO_NOT_EDIT_ACTIVE_APP_OR_WORKFLOW_PATHS_UNTIL_OWNERSHIP_CONFIRMED",
-    "GREENFIELD_MAIN_HAS_NO_CHECKPOINT_OR_CONTINUITY_RELAY; PR2_CHECKPOINT_AND_PR6_RELAY_REMAIN_UNMERGED_PROPOSALS",
-    "NO_PHYSICAL_DEVICE_INSTALL_OR_FOUNDER_WORKFLOW_ACCEPTANCE",
-    "NATIVE_ANDROID_ICRH_PERSISTENCE_AND_CROSS_LANGUAGE_SERIALIZATION_NOT_YET_ACCEPTED_AS_A_COMPLETE_FOUNDER_WORKFLOW"
+    "PR5_ANDROID_JAVA_COMPILATION: IcrhStore.java lines 455 and 491 call JSONObject.keySet(), unavailable in Android platform org.json.JSONObject; instrumentation not executed.",
+    "PR5_ACTIVE_SOURCE_OWNER_NOT_ESTABLISHED; Worker A has not edited the active application source.",
+    "PR8_EXACT_HEAD_ANDROID_RUN_52147304273_FAILED_BEFORE_INSTRUMENTATION; APK assembly/checksum/artifact upload skipped.",
+    "PR8_MAVEN_429_RETRY_BRANCH_NOT_EXERCISED; retry is implemented but not demonstrated by the current run.",
+    "NO_PHYSICAL_DEVICE_INSTALL_LAUNCH_OR_FOUNDER_ACCEPTANCE.",
+    "GREENFIELD_MAIN_CHECKPOINT_AND_CONTINUITY_RELAY_REMAIN_UNMERGED_PROPOSALS."
   ],
-  "next_action": "Inspect PR #8 exact-head Android workflow 52147304273. If instrumentation and APK checks pass, record exact artifact evidence; if failure occurs, diagnose exact failed step. Do not merge PRs or edit Worker B paths.",
-  "last_run_record_correction": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-09da84a5-01-CORRECTION-01.json",
+  "next_action": "Poll for PR5 owner response to comment 8126656200. Once the owner repairs Android JSONObject key enumeration, rerun exact-head PR8 Android workflow and require instrumentation, APK assembly, checksum, and artifact upload to pass. Do not edit PR5 source without ownership confirmation; do not merge.",
+  "last_run_record_correction": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-20261227T173954Z-02-CORRECTION-01.json",
   "related_steering_pr": {
     "repository": "ngl-damien/No-Gas-Labs-Alpha-1",
     "number": 843,
