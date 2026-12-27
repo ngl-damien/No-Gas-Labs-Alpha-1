@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 14,
+  "state_revision": 15,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "ICRH_CPP_HOST_CONFORMANCE_PASS; ANDROID_CHECKPOINT_BUILD_IN_PROGRESS; ALPHA1_RELAY_GATES_PASS_BROWSER_PENDING; ALPHA1_PR840_ACCEPTANCE_FAILED",
   "phase": "AWAITING_EXTERNAL_ACCEPTANCE",
@@ -157,10 +157,10 @@
     "GREENFIELD_MAIN_HAS_NO_CHECKPOINT_ON_MAIN; CHECKPOINT_REMAINS_ON_UNMERGED_PR2_BRANCH",
     "NO_PHYSICAL_DEVICE_INSTALL_OR_FOUNDER_WORKFLOW_ACCEPTANCE"
   ],
-  "next_action": "Poll Alpha-1 PR #843 corrected head f1b1d6e1a1f8d6408bef44e767fa172500dfb7a6: Verify 52139032381 and Browser 52139032438. The preceding Browser run 52138227231 failed at Source Observatory summary count; inspect the current run's diagnostics if it fails. Keep all PRs unmerged. Next substantive design: native Android storage adapter around the tested C++17 canonical serializer, with app-private persistence/lifecycle/recovery semantics; do not modify Worker B's PR #4.",
+  "next_action": "Poll Alpha-1 PR #843 Browser Acceptance run 52139032438 on head f1b1d6e1a1f8d6408bef44e767fa172500dfb7a6. Founder Protocol Gate, Genesis and Verify pass. If Browser fails, inspect the exact Source Observatory/Guild Hall diagnostic and do not alter product source from this governance-only PR. Keep all PRs unmerged.",
   "last_run_record_blob_sha": "4a58f72e01d91bc5407103fe4b49c19ade7d5804",
   "post_close_observation": {
-    "observed_at": "2026-12-27T16:40:15.767Z",
+    "observed_at": "2026-12-27T16:40:39.887Z",
     "greenfield_pr2": {
       "head": "f99a3b5d4dc0178254c82b7500926fa5062c2070",
       "workflow_run": 52138786742,
@@ -192,7 +192,7 @@
       },
       "verify": {
         "run": 52139032381,
-        "status": "IN_PROGRESS"
+        "status": "PASS"
       },
       "browser": {
         "run": 52139032438,
