@@ -1,3 +1,13 @@
+## PR #839 hosted-gate correction — 2026-12-27
+
+- **Observed:** Founder Protocol Gate run [52098136883](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098136883) passed its governance preflight and all gate unit tests, then failed because the initial PR body omitted seven mandatory Founder-facing sections, the six self-audit standards, and the relay/preflight status.
+- **Correction:** Updated PR #839's description with the exact required headings, substantive content, all six self-audit standards, explicit `GOVERNANCE-ONLY` classification, exact evidence links, local-test `NOT RUN` explanation, and canonical relay path. No source or test file change was required for this failure.
+- **Trigger:** A body-only edit did not produce a new run with the updated event payload. The relay and checkpoint have been amended append-only to trigger a new synchronize event. The corrected gate result remains pending.
+- **Other exact-head checks:** Full Verify [52098136905](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098136905) PASS. Other mobile/world checks were still running at the last observation.
+- **Authority:** PR #839 remains draft/open/unmerged. No worker state, saved task, schedule, enable state, product/runtime source, Greenfield source, credentials, permissions, or deployment changed.
+
+---
+
 ## ChatGPT post-merge transition audit — 2026-12-27
 
 - **Objective:** reconcile Alpha-1's stale transition status after PR #838 and Greenfield PR #1 merged; independently establish what remains before the two hourly work lanes can operate.
