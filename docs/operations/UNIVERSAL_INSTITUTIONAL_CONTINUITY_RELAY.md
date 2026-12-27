@@ -583,3 +583,15 @@ No application source, worker state, task prompt, schedule, enable state, or pro
 **No scope expansion:** No product/runtime source, worker state, saved task, prompt, schedule, credential, permission, trust anchor, or protected setting was changed. PR #841 remains open and unmerged. Local preflight/tests remain NOT RUN. Additional cash cost: $0.
 
 **Next:** Verify the Founder Protocol Gate on the new exact head. If the live PR-record check passes, inspect Full Verify, Genesis, Browser, and other exact-head workflows to terminal state. Do not merge this documentation PR or reactivate scheduled tasks.
+
+
+
+### Relay v2.11.2 — 2026-12-27 — Founder Protocol Gate classification correction
+
+**Observed failure preserved:** On PR #841 head `a6e5b6a1f297f6f2b7beb0fe20f4810775e8884a`, Founder Protocol Gate run [52117212934](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52117212934) passed the governance preflight, all 26 gate unit tests, and the required section/evidence/self-audit/continuity checks. The live PR evaluator then classified the work as `RUNTIME`, because the classification parser scans for recognized tokens in priority order and the combined text `GOVERNANCE-ONLY; DOCUMENTATION-ONLY. No product/runtime implementation` contained the higher-priority token `RUNTIME`. It consequently demanded product-code and test-path changes. This is a PR-record classification ambiguity, not a relay or source defect.
+
+**Correction:** PR #841's Work classification section now contains only the unambiguous token `GOVERNANCE-ONLY`. Its Founder-facing outcome explicitly states that no new user-facing capability was delivered and explains the practical value: the Founder can inspect current Greenfield PRs, exact tested commits, ownership boundaries, and acceptance gaps from one preserved handoff. The PR body also records this second failed gate attempt and the exact cause. A new append-only commit triggers another exact-head evaluation.
+
+**No scope expansion:** No product/runtime or test source, worker state, saved task, prompt, schedule, credential, permission, trust anchor, or protected setting was changed. PR #841 remains open and unmerged. Local preflight/tests remain NOT RUN. Additional cash cost: $0.
+
+**Next:** Verify the Founder Protocol Gate on the new exact head, then inspect all other exact-head workflows to terminal state. Preserve any further failure; do not merge on the basis of partial checks.
