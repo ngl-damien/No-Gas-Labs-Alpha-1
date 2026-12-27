@@ -5,7 +5,7 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 7,
+  "state_revision": 8,
   "state_branch": "state/greenfield-transition-worker-b",
   "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; MMORPG_RUNTIME_CORE_AND_DURABLE_JOURNAL_PROPOSED; DRAFT_PR_OPEN; EXACT_HEAD_HOSTED_BUILD_AND_RECOVERY_TESTS_PASS",
   "phase": "DURABLE_WORLD_EVENT_JOURNAL",
@@ -70,5 +70,7 @@
     "NO_ANDROID_DEVICE_OR_END_TO_END_MMORPG_ACCEPTANCE",
     "GREENFIELD_MAIN_CANONICAL_CHECKPOINT_AND_CONTINUITY_RELAY_ABSENT; WORKER_A_OWNS_CROSS_CUTTING_FOUNDATION"
   ],
-  "next_action": "Review the event-journal trust boundary and design a platform-backed durable storage adapter with explicit flush/fsync semantics, single-writer locking and authenticated evidence receipt recovery; then add Android offline lifecycle integration only after the platform adapter is verified. Do not duplicate Worker A's ICRH or Android work."
+  "next_action": "Review the event-journal trust boundary and design a platform-backed durable storage adapter with explicit flush/fsync semantics, single-writer locking and authenticated evidence receipt recovery; then add Android offline lifecycle integration only after the platform adapter is verified. Do not duplicate Worker A's ICRH or Android work.",
+  "last_run_closeout": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-02-CLOSEOUT.json",
+  "last_run_closeout_blob_sha": ""
 }
