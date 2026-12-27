@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_RECORD",
+  "run_id": "NGL-WB-2026-12-27-WALKABLE-WORLD-08",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "automation_run_id": "729884ed-e448-8331-b9fe-deeb4b35ac68",
+  "started_at": "2026-12-27T23:14:11Z",
+  "completed_at": "2026-12-27T23:20:52Z",
+  "status": "WALKABLE_INSTITUTIONAL_WORLD_IMPLEMENTED; CODE_HEAD_CTEST_5_OF_5_AND_ANDROID_APK_BUILD_PASS; CHECKPOINT_HEAD_WORLD_TESTS_PASS; CHECKPOINT_HEAD_ANDROID_BUILD_IN_PROGRESS; PR12_OPEN_DRAFT_UNMERGED",
+  "routing": {
+    "control_plane": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "target": "ngl-damien/Greenfield-Foundation-",
+    "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+    "task_identity": "EXACT_AUTOMATION_ID_CONFIRMED"
+  },
+  "bootstrap": {
+    "alpha1_sequence": "READ_IN_REQUIRED_ORDER; CHUNKED_RELAY_COMPLETE",
+    "greenfield_sequence": "AGENTS_READ_FIRST; README_ARCHITECTURE_IMPLEMENTATION_PLAN_ICRH_PROTOCOL_READ; PROJECT_MANAGER_404; CHECKPOINT_AND_RELAY_READ_FROM_PR6_BRANCH"
+  },
+  "baseline": {
+    "alpha1_main": "7b92f0fb7bf407471b6e55ad2df2633cdeb5930f",
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "worker_a_state_revision": 28,
+    "worker_a_lease": "NONE",
+    "worker_b_state_revision_before_run": 26,
+    "worker_b_lease_before_run": "NONE",
+    "pr12_base": "a3af93c3d77300e418a844014c61de9c30c3c58a"
+  },
+  "implementation": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "branch": "work/native-institutional-world-chronicle-20261227-run06",
+    "pr": 12,
+    "pr_url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/12",
+    "code_head": "9f152ea4f47d0aa97ce90f5417597631e91a1250",
+    "latest_pr_head": "ee1bce533a4c6aa6c096e26dd420d7f52d52ea64",
+    "latest_pr_head_change": "CHECKPOINT-ONLY; APPLICATION CODE UNCHANGED",
+    "commits": [
+      "5c37dee2f2328549f335ddedd253094232e76b34",
+      "8e5b89e403450a834771dbb90646ae82a9dde0f1",
+      "7eec0d6ca5e6bfc26b00e8d3099bad51bb753c41",
+      "807782bb38733c870049b71c72423f2eca9f5ee6",
+      "99bd2fe21fc11bec570f25e294c8afc12610388b",
+      "69b726336a9bf2563db54d38317eb14321ea0345",
+      "9f152ea4f47d0aa97ce90f5417597631e91a1250",
+      "ee1bce533a4c6aa6c096e26dd420d7f52d52ea64"
+    ],
+    "changed_paths": [
+      "world/include/ngl/world_navigation.hpp",
+      "world/src/world_navigation.cpp",
+      "world/tests/world_navigation_test.cpp",
+      "world/CMakeLists.txt",
+      "app/src/main/cpp/main.cpp",
+      "LATEST_CHECKPOINT.md"
+    ],
+    "capabilities": [
+      "Deterministic nine-location 3x3 topology with unique coordinates and orthogonal corridors",
+      "Guild Hall spawn; touch current node to enter; touch adjacent node to walk one edge; non-adjacent jumps rejected",
+      "Native renderer displays corridors, current location and reachable nodes",
+      "Movement remains session-local and is not a physical visit, evidence event, XP, inventory, skill, quest, or authority transition"
+    ],
+    "source_readback": {
+      "world/include/ngl/world_navigation.hpp": "fdf111186214158d0bcc774d5b2a88a19d9a8425",
+      "world/src/world_navigation.cpp": "7cd51beb101b9161bd9c54860bc091bd6406a972",
+      "world/tests/world_navigation_test.cpp": "cba76f61c3328e23ecbbdee28f2e1698fbac4dd2",
+      "world/CMakeLists.txt": "15db838216c85bc3074d8399624b2c2b4ded897f",
+      "app/src/main/cpp/main.cpp": "25097942e2895d112bcd32f969a7f89fef0cca8c"
+    }
+  },
+  "verification": {
+    "code_head_host": {
+      "status": "SUCCESS",
+      "workflow_run": 52187030047,
+      "job_id": 161377694119,
+      "cmake_release": "PASS",
+      "cpp17_build": "PASS",
+      "ctest": "5/5 PASS",
+      "tests": [
+        "world_runtime_tests",
+        "institutional_world_tests",
+        "world_history_tests",
+        "world_history_view_tests",
+        "world_navigation_tests"
+      ],
+      "job_log_inspected": true,
+      "local_tests": "NOT_RUN"
+    },
+    "code_head_android": {
+      "status": "SUCCESS",
+      "workflow_run": 52187030054,
+      "job_id": 161377694968,
+      "exact_head": "9f152ea4f47d0aa97ce90f5417597631e91a1250",
+      "native_cpp_abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "gradle_assemble_debug": "PASS",
+      "apk_sha256": "f339286bc15ecf0c132042005e6fcdda7aa109430497d724e3031d5d35f35849",
+      "artifact_id": 18005394908,
+      "artifact_zip_sha256": "5a3afdf331f6261b2bc1a1a6e5c80e931fa020b328ccdefb4d41af41ddd7f803",
+      "job_log_inspected": true
+    },
+    "latest_pr_head": {
+      "head": "ee1bce533a4c6aa6c096e26dd420d7f52d52ea64",
+      "world_runtime": {
+        "status": "SUCCESS",
+        "workflow_run": 52187276274
+      },
+      "android": {
+        "status": "IN_PROGRESS",
+        "workflow_run": 52187276277
+      },
+      "note": "The PR-head commit changes only LATEST_CHECKPOINT.md; code-head CTest and Android results above cover all application changes."
+    },
+    "physical_android_device": "NOT_TESTED",
+    "founder_acceptance": "NOT_TESTED"
+  },
+  "donor_reuse": {
+    "greenfield_pr4": "Institutional catalog, nine quests, bounded NPC role metadata reused",
+    "greenfield_pr10": "Append-only non-progression Chronicle and fail-closed restore reused",
+    "alpha1_pr195": "Guild Hall collaborator packet and response-validation patterns inspected read-only; stale ancestry not transplanted",
+    "alpha1_pr349": "TownSquare Commons world-object/publication patterns inspected read-only; stale ancestry not transplanted",
+    "alpha1_pr830": "Hostile projection accessor/proxy-safe tests inspected read-only",
+    "alpha1_pr842": "Read-only revalidation; no Alpha-1 product changes"
+  },
+  "alpha1_pr842_observation": {
+    "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+    "state": "OPEN_DRAFT_UNMERGED",
+    "passed": [
+      52144038216,
+      52144003108,
+      52144003128,
+      52144003097,
+      52144003103,
+      52144003117,
+      52144003134,
+      52144003133
+    ],
+    "failed": {
+      "browser": 52144003114,
+      "quest_board": 52144003143,
+      "android": 52144003125
+    },
+    "android_root_cause": "UNKNOWN"
+  },
+  "other_worker": {
+    "worker_a_state_revision": 28,
+    "worker_a_lease": "NONE",
+    "pr13_head": "f51e38db4dd1d82f1494a1b2f9a4ddfcb4f615a1",
+    "pr13_host_tests": "45/45 PASS",
+    "worker_a_pr6": "OPEN_DRAFT_UNMERGED"
+  },
+  "limits": [
+    "No physical Android installation/touch/lifecycle acceptance",
+    "Position is session-local and not persisted",
+    "No authenticated actor identity or production evidence verifier",
+    "No Chronicle submission UI or event-backed progression",
+    "No offline multi-device sync or multiplayer",
+    "No live bounded LLM NPC execution",
+    "Alpha-1 PR842 Browser/Quest Board/Android failures remain"
+  ],
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "external_publication": false,
+    "spending_usd": 0,
+    "credentials_or_permissions_changed": false,
+    "scheduler_changed": false,
+    "key_or_trust_operation": false,
+    "canonical_game_state_mutation": false
+  }
+}
