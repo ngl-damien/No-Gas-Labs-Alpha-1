@@ -1515,3 +1515,11 @@ PR #418 code/test head `f9b10ba3734cc365f6c5229c6040843a920ab999` corrects the A
 - **Verification:** Local Node/preflight/Playwright execution was NOT RUN in this connector-only session. Hosted checks for the new direct-main candidate are required; no pass is inferred from the source branch's earlier checks.
 - **Limits:** This is a proposed fixed-local guide and route, not a live LLM NPC, not a new transfer authority, not multiplayer identity proof, and not a completed MMORPG. It is not integrated into main until reviewed and merged. No canonical world state, player XP, inventory, Founder authority, credentials, permissions, release, or deployment changed.
 - **Next:** inspect exact-head hosted Verify, Genesis, Browser, Android, and relevant mobile acceptance; repair only attributable failures. Keep the PR open for Founder review. No merge or deployment requested.
+
+### Run 273 extension — Armor Bearer mobile encounter acceptance
+
+- Selectively transplanted the mobile encounter acceptance from PR #813 onto current main. The transplant was applied as a bounded patch, not by replacing the 373-commits-behind donor file.
+- `scripts/verify-quest-board.py` now exercises the fixed-local Armor Bearer from the actor-scoped Quest Board at both supported mobile widths (320px and 390px): explicit Approach, exact Forge routing, explicit Talk, focused guide, four steps, progress equality with the same actor's Quest Board objective, unique retained evidence links, and zero XP/artifact/version mutation from guide inspection.
+- `test/game-package.test.mjs` now requires `guild-npc-workbench.mjs` in the offline core-shell precache.
+- Current-main compare after the selective patch: 10 paths; the Quest Board script shows 129 additions and 0 deletions, and the package test adds 2 lines. No current-main script content was reverted.
+- This extension is included in the direct-main PR #842 candidate. Exact-head hosted acceptance is pending; the old PR #813's workflow results are not transferred.
