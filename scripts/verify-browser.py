@@ -3099,7 +3099,44 @@ def shared(browser,url,data,out):
             close_sheet(page)
             page.locator('#places-button').click()
             walk_to_location(page, 'Guild Hall')
-            expect(page.locator('#player-guild-board')).to_be_visible()
+            # Arrival opens the sheet before the shared institution requests
+            # finish rendering its player board. Wait for the actual board,
+            # not merely the modal-open transition.
+            try:
+                page.wait_for_function(
+                    """() => {
+                        const sheet = document.querySelector('#sheet');
+                        const title = document.querySelector('#sheet-title')?.textContent?.trim();
+                        return sheet && !sheet.hidden && title === 'Guild Hall' &&
+                            document.querySelector('#player-guild-board')?.getClientRects().length > 0;
+                    }""",
+                    timeout=30000
+                )
+            except Exception as error:
+                page.screenshot(path=str(out/'failed-guild-hall-board-render.png'))
+                diagnostics = page.evaluate("""() => {
+                    const world = document.querySelector('#world');
+                    const sheet = document.querySelector('#sheet');
+                    const board = document.querySelector('#player-guild-board');
+                    return {
+                      navigationTargetId: world?.dataset.navigationTargetId || null,
+                      navigationState: world?.dataset.navigationState || null,
+                      nearbyInstitutionId: world?.dataset.nearbyInstitutionId || null,
+                      sheetTitle: document.querySelector('#sheet-title')?.textContent || null,
+                      sheetKicker: document.querySelector('#sheet-kicker')?.textContent || null,
+                      sheetHidden: sheet?.hidden ?? null,
+                      modalOpen: document.body.classList.contains('modal-open'),
+                      boardExists: !!board,
+                      boardVisible: !!board && !!board.getClientRects().length,
+                      visibilityState: document.visibilityState,
+                      hasFocus: document.hasFocus()
+                    };
+                }""")
+                raise AssertionError(
+                    'Guild Hall player board did not render after explicit entry: ' +
+                    json.dumps(diagnostics)
+                ) from error
+            expect(page.locator('#player-guild-board')).to_be_visible(timeout=30000)
 
         # The fixed local Contradiction Clerk is a world adversary, not a
         # collaborator packet. Exercise approach/talk in the shared server world.
