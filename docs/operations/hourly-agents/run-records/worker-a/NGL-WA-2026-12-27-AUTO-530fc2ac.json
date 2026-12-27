@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_RECORD",
+  "run_id": "NGL-WA-2026-12-27-AUTO-530fc2ac",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "invocation": "SCHEDULED_AUTOMATION_RUNTIME; CURRENT_AUTOMATION_PEEK_RUN_ID_MATCHED_530fc2ac-bc24-832e-baff-156bfb556548",
+  "timestamps": {
+    "started_at": "2026-12-27T18:43:43Z",
+    "completed_at": "2026-12-27T18:56:51Z"
+  },
+  "routing": {
+    "control_plane": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "target": "ngl-damien/Greenfield-Foundation-",
+    "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+    "worker_b_state_read_only": true
+  },
+  "objective": "Improve ICRH reliability with a source-backed, bounded concurrency repair while preserving worker ownership, Founder authority, and the Alpha-1-to-Greenfield routing directive.",
+  "bootstrap": {
+    "alpha1_governing_documents": [
+      "AGENTS.md",
+      "RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "INSTITUTIONAL-CHARTER.md",
+      "FEATHERSTONIAN-PARADOX.md",
+      "UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (read in consecutive bounded ranges)",
+      "NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "FOUNDER_REPOSITORY_TRANSITION.md",
+      "TRANSITION_MANIFEST.json",
+      "WORKER_A_STATE.json",
+      "WORKER_B_STATE.json"
+    ],
+    "greenfield_documents": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "PROJECT_MANAGER.md (404)",
+      "LATEST_CHECKPOINT.md (absent on main; PR #6 proposal read)",
+      "CONTINUITY_RELAY.md (absent on main; PR #6 proposal read)",
+      "ICRH/PROTOCOL.md",
+      "ICRH/reference/README.md",
+      "ICRH/reference/SQLITE_LEDGER.md",
+      "ICRH/reference/icrh.py",
+      "ICRH/reference/test_icrh.py",
+      "ICRH/reference/test_sqlite_bootstrap_concurrency.py",
+      ".github/workflows/icrh-reference.yml"
+    ],
+    "process_deviation": "Initial repo metadata and Greenfield observations occurred before the prescribed sequential bootstrap. Those observations were discarded; the full Alpha-1 governing sequence was then completed, Greenfield root instructions/project docs/checkpoint/relay were read in order, and a fresh baseline was established. This run discloses the deviation and does not claim perfect first-operation ordering.",
+    "local_preflight": "NOT RUN; connector-only environment"
+  },
+  "fresh_state": {
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "greenfield_pr3": {
+      "head": "174ed30bf35a66006add696ec5b4f32f50891c77",
+      "state": "OPEN_NON_DRAFT_UNMERGED"
+    },
+    "greenfield_pr4": {
+      "head": "27bfb16272929e6ec7741ab6a30901f57eacc8fd",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "owner": "WORKER_B",
+      "workflow": 52151959407,
+      "result": "SUCCESS; CMAKE_CONFIGURE_PASS; CPP17_BUILD_PASS; CTEST_2_OF_2_PASS"
+    },
+    "greenfield_pr5": {
+      "head": "f6019e02a2aa2070c361b809abfca3122ccdfa03",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "owner": "UNKNOWN",
+      "blocker": "Android org.json.JSONObject.keySet() unavailable at IcrhStore.java lines 455 and 491; instrumentation and APK steps skipped."
+    },
+    "greenfield_pr8": {
+      "head": "58c7a427396d8e3ec65a99f4c28f6e6970c59836",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "workflow": 52147304273,
+      "result": "FAIL at Java compilation; KVM and emulator startup passed; Maven 429 retry not exercised."
+    },
+    "greenfield_pr9": {
+      "head": "69a6818a59df1a0e52eed73de9cded2028187ef3",
+      "base": "fix/icrh-json-boundary-validation-20261227-run1",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/9"
+    },
+    "alpha1_main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "alpha1_pr16": {
+      "state": "CLOSED_UNMERGED",
+      "head": "a82eff969608caa15775408a8e71a864e2bca3c5"
+    },
+    "alpha1_pr18": {
+      "state": "CLOSED_MERGED",
+      "merge_commit": "213f3b5c7771da24b36f9ce6ebdde871d22e4602"
+    },
+    "alpha1_founder_trust": {
+      "file_blob": "b3e805c2e7233ff866db1aabe004c0859fe7cde1",
+      "status": "NOT_ENROLLED"
+    },
+    "alpha1_signed_route": {
+      "server_blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+      "status": "SIGNED_DECISION_ROUTE_NOT_INTEGRATED"
+    }
+  },
+  "ranked_work": [
+    {
+      "rank": 1,
+      "task": "Verify ICRH reference first-open multi-process initialization; test-only proposal first",
+      "reason": "Existing concurrency tests pre-initialized the schema, leaving simultaneous first-open path unexercised."
+    },
+    {
+      "rank": 2,
+      "task": "Fix reproduced SQLite WAL first-open lock",
+      "reason": "Four spawned processes raced on PRAGMA journal_mode=WAL; one failed with sqlite3.OperationalError: database is locked."
+    },
+    {
+      "rank": 3,
+      "task": "Android bridge compile blocker",
+      "reason": "High priority but PR #5 owner remains unknown; no app-source edit permitted."
+    },
+    {
+      "rank": 4,
+      "task": "Founder authorization",
+      "reason": "Historical PR #16 is superseded by merged PR #18; current trust anchor is NOT_ENROLLED and live signed route is not integrated. Preserve fail-closed boundary."
+    }
+  ],
+  "work": {
+    "branch": "test/icrh-concurrent-first-open-20261227-run03",
+    "commits": [
+      "bc8ce7125f9eb2f17ff80239d0344f58225bfeb3",
+      "841f71079cd77b58c21b15fdc880d6cf6d23c065",
+      "69a6818a59df1a0e52eed73de9cded2028187ef3"
+    ],
+    "changed_paths": [
+      "ICRH/reference/test_sqlite_bootstrap_concurrency.py",
+      "ICRH/reference/icrh.py"
+    ],
+    "implementation": "Added eight-thread and four-spawned-process first-open tests. Reproduced process-level lock failure at PRAGMA journal_mode=WAL. Added a five-second bounded exponential-backoff retry only for SQLite BUSY/LOCKED errors around that pragma; unrelated errors still fail immediately.",
+    "pull_request": 9,
+    "pull_request_url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/9",
+    "pull_request_status": "OPEN_DRAFT_UNMERGED; BASED_ON_PR3_BRANCH; NO_MERGE"
+  },
+  "verification": {
+    "thread_only": {
+      "run": 52155252431,
+      "result": "SUCCESS",
+      "tests": "37/37",
+      "observed": "Eight-thread first-open test passed."
+    },
+    "reproduction": {
+      "run": 52155430814,
+      "result": "FAILURE",
+      "tests": "37/38",
+      "observed": "Four-process first-open test failed in SQLiteEventLedger.__init__ at PRAGMA journal_mode=WAL with sqlite3.OperationalError: database is locked."
+    },
+    "repair": {
+      "run": 52155664262,
+      "result": "SUCCESS",
+      "tests": "38/38",
+      "observed": "Both first-open thread and spawned-process tests passed on exact repair head 69a6818a59df1a0e52eed73de9cded2028187ef3."
+    },
+    "local_tests": "NOT_RUN",
+    "android": {
+      "run": 52147304273,
+      "result": "FAILURE",
+      "observed": "KVM access and emulator startup passed; javac failed at JSONObject.keySet() lines 455 and 491; instrumentation/APK/checksum/artifact skipped."
+    }
+  },
+  "continuity": {
+    "greenfield_pr6": {
+      "head": "70533c37d7e32943f53d6e6e9289d67c075050d3",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "checkpoint_blob": "0e3fd3af7a1590ae6aed5fc1c4de2391e2066c27",
+      "relay_blob": "76ca41d36e732c9be91cc4850d7e9b0b1ac7bac2",
+      "verified_readback": true
+    },
+    "next_action": "Resolve PR5 active owner. If Worker A is confirmed owner, implement Android-compatible JSONObject.keys() iteration preserving Unicode-scalar sorting and rerun exact-head Android instrumentation; otherwise preserve handoff and wait. Then progress independent fail-closed Founder approval/write-seam tests."
+  },
+  "limits": [
+    "No local tests or Android device acceptance.",
+    "PR #5 source ownership remains unknown; no app-source edit.",
+    "Worker B state and PR #4 gameplay untouched.",
+    "No merge, release, deployment, spending, external publication, credentials/permissions, key/trust operation, or scheduler mutation."
+  ],
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "external_publication": false,
+    "credentials_or_permissions": false,
+    "key_or_trust_operation": false,
+    "scheduler_change": false
+  },
+  "additional_cash_cost_usd": 0
+}
