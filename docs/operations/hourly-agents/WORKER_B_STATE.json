@@ -5,9 +5,9 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 10,
+  "state_revision": 11,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "WORKING; RESTORE_EVIDENCE_REVALIDATION",
+  "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; RESTORE_PATH_EVIDENCE_REVALIDATION_PROPOSED; EXACT_HEAD_HOSTED_TESTS_PASS",
   "phase": "RESTORE_EVIDENCE_REVALIDATION",
   "observed_on": "2026-12-27",
   "source_repository": {
@@ -22,7 +22,7 @@
     "target_protocol_status": "README_ARCHITECTURE_IMPLEMENTATION_PLAN_AND_ICRH_PROTOCOL_READ",
     "work_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
     "work_pr": 4,
-    "work_head": "0ee47397c2718f6b319fcd548554ca4b8ad55107",
+    "work_head": "76305524f9df480b6250254e938722f1d53dfc04",
     "work_pr_status": "OPEN_DRAFT_UNMERGED",
     "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a"
   },
@@ -32,45 +32,52 @@
     "status": "ACTIVE",
     "next_run_time": "2026-12-27T08:14:00-06:00",
     "last_scheduled_run_time": "2026-12-13T07:17:45.533447+00:00",
-    "immediate_run_now": "SUCCESS; INLINE_PROMPT_EXECUTED_IN_THIS_CONVERSATION",
+    "immediate_run_now": "SUCCESS; INLINE PROMPT EXECUTED IN THIS CONVERSATION",
     "invocation_was_scheduled_occurrence": false,
     "prompt_modified": false,
-    "schedule_modified": false
+    "schedule_modified": false,
+    "saved_prompt_repository_target": "LEGACY_ALPHA1_TEXT; LIVE_TRANSITION_MANIFEST_ROUTES_SUBSTANTIVE_WORK_TO_GREENFIELD; PROMPT_NOT_CHANGED"
   },
   "lease": {
-    "status": "ACTIVE",
-    "run_id": "NGL-WB-2026-12-27-WAYFINDER-03",
-    "claimed_at": "2026-12-27T13:44:37.692Z",
-    "expires_at": "2026-12-27T14:39:37.692Z"
+    "status": "NONE",
+    "run_id": null,
+    "claimed_at": null,
+    "expires_at": null
   },
   "last_run": {
-    "run_id": "NGL-WB-2026-12-27-WAYFINDER-02",
+    "run_id": "NGL-WB-2026-12-27-WAYFINDER-03",
     "observed_on": "2026-12-27",
     "invocation": "FOUNDER_REQUESTED_AUTOMATION_RUN_NOW_INLINE_EXECUTION",
-    "status": "COMPLETED_WITH_DURABLE_EVENT_JOURNAL; EXACT_HEAD_HOSTED_BUILD_AND_RECOVERY_TESTS_PASS",
-    "commit_head": "0ee47397c2718f6b319fcd548554ca4b8ad55107",
+    "status": "COMPLETED_WITH_RESTORE_EVIDENCE_REVALIDATION; EXACT_HEAD_HOSTED_TESTS_PASS",
+    "commit_head": "76305524f9df480b6250254e938722f1d53dfc04",
     "greenfield_pr": 4,
     "hosted_ci": {
       "status": "PASS",
-      "workflow_run_id": 52116919934,
-      "job_id": 161152570772,
-      "exact_checkout_sha": "0ee47397c2718f6b319fcd548554ca4b8ad55107",
+      "workflow_run_id": 52117936826,
+      "job_id": 161155810580,
+      "exact_checkout_sha": "76305524f9df480b6250254e938722f1d53dfc04",
       "ctest": "1_OF_1_PASS"
+    },
+    "failed_prior_head": {
+      "sha": "662dc9a7e87dc2df434a5ce14093569f6da68ab3",
+      "workflow_run_id": 52117869508,
+      "result": "FAIL; TEST FIXTURE SOURCE URI NOT UPDATED; CORRECTED ON CURRENT HEAD"
     }
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-02.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-03.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4",
-  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4#issuecomment-8121665783",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4#issuecomment-8121855532",
   "blockers": [
-    "WORLD_RUNTIME_AND_JOURNAL_ARE_DRAFT_PROPOSAL; NOT_MERGED_OR_INTEGRATED_INTO_ANDROID",
+    "WORLD_RUNTIME_AND_JOURNAL_REVALIDATION_ARE_DRAFT_PROPOSAL; NOT_MERGED_OR_INTEGRATED_INTO_ANDROID",
+    "EVIDENCE_VERIFIER_IS_INJECTED_POLICY; CURRENT_TEST_POLICY_IS_NOT_PRODUCTION_VERIFICATION_OR_ATTESTATION",
     "CRC32_IS_NOT_AUTHENTICATION_OR_TAMPER_PROTECTION",
-    "JOURNAL_RESTORE_DOES_NOT_REAUTHENTICATE_ORIGINAL_EVIDENCE",
-    "STANDARD_FLUSH_IS_NOT_FSYNC_LEVEL_POWER_LOSS_DURABILITY; NO_CROSS_PROCESS_LOCK",
-    "NO_PRODUCTION_EVIDENCE_RECEIPTS_AUTHENTICATED_ACTORS_PROTECTED_STORAGE_OR_CATALOG_MIGRATION",
-    "NO_ANDROID_DEVICE_OR_END_TO_END_MMORPG_ACCEPTANCE",
-    "GREENFIELD_MAIN_CANONICAL_CHECKPOINT_AND_CONTINUITY_RELAY_ABSENT; WORKER_A_OWNS_CROSS_CUTTING_FOUNDATION"
+    "FILE_STORE_STILL_LACKS_FSYNC_LEVEL_DURABILITY_AND_CROSS_PROCESS_LOCKING",
+    "WHOLE_JOURNAL_READ_AND_APPEND_RESCAN_SCALING_NOT_ESTABLISHED",
+    "NO_ANDROID_DEVICE_OR_END_TO_END_MMORPG_ACCEPTANCE; NO_MULTIPLAYER_OR_ANTI_CHEAT",
+    "GREENFIELD_MAIN_CANONICAL_CHECKPOINT_AND_CONTINUITY_RELAY_NOT_PRESENT; WORKER_A_OWNS_CROSS_CUTTING_FOUNDATION",
+    "SCHEDULE_ENABLED_HOURLY_BUT_LAST_RECORDED_SCHEDULED_RUN_IS_STALE; IMMEDIATE_MANUAL_RUN_IS_NOT_A_SCHEDULED_OCCURRENCE"
   ],
-  "next_action": "Review the event-journal trust boundary and design a platform-backed durable storage adapter with explicit flush/fsync semantics, single-writer locking and authenticated evidence receipt recovery; then add Android offline lifecycle integration only after the platform adapter is verified. Do not duplicate Worker A's ICRH or Android work.",
-  "last_run_closeout": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-02-CLOSEOUT.json",
-  "last_run_closeout_blob_sha": "ab28edbee7b8addbd733e985f0507b7f6b8e3a14"
+  "next_action": "Design and implement a platform-backed event-store adapter with explicit fsync and single-writer locking semantics, preserving mandatory evidence revalidation; test crash/partial-write recovery before any Android lifecycle integration.",
+  "last_run_closeout": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-03-CLOSEOUT.json",
+  "last_run_closeout_blob_sha": "9e0d124928d9c36463f31a569dbbe063aee010a3"
 }

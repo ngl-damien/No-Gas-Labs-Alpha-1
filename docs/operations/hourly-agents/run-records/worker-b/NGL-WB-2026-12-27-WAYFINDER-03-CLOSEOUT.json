@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_CLOSEOUT",
+  "run_id": "NGL-WB-2026-12-27-WAYFINDER-03",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "operational_name": "WAYFINDER",
+  "observed_on": "2026-12-27",
+  "completed_at_observed": "2026-12-27T13:49:12.740Z",
+  "status": "COMPLETED_WITH_RESTORE_EVIDENCE_REVALIDATION; EXACT_HEAD_HOSTED_TESTS_PASS",
+  "verified": {
+    "automation_run_now": "SUCCESS; INLINE PROMPT EXECUTED",
+    "schedule": "HOURLY; ENABLED; ACTIVE; UNCHANGED",
+    "last_scheduled_run_time": "2026-12-13T07:17:45.533447+00:00",
+    "scheduled_occurrence": "NOT ESTABLISHED; THIS WAS A MANUAL RUN_NOW INVOCATION",
+    "target_pr": 4,
+    "target_head": "76305524f9df480b6250254e938722f1d53dfc04",
+    "pr_status": "OPEN_DRAFT_UNMERGED",
+    "hosted_workflow_run": 52117936826,
+    "hosted_job": 161155810580,
+    "exact_checkout_sha": "76305524f9df480b6250254e938722f1d53dfc04",
+    "configure": "PASS",
+    "build": "PASS",
+    "ctest": "PASS; 1/1",
+    "run_record_blob_sha": "1868c764bd2b7764c9cb7882e7a67c21799217a1",
+    "worker_b_state_revision": 11
+  },
+  "implemented": [
+    "Persist evidence source URI in version-2 world journal records",
+    "Require a host-supplied EvidenceVerifier to restore non-empty journals",
+    "Re-run the verifier policy for every persisted event before publishing any player projection",
+    "Fail closed when the verifier is absent or rejects a persisted evidence candidate",
+    "Reject CRC-valid forged source records under the rejecting verifier fixture",
+    "Reject uint32 reward values outside the representable int range before narrowing",
+    "Retain restart/replay idempotency, catalog reward validation and torn-tail fail-closed behavior"
+  ],
+  "failed_attempts": [
+    {
+      "head": "662dc9a7e87dc2df434a5ce14093569f6da68ab3",
+      "workflow_run_id": 52117869508,
+      "job_id": 161155593125,
+      "conclusion": "failure",
+      "test_failure": "completed objective cannot award twice",
+      "cause": "duplicate-objective fixture changed evidence ID/digest but retained prior source URI",
+      "correction_commit": "76305524f9df480b6250254e938722f1d53dfc04",
+      "corrected_exact_head_workflow": 52117936826
+    }
+  ],
+  "limits": [
+    "The injected verifier remains a policy interface; the test policy is a fixture, not a production verifier or trust anchor.",
+    "CRC32 is not authentication, authorship proof, or tamper protection.",
+    "No signed verifier attestation, authenticated actor identity, protected Android storage, encryption, or production evidence receipt is implemented.",
+    "Standard file writer still lacks fsync-level power-loss guarantee and cross-process locking.",
+    "Whole-journal reads and append-time journal rescans remain; long-lived scaling is not established.",
+    "No Android lifecycle integration, device acceptance, multiplayer, anti-cheat, or complete MMORPG acceptance."
+  ],
+  "boundaries": [
+    "PR #4 remains draft/open/unmerged.",
+    "Worker A state, branch, PR #2, PR #3 and current work were not edited.",
+    "No default-branch write, merge, release, deployment, spending, credential/permission change.",
+    "No saved prompt or recurrence change; legacy prompt text remains subordinate to the merged transition manifest."
+  ],
+  "next_action": "Design and implement a platform-backed event-store adapter with explicit fsync and single-writer locking semantics, preserving mandatory evidence revalidation; test crash/partial-write recovery before any Android lifecycle integration."
+}

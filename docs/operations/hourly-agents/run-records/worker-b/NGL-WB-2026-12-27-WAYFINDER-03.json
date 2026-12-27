@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WB-2026-12-27-WAYFINDER-03",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "operational_name": "WAYFINDER",
+  "invocation": "FOUNDER_REQUESTED_AUTOMATION_RUN_NOW_INLINE_EXECUTION",
+  "observed_on": "2026-12-27",
+  "started_at_observed": "2026-12-27T13:44:37.692Z",
+  "completed_at_observed": "2026-12-27T13:49:12.740Z",
+  "status": "COMPLETED_WITH_RESTORE_EVIDENCE_REVALIDATION; EXACT_HEAD_HOSTED_TESTS_PASS",
+  "routing": {
+    "authority_source": "Alpha-1 main transition manifest",
+    "exact_task_id_match": true,
+    "worker": "B",
+    "lane": "MMORPG gameplay/world runtime/progression",
+    "worker_a_state_modified": false
+  },
+  "scheduler": {
+    "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+    "title": "Build NGL MMORPG",
+    "enabled": true,
+    "status": "ACTIVE",
+    "recurrence": "HOURLY",
+    "next_run_time": "2026-12-27T08:14:00-06:00",
+    "last_scheduled_run_time": "2026-12-13T07:17:45.533447+00:00",
+    "run_now_result": "SUCCESS; INLINE PROMPT EXECUTED IN THIS CONVERSATION",
+    "invocation_was_scheduled_occurrence": false,
+    "schedule_modified": false,
+    "prompt_modified": false,
+    "saved_prompt_repository_target": "LEGACY_ALPHA1_TEXT; LIVE_TRANSITION_MANIFEST_ROUTES_SUBSTANTIVE_WORK_TO_GREENFIELD; PROMPT_NOT_CHANGED"
+  },
+  "target": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "pull_request": 4,
+    "branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+    "base_branch": "main",
+    "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "verified_head": "76305524f9df480b6250254e938722f1d53dfc04",
+    "pr_status": "OPEN_DRAFT_UNMERGED",
+    "pr_comment_id": 8121855532
+  },
+  "implementation": {
+    "changed_paths": [
+      "world/include/ngl/world.hpp",
+      "world/src/world.cpp",
+      "world/src/event_store.cpp",
+      "world/tests/world_test.cpp",
+      "world/README.md"
+    ],
+    "capabilities": [
+      "Persist evidence source URI in version-2 world journal records",
+      "Require a host-supplied EvidenceVerifier to restore non-empty journals",
+      "Re-run the verifier policy for every persisted event before publishing any player projection",
+      "Fail closed when the verifier is absent or rejects a persisted evidence candidate",
+      "Reject CRC-valid forged source records under the rejecting verifier fixture",
+      "Reject uint32 reward values outside the representable int range before narrowing",
+      "Retain restart/replay idempotency, catalog reward validation and torn-tail fail-closed behavior"
+    ],
+    "verification": {
+      "workflow": "World runtime tests",
+      "workflow_run_id": 52117936826,
+      "job_id": 161155810580,
+      "job_conclusion": "success",
+      "exact_checkout_sha": "76305524f9df480b6250254e938722f1d53dfc04",
+      "cmake_release_configure": "PASS",
+      "cxx_build": "PASS",
+      "ctest": "PASS; 1/1 test target",
+      "log_evidence": "1/1 Test #1: world_runtime_tests ... Passed; 100% tests passed out of 1",
+      "local_execution": "NOT_RUN"
+    },
+    "failed_attempts": [
+      {
+        "head": "662dc9a7e87dc2df434a5ce14093569f6da68ab3",
+        "workflow_run_id": 52117869508,
+        "job_id": 161155593125,
+        "conclusion": "failure",
+        "test_failure": "completed objective cannot award twice",
+        "cause": "duplicate-objective fixture changed evidence ID/digest but retained prior source URI",
+        "correction_commit": "76305524f9df480b6250254e938722f1d53dfc04",
+        "corrected_exact_head_workflow": 52117936826
+      }
+    ]
+  },
+  "limitations": [
+    "The injected verifier remains a policy interface; the test policy is a fixture, not a production verifier or trust anchor.",
+    "CRC32 is not authentication, authorship proof, or tamper protection.",
+    "No signed verifier attestation, authenticated actor identity, protected Android storage, encryption, or production evidence receipt is implemented.",
+    "Standard file writer still lacks fsync-level power-loss guarantee and cross-process locking.",
+    "Whole-journal reads and append-time journal rescans remain; long-lived scaling is not established.",
+    "No Android lifecycle integration, device acceptance, multiplayer, anti-cheat, or complete MMORPG acceptance."
+  ],
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "credentials_or_permissions": false,
+    "worker_a_state_or_prs": false,
+    "scheduler_schedule_or_prompt": false
+  },
+  "next_action": "Design and implement a platform-backed event-store adapter with explicit fsync and single-writer locking semantics, preserving mandatory evidence revalidation; test crash/partial-write recovery before any Android lifecycle integration."
+}
