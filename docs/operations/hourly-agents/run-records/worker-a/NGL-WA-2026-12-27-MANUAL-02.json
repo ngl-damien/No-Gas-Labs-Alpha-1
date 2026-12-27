@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-27-MANUAL-02",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "invocation": {
+    "user_message": "Run",
+    "classification": "USER_REQUESTED_RUN",
+    "scheduler_correlation": "UNVERIFIED",
+    "scheduler_peek": {
+      "enabled": true,
+      "recurrence": "HOURLY",
+      "status": "ACTIVE",
+      "scheduled_run_id": "50d73a8f-6780-8333-93dc-1356244f7d62",
+      "scheduled_for": "2026-12-27T13:39:54Z",
+      "started_at": "2026-12-27T13:39:03.485697Z",
+      "completed_at": "2026-12-27T13:50:23.229719Z",
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6b31179f-9154-83e8-a618-6fc1edd5b220"
+      },
+      "correlation_to_this_run": "NOT_VERIFIED"
+    },
+    "worker_b_scheduler": {
+      "enabled": true,
+      "recurrence": "HOURLY",
+      "status": "ACTIVE",
+      "next_run_time": "2026-12-27T08:14:00-06:00",
+      "last_completed_scheduled_for": "2026-12-13T07:14:00Z"
+    },
+    "prompt_modified": false,
+    "schedule_modified": false
+  },
+  "timestamps": {
+    "started_at": "2026-12-27T13:41:51.336Z",
+    "completed_at": "2026-12-27T13:51:42.036Z"
+  },
+  "repositories": {
+    "alpha1": {
+      "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
+      "role": "BOOTSTRAP_AND_STEERING_ONLY",
+      "observed_main_head": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+      "work_pr": 840,
+      "work_branch": "fix/browser-observatory-label-expectation-20261227",
+      "work_head": "5ccb887cdaf2d40b1584b60e5c9d4c9f43f56c21",
+      "status": "OPEN_DRAFT_UNMERGED"
+    },
+    "greenfield": {
+      "full_name": "ngl-damien/Greenfield-Foundation-",
+      "role": "SUBSTANTIVE_DEVELOPMENT",
+      "observed_main_head": "a3af93c3d77300e418a844014c61de9c30c3c58a"
+    }
+  },
+  "work": [
+    {
+      "area": "Greenfield ICRH reference",
+      "pr": 3,
+      "branch": "fix/icrh-json-boundary-validation-20261227-run1",
+      "head": "d558d3af5b7c49a9e02d2152cfb2ecbfb2f9056e",
+      "status": "OPEN_NON_DRAFT_UNMERGED",
+      "hosted_ci": {
+        "run_id": 52117953250,
+        "result": "PASS",
+        "tests": "28/28"
+      },
+      "changes": [
+        "Malformed JSON-like boundary values are rejected as controlled ICRH errors.",
+        "Reconstruction counts only nonempty string evidence identifiers and validates required-evidence inputs.",
+        "Canonical serialization rejects non-finite/invalid values consistently.",
+        "Event factory applies defaults only for None; explicit empty IDs/timestamps and invalid falsey links/references are rejected.",
+        "SQLiteEventLedger adds optional Python-reference persistence, transactional/idempotent ingestion, reopen and concurrent-connection coverage.",
+        "SQLite export uses persisted rows and has one guarded export method; export after close is rejected.",
+        "Reference README and SQLite boundary documentation distinguish Python persistence from native Android integration."
+      ],
+      "limitations": [
+        "No local Python execution; hosted CI only.",
+        "SQLite reference is not integrated into the native Android application.",
+        "Stored hashes are integrity checks, not authentication."
+      ]
+    },
+    {
+      "area": "Greenfield Android shell and continuity checkpoint",
+      "pr": 2,
+      "branch": "feat/native-shell-bootstrap-20261227",
+      "head": "13cf0e4cec9b848a87bc0b15f46f517f78b21414",
+      "status": "OPEN_NON_DRAFT_UNMERGED",
+      "checkpoint": "LATEST_CHECKPOINT.md appended with cross-worker exact-head snapshots and self-audit.",
+      "hosted_ci": {
+        "run_id": 52118212565,
+        "result": "IN_PROGRESS_AT_CLOSEOUT"
+      },
+      "previous_exact_head_pass": {
+        "head": "73058cd5779b2aa7a18b6a2a3dab0e42a4ecccde",
+        "run_id": 52117624536,
+        "result": "PASS",
+        "artifact_id": 17978404538,
+        "artifact_size_bytes": 509136,
+        "archive_sha256": "e20d752194827c5f731c2b77d9bdc2d871ec8a57dc2ed6cb8c6cbcc0bd6bdf5d"
+      },
+      "limitations": [
+        "The current checkpoint commit is documentation-only; latest build workflow is still in progress.",
+        "No physical-device installation, launch or Founder acceptance."
+      ]
+    },
+    {
+      "area": "Greenfield MMORPG reference core",
+      "pr": 4,
+      "branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+      "head": "76305524f9df480b6250254e938722f1d53dfc04",
+      "owner": "Worker B",
+      "status": "OPEN_DRAFT_UNMERGED",
+      "hosted_ci": {
+        "run_id": 52117941386,
+        "result": "PASS",
+        "ctest": "1/1"
+      },
+      "cross_worker_review": {
+        "finding": "Restore must not expose persisted progress merely because a CRC is valid; re-run host evidence policy on every stored record.",
+        "disposition": "Worker B added source URI to evidence capability/event, requires verifier on nonempty restore, and added a forged-but-CRC-valid source rejection test.",
+        "prior_failure": {
+          "run_id": 52117873769,
+          "head": "662dc9a7e87dc2df434a5ce14093569f6da68ab3",
+          "cause": "Duplicate-objective test fixture omitted evidence_source_uri after the contract changed."
+        },
+        "correction_commit": "76305524f9df480b6250254e938722f1d53dfc04",
+        "follow_up_limits": [
+          "Verifier policy is a fixture in tests, not production artifact authentication.",
+          "CRC32 is not authentication.",
+          "No fsync-level power-loss guarantee or cross-process lock.",
+          "read_all materializes the full journal; aggregate memory and repeated full scans remain follow-up concerns."
+        ]
+      },
+      "worker_b_state": {
+        "branch": "state/greenfield-transition-worker-b",
+        "revision": 10,
+        "lease_run_id": "NGL-WB-2026-12-27-WAYFINDER-03",
+        "lease_status": "ACTIVE",
+        "modified_by_worker_a": false
+      }
+    },
+    {
+      "area": "Alpha-1 acceptance harness",
+      "pr": 840,
+      "branch": "fix/browser-observatory-label-expectation-20261227",
+      "head": "5ccb887cdaf2d40b1584b60e5c9d4c9f43f56c21",
+      "status": "OPEN_DRAFT_UNMERGED",
+      "changes": [
+        "Canonical local-NPC source places the Contradiction Clerk at Evidence Archive; test now approaches/talks there before separately entering Guild Hall.",
+        "Guild Hall board assertion now waits for the actual visible board up to 30 seconds and captures navigation/sheet/board diagnostics if readiness fails.",
+        "No runtime source, gate or assertion strength changed."
+      ],
+      "exact_head_checks": {
+        "founder_protocol_gate": {
+          "run_id": 52118128132,
+          "status": "PASS"
+        },
+        "genesis": {
+          "run_id": 52118128077,
+          "status": "PASS"
+        },
+        "full_verify": {
+          "run_id": 52118128079,
+          "status": "PASS"
+        },
+        "browser": {
+          "run_id": 52118128062,
+          "status": "IN_PROGRESS"
+        },
+        "android": {
+          "run_id": 52118128102,
+          "status": "IN_PROGRESS"
+        }
+      },
+      "previous_browser_failure": {
+        "run_id": 52117215898,
+        "head": "28cbb1f5f2343c08538ccd615268b5d0db88e319",
+        "stage": "Guild Hall player board immediate 5-second visibility assertion after explicit entry; new head adds readiness wait and diagnostics."
+      }
+    }
+  ],
+  "durable_handoffs": [
+    "https://github.com/ngl-damien/Greenfield-Foundation-/pull/2#issuecomment-8121818415",
+    "https://github.com/ngl-damien/Greenfield-Foundation-/pull/3#issuecomment-8121875350",
+    "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4#issuecomment-8121851387",
+    "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/840#issuecomment-8121898628"
+  ],
+  "governance": {
+    "merged_prs": [],
+    "deployments": [],
+    "releases": [],
+    "spending": 0,
+    "credentials_or_permissions_changed": false,
+    "external_publication": false,
+    "automation_prompts_or_schedules_changed": false,
+    "worker_b_state_or_branch_modified": false,
+    "founder_only_manifest_modified": false
+  },
+  "self_audit": {
+    "bootstrap_order_deviation": "The first repository operations queried PR metadata before the required sequential root-governance bootstrap. The sequence was then restarted and Alpha-1 AGENTS/scheduler protocol/charter/paradox/relay/Above-and-Beyond protocol and Greenfield AGENTS/README/architecture/implementation plan plus nested instructions were reread before subsequent source edits. This correction does not erase the initial ordering deviation.",
+    "verification_basis": "GitHub read-back and hosted CI only; no local Python/C++ execution or physical Android device acceptance.",
+    "next_run": "Poll Greenfield PR #2 run 52118212565 and Alpha-1 PR #840 runs 52118128062 and 52118128102; inspect Browser diagnostics if it fails. Keep PRs unmerged."
+  }
+}
