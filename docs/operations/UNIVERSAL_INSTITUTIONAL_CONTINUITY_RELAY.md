@@ -680,3 +680,16 @@ This is a PR-record classification/wording defect, not a source/test failure. Th
 - Greenfield PR #2 head `13143ba` Android build PASS (run 52115537141); PR #3 head `f3f8920` ICRH tests PASS, 15 tests (run 52115404815).
 - Worker A state branch revision 2 is current at the last state update; run record remains immutable.
 - Next: inspect new PR #840 exact-head gate and all applicable workflows; no merge or task activation.
+
+
+### Relay v2.11.7 — 2026-12-27 — Founder Protocol Gate passes after PR-record correction
+
+Founder Protocol Gate run [52115921715](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115921715) on PR #840 head `fbadbcbdcbe96ccacf95412c93336322da0871fb` **PASS**. The governance-document fingerprint, governance preflight regression suite, Founder-facing PR gate unit tests, and live PR-record/continuity enforcement all completed successfully. The log ends with: “Founder-facing PR record and continuity relay update are present.” This resolves the v2.11.6 PR-body classification/continuity wording failure on that exact head; the original failed run remains preserved as historical evidence.
+
+On the same `fbadbcbd` head, Genesis Evidence Invariant run [52115921757](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115921757) **PASS**. Full Verify [52115921735](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115921735) and Browser Acceptance [52115921755](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115921755) remained IN_PROGRESS; Android Alpha-1 [52115921740](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115921740) remained IN_PROGRESS at the last poll. This relay append changes the PR head again; inspect all exact-head checks on the new commit before any terminal verification claim.
+
+Greenfield PR #2 remains at head `13143ba15370e12f3ad92a14a2daa7a630a38622` with Android build run 52115537141 PASS and artifact 17978851653 uploaded; Greenfield PR #3 remains at head `f3f8920763e56846667bce3f0c709b8bfd4541f2` with ICRH Reference Tests run 52115404815 PASS, 15 tests. Both remain open/draft/unmerged.
+
+Worker A state revision 2 and immutable manual run record remain on `state/greenfield-transition-worker-a`; the automation's current enabled state remains UNKNOWN. No merge, release, deployment, spending, credentials, permission, Founder trust, or task setting changed.
+
+**Next:** Inspect the new Alpha-1 PR #840 exact-head workflows after this append. Preserve all pending/failing results. Keep PR #840, Greenfield #2 and Greenfield #3 unmerged for Founder review.
