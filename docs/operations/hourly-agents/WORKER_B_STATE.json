@@ -5,7 +5,7 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 22,
+  "state_revision": 23,
   "state_branch": "state/greenfield-transition-worker-b",
   "transition_status": "NATIVE_WORLD_AND_CHRONICLE_RENDERED_IN_ANDROID_CANDIDATE; EXACT_HEAD_HOST_CTEST_3_OF_3_PASS; ANDROID_APK_BUILD_PASS; PR12_OPEN_DRAFT_UNMERGED; PHYSICAL_DEVICE_NOT_TESTED",
   "phase": "HANDOFF",
@@ -84,7 +84,7 @@
     "new_capability": "Append-only non-progression history records with seven report/submission kinds, declared provenance and untrusted time claims, idempotent replay, conflicting-ID rejection, multi-process first-open/delivery tests, and fail-closed torn-tail recovery. History writes cannot alter XP/inventory/quest projections."
   },
   "last_run": {
-    "run_id": "NGL-WB-2026-12-27-AUTO-d96397a3",
+    "run_id": "d96397a3-c11c-8326-96a4-df13e241ff73",
     "observed_on": "2026-12-27",
     "started_at": "2026-12-27T21:09:50.251964Z",
     "completed_at": "2026-12-27T21:26:42Z",
