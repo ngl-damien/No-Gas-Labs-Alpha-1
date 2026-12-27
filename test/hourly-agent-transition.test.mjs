@@ -25,7 +25,7 @@ test("Founder transition manifest routes both existing task IDs to Greenfield", 
   assert.equal(manifest.state_management.per_worker_state_single_writer, true);
 });
 
-test("both worker seed states fail closed on the missing Greenfield root instructions", async () => {
+test("both worker seed states preserve their initial fail-closed bootstrap snapshot", async () => {
   const a = JSON.parse(await read("docs/operations/hourly-agents/WORKER_A_STATE.json"));
   const b = JSON.parse(await read("docs/operations/hourly-agents/WORKER_B_STATE.json"));
   for (const state of [a, b]) {
@@ -59,7 +59,19 @@ test("transition directive preserves the bootstrap stop and only the Founder-aut
   assert.match(directive, /does not include merging that PR or changing any other target file as part of the bootstrap action/);
   assert.match(directive, /scheduled workers remain blocked until the root instructions are merged to Greenfield/);
   assert.match(directive, /Do not fall back to Alpha-1 product work/);
-  assert.equal(manifest.repositories.substantive_work_target.bootstrap_status, "BLOCKED_ROOT_AGENTS_PR_PENDING_MERGE");
+  assert.equal(
+    manifest.repositories.substantive_work_target.bootstrap_status,
+    "ROOT_AGENTS_MERGED_AND_READ_ON_MAIN; PROJECT_DOCS_READ; CHECKPOINT_AND_RELAY_NOT_PRESENT"
+  );
+  assert.equal(
+    manifest.repositories.substantive_work_target.root_agents_observation.current_observation.default_branch_status,
+    "PRESENT_ON_MAIN; FETCHED_AND_READ_IN_FULL"
+  );
+  assert.equal(manifest.repositories.substantive_work_target.target_bootstrap_followup.project_manager, "HTTP_404_NOT_PRESENT");
+  assert.equal(manifest.worker_state_observation.worker_a_state_branch, "NOT_FOUND_IN_EXACT_BRANCH_SEARCH");
+  assert.equal(manifest.worker_state_observation.worker_b_state_branch, "NOT_FOUND_IN_EXACT_BRANCH_SEARCH");
+  assert.equal(manifest.scheduler_observation.worker_a.enabled, null);
+  assert.equal(manifest.scheduler_observation.worker_b.enabled, null);
   assert.equal(manifest.repositories.substantive_work_target.founder_authorization.merge_authorized, false);
   assert.equal(manifest.repositories.substantive_work_target.founder_authorization.other_target_writes_authorized, false);
 });
