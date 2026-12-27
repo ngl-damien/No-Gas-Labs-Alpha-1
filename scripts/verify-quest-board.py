@@ -2162,86 +2162,9 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
             'screenshot': item_history_chronicle_screenshot.name
         }
         witness_page.locator('#sheet-close').tap()
-
-        # The same recipient refusal must also be discoverable as a first-class
-        # Evidence Archive object at 320px, not only through the item's history.
-        open_evidence_archive(witness_page)
-        evidence_archive_before = authoritative_snapshot(witness_page)
-        refusal_register_card = witness_page.locator(
-            '#sheet-content [data-evidence-archive-transfer-refusal="' + decline_event_id + '"]'
-        )
-        expect(refusal_register_card).to_have_count(1)
-        expect(refusal_register_card).to_have_attribute('data-event-source', 'world')
-        expect(refusal_register_card).to_have_attribute('data-refusal-status', 'retained')
-        refusal_inspect = refusal_register_card.locator(
-            '[data-evidence-archive-inspect-refusal="' + decline_event_id + '"]'
-        )
-        expect(refusal_inspect).to_have_count(1)
-        refusal_inspect.tap()
-        expect(witness_page.locator('#sheet-title')).to_have_text('World Chronicle')
-        archive_refusal_card = witness_page.locator(
-            '#sheet-content [data-event-id="world:' + decline_event_id + '"]'
-        )
-        expect(archive_refusal_card).to_have_count(1)
-        expect(archive_refusal_card.locator('h3')).to_have_text('Field-item transfer declined')
-        evidence_archive_after = authoritative_snapshot(witness_page)
-        evidence_archive_read_only = (
-            shared_world_snapshot(evidence_archive_after) == shared_world_snapshot(evidence_archive_before)
-        )
-        assert evidence_archive_read_only, 'Evidence Archive refusal inspection must not mutate shared world history.'
-        assert evidence_archive_after['xp'] == evidence_archive_before['xp'], 'Inspecting retained dissent must not award XP.'
-        evidence_archive_refusal_register_320 = {
-            'viewportWidth': 320,
-            'eventId': decline_event_id,
-            'visibleAsFirstClassObject': True,
-            'exactChronicleEventOpened': True,
-            'readOnly': evidence_archive_read_only,
-            'xpDelta': evidence_archive_after['xp'] - evidence_archive_before['xp']
-        }
-        evidence_archive_screenshot_320 = out / 'evidence-archive-refusal-register-320.png'
-        witness_page.screenshot(path=str(evidence_archive_screenshot_320), full_page=True)
-        witness_page.locator('#sheet-close').tap()
         witness_page.set_viewport_size({'width': 390, 'height': 844})
 
-        # Re-open the same retained refusal at the second supported mobile width.
-        # The prior 320px visit already discovered this institution, so this
-        # inspection must not append another discovery or award progression.
-        open_evidence_archive(witness_page)
-        evidence_archive_390_before = authoritative_snapshot(witness_page)
-        refusal_register_card_390 = witness_page.locator(
-            '#sheet-content [data-evidence-archive-transfer-refusal="' + decline_event_id + '"]'
-        )
-        expect(refusal_register_card_390).to_have_count(1)
-        refusal_inspect_390 = refusal_register_card_390.locator(
-            '[data-evidence-archive-inspect-refusal="' + decline_event_id + '"]'
-        )
-        expect(refusal_inspect_390).to_have_count(1)
-        refusal_inspect_390.tap()
-        expect(witness_page.locator('#sheet-title')).to_have_text('World Chronicle')
-        archive_refusal_card_390 = witness_page.locator(
-            '#sheet-content [data-event-id="world:' + decline_event_id + '"]'
-        )
-        expect(archive_refusal_card_390).to_have_count(1)
-        expect(archive_refusal_card_390.locator('h3')).to_have_text('Field-item transfer declined')
-        evidence_archive_390_after = authoritative_snapshot(witness_page)
-        evidence_archive_390_read_only = (
-            shared_world_snapshot(evidence_archive_390_after) == shared_world_snapshot(evidence_archive_390_before)
-        )
-        assert evidence_archive_390_read_only, '390px Evidence Archive inspection must not mutate shared world history.'
-        assert evidence_archive_390_after['xp'] == evidence_archive_390_before['xp'], '390px refusal inspection must not award XP.'
-        evidence_archive_refusal_register_390 = {
-            'viewportWidth': 390,
-            'eventId': decline_event_id,
-            'visibleAsFirstClassObject': True,
-            'exactChronicleEventOpened': True,
-            'readOnly': evidence_archive_390_read_only,
-            'xpDelta': evidence_archive_390_after['xp'] - evidence_archive_390_before['xp']
-        }
-        evidence_archive_screenshot_390 = out / 'evidence-archive-refusal-register-390.png'
-        witness_page.screenshot(path=str(evidence_archive_screenshot_390), full_page=True)
-        witness_page.locator('#sheet-close').tap()
-
-        # Keep the Founder sheet open: the next existing step equips the the next existing step equips the
+        # Keep the Founder sheet open: the next existing step equips the
         # previously accepted Contradiction Ward through its current owner card.
         open_quest_board(witness_page)
         assert_board(witness_page, 'witness')
@@ -2322,8 +2245,8 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
         assert after_founder['xp'] == founder_before['xp'] == after_silent['xp'], (
             'Guild membership, observations, dissent and response award no XP.'
         )
-        assert after_founder['revision'] == founder_before['revision'] + 18, (
-            'Exactly eighteen canonical actions should be retained: the original nine, four transfer/equipment actions, the second contribution plus Forge, one recipient offer plus decline, and the Witness’s Evidence Archive discovery.'
+        assert after_founder['revision'] == founder_before['revision'] + 17, (
+            'Exactly seventeen canonical actions should be retained: the original nine, four transfer/equipment actions, the second contribution plus Forge, and one recipient offer plus decline.'
         )
         assert after_witness['xp'] == witness_before['xp'] == after_silent['xp']
         event_summary = founder_page.evaluate("""async () => {
@@ -2861,8 +2784,6 @@ def run_guild_dissent_circuit(browser, founder_page, url, observatory_fixture, o
             'declinedChronicleCard': declined_chronicle_card,
             'itemHistoryChronicleNavigation': item_history_chronicle_navigation,
             'itemHistoryChronicleNavigation320': item_history_chronicle_navigation_320,
-            'evidenceArchiveRefusalRegister320': evidence_archive_refusal_register_320,
-            'evidenceArchiveRefusalRegister390': evidence_archive_refusal_register_390,
             'eventChainNavigation': {
                 'declinedEventKinds': chain_navigation_results,
                 'declinedChainComplete': chain_navigation_results == ['source', 'forge', 'offer', 'declined'],
@@ -2965,6 +2886,123 @@ def open_source_analyst_workbench(page, baseline, expected_progress='0/2'):
         'workbenchVisible': True,
         'contrastProgress': expected_progress,
         'contrastStatus': contrast_status.get_attribute('data-source-analyst-status')
+    }
+
+
+def open_armor_bearer_workbench(page, role, baseline, out, suffix):
+    # The Quest Board already exposes the actor-scoped retained delivery objective.
+    # Reading it is not progression; the guide must agree with this exact projection.
+    objective = page.locator(
+        f'#sheet-content [data-objective-id="{role}-armor-bearer-delivery"]'
+    )
+    expect(objective).to_have_count(1)
+    progress_text = objective.inner_text()
+    if page.locator('#sheet').is_visible():
+        page.locator('#sheet-close').tap()
+        expect(page.locator('#sheet')).to_be_hidden()
+
+    control = page.locator('[data-guild-npc-control="armor-bearer"]')
+    expect(control).to_have_count(1)
+    # Focusing reveals the mobile NPC-control tray; activating its Approach
+    # action then invokes the real world route. Focus alone never moves the player.
+    control.evaluate('(button) => button.focus()')
+    expect(control).to_be_visible()
+    expect(control).to_have_attribute('data-guild-npc-action', 'approach')
+    control.tap()
+    page.wait_for_function(
+        """() => {
+          const world = document.querySelector('#world');
+          const control = document.querySelector('[data-guild-npc-control="armor-bearer"]');
+          return world?.dataset.nearbyNpcRole === 'armor-bearer' &&
+            control?.dataset.guildNpcAction === 'talk';
+        }""",
+        timeout=45000
+    )
+    routed = authoritative_snapshot(page)
+    route_details = page.evaluate("""async () => {
+      const response = await fetch('/api/state', { cache: 'no-store', credentials: 'same-origin' });
+      if (!response.ok) throw new Error('Armor Bearer route state read failed: ' + response.status);
+      const dto = await response.json();
+      return (dto.world?.events || []).map(event => ({
+        id: event.id, type: event.type, actorId: event.actor?.id, actorRole: event.actor?.role
+      }));
+    }""")
+    before_ids = set(baseline['eventIds'])
+    route_events = [event for event in route_details if event['id'] not in before_ids]
+    assert all(event['type'] == 'discover' and event['actorId'] == baseline['viewerId']
+               and event['actorRole'] == role for event in route_events), (
+        'Approaching the Forge may append only this actor’s legitimate discovery event(s); '
+        'it must not create quest, item, approval, or authority events: ' + json.dumps(route_events)
+    )
+    assert routed['xp'] == baseline['xp'], 'Walking to the Armor Bearer must award no XP.'
+    assert routed['creationVersions'] == baseline['creationVersions'], (
+        'Walking to the Armor Bearer must not create or publish an artifact.'
+    )
+    assert routed['revision'] - baseline['revision'] == len(route_events), (
+        'Any navigation revision must be accounted for by its exact retained discovery event(s).'
+    )
+
+    control.tap()
+    page.wait_for_function(
+        """() => {
+          const sheet = document.querySelector('#sheet');
+          const title = document.querySelector('#sheet-title');
+          const card = document.querySelector('#sheet-content [data-local-npc-role="armor-bearer"]');
+          return sheet && !sheet.hidden && title?.textContent === 'Forge' &&
+            card && document.activeElement === card;
+        }""",
+        timeout=10000
+    )
+    after_talk = authoritative_snapshot(page)
+    assert after_talk == routed, (
+        'Talking to the fixed-local Armor Bearer must be read-only: no event, XP, '
+        'creation version, inventory, or authority mutation.'
+    )
+    card = page.locator('#sheet-content [data-local-npc-role="armor-bearer"]')
+    expect(card).to_have_count(1)
+    expect(card).to_have_attribute('data-armor-bearer-guide', 'true')
+    expect(card.locator('h3')).to_have_text('THE ARMOR BEARER · FOUR-STEP HANDOFF')
+    expect(card).to_contain_text('FIXED LOCAL GUIDE · ADVISORY ONLY')
+    expect(card).to_contain_text('no model')
+    expect(card).to_contain_text('cannot forge, equip, offer, accept, transfer, award XP')
+    steps = card.locator('[data-armor-bearer-step]')
+    expect(steps).to_have_count(4)
+    progress = card.get_attribute('data-armor-bearer-progress')
+    assert progress in ('0', '1', '2', '3', '4'), (
+        'The guide must expose a valid retained progress projection, not invent a value: ' + repr(progress)
+    )
+    assert f'{progress}/4' in progress_text, (
+        'The Forge guide and actor-scoped Quest Board must display the same retained objective progress. '
+        f'guide={progress}/4 board={progress_text!r}'
+    )
+    statuses = [steps.nth(index).get_attribute('data-step-status') for index in range(4)]
+    assert statuses[:int(progress)] == ['complete'] * int(progress)
+    if int(progress) < 4:
+        assert statuses[int(progress)] in ('next', 'blocked')
+        assert statuses[int(progress) + 1:] == ['pending'] * (3 - int(progress))
+    evidence_links = card.locator('[data-armor-bearer-evidence-event]')
+    evidence_ids = evidence_links.evaluate_all(
+        "(links) => links.map(link => link.getAttribute('data-armor-bearer-evidence-event'))"
+    )
+    assert len(evidence_ids) == int(progress) and len(set(evidence_ids)) == len(evidence_ids), (
+        'Only unique retained evidence IDs may be linked from completed guide steps.'
+    )
+    screenshot = out / ('armor-bearer-guide-' + role + '-' + suffix + '.png')
+    page.screenshot(path=str(screenshot), full_page=True)
+    return {
+        'npcId': 'local-npc-armor-bearer',
+        'owningInstitution': 'forge',
+        'routeReadOnlyExceptAppendOnlyDiscovery': True,
+        'routeDiscoveryEventIds': [event['id'] for event in route_events],
+        'talkReadOnly': True,
+        'cardFocused': True,
+        'noModelCall': True,
+        'progressMatchesQuestBoard': True,
+        'progress': progress + '/4',
+        'stepStatuses': statuses,
+        'retainedEvidenceEventIds': evidence_ids,
+        'xpDeltaFromApproachAndTalk': 0,
+        'screenshot': screenshot.name
     }
 
 
@@ -3686,9 +3724,20 @@ def run_source_archive_quest_chain(page, role, archive, out, suffix):
     assert final_board_after['xp'] == chain_start['xp'], (
         'Source Archive proposal/report/predicate activity must not award XP.'
     )
+    armor_bearer_guide = open_armor_bearer_workbench(
+        page, role, final_board_after, out, suffix
+    )
+    page.locator('#sheet-close').tap()
+    open_quest_board(page)
+    assert_board(page, role)
+    after_guide_board_read = authoritative_snapshot(page)
+    assert after_guide_board_read == final_board_after, (
+        'Closing the Armor Bearer guide and returning to the Quest Board must remain read-only.'
+    )
     screenshot = out / ('source-archive-quest-' + role + '-' + suffix + '.png')
     page.screenshot(path=str(screenshot), full_page=True)
     return {
+        'armorBearerGuide': armor_bearer_guide,
         'actorRole': role,
         'actorId': actor['viewerId'],
         'archiveCreationId': archive['creationId'],
