@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 9,
+  "state_revision": 10,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "GREENFIELD_PR2_PR3_PR4_HOSTED_CI_PASS; ALPHA1_ACCEPTANCE_IN_PROGRESS",
-  "phase": "AWAITING_ALPHA1_ACCEPTANCE",
+  "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; FRESH_RUN_REHYDRATED; CROSS_WORKER_REVIEW_IN_PROGRESS",
+  "phase": "WORKING",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -79,9 +79,10 @@
     "schedule_modified": false
   },
   "lease": {
-    "status": "NONE",
-    "run_id": null,
-    "released_at": "2026-12-27T13:51:42.036Z"
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-27-MANUAL-03",
+    "claimed_at": "2026-12-27T16:26:39.510Z",
+    "expires_at": "2026-12-27T17:21:39.510Z"
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-27-MANUAL-02",
@@ -150,7 +151,7 @@
     "ALPHA1_TRANSITION_MANIFEST_HAS_STALE_BRANCH_AND_SCHEDULER_OBSERVATIONS; SHARED_FOUNDER_CONTROLLED; NOT_MODIFIED",
     "INITIAL_BOOTSTRAP_ORDER_DEVIATION_RECORDED; REQUIRED_DOCUMENT_SEQUENCE REPEATED BEFORE SOURCE EDITS"
   ],
-  "next_action": "Poll Alpha-1 PR #840 Browser Acceptance run 52118128062 and Android Alpha-1 run 52118128102 on head 5ccb887cdaf2d40b1584b60e5c9d4c9f43f56c21. Full Verify, Genesis and Founder Gate pass. If Browser fails, inspect the new Guild Hall diagnostics before any further test-only correction. Keep all PRs unmerged and do not modify automation prompts or schedules.",
+  "next_action": "Complete fresh Greenfield baseline and inspect ICRH cross-language canonical vector plus native shell integration seam. Do not modify Worker B's MMORPG runtime or concurrent PR #4.",
   "last_run_record_blob_sha": "2be78792699a58651915e14c38a40325aca1a1c0",
   "post_close_observation": {
     "observed_at": "2026-12-27T13:54:56.911Z",
