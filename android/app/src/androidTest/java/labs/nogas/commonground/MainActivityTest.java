@@ -274,8 +274,14 @@ public final class MainActivityTest {
 
         evaluate(activity,
                 "document.querySelector('[data-project-state-record-lead=\"pullRequests\"]').click(); 'prepare lead'");
-        // Reaching Source Observatory is navigation only. Enter through the
-        // same visibility-checked control helper used by the backup/restore journey.
+        // Reaching Source Observatory is navigation only. Let the route and its
+        // Overlook discovery write finish before taking the entry-only baseline.
+        awaitJavaScript(activity,
+                "document.querySelector('#world')?.dataset.navigationTargetId === 'source_observatory' && " +
+                "document.querySelector('#world')?.dataset.navigationState === 'arrived' && " +
+                "document.querySelector('#world')?.dataset.nearbyInstitutionId === 'source_observatory' && " +
+                "document.querySelector('#sheet')?.hidden === true && " +
+                "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')?.discoveries?.some(discovery => discovery.locationId === 'overlook') === true");
         String beforeEnter = evaluate(activity,
                 "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')");
         enterNearbyInstitution(activity, "source_observatory", "Source Observatory");
