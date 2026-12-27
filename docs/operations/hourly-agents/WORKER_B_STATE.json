@@ -5,9 +5,9 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 27,
+  "state_revision": 28,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "WALKABLE_INSTITUTIONAL_WORLD_IMPLEMENTED; CODE_HEAD_CTEST_5_OF_5_AND_ANDROID_APK_PASS; PR12_OPEN_DRAFT_UNMERGED",
+  "transition_status": "WALKABLE_INSTITUTIONAL_WORLD_IMPLEMENTED; CODE_HEAD_CTEST_5_OF_5_AND_ANDROID_APK_PASS; CHECKPOINT_HEAD_WORLD_TESTS_PASS; CHECKPOINT_HEAD_ANDROID_BUILD_PENDING; PR12_OPEN_DRAFT_UNMERGED",
   "phase": "HANDOFF",
   "observed_on": "2026-12-27",
   "source_repository": {
@@ -23,14 +23,14 @@
     "work_branch": "work/native-institutional-world-chronicle-20261227-run06",
     "work_pr": 12,
     "work_head": "ee1bce533a4c6aa6c096e26dd420d7f52d52ea64",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED_MERGEABLE; CODE_HEAD_CTEST_5_OF_5_PASS; CODE_HEAD_ANDROID_APK_BUILD_PASS; CHECKPOINT_HEAD_WORLD_TESTS_PASS; CHECKPOINT_HEAD_ANDROID_BUILD_IN_PROGRESS",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED_MERGEABLE; CODE_HEAD_CTEST_5_OF_5_PASS; CODE_HEAD_ANDROID_APK_BUILD_PASS; CHECKPOINT_HEAD_WORLD_RUNTIME_5_OF_5_PASS; CHECKPOINT_HEAD_ANDROID_BUILD_IN_PROGRESS",
     "parent_pr": 4,
     "parent_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
     "parent_head": "bfff8eb4dc75471aeed7d4b1e82ab55283e1c423",
     "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "latest_run_workflow": 52187030054,
-    "latest_run_result": "SUCCESS; CODE_HEAD_ANDROID_APK_BUILD_PASS; APK_SHA256_f339286b...; CODE_HEAD_CTEST_5_OF_5_PASS; CHECKPOINT_HEAD_ANDROID_RUN_52187276277_IN_PROGRESS",
+    "latest_run_result": "CODE_HEAD_ANDROID_APK_PASS; CHECKPOINT_HEAD_WORLD_RUNTIME_PASS; CHECKPOINT_HEAD_ANDROID_RUN_52187276277_IN_PROGRESS",
     "source_inspection": "ALPHA1_PR842_PR843_PR840_PR195_PR349_PR830; GREENFIELD_PR4_PR6_PR9_PR10_PR12_PR13; WALKABLE_WORLD_IMPLEMENTED",
     "work_source_head": "9f152ea4f47d0aa97ce90f5417597631e91a1250",
     "work_code_head": "9f152ea4f47d0aa97ce90f5417597631e91a1250"
@@ -84,9 +84,9 @@
   },
   "last_run": {
     "run_id": "NGL-WB-2026-12-27-WALKABLE-WORLD-08",
-    "status": "WALKABLE_INSTITUTIONAL_WORLD_IMPLEMENTED; CODE_HEAD_CTEST_5_OF_5_AND_ANDROID_APK_BUILD_PASS; CHECKPOINT_HEAD_ANDROID_BUILD_PENDING",
+    "status": "WALKABLE_INSTITUTIONAL_WORLD_IMPLEMENTED; CODE_HEAD_CTEST_5_OF_5_AND_ANDROID_APK_PASS; CHECKPOINT_HEAD_WORLD_TESTS_PASS; CHECKPOINT_HEAD_ANDROID_BUILD_PENDING",
     "started_at": "2026-12-27T23:14:11Z",
-    "completed_at": "2026-12-27T23:20:52Z",
+    "completed_at": "2026-12-27T23:21:59Z",
     "automation_run_id": "729884ed-e448-8331-b9fe-deeb4b35ac68",
     "objective": "Replace the static institutional location directory with deterministic connected world traversal while preserving non-progression movement semantics.",
     "latest_pr_head": "ee1bce533a4c6aa6c096e26dd420d7f52d52ea64",
@@ -115,6 +115,14 @@
       "workflow_run": 52180819978,
       "status": "SUCCESS; ANDROID_APK_BUILD_AND_ARTIFACT_UPLOAD_PASS",
       "application_code_head": "91c8e07475255235b74ea469d0fbe971eb11f04f"
+    },
+    {
+      "record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WALKABLE-WORLD-08-ADDENDUM-01.json",
+      "latest_pr_head": "ee1bce533a4c6aa6c096e26dd420d7f52d52ea64",
+      "world_runtime_workflow": 52187276274,
+      "world_runtime_status": "SUCCESS; CTEST_5_OF_5",
+      "android_workflow": 52187276277,
+      "android_status": "IN_PROGRESS_AT_CLOSEOUT"
     }
   ],
   "alpha1_pr842_current_observation": {
