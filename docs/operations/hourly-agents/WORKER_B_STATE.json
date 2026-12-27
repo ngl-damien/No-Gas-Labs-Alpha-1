@@ -5,7 +5,7 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 25,
+  "state_revision": 26,
   "state_branch": "state/greenfield-transition-worker-b",
   "transition_status": "NATIVE_CHRONICLE_BROWSER_VERIFIED; PR12_OPEN_DRAFT_UNMERGED",
   "phase": "CONTINUITY_CLOSED",
@@ -23,14 +23,14 @@
     "work_branch": "work/native-institutional-world-chronicle-20261227-run06",
     "work_pr": 12,
     "work_head": "642be5c8601e572f78b0ad2628f00ebb08304b5f",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED_MERGEABLE; HOST_CTEST_4_OF_4_PASS ON c2c5b35; ANDROID_APK_BUILD_PASS ON CODE_HEAD_91c8; CHECKPOINT_ONLY_PR_HEAD_642be5 ANDROID_BUILD_IN_PROGRESS",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED_MERGEABLE; HOST_CTEST_4_OF_4_PASS ON c2c5b35; ANDROID_APK_BUILD_PASS ON CODE_HEAD_91c8 AND CURRENT_CHECKPOINT_ONLY_PR_HEAD_642be5",
     "parent_pr": 4,
     "parent_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
     "parent_head": "bfff8eb4dc75471aeed7d4b1e82ab55283e1c423",
     "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
-    "latest_run_workflow": 52180449366,
-    "latest_run_result": "SUCCESS; NATIVE_CPP_COMPILE_PASS; GRADLE_ASSEMBLE_DEBUG_PASS; APK_SHA256_a42fa361...; HOST_CTEST_4_OF_4_PASS ON c2c5b35",
+    "latest_run_workflow": 52180819978,
+    "latest_run_result": "SUCCESS; CURRENT_PR_HEAD_642be5 CHECKPOINT-ONLY; ANDROID_APK_BUILD_PASS; APK_SHA256_2c444d94...; HOST_CTEST_4_OF_4_PASS ON c2c5b35",
     "source_inspection": "GREENFIELD_PRS_2_3_4_5_6_7_8_9_10_12_13_AND_ALPHA1_PRS_840_842_843_RECONCILED",
     "work_source_head": "91c8e07475255235b74ea469d0fbe971eb11f04f"
   },
@@ -41,7 +41,7 @@
     "current_run_id": "729884ed-e448-8331-b9fe-deeb4b35ac68",
     "prompt_modified": false,
     "schedule_modified": false,
-    "invocation": "EXACT_AUTOMATION_ID_CONFIRMED_BY_AUTOMATIONS_PEEK; CURRENT RUN CLOSING; PROMPT AND SCHEDULE UNCHANGED"
+    "invocation": "EXACT_AUTOMATION_ID_CONFIRMED; CURRENT RUN CLOSING; PROMPT AND SCHEDULE UNCHANGED"
   },
   "lease": {
     "status": "NONE"
@@ -83,11 +83,12 @@
   },
   "last_run": {
     "run_id": "NGL-WB-2026-12-27-ARCHIVE-BROWSER-07",
-    "status": "COMPLETED_WITH_NATIVE_CHRONICLE_PAGINATION_AND_REPORT_DETAIL; HOST_CTEST_4_OF_4_PASS; ANDROID_APK_BUILD_PASS_ON_CODE_HEAD_91C8; PR12_OPEN_DRAFT_UNMERGED",
+    "status": "COMPLETED_WITH_NATIVE_CHRONICLE_PAGINATION_AND_REPORT_DETAIL; HOST_CTEST_4_OF_4_PASS; ANDROID_APK_BUILD_PASS_ON_CODE_HEAD_91C8_AND_CURRENT_PR_HEAD_642BE5; PR12_OPEN_DRAFT_UNMERGED",
     "started_at": "2026-12-27T22:13:55Z",
     "completed_at": "2026-12-27T22:26:09Z",
     "automation_run_id": "729884ed-e448-8331-b9fe-deeb4b35ac68",
-    "objective": "Make the native Evidence Archive navigable across the complete retained Chronicle without creating evidence, adjudication, authority, or progression."
+    "objective": "Make the native Evidence Archive navigable across the complete retained Chronicle without creating evidence, adjudication, authority, or progression.",
+    "latest_pr_head_android_workflow": 52180819978
   },
   "last_run_addenda": [
     {
@@ -102,6 +103,13 @@
       "pr": 842,
       "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
       "status": "READ_ONLY_REVALIDATION; NO PRODUCT OR PR EDITS"
+    },
+    {
+      "record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-ARCHIVE-BROWSER-07-ADDENDUM.json",
+      "latest_pr_head": "642be5c8601e572f78b0ad2628f00ebb08304b5f",
+      "workflow_run": 52180819978,
+      "status": "SUCCESS; ANDROID_APK_BUILD_AND_ARTIFACT_UPLOAD_PASS",
+      "application_code_head": "91c8e07475255235b74ea469d0fbe971eb11f04f"
     }
   ],
   "alpha1_pr842_current_observation": {
