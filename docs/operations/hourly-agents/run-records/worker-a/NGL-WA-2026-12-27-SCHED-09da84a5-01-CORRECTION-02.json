@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "record_type": "CORRECTION",
+  "record_id": "NGL-WA-2026-12-27-SCHED-09da84a5-01-CORRECTION-02",
+  "supersedes": "NGL-WA-2026-12-27-SCHED-09da84a5-01-CORRECTION-01 exact completion time not captured",
+  "observed_on": "2026-12-27",
+  "correction": "A final read-only Automation peek after repository closeout now records scheduled run 09da84a5-0608-832c-92a1-7b3a4120408d as completed at 2026-12-27T16:51:10.297242Z. The host run record supplies the exact completion timestamp and chat reference. This supersedes only the earlier statement that the exact final completion timestamp was not captured; the original premature 16:46:00Z timestamp remains preserved and must not be used.",
+  "evidence": {
+    "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+    "recorded_status": "completed",
+    "scheduled_for": "2026-12-27T16:39:54Z",
+    "started_at": "2026-12-27T16:42:44.723583Z",
+    "completed_at": "2026-12-27T16:51:10.297242Z",
+    "chat_ref": {
+      "type": "chatgpt",
+      "id": "6b3141fe-afc4-83e8-b4f8-6422e7121c67"
+    }
+  },
+  "history_policy": "Append-only correction. No prior run record or correction is rewritten."
+}
