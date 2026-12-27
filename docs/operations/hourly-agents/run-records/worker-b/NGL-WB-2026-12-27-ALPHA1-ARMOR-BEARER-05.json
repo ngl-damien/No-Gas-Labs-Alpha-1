@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_RECORD",
+  "run_id": "NGL-WB-2026-12-27-ALPHA1-ARMOR-BEARER-05",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "operational_name": "WAYFINDER",
+  "observed_on": "2026-12-27",
+  "invocation": "AUTOMATION_RUNTIME_EXECUTION; EXACT_TASK_ID_MATCHED; SCHEDULED_OCCURRENCE_CORRELATION_NOT_ESTABLISHED",
+  "objective": "Advance the Alpha-1 MMORPG with a fixed-local Armor Bearer NPC whose four-step handoff guide is derived only from the actor-scoped retained quest trail, and exercise the encounter on mobile layouts.",
+  "routing": {
+    "authority_source": "Alpha-1 main transition directive and manifest; current Founder request explicitly names Alpha-1 as MMORPG interface target",
+    "exception": "SCOPED_FOUNDER_AUTHORIZATION_FOR_PR842_CANDIDATE_ONLY; no general routing directive or manifest change",
+    "normal_target_repository": "ngl-damien/Greenfield-Foundation-",
+    "alpha1_source_repository": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "worker_a_state_modified": false
+  },
+  "scheduler": {
+    "enabled": true,
+    "status": "ACTIVE",
+    "recurrence": "HOURLY",
+    "next_run_time": "2026-12-27T08:14:00-06:00",
+    "last_recorded_run_time": "2026-12-13T07:17:45.533447+00:00",
+    "invocation_scheduled_occurrence": "NOT_INDEPENDENTLY_ESTABLISHED",
+    "prompt_modified": false,
+    "schedule_modified": false
+  },
+  "target": {
+    "repository": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "pr": 842,
+    "branch": "feat/armor-bearer-forge-guide-current-main-20261227-run3",
+    "base_branch": "main",
+    "base_head": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "code_test_head": "26ae770dade8e101b1f81d781a6af1f6353cf5a4",
+    "final_head": "eb9057509e5aee755939da87968e5b4241a4653c",
+    "pr_status": "OPEN_DRAFT_UNMERGED",
+    "ahead_by": 17,
+    "behind_by": 0
+  },
+  "implementation": {
+    "changed_paths": [
+      "game/client.mjs",
+      "game/guild-npc-workbench.mjs",
+      "game/pixel-world-view.mjs",
+      "scripts/verify-quest-board.py",
+      "test/game-package.test.mjs",
+      "test/guild-npc-workbench.test.mjs",
+      "test/pixel-world-view.test.mjs",
+      "docs/operations/LATEST_CHECKPOINT.md",
+      "docs/operations/MMORPG_COMPLETION_LEDGER.md",
+      "docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md"
+    ],
+    "capabilities": [
+      "Fixed-local Armor Bearer NPC placed beside the Forge with a dedicated map sprite and walkable position.",
+      "Explicit Talk routes to the existing Forge workbench and focuses a four-step source-bound field-item handoff guide.",
+      "Guide progress is a fail-closed, read-only projection of the actor-scoped retained quest-trail milestone; completed steps link to exact Chronicle event IDs.",
+      "Guide rejects malformed, duplicate, accessor-backed, revoked, and mismatched projection inputs as unavailable.",
+      "Quest Board mobile acceptance exercises approach, talk, Forge routing, focus, four steps, same-actor progress equality, unique evidence links, and no XP/artifact mutation at 320px and 390px.",
+      "Offline core-shell package test requires guild-npc-workbench.mjs to be precached."
+    ],
+    "verification": {
+      "compare": "17 commits ahead / 0 behind; merge base exactly current Alpha-1 main; 10 changed paths",
+      "exact_head": "eb9057509e5aee755939da87968e5b4241a4653c",
+      "hosted_checks_observed": {
+        "verify": "PASS; run 8646",
+        "genesis": "PASS; run 8677",
+        "pwa_publication": "PASS; run 791",
+        "academy": "PASS; run 1631",
+        "browser": "IN_PROGRESS; run 7298",
+        "android": "IN_PROGRESS; run 2699",
+        "quest_board": "QUEUED; run 1817",
+        "synthesis": "QUEUED; run 2395",
+        "council": "QUEUED; run 1533",
+        "combat_yard": "QUEUED; run 890",
+        "founder_protocol_gate": "QUEUED after PR-body correction; run 135"
+      },
+      "local_execution": "NOT_RUN; connector-only execution environment",
+      "physical_android_device": "NOT_TESTED"
+    }
+  },
+  "failed_attempts": [
+    {
+      "head": "ef3f133bde1ee590682eee2248b63ee698d8caab",
+      "workflow_runs": [
+        52137577162,
+        52137615985
+      ],
+      "conclusion": "FAIL",
+      "cause": "Founder Protocol Gate rejected PR body because three required exact headings and explicit work classification/preflight state were missing. The 42 preflight tests and 26 Python gate unit tests passed; failure was in live PR record evaluation.",
+      "correction": "Updated PR #842 with exact headings ## Work classification, ## What remains / limitations, ## Preflight and continuity; added explicit USER-CAPABILITY + RUNTIME + TEST classification and NOT RUN preflight status. New gate run 135 is queued; correction not yet verified."
+    }
+  ],
+  "limitations": [
+    "PR #842 remains draft/open/unmerged; capability is not integrated into main.",
+    "No local Node, Playwright, or Gradle execution; no physical Android device acceptance.",
+    "Browser, Android, Quest Board, Synthesis, Council, Combat Yard and Founder Protocol Gate exact-head checks remain pending/in progress.",
+    "The fixed-local NPC is not a live LLM collaborator and cannot mutate canonical state, award XP, certify truth/ownership/execution, or grant authority.",
+    "No multiplayer identity proof, native Android acceptance, release, or complete MMORPG acceptance."
+  ],
+  "checkpoint": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/842",
+  "handoff": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/842",
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "credentials_or_permissions": false,
+    "scheduler_change": false,
+    "worker_a_state_or_prs": false
+  }
+}
