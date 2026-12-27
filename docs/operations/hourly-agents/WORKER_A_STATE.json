@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 24,
+  "state_revision": 25,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "WORKING; ICRH_FIRST_OPEN_CONCURRENCY_REGRESSION",
-  "phase": "WORKING",
+  "transition_status": "ICRH_FIRST_OPEN_MULTIPROCESS_LOCK_FIXED; EXACT_HEAD_38_OF_38_PASS; HANDOFF",
+  "phase": "HANDOFF",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -24,8 +24,8 @@
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "work_branch": "test/icrh-concurrent-first-open-20261227-run03",
     "work_pr": 9,
-    "work_head": null,
-    "work_pr_status": "BRANCH_CREATED; TEST_PROPOSAL_NOT_YET_VERIFIED"
+    "work_head": "69a6818a59df1a0e52eed73de9cded2028187ef3",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; EXACT_HEAD_HOSTED_CI_38_OF_38_PASS"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
@@ -33,27 +33,41 @@
     "status": "ACTIVE",
     "current_run_id": "530fc2ac-bc24-832e-baff-156bfb556548",
     "prompt_modified": false,
-    "schedule_modified": false
+    "schedule_modified": false,
+    "last_completed_run_id": "530fc2ac-bc24-832e-baff-156bfb556548"
   },
   "lease": {
-    "status": "ACTIVE",
-    "run_id": "NGL-WA-2026-12-27-AUTO-530fc2ac",
-    "claimed_at": "2026-12-27T18:43:43Z",
-    "expires_at": "2026-12-27T19:38:43Z"
+    "status": "NONE",
+    "run_id": null,
+    "claimed_at": null,
+    "expires_at": null,
+    "released_at": "2026-12-27T18:56:51Z"
   },
   "last_run": {
-    "run_id": "NGL-WA-2026-12-27-SCHED-20261227T173954Z-02",
-    "status": "COMPLETED_WITH_OWNER_BLOCKER",
-    "completed_at": "2026-12-27T17:51:00Z",
-    "result": "PR7_KVM_AND_EMULATOR_PASS; PR8_EXACT_HEAD_FAILS_AT_ANDROID_JAVA_COMPILATION; PR5_OWNER_UNKNOWN; DIAGNOSTIC_HANDOFF_POSTED"
+    "run_id": "NGL-WA-2026-12-27-AUTO-530fc2ac",
+    "status": "COMPLETED_WITH_FUNCTIONAL_REPAIR_AND_ANDROID_OWNER_BLOCKER",
+    "completed_at": "2026-12-27T18:56:51Z",
+    "result": "PR9_REPRODUCED_AND_FIXED_SQLITE_FIRST_OPEN_MULTI_PROCESS_WAL_LOCK; EXACT_HEAD_38_OF_38_PASS; PR5_ANDROID_COMPILE_BLOCKER_REMAINS_OWNER_UNKNOWN",
+    "verification": {
+      "pr9_head": "69a6818a59df1a0e52eed73de9cded2028187ef3",
+      "workflow": 52155664262,
+      "tests": "38/38 PASS",
+      "reproduction_workflow": 52155430814,
+      "reproduction": "37/38 FAIL; sqlite3.OperationalError database is locked at PRAGMA journal_mode=WAL",
+      "thread_workflow": 52155252431,
+      "thread_tests": "37/37 PASS"
+    },
+    "next_action": "Confirm PR5 source owner. If Worker A is confirmed, fix Android JSONObject.keys() compatibility while preserving Unicode-scalar sorting and rerun exact-head instrumentation; otherwise do not touch the active branch. Keep PR9 and PR6 unmerged."
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-20261227T173954Z-02.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-530fc2ac.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/5#issuecomment-8126656200",
   "blockers": [
-    "PR5_ANDROID_JAVA_COMPILATION: Android JSONObject.keySet() unsupported; PR5 owner not confirmed.",
-    "GREENFIELD_MAIN_CHECKPOINT_AND_RELAY_REMAIN_UNMERGED_PR6.",
-    "NO_PHYSICAL_DEVICE_INSTALL_OR_FOUNDER_ACCEPTANCE."
+    "PR5_ANDROID_JAVA_COMPILATION: Android org.json.JSONObject.keySet() unavailable at IcrhStore.java lines 455 and 491; instrumentation and APK steps skipped.",
+    "PR5_ACTIVE_SOURCE_OWNER_NOT_ESTABLISHED; do not edit app source without ownership confirmation.",
+    "PR9 SQLite first-open WAL race fix is hosted-verified but remains OPEN/DRAFT/UNMERGED on a child branch of PR3.",
+    "PR6 project checkpoint/relay remain OPEN/DRAFT/UNMERGED proposals; Greenfield mainline continuity is not established.",
+    "NO_PHYSICAL_DEVICE_INSTALL_LAUNCH_OR_FOUNDER_ACCEPTANCE."
   ],
-  "next_action": "Verify whether simultaneous first-open initialization of independent SQLiteEventLedger connections is safe; add a focused hosted regression without touching Worker B gameplay or PR5 app paths."
+  "next_action": "Confirm PR5 source owner. If Worker A is confirmed, fix Android JSONObject.keys() compatibility while preserving Unicode-scalar sorting and rerun exact-head instrumentation; otherwise do not touch the active branch. Keep PR9 and PR6 unmerged."
 }
