@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_RECORD",
+  "run_id": "NGL-WB-2026-12-27-WAYFINDER-05",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "operational_name": "WAYFINDER",
+  "observed_on": "2026-12-27",
+  "invocation": {
+    "automation_run_id": "75029956-9c28-8329-9443-03c3bb5fb875",
+    "scheduled_for": "2026-12-27T16:14:00Z",
+    "started_at": "2026-12-27T16:14:50.145558Z",
+    "run_now_requested": true,
+    "trigger_correlation": "NOT_INDEPENDENTLY_ESTABLISHED"
+  },
+  "objective": "Advance the playable institutional world beyond a generic dashboard by adding first-class location objects, bounded collaborator/adversary NPC roles, real quest-to-location binding, and an evidence-linked non-canonical world context projection.",
+  "routing": {
+    "authority_repository": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "authority_role": "STEERING_GOVERNANCE_CONTINUITY_ONLY",
+    "product_repository": "ngl-damien/Greenfield-Foundation-",
+    "product_role": "MMORPG_RUNTIME_IMPLEMENTATION",
+    "worker_a_state_modified": false,
+    "worker_a_prs_modified": false
+  },
+  "target": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "pr": 4,
+    "branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+    "base_branch": "main",
+    "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "starting_head": "595662583a3eb7809d33a571e5cbed44951cd14f",
+    "intermediate_heads": [
+      "3cf13f365a6fd61591b3dda55238bab702a36f54",
+      "fb0d49184e5eccc50b5d6308bea00b4116713579",
+      "ba6e872467f3a6bfb304e265526c097939d4506b",
+      "a40676c0cea2ea90f57365d2f3928681fd81061c"
+    ],
+    "final_head": "d40da0f31cf755950fc3ee19cafb8f2cdd67307e",
+    "pr_status": "OPEN_DRAFT_UNMERGED",
+    "mergeable": true
+  },
+  "implementation": {
+    "changed_paths": [
+      "world/include/ngl/world.hpp",
+      "world/src/world.cpp",
+      "world/src/institutional_world.cpp",
+      "world/CMakeLists.txt",
+      "world/tests/world_test.cpp",
+      "world/tests/institutional_world_test.cpp",
+      "world/README.md"
+    ],
+    "commits": [
+      {
+        "sha": "3cf13f365a6fd61591b3dda55238bab702a36f54",
+        "message": "feat(world): add institutional locations and bounded NPC catalog"
+      },
+      {
+        "sha": "fb0d49184e5eccc50b5d6308bea00b4116713579",
+        "message": "fix(world): require ledger-issued activity for location projection"
+      },
+      {
+        "sha": "ba6e872467f3a6bfb304e265526c097939d4506b",
+        "message": "docs(world): distinguish evidence-linked context from canonical visits"
+      },
+      {
+        "sha": "a40676c0cea2ea90f57365d2f3928681fd81061c",
+        "message": "docs(world): clarify evidence-linked location projection"
+      },
+      {
+        "sha": "d40da0f31cf755950fc3ee19cafb8f2cdd67307e",
+        "message": "feat(world): expose deterministic location and quest catalog reads"
+      }
+    ],
+    "capabilities": [
+      "Nine institutional location definitions with stable IDs, explanatory descriptions, and concrete institutional functions: Guild Hall, Evidence Archive, Decision Chamber, RAE Workbench, Research Observatory, TownSquare, Moonshot Field, Academy, Armor Bearer Forge.",
+      "Six bounded NPC profiles: Prometheus, Bob, Observer, Contradiction Clerk, Carrier, Cutter; each has collaborator/adversary disposition and a closed cognitive contribution capability list.",
+      "NPC capability enum contains proposal, critique, research lead, synthesis, summary, and evidence observation only; it has no authority, approval, execution, XP, inventory, or canonical-state operation.",
+      "Quest binding accepts only a quest already present in QuestCatalog and a defined location; unknown or duplicate bindings are rejected.",
+      "Deterministic read APIs enumerate locations, list NPCs at a location, and return actual bound quest IDs.",
+      "EventLedger alone can construct EvidenceLinkedActivity; it contains quest IDs with accepted retained events.",
+      "WorldProjection maps EvidenceLinkedActivity to evidence_linked_locations, an advisory read-only context projection; it does not assert physical visits or mutate canonical state."
+    ],
+    "tests": {
+      "targets": [
+        "world_runtime_tests",
+        "institutional_world_tests"
+      ],
+      "coverage": [
+        "nine canonical locations are enumerated",
+        "Decision Chamber has no NPC roles",
+        "Prometheus and Bob dispositions/capabilities are bounded",
+        "quest binding rejects unknown quests/locations and duplicate mappings",
+        "accepted ledger event yields a private-constructor evidence-linked activity receipt",
+        "world context projection maps the real bound quest to Evidence Archive",
+        "world projection does not grant XP or inventory",
+        "unbound locations expose no invented quest IDs"
+      ]
+    }
+  },
+  "verification": {
+    "exact_head": "d40da0f31cf755950fc3ee19cafb8f2cdd67307e",
+    "latest_exact_head_ci": {
+      "push_run_id": 52137658739,
+      "pull_request_run_id": 52137665469,
+      "push_status": "QUEUED_AT_CLOSEOUT",
+      "pull_request_status": "QUEUED_AT_CLOSEOUT",
+      "conclusion": "PENDING",
+      "local_execution": "NOT_RUN"
+    },
+    "previous_exact_code_head": {
+      "sha": "a40676c0cea2ea90f57365d2f3928681fd81061c",
+      "push_run_id": 52137523876,
+      "pull_request_run_id": 52137528449,
+      "status": "PASS",
+      "configure": "PASS",
+      "build": "PASS",
+      "ctest": "PASS; 2/2",
+      "log_evidence": "1/2 world_runtime_tests Passed; 2/2 institutional_world_tests Passed; 100% tests passed"
+    },
+    "earlier_heads_passed": [
+      {
+        "sha": "3cf13f365a6fd61591b3dda55238bab702a36f54",
+        "runs": [
+          52137151166,
+          52137156643
+        ],
+        "ctest": "PASS; 2/2"
+      },
+      {
+        "sha": "fb0d49184e5eccc50b5d6308bea00b4116713579",
+        "runs": [
+          52137267573,
+          52137274092
+        ],
+        "ctest": "PASS; 2/2"
+      },
+      {
+        "sha": "ba6e872467f3a6bfb304e265526c097939d4506b",
+        "runs": [
+          52137427382,
+          52137431250
+        ],
+        "ctest": "PASS; 2/2"
+      }
+    ]
+  },
+  "repository_observations": {
+    "greenfield_pr2": {
+      "state": "OPEN_UNMERGED",
+      "head": "0315bc7c3f03b02900598141e726304476c9cbd6",
+      "ci_run": 52119064577,
+      "ci": "PASS; Android build"
+    },
+    "greenfield_pr3": {
+      "state": "OPEN_UNMERGED",
+      "head": "c4ea6ec9df6ffcc4fa86d7a4d873f43ff0fcd375",
+      "ci_run": 52118977412,
+      "ci": "PASS; ICRH reference tests"
+    },
+    "alpha1_pr840": {
+      "state": "OPEN_DRAFT_UNMERGED",
+      "head": "5ccb887cdaf2d40b1584b60e5c9d4c9f43f56c21",
+      "browser_run": 52118128062,
+      "browser": "FAIL; shared journey could not find #player-guild-board",
+      "android_run": 52118128102,
+      "android": "FAIL; emulator offline-world journey",
+      "founder_protocol_run": 52118128132,
+      "founder_protocol": "PASS",
+      "verify_run": 52118128079,
+      "verify": "PASS",
+      "genesis_invariant_run": 52118128077,
+      "genesis_invariant": "PASS",
+      "ownership_note": "No Alpha-1 PR or Worker A work changed."
+    }
+  },
+  "donor_review": {
+    "world_projection_contract": "Read. Canonical consequences require admission ACCEPTED, authority AUTHORIZED, execution EXECUTED, evidence OBSERVED, outcome SUCCEEDED, and a receipt reference.",
+    "RAE": "Executable donor source identified in contract: bounded no-follow reads, deterministic observation IDs, structured predicates, integrity receipts, scoped signed grants. Not copied in this increment.",
+    "mesh_relay": "Executable donor source identified in contract: artifact identity, append-only external lineage, separate Ed25519 grants. Not copied in this increment.",
+    "runeux": "Provenance unresolved; no executable NGL-owned MMORPG source established.",
+    "guild_command_center": "Interface patterns only; demo metrics/random outcomes are not canonical state.",
+    "townsquare": "Recovered copy had no executable runtime; location models publication and satire function only.",
+    "agp_voxscript": "Drafting/publication patterns only; demo scoring and placeholders are not evidence.",
+    "decision_chamber": "Alpha-1 authority module; Founder trust anchor NOT_ENROLLED, tests use TEST_ONLY keys. No authority module ported to Greenfield."
+  },
+  "limitations": [
+    "Current exact head CI remains queued; the immediately preceding code head passed 2/2 CTest targets.",
+    "This reference core does not implement the full Alpha-1 world consequence gate; evidence-linked location context is non-canonical only.",
+    "No production quest catalog or quest bindings for the other eight locations; the test binds the existing Evidence Archive quest.",
+    "NPCs are static bounded role definitions; no live model transport or executable agent interactions.",
+    "No native Android rendering/integration, offline synchronization, physical-device acceptance, multiplayer, or anti-cheat.",
+    "Injected evidence verifier remains a host policy interface; test verifier is not a production trust anchor. CRC32 is not authentication.",
+    "Greenfield main project brief still does not explicitly define the MMORPG as the primary Founder interface."
+  ],
+  "lease_observation": {
+    "starting_state": "Worker B state revision 13 had lease NONE.",
+    "claim": "No lease was claimed before implementation; this procedural deviation is recorded. No competing Worker B state update was observed before finalization.",
+    "final_status": "NONE"
+  },
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "credentials_or_permissions": false,
+    "external_publication": false,
+    "scheduler_change": false,
+    "worker_a_state_or_prs": false
+  },
+  "checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4",
+  "handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4#issuecomment-8125029500",
+  "next_action": "Recheck exact-head runs 52137658739 and 52137665469. If they pass, add a real initial quest catalog with objective descriptions and bind it to the institutional world locations; if they fail, repair attributable defects without weakening tests. Coordinate native rendering/integration through Worker A's ownership seam without editing PRs #2/#3. Keep location output non-canonical until the full Alpha-1 World Projection Contract gate is implemented."
+}

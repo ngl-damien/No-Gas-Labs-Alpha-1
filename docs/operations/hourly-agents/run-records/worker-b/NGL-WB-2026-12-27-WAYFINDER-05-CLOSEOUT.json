@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_CLOSEOUT",
+  "run_id": "NGL-WB-2026-12-27-WAYFINDER-05",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "observed_on": "2026-12-27",
+  "status": "COMPLETED; CODE_COMMITTED; PREVIOUS_EXACT_HEAD_CI_PASS; CURRENT_EXACT_HEAD_CI_PENDING",
+  "verified": {
+    "target_pr": 4,
+    "head": "d40da0f31cf755950fc3ee19cafb8f2cdd67307e",
+    "pr_state": "OPEN_DRAFT_UNMERGED",
+    "mergeable": true,
+    "current_exact_head_ci": "PENDING; push #52137658739 and pull_request #52137665469 queued",
+    "previous_exact_head": "a40676c0cea2ea90f57365d2f3928681fd81061c",
+    "previous_exact_head_workflow": 52137523876,
+    "previous_exact_head_configure": "PASS",
+    "previous_exact_head_build": "PASS",
+    "previous_exact_head_ctest": "PASS; 2/2",
+    "local_execution": "NOT_RUN",
+    "pr_comment_id": 8125029500
+  },
+  "changed_paths": [
+    "world/include/ngl/world.hpp",
+    "world/src/world.cpp",
+    "world/src/institutional_world.cpp",
+    "world/CMakeLists.txt",
+    "world/tests/world_test.cpp",
+    "world/tests/institutional_world_test.cpp",
+    "world/README.md"
+  ],
+  "changed_commits": [
+    {
+      "sha": "3cf13f365a6fd61591b3dda55238bab702a36f54",
+      "message": "feat(world): add institutional locations and bounded NPC catalog"
+    },
+    {
+      "sha": "fb0d49184e5eccc50b5d6308bea00b4116713579",
+      "message": "fix(world): require ledger-issued activity for location projection"
+    },
+    {
+      "sha": "ba6e872467f3a6bfb304e265526c097939d4506b",
+      "message": "docs(world): distinguish evidence-linked context from canonical visits"
+    },
+    {
+      "sha": "a40676c0cea2ea90f57365d2f3928681fd81061c",
+      "message": "docs(world): clarify evidence-linked location projection"
+    },
+    {
+      "sha": "d40da0f31cf755950fc3ee19cafb8f2cdd67307e",
+      "message": "feat(world): expose deterministic location and quest catalog reads"
+    }
+  ],
+  "preserved_failures": [
+    "No repository test failure in this run. Exact-head CI for final commit remains queued; no pass is inferred.",
+    "Alpha-1 PR #840 browser acceptance failed because #player-guild-board was not found; Android emulator offline-world journey also failed. These are outside Worker B ownership and were not modified."
+  ],
+  "limits": [
+    "Current exact head CI remains queued; the immediately preceding code head passed 2/2 CTest targets.",
+    "This reference core does not implement the full Alpha-1 world consequence gate; evidence-linked location context is non-canonical only.",
+    "No production quest catalog or quest bindings for the other eight locations; the test binds the existing Evidence Archive quest.",
+    "NPCs are static bounded role definitions; no live model transport or executable agent interactions.",
+    "No native Android rendering/integration, offline synchronization, physical-device acceptance, multiplayer, or anti-cheat.",
+    "Injected evidence verifier remains a host policy interface; test verifier is not a production trust anchor. CRC32 is not authentication.",
+    "Greenfield main project brief still does not explicitly define the MMORPG as the primary Founder interface."
+  ],
+  "boundaries": [
+    "Alpha-1 was used for steering/governance/continuity only; Greenfield Foundation received product implementation.",
+    "PR #4 remains draft/open/unmerged.",
+    "Worker A's PRs #2/#3 and state were not modified.",
+    "No merge, release, deployment, external publication, spending, credential/permission change, or scheduler mutation."
+  ],
+  "next_action": "Recheck exact-head runs 52137658739 and 52137665469. If they pass, add a real initial quest catalog with objective descriptions and bind it to the institutional world locations; if they fail, repair attributable defects without weakening tests. Coordinate native rendering/integration through Worker A's ownership seam without editing PRs #2/#3. Keep location output non-canonical until the full Alpha-1 World Projection Contract gate is implemented."
+}
