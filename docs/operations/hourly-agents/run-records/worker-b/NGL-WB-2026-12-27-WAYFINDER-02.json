@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WB-2026-12-27-WAYFINDER-02",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "operational_name": "WAYFINDER",
+  "invocation": "FOUNDER_REQUESTED_AUTOMATION_RUN_NOW_INLINE_EXECUTION",
+  "observed_on": "2026-12-27",
+  "started_at_observed": "NOT_CAPTURED",
+  "status": "COMPLETED_WITH_DURABLE_EVENT_JOURNAL; EXACT_HEAD_HOSTED_BUILD_AND_RECOVERY_TESTS_PASS",
+  "routing": {
+    "authority_source": "Alpha-1 main transition manifest",
+    "exact_task_id_match": true,
+    "worker": "B",
+    "lane": "MMORPG gameplay/world runtime/progression",
+    "worker_a_state_modified": false
+  },
+  "scheduler": {
+    "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+    "title": "Build NGL MMORPG",
+    "enabled": true,
+    "recurrence": "HOURLY",
+    "run_now_result": "SUCCESS; INLINE PROMPT EXECUTED IN THIS CONVERSATION",
+    "schedule_modified": false,
+    "prompt_modified": false,
+    "last_scheduled_run_time": "2026-12-13T07:17:45.533447+00:00",
+    "note": "This is a Founder-requested immediate inline execution, not a scheduled hourly occurrence."
+  },
+  "target": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "pull_request": 4,
+    "branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+    "base_branch": "main",
+    "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "verified_head": "0ee47397c2718f6b319fcd548554ca4b8ad55107",
+    "pr_status": "OPEN_DRAFT_UNMERGED"
+  },
+  "implementation": {
+    "changed_paths": [
+      "world/include/ngl/world.hpp",
+      "world/src/world.cpp",
+      "world/src/event_store.cpp",
+      "world/tests/world_test.cpp",
+      "world/CMakeLists.txt",
+      "world/README.md"
+    ],
+    "capabilities": [
+      "Introduce EventStore abstraction and FileEventStore append-only local journal",
+      "Versioned NGLWAL1 file header and per-record version",
+      "Length-prefixed bounded records with CRC32 corruption detection",
+      "Persist accepted events and catalog-resolved rewards before in-memory projection mutation",
+      "Rebuild event IDs, evidence-use index, objective completion and projections after restart",
+      "Validate complete journal before publishing restored projections",
+      "Fail closed on torn tail, checksum mismatch, unsupported version, invalid record, duplicate IDs/objectives and catalog reward mismatch",
+      "Add restart/replay and torn-tail fail-closed tests"
+    ],
+    "verification": {
+      "workflow": "World runtime tests",
+      "workflow_run_id": 52116919934,
+      "job_id": 161152570772,
+      "job_conclusion": "success",
+      "exact_checkout_sha": "0ee47397c2718f6b319fcd548554ca4b8ad55107",
+      "cmake_release_configure": "PASS",
+      "cxx_build": "PASS",
+      "ctest": "PASS; 1/1 test target",
+      "log_evidence": "1/1 Test #1: world_runtime_tests ... Passed; 100% tests passed out of 1"
+    },
+    "pr_comment_id": 8121665783
+  },
+  "limitations": [
+    "CRC32 detects accidental corruption, not malicious modification or authenticity.",
+    "Journal replay does not independently re-fetch or re-authenticate original evidence artifacts.",
+    "Standard-library flush is not fsync-level power-loss durability; no cross-process lock.",
+    "Damaged/torn journals are not auto-repaired; the ledger fails closed.",
+    "No production evidence receipt, authenticated actor, protected storage, encryption, catalog migration, Android lifecycle integration, or distributed sync."
+  ],
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "credentials_or_permissions": false,
+    "worker_a_state_or_prs": false,
+    "scheduler_schedule_or_prompt": false
+  },
+  "next_action": "Review the event-journal trust boundary and design a platform-backed durable storage adapter with explicit flush/fsync semantics, single-writer locking and authenticated evidence receipt recovery; then add Android offline lifecycle integration only after the platform adapter is verified."
+}
