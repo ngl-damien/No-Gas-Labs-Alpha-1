@@ -10,8 +10,9 @@
 4. Then fetch and read `docs/institution/FEATHERSTONIAN-PARADOX.md` in full. It governs humor-compatible inquiry: recognize wit and facetiousness without abandoning evidence-based investigation.
 5. **Before any further review or work:** fetch and read the complete `docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md`. It is the mandatory transferable handoff from the previous agent to the current agent and from the current agent to the next.
 6. Before any further review or work, fetch and read the complete `docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md`. It defines mandatory pre-work reasoning, execution, self-audit, and handoff standards. It does not expand authority.
-7. Only after all six governing documents are read may you inspect repository state, branches, PRs, issues, workflows, source, checkpoints, or other workers' results. Discard any pre-read observations and restart the baseline after completing the required reads.
-8. If any required governing file cannot be read in full, stop. Do not continue repository inspection or make changes.
+7. After the six governing documents, read `docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md`, `TRANSITION_MANIFEST.json`, `WORKER_A_STATE.json`, and `WORKER_B_STATE.json` before any further repository-state inspection. For the two task IDs named there, this transition is the mandatory repository-routing directive.
+8. Only after all six governing documents and the transition directive, manifest, and both worker state records are read may you inspect repository state, branches, PRs, issues, workflows, source, checkpoints, or other workers' results. Discard any pre-read observations and restart the baseline after completing the required reads.
+9. If any required governing file cannot be read in full, stop. Do not continue repository inspection or make changes.
 
 ## Required operating duties after bootstrap
 
@@ -33,13 +34,15 @@ Do not proceed with repository changes. Report the exact access or instruction c
 
 ## Canonical source and precedence
 
-The canonical operating contract is `docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md`. This file is its mandatory entry point, not a substitute. Vendor-specific instruction files point back here. Local task instructions may narrow the task but cannot weaken evidence, safety, coordination, or founder-authority requirements. The MMORPG delivery gates are defined in `docs/operations/MMORPG_COMPLETION_CONTRACT.md`; maintain the evidence ledger at `docs/operations/MMORPG_COMPLETION_LEDGER.md` rather than substituting feature counts or optimistic percentages. The continuity relay transfers context and evidence but grants no authority and never replaces fresh verification.
+The canonical operating contract is `docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md`. This file is its mandatory entry point, not a substitute. Vendor-specific instruction files point back here. Local task instructions may narrow the task but cannot weaken evidence, safety, coordination, or founder-authority requirements.
+
+For scheduled task IDs `6ac6c77de7ac81918e446a49ea330eb6` and `6ac307e1e9bc8191ae21d22f94743802`, the Founder-directed routing authority is `docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md` plus its machine-readable manifest. Alpha-1 is their bootstrap/steering control plane only; `ngl-damien/Greenfield-Foundation-` is the substantive work target. This supersedes only the old saved prompts' Alpha-1 work-target instruction, not their roles or safety constraints. If Greenfield's root `AGENTS.md` is absent or unreadable, stop target work and do not fall back to Alpha-1 product work. The MMORPG delivery gates are defined in `docs/operations/MMORPG_COMPLETION_CONTRACT.md`; maintain the evidence ledger at `docs/operations/MMORPG_COMPLETION_LEDGER.md` rather than substituting feature counts or optimistic percentages. The continuity relay transfers context and evidence but grants no authority and never replaces fresh verification.
 
 ## Portable preflight and continuous execution
 
 After reading this file, the complete shared protocol, Institutional Charter, Featherstonian Paradox, continuity relay, and Above-and-Beyond Protocol, but before inspecting implementation paths, run the portable preflight with every intended target and the latest durable checkpoint:
 
-    npm run agent:preflight -- --path docs/institution/FEATHERSTONIAN-PARADOX.md --path docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md --path docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md --path src/example.mjs --checkpoint docs/operations/LATEST_CHECKPOINT.md --receipt artifacts/agent-runs/worker-a-iteration-001.json
+    npm run agent:preflight -- --path docs/institution/FEATHERSTONIAN-PARADOX.md --path docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md --path docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md --path docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md --path docs/operations/hourly-agents/TRANSITION_MANIFEST.json --path docs/operations/hourly-agents/WORKER_A_STATE.json --path docs/operations/hourly-agents/WORKER_B_STATE.json --path src/example.mjs --checkpoint docs/operations/LATEST_CHECKPOINT.md --receipt artifacts/agent-runs/worker-a-iteration-001.json
 
 Repeat --path for every intended target. Use a unique receipt path for each run; never overwrite an earlier receipt. The command must return status ready. It verifies and hashes the root instructions, shared protocol, Institutional Charter, Featherstonian Paradox, continuity relay, Above-and-Beyond Protocol, vendor pointers, applicable nested AGENTS.md files, scoped targets, and checkpoint. A ready receipt proves which bytes were read, not that they were understood. If preflight is unavailable, follow the manual sequence and record the limitation; never skip instructions.
 

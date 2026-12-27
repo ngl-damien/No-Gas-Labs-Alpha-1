@@ -1,7 +1,9 @@
 # Shared Ralph-Style Operating Protocol
 **Status:** Proposed operational contract for the two existing hourly ChatGPT automations  
 **Owners:** NGL Repository Stutter-Step Loop (institution-wide reliability and integration) and Build NGL MMORPG (playable-world/runtime capability)  
-**Canonical repository:** `ngl-damien/No-Gas-Labs-Alpha-1`
+**Bootstrap/steering repository:** `ngl-damien/No-Gas-Labs-Alpha-1` (control plane only)  
+**Substantive work target for the two registered task IDs:** `ngl-damien/Greenfield-Foundation-`  
+**Routing authority:** `docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md` and `TRANSITION_MANIFEST.json`
 
 ## Purpose
 
@@ -10,6 +12,15 @@ The Repository Stutter-Step Loop and Build NGL MMORPG are two specialist workers
 This is a Ralph-style loop: persistent objective, fresh observation, bounded action, independent verification, durable learning, and another iteration. Repetition without measurable progress is not success. A model's assertion is never sufficient evidence that the state it describes is correct.
 
 This protocol coordinates the two existing schedulers. It does not create a third scheduler, change either schedule, promise continuous execution between runs, or grant new authority.
+
+## Founder-directed repository transition
+
+For the exact scheduled task IDs `6ac6c77de7ac81918e446a49ea330eb6` (Worker A) and `6ac307e1e9bc8191ae21d22f94743802` (Worker B), the saved prompts remain unchanged but their old Alpha-1 substantive-work target is superseded by the Founder-directed transition in `docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md`. Read that directive, `TRANSITION_MANIFEST.json`, and both worker state files after the six governing documents and before any further repository inspection on every run.
+
+Alpha-1 is only the bootstrap/steering/state control plane. Greenfield Foundation is the substantive work target. After reading the directive, do not perform Alpha-1 gameplay or general product work. The first Greenfield repository operation must be to read its root `AGENTS.md` alone. If it is missing, returns 404, or cannot be read completely, record the blocker in the worker's own state and stop; do not inspect other Greenfield paths and do not fall back to Alpha-1. Follow Greenfield's own governing instructions in their exact order before any target work.
+
+This transition changes neither saved automation prompt nor recurrence. The two tasks were observed paused/disabled on 2026-12-24; reactivation is a separate Founder action. The manifest is routing authority; per-worker state branches are single-writer operational records and must never be merged into Alpha-1 main as a substitute for the state protocol.
+
 
 ## Universal institutional doctrine
 
@@ -67,7 +78,7 @@ Both workers must inspect the other worker's latest durable results before choos
 
 ## Required loop on every run
 
-1. **Rehydrate.** Complete the mandatory bootstrap sequence, including the Institutional Charter and Featherstonian Paradox; then read the Universal Institutional Continuity Relay Harness, and read the Neophyte Founder Above-and-Beyond Protocol before any repository inspection. Then inspect the latest repository state, relevant open pull requests and checks, the latest durable repository checkpoint, and the most recent available result from the other hourly worker. Treat prior reports as leads, not proof.
+1. **Rehydrate.** Complete the mandatory sequential bootstrap, including the Institutional Charter and Featherstonian Paradox; then read the Universal Institutional Continuity Relay Harness and the Neophyte Founder Above-and-Beyond Protocol. For the two registered task IDs, read the Founder repository-transition directive, manifest and both worker state files before any further repository inspection. Treat Alpha-1 as bootstrap/steering only; then make the first Greenfield operation the isolated root `AGENTS.md` read. If it is missing or unreadable, record the blocker and stop without Alpha-1 fallback. After target bootstrap succeeds, inspect Greenfield's latest state, relevant open pull requests and checks, latest durable checkpoint, and the other worker's latest result. Treat prior reports as leads, not proof.
 2. **Observe.** Inspect the actual source, workflow, test, issue, branch, and CI evidence relevant to the candidate task. Distinguish observed facts, user-stated requirements, inference, and unknowns.
 3. **Choose.** Rank candidate work by user-visible capability, evidence quality, reliability, autonomy, reuse, cross-project leverage, risk, and cost. Prefer a real functional improvement over a cosmetic report, new scaffolding, or easy checkmark.
 4. **Challenge.** Reinspect the proposed target and competing branches/PRs immediately before editing. Check whether the defect or opportunity is already fixed, superseded, duplicated, or blocked.

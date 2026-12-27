@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
+  "state_revision": 0,
+  "state_branch": "state/greenfield-transition-worker-b",
+  "transition_status": "BLOCKED_TARGET_BOOTSTRAP",
+  "phase": "TARGET_BOOTSTRAP",
+  "observed_on": "2026-12-24",
+  "source_repository": {
+    "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "role": "BOOTSTRAP_AND_STEERING_ONLY"
+  },
+  "target_repository": {
+    "full_name": "ngl-damien/Greenfield-Foundation-",
+    "default_branch": "main",
+    "root_agents_path": "AGENTS.md",
+    "root_agents_status": "HTTP_404",
+    "target_protocol_status": "NOT_READ_BLOCKED",
+    "source_inspection": "NOT_PERFORMED",
+    "last_verified_head": null,
+    "work_branch": null,
+    "work_pr": null
+  },
+  "scheduler_observation": {
+    "recurrence": "HOURLY",
+    "enabled": false,
+    "status": "PAUSED",
+    "prompt_modified": false,
+    "schedule_modified": false
+  },
+  "lease": {
+    "status": "NONE",
+    "run_id": null,
+    "claimed_at": null,
+    "expires_at": null
+  },
+  "last_run": null,
+  "last_run_record": null,
+  "last_checkpoint": null,
+  "last_handoff": null,
+  "blockers": [
+    "GREENFIELD_ROOT_AGENTS_MISSING",
+    "SCHEDULED_TASK_PAUSED"
+  ],
+  "next_action": "Do not inspect or modify Greenfield beyond the root AGENTS.md probe until the Founder supplies or authorizes a valid target bootstrap. Do not resume Alpha-1 product work."
+}

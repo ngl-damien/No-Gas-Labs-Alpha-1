@@ -395,3 +395,119 @@ PR #767 exact head `60243c6da2403163d071aa6c41f8aa373ce39591` now has Full Verif
 **Next handoff:** Appending this entry creates a new exact head; rerun Founder Protocol Gate, Full Verify, and all applicable checks. Inspect the Android result if it completes. Keep the browser NPC failure separate from this governance change. Repository owner: configure the required checks and verify a failing check actually blocks merge before this PR is merged.
 
 **Authority and product limits:** No game feature, canonical game state, XP, Founder authority, credential, trust, permission, release, deployment, or external publication was changed. No merge occurred. Additional spend: $0.
+
+### Relay v2.6 — 2026-12-24 — Founder-directed Alpha-1 → Greenfield hourly-worker transition
+
+**Objective:** Preserve the two existing scheduled-task identities and route their substantive work from Alpha-1 to Greenfield Foundation through a repository-resident directive that they rediscover on every run.
+
+**Task inspection first:** The actual saved tasks were read before repository work. Worker A (\`6ac6c77de7ac81918e446a49ea330eb6\`) and Worker B (\`6ac307e1e9bc8191ae21d22f94743802\`) both retain hourly recurrence but are currently paused/disabled. Their saved prompts still name Alpha-1. No prompt, schedule, or enable-state mutation occurred.
+
+**Existing mechanism found:** Alpha-1 already contains \`docs/operations/hourly-agents/STUTTER_STEP_STEERING.md\`, \`FORENSIC_AUDIT_STEERING.md\`, and \`REGISTRY.json\`. The registry explicitly says the tasks are steered through GitHub files because the scheduled prompts cannot be edited. The legacy steering still routes work to Alpha-1. PR #321 owns overlapping legacy steering/registry paths and its referenced branch is severely behind current main; this transition proposal uses new paths rather than editing those legacy files.
+
+**Proposal:** Draft PR [#838](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/838), branch \`ops/founder-greenfield-hourly-transition-20261224\`, current head \`a5b79825473d51805104399efbf21bd157682c50\`, based on Alpha-1 main \`add99429ca72070dc81e1b606af170864e6a64d0\` (14 ahead / 0 behind). Added the Founder-directed routing directive, machine-readable manifest, independent Worker A/Worker B seed states, mandatory references in root \`AGENTS.md\` and the shared scheduler protocol, a Node regression test, and this append-only relay handoff. Task identity uses the exact task ID when available and exact saved task title as a fallback; ambiguity fails closed.
+
+**Target bootstrap attempt:** Repository discovery confirmed \`ngl-damien/Greenfield-Foundation-\` exists, is public, and defaults to \`main\`. The first and only target-repository operation was fetching root \`AGENTS.md\` alone; GitHub returned HTTP 404. In accordance with Alpha-1 bootstrap policy, no README, branch, commit, source, PR, workflow, test, or other target path was inspected and no target write was made. The target's own governance is a hard blocker.
+
+**State model:** one shared Founder-controlled manifest; one single-writer state file/branch per worker; unique run IDs; immutable run records; exact-blob-SHA optimistic concurrency; advisory 55-minute leases; stale/ambiguous leases become \`RECOVERY_REQUIRED\`; no direct Alpha-1 main or Greenfield main state writes. Seed states currently show \`BLOCKED_TARGET_BOOTSTRAP\` because Greenfield root AGENTS returned 404.
+
+**Exact-head evidence:** On previous head \`b49012a4b8ea107d4d7b74dc1eab5d8064eb8b1d\`, Full Verify [51690715160](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51690715160) PASS (Node test suite and build/exercise exit codes zero), Genesis [51690715198](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51690715198) PASS, Browser Acceptance [51690715186](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51690715186) remained IN_PROGRESS, and Founder Protocol Gate [51690715172](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51690715172) plus rerun [51690871680](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51690871680) FAIL. The 42 governance-preflight tests passed; one of 25 Python tests failed at \`test_complete_new_pr_record_and_relay_pass\`. Source inspection identified inherited double-escaped regexes in the mainline Founder gate's section/evidence extraction. This PR does not modify those files. PR #778 has an older proposed repair but is 335 commits behind current main and remains unmerged. These are prior-head results only; they are not transferred to the current head \`a5b7982\`. No exact-head workflow was observed for the current head at this append.
+
+**Verification limitation:** a local shallow clone failed because the execution environment could not resolve \`github.com\`; local preflight and local tests are NOT RUN. Static connector-side validation checked the manifest, target, task identities, state separation, registry identity preservation, bootstrap references, fail-closed behavior and test presence. Hosted current-head verification remains required.
+
+**Activation gates:** this PR must be reviewed and merged to Alpha-1 main; Greenfield must receive Founder-approved root \`AGENTS.md\` and complete its own sequential bootstrap; each worker must initialize and verify its dedicated state branch; and the Founder must re-enable the two paused hourly tasks without changing recurrence. Until then the transition is NOT OPERATIONAL. No Alpha-1 fallback is allowed.
+
+**Authority/cost:** no prompt edit, schedule change, task reactivation, Greenfield source inspection/write, merge, rebase, release, deployment, external publication, spending, credential/permission change, or Founder-reserved action. Additional cost: $0.
+
+### Current relay state supersession — 2026-12-24
+
+This addendum supersedes the earlier current-state snapshot in section 9 without rewriting it. The older section remains historical evidence; this is the current state as of this entry.
+
+- **Routing proposal:** draft PR #838, current head \`a5b79825473d51805104399efbf21bd157682c50\`, 14 ahead / 0 behind Alpha-1 main \`add99429ca72070dc81e1b606af170864e6a64d0\`. Not merged; scheduled workers cannot yet discover it from main.
+- **Worker states:** both seed files are \`BLOCKED_TARGET_BOOTSTRAP\`; state branches are specified but not initialized until the directive is on main.
+- **Target:** Greenfield root \`AGENTS.md\` returned HTTP 404. No other target path inspected; no target writes. Do not proceed until valid target governance is supplied/authorized.
+- **Automations:** both existing task IDs are paused/disabled; recurrence remains hourly. No prompt, schedule or enable-state mutation.
+- **Previous-head checks:** Full Verify and Genesis PASS; Founder Protocol Gate FAIL on an inherited mainline unit-test defect; Browser Acceptance was still running. Current head has no observed exact-head workflows yet.
+- **Local execution:** NOT RUN; clone failed DNS resolution for github.com.
+- **Legacy overlaps:** PR #321 (steering/registry) and PR #778 (relay) remain open, stale and unmerged; neither was copied or integrated.
+- **Next:** obtain exact-head checks; resolve the inherited Founder Gate defect without weakening it; obtain Greenfield root instructions; merge the routing PR; initialize per-worker state branches; then have the Founder re-enable both hourly tasks.
+
+### Relay v2.7 — 2026-12-24 — Founder-authorized Greenfield root bootstrap
+
+**Founder decision:** The Founder explicitly answered yes to the bounded request: create the initial Founder-approved root `AGENTS.md` in `ngl-damien/Greenfield-Foundation-`. This authorizes creation of that one file on a dedicated branch and submission for review; it does not authorize merging the PR or changing other Greenfield files.
+
+**Target repository and bootstrap sequence:** Greenfield repository metadata confirms public, default branch `main`, and administrative/push permission for the connected GitHub identity. The root `AGENTS.md` on `main` returned HTTP 404. A dedicated branch `governance/founder-approved-bootstrap-20261224` was created from main commit `fd4207a86bebb71dc8d84758f8874f6abc9e4b7c`. The initial root `AGENTS.md` was created there in commit `4bdbbcf74c9caa4de178e669f72e9ff8cbe7210e`, fetched back, and read in full before any other Greenfield path was inspected.
+
+**Project documents read after root instructions:** `README.md`, `ARCHITECTURE.md`, and `IMPLEMENTATION-PLAN.md` were each read in full, in order. They specify a native Android C++17 custom-rendered Founder workspace, hosted AI (initially OpenRouter-compatible), secure GitHub reading, proposal/diff review, and explicit approval-gated writes to non-default branches. They explicitly reject WebView/PWA/Kotlin/Compose absent a new Founder decision. `PROJECT_MANAGER.md` returned 404. Root listing on the proposal branch contains only `AGENTS.md`, `README.md`, `ARCHITECTURE.md`, and `IMPLEMENTATION-PLAN.md`; no nested `AGENTS.md`, checkpoint, continuity relay, test suite, or CI workflow was found. No application source or build implementation was inspected.
+
+**Greenfield PR:** Created [Greenfield PR #1](https://github.com/ngl-damien/Greenfield-Foundation-/pull/1), open, non-draft, mergeable, unmerged, base `main`, head `4bdbbcf74c9caa4de178e669f72e9ff8cbe7210e`. Its diff contains only `AGENTS.md`. No test/build was run because the inspected repository has no test or CI entry point and the change is instructions-only. The default branch still lacks `AGENTS.md` until PR #1 is merged.
+
+**Alpha-1 steering proposal:** PR [#838](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/838) is being updated on its existing branch to record the Founder-authorized bootstrap exception and Greenfield PR #1. It remains a separate draft proposal and must be merged to Alpha-1 `main` before the scheduled workers can discover the directive. No scheduled task prompt or recurrence was changed.
+
+**State management:** The two seed worker state files remain untouched because they are single-writer records owned by Worker A and Worker B. Their `BLOCKED_TARGET_BOOTSTRAP` status remains appropriate until Greenfield root instructions are merged to `main` and Alpha-1's steering directive is merged to `main`. The dedicated worker state branches must not be initialized from an unmerged Alpha-1 proposal. Both saved tasks were last observed paused/disabled with hourly recurrence; no reactivation was performed.
+
+**What remains blocked:** The workers cannot yet perform substantive Greenfield work. The two independent mainline prerequisites are (1) Greenfield PR #1 merge, then a fresh target bootstrap against Greenfield `main`; and (2) Alpha-1 PR #838 merge, making the transition directive discoverable from Alpha-1 `main`. After both, initialize and verify each worker's own state branch under the manifest's exact-blob-SHA and single-writer rules. The Founder must separately re-enable the existing hourly tasks without changing recurrence.
+
+**No consequential action:** No merge, release, deployment, external publication, spending, credential/permission change, task prompt edit, schedule change, task reactivation, key/trust operation, or application source modification occurred. Additional cost: $0.
+
+### Current relay state supersession — 2026-12-24 — Greenfield bootstrap authorized and proposed
+
+This addendum supersedes the earlier current-state snapshot without rewriting historical entries.
+
+- **Greenfield root instructions:** created and fully read on dedicated proposal branch `governance/founder-approved-bootstrap-20261224`, commit `4bdbbcf74c9caa4de178e669f72e9ff8cbe7210e`; PR #1 is open, non-draft, mergeable, unmerged. Default branch `main` remains without `AGENTS.md`.
+- **Greenfield product definition:** README, architecture and implementation plan read after root AGENTS. The stated architecture is native Android C++17 custom rendering; no WebView/PWA/Kotlin/Compose absent a new Founder decision. This is the repository's stated target, not a verified implemented application.
+- **Greenfield project-state gaps:** `PROJECT_MANAGER.md`, checkpoint, continuity relay, nested AGENTS, tests and CI workflow were not found in the inspected root/repository search. No source code was inspected.
+- **Alpha-1 transition:** PR #838 remains draft/open/unmerged; its directive and manifest are being amended to reflect the explicit Founder bootstrap authorization and PR #1. It is not live until merged to Alpha-1 `main`.
+- **Worker state:** A/B seed state files are unchanged and remain blocked pending both mainline prerequisites. Their separate state branches are not initialized.
+- **Automations:** both existing tasks remain paused/disabled with hourly recurrence. Prompts and schedules remain unchanged.
+- **Next:** review/merge Greenfield PR #1; merge Alpha-1 PR #838 after review; repeat the target bootstrap from Greenfield `main`; initialize and test each single-writer worker state branch; then have the Founder re-enable both hourly tasks.
+
+### Relay v2.8 — 2026-12-24 — Bootstrap-exception regression correction
+
+**Exact-head failure observed:** On Alpha-1 transition head `0eb07db474c4ef05745248850a15158ef75df4bd`, Full Verify run [51692096506](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51692096506) failed one Node test out of 1,487. The failing test was `transition directive preserves the bootstrap stop and forbids Alpha-1 fallback`; it still asserted the pre-authorization rule that Greenfield governing instructions must never be created. The Founder has now explicitly authorized the one-file root `AGENTS.md` bootstrap, so the test had become stale. The failure was attributable to the changed directive/test contract, not a production source defect.
+
+**Test correction:** Updated `test/hourly-agent-transition.test.mjs` to assert the bounded Founder-authorized exception, require that the scheduled workers remain blocked until Greenfield `main` contains the root instructions, require that no merge or other target write is authorized, and preserve the no-Alpha-1-fallback assertion. The regression also checks the manifest's `BLOCKED_ROOT_AGENTS_PR_PENDING_MERGE` state and the explicit false values for merge and other target writes. The stale assertion forbidding all AGENTS creation was removed. The test file was fetched back after the update.
+
+**Other exact-head checks on the prior head:** Genesis [51692096526](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51692096526) PASS. Founder Protocol Gate [51692096508](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51692096508) failed the inherited `test_complete_new_pr_record_and_relay_pass` Python fixture (24/25 pass; `AssertionError: 'fail' != 'pass'` at `test/test_founder_protocol_gate.py:29`). This is the same inherited Alpha-1 gate-validator defect recorded in v2.6; it was not modified here. Browser [51692096546](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51692096546) was still running at the last observation. The current branch head after the test correction is `75d8ac115d5b5156951f414a3e60738b5e620af9`; exact-head workflows had not yet appeared at this append. Do not transfer previous-head results to it.
+
+**Worker coordination:** Re-read Worker B's latest relevant PR #830 and its handoff comments. Worker B owns the Armor Bearer guide's hostile-input hardening; the work is limited to the read-only projection and tests. Its historical exact-head Verify/Genesis passes do not resolve its inherited Browser/Android failures or establish native-device acceptance. No Worker B-owned paths were changed.
+
+**Current activation status:** Greenfield PR #1 remains open, non-draft, mergeable, unmerged, with exactly one changed file (`AGENTS.md`). Greenfield `main` still returns HTTP 404 for root `AGENTS.md`. Alpha-1 PR #838 remains draft/open/unmerged. Both scheduled tasks remain paused/disabled with hourly recurrence; prompts and schedules are unchanged. Worker state files remain untouched and blocked.
+
+**No consequential action:** No merge, release, deployment, external publication, spending, credential/permission change, prompt or schedule edit, task reactivation, key/trust operation, application source change, or Greenfield source write occurred. Additional cost: $0.
+
+### Current relay state supersession — 2026-12-24 — Bootstrap exception test corrected
+
+- **Greenfield PR #1:** open, non-draft, mergeable, unmerged; exact head `4bdbbcf74c9caa4de178e669f72e9ff8cbe7210e`; only `AGENTS.md` changed. Greenfield `main` still lacks the file.
+- **Alpha-1 PR #838:** current transition branch head `75d8ac115d5b5156951f414a3e60738b5e620af9`; draft/open/unmerged. Exact-head workflows have not yet appeared. Compare against current Alpha-1 main before any further claim.
+- **Prior-head regression:** Verify failed one stale test because it prohibited the now Founder-authorized one-file bootstrap. The test was updated to assert the precise exception and keep workers blocked until target `main` is bootstrapped. New exact-head verification is pending.
+- **Inherited gate defect:** Founder Protocol Gate continues to fail its existing `test_complete_new_pr_record_and_relay_pass` Python fixture; not repaired or weakened by this transition.
+- **Worker roles:** Worker A cross-cutting governance; Worker B MMORPG gameplay. Worker B's latest inspected handoff is PR #830; no collision.
+- **Worker states and automations:** both seed state files unchanged; both tasks paused/disabled with hourly recurrence; no prompts or schedules changed.
+- **Next:** verify the exact current Alpha-1 head; review/merge Greenfield PR #1 and Alpha-1 PR #838 separately; re-bootstrap Greenfield from `main`; initialize each single-writer state branch only after the transition directive is on Alpha-1 `main`; Founder reactivation remains a separate step.
+
+
+
+
+### Relay v2.9 — 2026-12-24 — Append-only current-state reconciliation and Founder Gate parser repair
+
+**Objective:** Resolve the continuity relay integrity conflict without weakening the Founder Protocol Gate or rewriting prior relay history.
+
+**Adjudication:** The canonical relay requires both (a) a concise current-state index and (b) a dated append-only handoff log. The Founder Protocol Gate independently requires the proposed relay bytes to preserve the complete base-branch file as an exact prefix. These requirements are compatible: do not edit the original header or historical/current-state snapshot in place. Preserve all existing bytes and append a dated current-state supersession block that explicitly identifies the superseded snapshot and becomes the latest state. The most recent supersession block is the authoritative current-state index; earlier sections remain preserved historical records. The original header's “Latest revision” line is retained byte-for-byte as part of the immutable base record; the newest appended Relay heading, not an in-place header edit, establishes the later revision.
+
+**Observed gate defect:** On prior transition head `df791b3cb9563364062902ee29e068f3263c49fa`, Founder Protocol Gate run [51692852275](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/51692852275) failed its live PR-body validation despite the Python fixture and preflight suites passing. Its log reported the required PR sections as missing because `section_content()` used an over-escaped horizontal-whitespace expression (`r"[ \\t]*$"`), unlike the correctly escaped equivalent in `missing_or_empty_sections()`. This was a parser defect, not missing content in the PR record.
+
+**Repairs:** Corrected `section_content()` to use the same literal space/tab character class as the tested section parser. Added a focused regression test proving section extraction accepts trailing heading whitespace and stops at the next section. Changes are in commits `f593c16c1e68627fd252c610225656e92570882c` (gate parser) and `a753c141f0f879d67873a5de10dff6c624f2c906` (regression test). The pre-existing 25-test suite and 42-test preflight suite passed on the preceding head; the new test and all hosted checks must be observed on the new exact head before any merge decision.
+
+**Relay integrity repair:** Restored the original base-branch header line exactly and confirmed programmatically that the resulting branch relay begins with every byte of the Alpha-1 `main` relay. All earlier branch additions, supersession records and handoffs are retained unchanged. This v2.9 entry is appended after them; no earlier relay entry is edited or deleted. The Founder Protocol Gate's append-only predicate remains unchanged and fail-closed.
+
+**Current state supersession — 2026-12-24 — Greenfield transition remains blocked pending verification and approval**
+
+- **Greenfield target bootstrap:** PR [#1](https://github.com/ngl-damien/Greenfield-Foundation-/pull/1) adds only root `AGENTS.md` on a dedicated branch; it remains open, non-draft, mergeable and unmerged at last observation. Greenfield `main` does not yet contain the file. The Founder authorized creation/submission of this one file, not merging or other target writes.
+- **Alpha-1 steering:** PR [#838](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/838) remains open/draft/unmerged. Its current branch includes the transition directive, manifest, separate blocked worker-state seeds, registry continuity, regression tests and this append-only relay history. No merge has occurred.
+- **Founder Gate:** The previous exact-head live PR-record failure was traced to the parser defect above and corrected. The exact-head rerun is required. The relay append-only validator itself is unchanged; the relay is now structured to satisfy it.
+- **Worker state:** Worker A and Worker B state seeds remain separate, single-writer and blocked. Neither state branch has been initialized.
+- **Automations:** Both saved task IDs remain paused/disabled with hourly recurrence. Saved prompts, recurrence and enable state have not been changed.
+- **Next:** verify the exact new Alpha-1 head across Founder Protocol Gate, Full Verify, Genesis and Browser Acceptance. If all required checks pass and PR state remains as expected, merge Greenfield PR #1 and Alpha-1 PR #838 under the Founder's explicit authorization; then re-bootstrap Greenfield from `main`, initialize and verify the two worker-owned state branches, and separately request Founder approval to reactivate the existing hourly tasks.
+- **Authority and limitations:** No PR has been merged; no task has been reactivated; no worker state has been written; no product implementation, release, deployment, spending, credential/permission change or external publication occurred. Local execution remains unavailable; hosted exact-head evidence is authoritative for the pending checks.
+
+**Handoff:** The next agent must read this complete relay, verify that the latest appended supersession remains accurate against live PRs and workflow runs, and preserve the append-only invariant on every future update. Do not edit the original header or prior sections to make them look current; append a new supersession record instead.
