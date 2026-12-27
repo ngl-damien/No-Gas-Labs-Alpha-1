@@ -5,7 +5,7 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 14,
+  "state_revision": 15,
   "state_branch": "state/greenfield-transition-worker-b",
   "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; PR4_EVENT_STORE_FSYNC_AND_CROSS_PROCESS_LOCKING_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_PASS; FOUNDER_SCOPED_ALPHA1_PR842_GAMEPLAY_CANDIDATE_OPEN; EXACT_HEAD_CI_PARTIAL",
   "phase": "HANDOFF",
@@ -48,7 +48,7 @@
   "last_run": {
     "run_id": "NGL-WB-2026-12-27-ALPHA1-ARMOR-BEARER-05",
     "observed_on": "2026-12-27",
-    "status": "CANDIDATE_OPEN; EXACT_HEAD_CI_PARTIAL; FOUNDER_PROTOCOL_GATE_CORRECTION_PENDING",
+    "status": "CANDIDATE_OPEN; EXACT_HEAD_CI_PARTIAL; SIX_CHECKS_PASS; FIVE_CHECKS_PENDING",
     "commit_head": "eb9057509e5aee755939da87968e5b4241a4653c",
     "alpha1_pr": 842,
     "alpha1_branch": "feat/armor-bearer-forge-guide-current-main-20261227-run3",
@@ -58,24 +58,69 @@
       "behind_by": 0
     },
     "hosted_ci": {
-      "verify": "PASS; run 8646",
-      "genesis": "PASS; run 8677",
-      "pwa": "PASS; run 791",
-      "academy": "PASS; run 1631",
-      "browser": "IN_PROGRESS; run 7298",
-      "android": "IN_PROGRESS; run 2699",
-      "quest_board": "QUEUED; run 1817",
-      "synthesis": "QUEUED; run 2395",
-      "council": "QUEUED; run 1533",
-      "combat_yard": "QUEUED; run 890",
-      "founder_protocol_gate": "QUEUED; run 135"
+      "status": "PARTIAL",
+      "workflow_run_ids": {
+        "verify": 52137577110,
+        "genesis": 52137577201,
+        "pwa": 52137577117,
+        "academy": 52137577090,
+        "combat_yard": 52137577197,
+        "council": 52137577165,
+        "browser": 52137577133,
+        "android": 52137577120,
+        "quest_board": 52137577155,
+        "synthesis": 52137577104,
+        "founder_protocol_gate": 52137839490
+      },
+      "passed": [
+        "verify",
+        "genesis",
+        "pwa",
+        "academy",
+        "combat-yard",
+        "council"
+      ],
+      "in_progress": [
+        "browser",
+        "android",
+        "quest-board",
+        "synthesis"
+      ],
+      "queued": [
+        "founder-protocol-gate"
+      ],
+      "local_execution": "NOT_RUN"
     },
     "local_execution": "NOT_RUN",
     "prior_gate_failures": [
       52137577162,
       52137615985
     ],
-    "correction": "PR body now includes exact required headings and classification/preflight state; run 135 queued"
+    "correction": "PR body now includes exact required headings and classification/preflight state; run 135 queued",
+    "latest_ci_observation": {
+      "path": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-ALPHA1-ARMOR-BEARER-05-OBSERVATION-01.json",
+      "commit": "7469f1049dea3953d52458564c4a354e1f179162",
+      "observed_at_utc": "2026-12-27T16:31Z",
+      "passed": [
+        "verify",
+        "genesis",
+        "pwa_publication",
+        "academy",
+        "combat_yard",
+        "council_chamber"
+      ],
+      "in_progress": [
+        "browser",
+        "android",
+        "quest_board",
+        "synthesis"
+      ],
+      "queued": [
+        "founder_protocol_gate_run_135"
+      ],
+      "android_apk_assembly": "PASS",
+      "android_emulator_journey": "IN_PROGRESS"
+    }
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-ALPHA1-ARMOR-BEARER-05.json",
   "last_checkpoint": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/842",
@@ -94,7 +139,7 @@
     "LOCAL_NODE_PLAYWRIGHT_GRADLE_NOT_RUN; NO_PHYSICAL_ANDROID_DEVICE_ACCEPTANCE",
     "SCOPED_ALPHA1_GAMEPLAY_EXCEPTION_DOES_NOT_CHANGE_GENERAL_GREENFIELD_ROUTING"
   ],
-  "next_action": "Inspect exact-head PR #842 Founder Protocol Gate run 135 and remaining Browser, Android, Quest Board, Synthesis, Council, and Combat Yard results; repair only attributable failures. Keep PR #842 open/unmerged. Continue general Greenfield routing unless a future Founder instruction changes it.",
+  "next_action": "Poll exact-head PR #842 run 135 and remaining Browser, Android emulator, Quest Board 320px/390px, and Synthesis checks; repair only candidate-attributable failures. Keep PR #842 open/unmerged. Continue general Greenfield routing unless a future Founder instruction changes it.",
   "last_run_closeout": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-ALPHA1-ARMOR-BEARER-05-CLOSEOUT.json",
   "last_run_closeout_blob_sha": "f85e0f4d9ab66de338821f3aa6b2752dcb1fcd1e"
 }
