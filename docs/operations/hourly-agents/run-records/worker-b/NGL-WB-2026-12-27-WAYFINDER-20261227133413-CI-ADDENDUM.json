@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_EVIDENCE_ADDENDUM",
+  "run_id": "NGL-WB-2026-12-27-WAYFINDER-20261227133413",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "observed_on": "2026-12-27",
+  "added_after_closeout": true,
+  "evidence": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+    "exact_branch_head": "e98008ba85f9333ece9357e00e8c2a5ad1d9bb8d",
+    "workflow": "World runtime tests",
+    "workflow_run_id": 52116311026,
+    "trigger_event": "push",
+    "job_id": 161150613388,
+    "job_name": "world-runtime",
+    "job_conclusion": "success",
+    "exact_checkout_sha_observed_in_job_log": "e98008ba85f9333ece9357e00e8c2a5ad1d9bb8d",
+    "cmake_release_configure": "PASS",
+    "cxx_build": "PASS",
+    "ctest": "PASS; 1/1 test target",
+    "test_output": "1/1 Test #1: world_runtime_tests ... Passed; 100% tests passed out of 1"
+  },
+  "interpretation": "Hosted CI now independently confirms the portable C++17 runtime builds and its current test target passes on the exact PR branch head. This is not Android, persistence, production verifier, multiplayer or full MMORPG acceptance.",
+  "boundaries": [
+    "PR #4 remains draft/open/unmerged.",
+    "No Worker A state or PR changed.",
+    "No scheduler recurrence or saved prompt changed.",
+    "No merge, release, deployment, spending, credential or permission change."
+  ]
+}
