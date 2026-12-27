@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "record_type": "APPEND_ONLY_RUN_RECORD_CORRECTION",
+  "run_id": "NGL-WA-2026-12-27-SCHED-20261227T173954Z-02",
+  "worker": "A",
+  "observed_at": "2026-12-27T17:51:00Z",
+  "supersedes": [
+    "The in-progress CI status in the immutable run record; PR #8 exact-head CI is now terminal FAILURE.",
+    "The bootstrap completeness note in the immutable run record; the full Alpha-1 relay was read in this invocation only after initial repository inspection and implementation had begun."
+  ],
+  "bootstrap_completion": {
+    "alpha1_charter": "READ_IN_FULL",
+    "featherstonian_paradox": "READ_IN_FULL",
+    "universal_relay": "READ_IN_FULL_IN_CONSECUTIVE_RANGES_1-100_101-200_201-300_301-400_401-500_501-547",
+    "worker_a_state": "READ_ON_DEDICATED_STATE_BRANCH_REVISION_21_THEN_CLAIMED_REVISION_22",
+    "worker_b_state": "READ_ON_DEDICATED_STATE_BRANCH_REVISION_16",
+    "worker_b_latest_run_record": "READ; PR842 ownership and current checks noted",
+    "process_deviation": "Initial repository inspection and workflow implementation preceded completion of the mandated Alpha-1 relay and Worker B state read. The required documents were subsequently read, but the sequence was not followed from the first operation. This run does not claim full procedural compliance."
+  },
+  "verification": {
+    "greenfield_pr3": {
+      "head": "174ed30bf35a66006add696ec5b4f32f50891c77",
+      "run": 52139957154,
+      "result": "PASS",
+      "tests": "36/36",
+      "notable_tests": [
+        "test_sqlite_concurrent_conflicting_package_imports_are_atomic",
+        "test_sqlite_concurrent_connections_deduplicate_same_package_ingestion",
+        "test_sqlite_concurrent_connections_deduplicate_the_same_event"
+      ]
+    },
+    "greenfield_pr7": {
+      "head": "9f9151476c1156786673e37d257e771d6a3096b2",
+      "run": 52139857189,
+      "result": "FAIL",
+      "verified_steps": [
+        "KVM preflight PASS",
+        "emulator startup PASS"
+      ],
+      "failure": "Maven Central HTTP 429 dependency resolution; instrumentation never started"
+    },
+    "greenfield_pr8": {
+      "head": "58c7a427396d8e3ec65a99f4c28f6e6970c59836",
+      "run": 52147304273,
+      "result": "FAIL",
+      "verified_steps": [
+        "KVM preflight PASS",
+        "emulator startup PASS",
+        "Gradle resolved enough dependencies to compile Java without a reported HTTP 429"
+      ],
+      "failure": "javac cannot resolve JSONObject.keySet() in IcrhStore.java lines 455 and 491; instrumentation methods not executed; APK assembly/checksum/artifact upload skipped",
+      "retry_branch": "NOT EXERCISED; Gradle failed on a non-429 compile error and the bounded wrapper exited without retry"
+    },
+    "pr5_source": {
+      "head": "f6019e02a2aa2070c361b809abfca3122ccdfa03",
+      "file_blob": "5532e60d67c95e65a9235f2ccf2dcdbe0c379f38",
+      "owner": "UNKNOWN",
+      "diagnostic_comment": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/5#issuecomment-8126656200"
+    }
+  },
+  "source_adjudication": {
+    "defect": "Android org.json.JSONObject in this build lacks keySet(); the exact javac diagnostics are source-backed.",
+    "suggested_owner_action": "Replace keySet() usage with Android-compatible JSONObject.keys() iteration, preserving Unicode-scalar key ordering and canonical-byte vectors.",
+    "worker_a_action": "No app-source edit because PR5 active source ownership is not established."
+  },
+  "alpha1_security_priority": {
+    "pr16": "CLOSED_UNMERGED",
+    "pr18": "CLOSED_MERGED",
+    "disposition": "Historical PR16 self-signing concern is superseded; no revival or unsafe trust operation."
+  },
+  "limits": [
+    "No local test/build execution.",
+    "No Android instrumentation test method executed on PR8 exact head.",
+    "No APK built by PR8, no checksum/artifact, no physical-device acceptance.",
+    "No merge, release, deployment, spending, external publication, credential/permission or key/trust operation, or scheduler change."
+  ],
+  "next_action": "PR5 owner resolves JSONObject.keySet compile errors. Re-run exact-head Android instrumentation through PR8 child chain. Verify test suite, APK assembly, checksum, artifact upload; do not merge.",
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "external_publication": false,
+    "credentials_or_permissions": false,
+    "key_or_trust_operation": false,
+    "scheduler_change": false
+  }
+}
