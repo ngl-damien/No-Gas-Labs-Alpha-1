@@ -4,7 +4,7 @@
 **Directive ID:** NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24  
 **Version:** 1.0  
 **Issued:** 2026-12-24  
-**Status:** FOUNDER-DIRECTED; PENDING ALPHA-1 MAINLINE; GREENFIELD ROOT-INSTRUCTIONS PR PENDING MERGE  
+**Status:** FOUNDER-DIRECTED; ALPHA-1 MAINLINE VERIFIED; GREENFIELD ROOT AGENTS MERGED; WORKER STATE AND TASK REACTIVATION PENDING  
 **Authority provenance:** The Founder explicitly authorized creation of Greenfield's initial root `AGENTS.md` in the ChatGPT session dated 2026-12-24. This repository record transcribes that bounded authorization; it is not a cryptographic signature or independent identity proof.
 
 ## 1. The routing decision
@@ -164,3 +164,59 @@ The existing tasks were observed as **paused/disabled** on 2026-12-24. Their rec
 Until all gates are satisfied, report the exact blocker. Never claim that the hourly transition is operational merely because the Alpha-1 steering files exist.
 
 **Founder direction in one sentence:** enter Alpha-1 to discover and validate the steering mechanism every run; then do the actual work in Greenfield, with persistent per-worker state and no Alpha-1 fallback.
+
+## 9. Post-merge operational reconciliation — 2026-12-27
+
+This section supersedes the operational status in the earlier historical observations above. It does not rewrite the original authorization record or worker seed states.
+
+### Verified merge state
+
+- **Alpha-1 transition:** PR [#838](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/838) merged to `main`. Merge commit and current Alpha-1 `main` head: `7b92f0fb7bf407471b6e55ad2df2633cdeb5930f`.
+- **Greenfield root instructions:** PR [#1](https://github.com/ngl-damien/Greenfield-Foundation-/pull/1) merged to Greenfield `main`. Merge commit and current Greenfield `main` head: `a3af93c3d77300e418a844014c61de9c30c3c58a`.
+- Both merges are verified repository state. Neither merge by itself activates the scheduled workers.
+
+### Greenfield bootstrap repeated on main
+
+After reading the merged root `AGENTS.md` in full, the following files were read in the required order:
+
+1. `README.md`
+2. `ARCHITECTURE.md`
+3. `IMPLEMENTATION-PLAN.md`
+
+`PROJECT_MANAGER.md` returned HTTP 404. `LATEST_CHECKPOINT.md` returned HTTP 404. The Greenfield root listing contains `.github/`, `AGENTS.md`, `ARCHITECTURE.md`, `ICRH/`, `IMPLEMENTATION-PLAN.md`, and `README.md`; no continuity relay was present in that listing. No application source was inspected during this transition audit. The project documents describe a native C++17 Android application as the target, but this audit does not establish that an Android application or APK has been implemented.
+
+The target root-instruction prerequisite is now satisfied on `main). A current durable checkpoint/relay is absent and must be established by the appropriate worker before substantive implementation work. Do not infer that Greenfield Stage 0 is complete.
+
+### Worker state remains uninitialized
+
+- The seed files `WORKER_A_STATE.json` and `WORKER_B_STATE.json` remain unchanged at revision 0 and retain their historical `BLOCKED_TARGET_BOOTSTRAP` observations from 2026-12-24.
+- Exact branch searches for `state/greenfield-transition-worker-a` and `state/greenfield-transition-worker-b` returned no branches.
+- These are single-writer records. This audit did not create either state branch or edit either worker's state file. Worker A and Worker B must initialize and maintain their own state records under the manifest's exact-blob-SHA rules when their execution resumes.
+
+### Scheduler status is currently unknown
+
+The connected Automations listing returned six automation records; neither exact task ID `6ac6c77de7ac81918e446a49ea330eb6` nor `6ac307e1e9bc8191ae21d22f94743802` was present. The last known observation remains 2026-12-24: both were paused/disabled with hourly recurrence. Their current enable state and recurrence could not be reverified from the connected listing. Absence from that listing does not prove deletion or current pause state.
+
+No task prompt, schedule, or enable state was changed. Reactivation remains a separate Founder action after the exact task records are located and the worker state branches are initialized.
+
+### Alpha-1 post-merge acceptance results
+
+On Alpha-1 main commit `7b92f0fb7bf407471b6e55ad2df2633cdeb5930f):
+
+- Full Verify: **PASS** — [run 52057157574](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52057157574).
+- Genesis Evidence Invariant: **PASS** — [run 52057157538](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52057157538).
+- Founder Protocol Gate: **PASS** — [run 52057157521](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52057157521).
+- Hourly-agent enforcer: **PASS** — [run 52057157519](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52057157519). Its inspected workflow validates registry identity/presence and is not proof that the two saved automations are enabled or correctly routed.
+- Browser acceptance: **FAIL** — [run 52057157567](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52057157567). The phone and institutional-location journeys passed before a later Source Observatory accessible-label assertion failed on a comma/punctuation mismatch at `scripts/verify-browser.py:1849). This is an acceptance assertion mismatch; it does not by itself establish a runtime gameplay failure.
+- Android emulator acceptance: **FAIL** — [run 52057157527](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52057157527). Debug APK assembly and artifact preservation passed. Instrumentation recorded an unexpected Overlook discovery during a journey asserted to be read-only; a second restore test produced an empty failure record, and the emulator/system then crashed before all 15 tests completed (10 test records received). The exact root cause of the system crash remains unknown.
+
+Alpha-1 is the bootstrap/steering control plane only. These acceptance failures are recorded, not delegated as permission to resume Alpha-1 product development. The next engineering work belongs in Greenfield after the worker-specific state and activation prerequisites are resolved.
+
+### Next actions and authority
+
+1. Worker A and Worker B independently initialize their own state branches and state records; neither may write the other's state.
+2. Establish a Greenfield checkpoint and continuity handoff, then have each worker complete its own fresh target bootstrap and inspect the relevant work/ownership before implementation.
+3. Locate the exact saved automation records by task ID. The Founder may then separately authorize reactivation while preserving the existing hourly recurrence.
+4. Keep Alpha-1 product/runtime work parked. Do not merge this reconciliation PR, reactivate tasks, or perform other protected actions without the applicable Founder authorization.
+
+**Audit boundary:** No worker state, saved prompt, schedule, enable state, Greenfield source, credential, permission, deployment, or product runtime was changed by this audit. Additional cash cost: $0.
