@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 26,
+  "state_revision": 27,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "NATIVE_CHRONICLE_BROWSER_VERIFIED; PR12_OPEN_DRAFT_UNMERGED",
-  "phase": "CONTINUITY_CLOSED",
+  "transition_status": "WALKABLE_INSTITUTIONAL_WORLD_IMPLEMENTED; CODE_HEAD_CTEST_5_OF_5_AND_ANDROID_APK_PASS; PR12_OPEN_DRAFT_UNMERGED",
+  "phase": "HANDOFF",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -22,17 +22,18 @@
     "target_protocol_status": "ROOT_AGENTS_READ; README_ARCHITECTURE_IMPLEMENTATION_PLAN_ICRH_PROTOCOL_AND_WORKER_A_PR6_CHECKPOINT_RELAY_READ",
     "work_branch": "work/native-institutional-world-chronicle-20261227-run06",
     "work_pr": 12,
-    "work_head": "642be5c8601e572f78b0ad2628f00ebb08304b5f",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED_MERGEABLE; HOST_CTEST_4_OF_4_PASS ON c2c5b35; ANDROID_APK_BUILD_PASS ON CODE_HEAD_91c8 AND CURRENT_CHECKPOINT_ONLY_PR_HEAD_642be5",
+    "work_head": "ee1bce533a4c6aa6c096e26dd420d7f52d52ea64",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED_MERGEABLE; CODE_HEAD_CTEST_5_OF_5_PASS; CODE_HEAD_ANDROID_APK_BUILD_PASS; CHECKPOINT_HEAD_WORLD_TESTS_PASS; CHECKPOINT_HEAD_ANDROID_BUILD_IN_PROGRESS",
     "parent_pr": 4,
     "parent_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
     "parent_head": "bfff8eb4dc75471aeed7d4b1e82ab55283e1c423",
     "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
-    "latest_run_workflow": 52180819978,
-    "latest_run_result": "SUCCESS; CURRENT_PR_HEAD_642be5 CHECKPOINT-ONLY; ANDROID_APK_BUILD_PASS; APK_SHA256_2c444d94...; HOST_CTEST_4_OF_4_PASS ON c2c5b35",
-    "source_inspection": "GREENFIELD_PRS_2_3_4_5_6_7_8_9_10_12_13_AND_ALPHA1_PRS_840_842_843_RECONCILED",
-    "work_source_head": "91c8e07475255235b74ea469d0fbe971eb11f04f"
+    "latest_run_workflow": 52187030054,
+    "latest_run_result": "SUCCESS; CODE_HEAD_ANDROID_APK_BUILD_PASS; APK_SHA256_f339286b...; CODE_HEAD_CTEST_5_OF_5_PASS; CHECKPOINT_HEAD_ANDROID_RUN_52187276277_IN_PROGRESS",
+    "source_inspection": "ALPHA1_PR842_PR843_PR840_PR195_PR349_PR830; GREENFIELD_PR4_PR6_PR9_PR10_PR12_PR13; WALKABLE_WORLD_IMPLEMENTED",
+    "work_source_head": "9f152ea4f47d0aa97ce90f5417597631e91a1250",
+    "work_code_head": "9f152ea4f47d0aa97ce90f5417597631e91a1250"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
@@ -41,7 +42,7 @@
     "current_run_id": "729884ed-e448-8331-b9fe-deeb4b35ac68",
     "prompt_modified": false,
     "schedule_modified": false,
-    "invocation": "EXACT_AUTOMATION_ID_CONFIRMED; CURRENT RUN CLOSING; PROMPT AND SCHEDULE UNCHANGED"
+    "invocation": "EXACT_AUTOMATION_ID_CONFIRMED; CURRENT RUN CLOSING"
   },
   "lease": {
     "status": "NONE"
@@ -82,13 +83,17 @@
     "new_capability": "Append-only non-progression history records with seven report/submission kinds, declared provenance and untrusted time claims, idempotent replay, conflicting-ID rejection, multi-process first-open/delivery tests, and fail-closed torn-tail recovery. History writes cannot alter XP/inventory/quest projections."
   },
   "last_run": {
-    "run_id": "NGL-WB-2026-12-27-ARCHIVE-BROWSER-07",
-    "status": "COMPLETED_WITH_NATIVE_CHRONICLE_PAGINATION_AND_REPORT_DETAIL; HOST_CTEST_4_OF_4_PASS; ANDROID_APK_BUILD_PASS_ON_CODE_HEAD_91C8_AND_CURRENT_PR_HEAD_642BE5; PR12_OPEN_DRAFT_UNMERGED",
-    "started_at": "2026-12-27T22:13:55Z",
-    "completed_at": "2026-12-27T22:26:09Z",
+    "run_id": "NGL-WB-2026-12-27-WALKABLE-WORLD-08",
+    "status": "WALKABLE_INSTITUTIONAL_WORLD_IMPLEMENTED; CODE_HEAD_CTEST_5_OF_5_AND_ANDROID_APK_BUILD_PASS; CHECKPOINT_HEAD_ANDROID_BUILD_PENDING",
+    "started_at": "2026-12-27T23:14:11Z",
+    "completed_at": "2026-12-27T23:20:52Z",
     "automation_run_id": "729884ed-e448-8331-b9fe-deeb4b35ac68",
-    "objective": "Make the native Evidence Archive navigable across the complete retained Chronicle without creating evidence, adjudication, authority, or progression.",
-    "latest_pr_head_android_workflow": 52180819978
+    "objective": "Replace the static institutional location directory with deterministic connected world traversal while preserving non-progression movement semantics.",
+    "latest_pr_head": "ee1bce533a4c6aa6c096e26dd420d7f52d52ea64",
+    "code_head": "9f152ea4f47d0aa97ce90f5417597631e91a1250",
+    "host_workflow": 52187030047,
+    "android_workflow": 52187030054,
+    "latest_checkpoint_head_android_workflow": 52187276277
   },
   "last_run_addenda": [
     {
@@ -154,17 +159,18 @@
     "worker_a_continuity_pr": "Greenfield PR #6 checkpoint/relay; open/draft/unmerged",
     "worker_a_handoff_comment": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6"
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-ARCHIVE-BROWSER-07.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WALKABLE-WORLD-08.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/12",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/12",
   "blockers": [
     "NO_PHYSICAL_ANDROID_DEVICE_INSTALLATION_OR_TOUCH_ACCEPTANCE",
+    "WORLD_POSITION_IS_SESSION_LOCAL_AND_NOT_PERSISTED",
     "NATIVE_CHRONICLE_VIEW_IS_READ_ONLY; NO_EVENT_SUBMISSION_UI",
     "NO_PRODUCTION_EVIDENCE_VERIFIER_OR_AUTHENTICATED_ACTOR_IDENTITY",
-    "NO_OFFLINE_MULTI_DEVICE_SYNCHRONIZATION_OR_MULTIPLAYER",
+    "NO_OFFLINE_MULTI_DEVICE_SYNCHRONIZATION_OR_DISTRIBUTED_MULTIPLAYER",
     "NO_LIVE_BOUNDED_LLM_NPC_EXECUTION",
     "ALPHA1_PR842_BROWSER_QUEST_BOARD_AND_ANDROID_FAILURES_REMAIN",
     "WORKER_A_PR5_ANDROID_JSONOBJECT_KEYSET_COMPILATION_BLOCKER"
   ],
-  "next_action": "Obtain physical-device acceptance for native Archive pagination/detail/back navigation. Then implement event submission only after authenticated actor identity and independent evidence-verification boundaries exist. Preserve Alpha-1 as bootstrap/transition control plane under the merged directive; do not change product routing without Founder authorization."
+  "next_action": "Poll exact PR12 checkpoint-head Android build 52187276277 and record its result. Then obtain physical-device acceptance for map traversal and Chronicle navigation. Next product capability: verified event-backed interactions only after authenticated actor identity and an independent evidence verifier exist."
 }
