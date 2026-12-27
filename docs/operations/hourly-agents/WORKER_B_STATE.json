@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 23,
+  "state_revision": 24,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "NATIVE_WORLD_AND_CHRONICLE_RENDERED_IN_ANDROID_CANDIDATE; EXACT_HEAD_HOST_CTEST_3_OF_3_PASS; ANDROID_APK_BUILD_PASS; PR12_OPEN_DRAFT_UNMERGED; PHYSICAL_DEVICE_NOT_TESTED",
-  "phase": "HANDOFF",
+  "transition_status": "CHRONICLE_BROWSE_IMPLEMENTATION_IN_PROGRESS",
+  "phase": "WORKING",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -43,10 +43,10 @@
     "invocation": "EXACT_AUTOMATION_ID_MATCHED; CURRENT RUN CLOSING"
   },
   "lease": {
-    "status": "NONE",
-    "run_id": null,
-    "claimed_at": null,
-    "expires_at": null
+    "status": "ACTIVE",
+    "run_id": "NGL-WB-2026-12-27-ARCHIVE-BROWSER-07",
+    "claimed_at": "2026-12-27T22:13:55Z",
+    "expires_at": "2026-12-27T23:08:55Z"
   },
   "previous_run": {
     "run_id": "NGL-WB-2026-12-27-GREENFIELD-WORLD-CHRONICLE-04",
@@ -84,58 +84,10 @@
     "new_capability": "Append-only non-progression history records with seven report/submission kinds, declared provenance and untrusted time claims, idempotent replay, conflicting-ID rejection, multi-process first-open/delivery tests, and fail-closed torn-tail recovery. History writes cannot alter XP/inventory/quest projections."
   },
   "last_run": {
-    "run_id": "d96397a3-c11c-8326-96a4-df13e241ff73",
-    "observed_on": "2026-12-27",
-    "started_at": "2026-12-27T21:09:50.251964Z",
-    "completed_at": "2026-12-27T21:26:42Z",
-    "status": "NATIVE_WORLD_AND_CHRONICLE_RENDERED_IN_ANDROID_CANDIDATE; EXACT_SOURCE_HEAD_HOST_CTEST_3_OF_3_PASS; ANDROID_APK_BUILD_PASS; PR12_OPEN_DRAFT_UNMERGED; ALPHA1_PR842_READONLY_FAILURES_RECORDED",
-    "commit_head": "6835e293878bb8531dfdb799161744d042468dfd",
-    "verified_code_head": "bed140229cc334f450583173b842ba40b2e9c669",
-    "greenfield_pr": 12,
-    "greenfield_branch": "work/native-institutional-world-chronicle-20261227-run06",
-    "hosted_ci": {
-      "world_runtime": {
-        "status": "SUCCESS",
-        "workflow_run_id": 52173552575,
-        "job_id": 161334044431,
-        "tests": "3/3 PASS",
-        "passed": [
-          "world_runtime_tests",
-          "institutional_world_tests",
-          "world_history_tests"
-        ],
-        "job_log_inspected": true
-      },
-      "android": {
-        "status": "SUCCESS",
-        "workflow_run_id": 52173552654,
-        "job_id": 161334044695,
-        "apk_sha256": "0d06311cac7b9fdbfd4a178b93baf1c07162d4bfab6399447ac4004087495bf8",
-        "artifact_id": "18000817792",
-        "artifact_zip_sha256": "568202cf6148b9fee51581944cf42de3428778c841cc889b112a362638bad56e",
-        "job_log_inspected": true
-      },
-      "local_execution": "NOT_RUN",
-      "physical_device": "NOT_TESTED"
-    },
-    "changed_paths": [
-      ".github/workflows/android.yml",
-      "README.md",
-      "app/build.gradle",
-      "app/src/main/AndroidManifest.xml",
-      "app/src/main/cpp/CMakeLists.txt",
-      "app/src/main/cpp/main.cpp",
-      "build.gradle",
-      "gradle.properties",
-      "settings.gradle",
-      "world/CMakeLists.txt",
-      "world/include/ngl/world_history.hpp",
-      "world/src/world_history.cpp",
-      "world/tests/world_history_test.cpp",
-      "world/README.md",
-      "LATEST_CHECKPOINT.md"
-    ],
-    "new_capability": "Native 3x3 institutional world map and location detail views backed by the shared C++17 domain catalog; native Evidence Archive reads the app-private fail-closed Chronicle and displays retained reports in append order. Read-only; no progression, evidence creation, adjudication, or authority."
+    "run_id": "NGL-WB-2026-12-27-ARCHIVE-BROWSER-07",
+    "status": "IN_PROGRESS",
+    "started_at": "2026-12-27T22:13:55Z",
+    "objective": "Make the native Evidence Archive navigable across the complete retained Chronicle without creating evidence, adjudication, authority, or progression."
   },
   "last_run_addenda": [
     {
@@ -196,7 +148,7 @@
     "worker_a_continuity_pr": "Greenfield PR #6 checkpoint/relay; open/draft/unmerged",
     "worker_a_handoff_comment": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6#issuecomment-8128624358"
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-d96397a3-c11c-8326-96a4-df13e241ff73.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-ARCHIVE-BROWSER-07.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/12",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/12",
   "blockers": [
@@ -208,5 +160,5 @@
     "ALPHA1_PR842_BROWSER_QUEST_BOARD_AND_ANDROID_FAILURES_REMAIN",
     "WORKER_A_PR5_ANDROID_JSONOBJECT_KEYSET_COMPILATION_BLOCKER"
   ],
-  "next_action": "Inspect PR #12 review state and exact source verification; obtain physical Android installation/touch acceptance when available. Then add the first event-backed player interaction only after independent evidence-verification and authenticated actor boundaries are implemented. Keep PR #12 unmerged pending Founder review."
+  "next_action": "Complete Chronicle pagination/detail inspection on PR #12; verify host tests and Android APK on the exact resulting head; preserve all read-only and fail-closed boundaries."
 }
