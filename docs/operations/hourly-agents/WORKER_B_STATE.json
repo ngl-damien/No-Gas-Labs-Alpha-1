@@ -5,7 +5,7 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 1,
+  "state_revision": 2,
   "state_branch": "state/greenfield-transition-worker-b",
   "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; WORKER_B_STATE_BRANCH_INITIALIZED; MANUAL_RUN_COMPLETED",
   "phase": "HANDOFF",
@@ -50,10 +50,10 @@
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-20261227132852-CLOSEOUT.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/3#issuecomment-8121412732",
-  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/3#issuecomment-8121457775",
+  "last_handoff": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/840#issuecomment-8121467356",
   "blockers": [
     "GREENFIELD_MAIN_CANONICAL_CHECKPOINT_AND_CONTINUITY_RELAY_ABSENT; WORKER_A_OWNED_FOUNDATION_IN_PROGRESS",
     "NO_WORKER_B_GAMEPLAY_IMPLEMENTATION_STARTED_IN_THIS_MANUAL_STEERING_SETUP"
   ],
-  "next_action": "Resume from Worker B's own state and immutable run records. Before selecting MMORPG work, read Worker A's latest ICRH/continuity handoff and PR #2 current checkpoint; do not duplicate Worker A's ICRH or Android work."
+  "next_action": "Next Worker B run: rehydrate from this state branch and latest immutable run record; recheck the hourly task's live scheduler state; read the newest Alpha-1 relay and Worker A handoff; inspect Greenfield PR #2/#3 exact heads and ownership; then resume the highest-value unowned MMORPG capability without duplicating ICRH or Android work."
 }
