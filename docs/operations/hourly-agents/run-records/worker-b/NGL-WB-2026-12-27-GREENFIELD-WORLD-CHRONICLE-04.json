@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_RECORD",
+  "run_id": "NGL-WB-2026-12-27-GREENFIELD-WORLD-CHRONICLE-04",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "operational_name": "WAYFINDER",
+  "started_at": "2026-12-27T19:15:15.536743Z",
+  "completed_at": "2026-12-27T19:23:40.395558Z",
+  "invocation": "AUTOMATION_RUNTIME_EXECUTION; EXACT_TASK_ID_MATCHED_TO_ALPHA1_TRANSITION_MANIFEST; SCHEDULE_OCCURRENCE_CORRELATION_NOT_INDEPENDENTLY_ESTABLISHED",
+  "routing": {
+    "control_plane": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "target": "ngl-damien/Greenfield-Foundation-",
+    "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+    "alpha1_product_work": "NONE",
+    "worker_a_state_modified": false
+  },
+  "objective": "Implement an append-only, idempotent, non-progression Institutional World Chronicle for proposals, dissent, contradictions, reported rejections, reported experiment failures, reported cancellations, and corrections; prove retained history cannot grant XP, inventory, skills, approval, authority, or canonical success.",
+  "bootstrap": {
+    "alpha1_documents_read_in_order": [
+      "AGENTS.md",
+      "docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "docs/institution/INSTITUTIONAL-CHARTER.md",
+      "docs/institution/FEATHERSTONIAN-PARADOX.md",
+      "docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (read in consecutive ranges 1-180, 181-360, 361-546)",
+      "docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md",
+      "docs/operations/hourly-agents/TRANSITION_MANIFEST.json",
+      "docs/operations/hourly-agents/WORKER_A_STATE.json",
+      "docs/operations/hourly-agents/WORKER_B_STATE.json"
+    ],
+    "greenfield_documents_read": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "PROJECT_MANAGER.md (HTTP 404)",
+      "ICRH/PROTOCOL.md",
+      "ICRH/reference/README.md",
+      "proposed PR #6 docs/operations/LATEST_CHECKPOINT.md at c058e88ddb53e24c47540f8388a183628a02db81",
+      "proposed PR #6 docs/operations/CONTINUITY_RELAY.md at c058e88ddb53e24c47540f8388a183628a02db81",
+      "Alpha-1 Worker A and Worker B current state records and Worker B prior run record"
+    ],
+    "main_checkpoint": "ABSENT_ON_GREENFIELD_MAIN; PROPOSED_CHECKPOINT_READ_ON_WORKER_A_PR6",
+    "main_continuity_relay": "ABSENT_ON_GREENFIELD_MAIN; PROPOSED_RELAY_READ_ON_WORKER_A_PR6",
+    "local_preflight": "NOT_RUN; CONNECTOR_ONLY_ENVIRONMENT"
+  },
+  "ownership": {
+    "worker_b_owns": "Greenfield PR #4 world runtime/gameplay",
+    "worker_a_owns": [
+      "Greenfield native Android/ICRH application paths and PRs #5/#8",
+      "Greenfield project checkpoint/continuity proposal PR #6",
+      "Greenfield ICRH concurrency PR #9"
+    ],
+    "worker_a_state": "READ_ONLY; revision 25; lease NONE",
+    "worker_b_state_before_run": "revision 18; lease NONE",
+    "worker_a_paths_edited": false,
+    "worker_a_prs_edited": false
+  },
+  "baseline": {
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "parent_pr": 4,
+    "parent_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+    "parent_head": "27bfb16272929e6ec7741ab6a30901f57eacc8fd",
+    "worker_a_checkpoint_relay_pr": 6,
+    "worker_a_checkpoint_relay_head": "c058e88ddb53e24c47540f8388a183628a02db81",
+    "worker_a_icrh_concurrency_pr": 9,
+    "worker_a_icrh_concurrency_head": "69a6818a59df1a0e52eed73de9cded2028187ef3",
+    "worker_a_android_pr5_blocker": "Android org.json.JSONObject.keySet() calls at IcrhStore.java lines 455 and 491; hosted compile failure; source owner not established",
+    "parent_pr4_previous_exact_head": "27bfb16272929e6ec7741ab6a30901f57eacc8fd",
+    "parent_pr4_previous_workflow": 52151959407,
+    "parent_pr4_previous_result": "C++ build PASS; CTest 2/2 PASS"
+  },
+  "implementation": {
+    "branch": "feat/world-chronicle-nonprogression-20261227-run04",
+    "pr": 10,
+    "head": "ceab7886d6d124c9adc4ed7f895690d39e21529f",
+    "base_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+    "base_head": "27bfb16272929e6ec7741ab6a30901f57eacc8fd",
+    "commits": [
+      "f9bd0c705e50ba7c8eb8b1df3c4b5f0d47e0ac63",
+      "3d10d9724443e6ca8a3f84cefaefdc1dec13249e",
+      "e848ad1e41e730ed3657695d28c6e7f58a6ad7f3",
+      "06fd24f7d93304f49030f6ca81941f86c460ac8c",
+      "9589d10819111c9022396e08efc7aafcd02121ec",
+      "ceab7886d6d124c9adc4ed7f895690d39e21529f"
+    ],
+    "changed_paths": [
+      "world/include/ngl/world_history.hpp",
+      "world/src/world_history.cpp",
+      "world/tests/world_history_test.cpp",
+      "world/CMakeLists.txt",
+      "world/README.md"
+    ],
+    "capabilities": [
+      "Separate non-progression WorldChronicle API and append-only file store.",
+      "Seven event kinds: proposal submitted, dissent submitted, contradiction reported, claim rejection reported, experiment failure reported, action cancellation reported, correction submitted.",
+      "Attribution labels, subject IDs, summaries, related event IDs, and evidence references retained in append order.",
+      "Exact retry idempotency and event-ID/content conflict rejection across independent store instances and processes.",
+      "Length-bounded/versioned records, CRC32 accidental-corruption detection, process locking, fsync, and fail-closed torn-tail recovery.",
+      "No quest/reward/projection/approval/authority API on the chronicle.",
+      "Tests prove world-history appends do not change XP, inventory, or quest progress."
+    ]
+  },
+  "verification": {
+    "exact_head": "ceab7886d6d124c9adc4ed7f895690d39e21529f",
+    "workflow_run": 52159178902,
+    "workflow_status": "SUCCESS",
+    "job_id": 161287815908,
+    "job_log_inspected": true,
+    "cmake_release_configure": "PASS",
+    "cpp17_build": "PASS",
+    "ctest": "3/3 PASS: world_runtime_tests, institutional_world_tests, world_history_tests",
+    "new_regressions": [
+      "all seven report/submission kinds persist and retain order",
+      "store/chronicle reconstruction restores retained records",
+      "same event ID and content is idempotent",
+      "same event ID with changed summary or actor is conflict",
+      "empty summaries, over-limit references, and duplicate evidence references reject",
+      "eight concurrent processes append unique first-open records without loss",
+      "eight concurrent processes deliver the same event ID; exactly one append and seven replays",
+      "torn tail detected; no partial chronicle exposed; writes fail closed",
+      "XP, inventory, completed objectives, and completed quests remain unchanged"
+    ],
+    "local_execution": "NOT_RUN",
+    "physical_android_device": "NOT_TESTED",
+    "file_readback": "HEADER, SOURCE, TEST, CMAKE, AND README FETCHED BACK FROM EXACT HEAD"
+  },
+  "design_alignment": {
+    "reference": "Greenfield ICRH protocol event/claim/evidence/decision/action distinctions and idempotent event delivery; existing FileEventStore framing, process-lock, fsync and fail-closed recovery patterns",
+    "authority_boundary": "Records are submissions/reports, not adjudications; actor labels are not authenticated identity; evidence refs are not verified by the chronicle; no model or NPC can mint authority or progression",
+    "donor_limit": "No RAE, Mesh, RuneUX, Guild, Command Center, TownSquare, AGP or other external source code was copied in this run; direct donor reuse beyond the inspected Greenfield ICRH/event-store patterns remains unverified"
+  },
+  "limits": [
+    "CRC32 detects accidental corruption only; it is not authentication, authorship proof, trusted time, or tamper resistance against a privileged attacker.",
+    "Actor labels are not authenticated identities.",
+    "Evidence references are retained but not fetched or independently verified by this store.",
+    "The chronicle is local; distributed synchronization and offline multi-device reconciliation are not implemented.",
+    "The native Android renderer does not yet expose chronicle events; physical-device acceptance is not tested.",
+    "PR #10 is a draft child of PR #4, not integrated mainline capability.",
+    "Greenfield main checkpoint/continuity relay remain on Worker A's unmerged PR #6.",
+    "No live LLM/NPC transport, human adjudication UI, production evidence verifier, or authenticated actor identity is implemented."
+  ],
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "external_publication": false,
+    "credentials_or_permissions": false,
+    "key_or_trust_operation": false,
+    "scheduler_change": false,
+    "worker_a_state_or_prs": false
+  },
+  "checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/10",
+  "handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
+  "next_action": "After review, build a read-only native Android/world-renderer surface that displays chronicle records as inspectable world-history objects. Coordinate with Worker A before touching Android shell/ICRH paths; keep all adjudication, authority, XP, and progression transitions separate and Founder-gated."
+}
