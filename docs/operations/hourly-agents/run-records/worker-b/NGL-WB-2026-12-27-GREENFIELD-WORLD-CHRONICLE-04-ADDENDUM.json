@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_ADDENDUM",
+  "run_id": "NGL-WB-2026-12-27-GREENFIELD-WORLD-CHRONICLE-04",
+  "addendum_id": "NGL-WB-2026-12-27-GREENFIELD-WORLD-CHRONICLE-04A",
+  "observed_on": "2026-12-27",
+  "reason": "After the first exact-head pass on ceab7886, code review against ICRH event-envelope requirements identified that declared provenance and a submitter time claim should be retained explicitly. The schema was extended and the new exact head was re-verified; the original immutable run record was not rewritten.",
+  "implementation_update": {
+    "branch": "feat/world-chronicle-nonprogression-20261227-run04",
+    "pr": 10,
+    "previous_head": "ceab7886d6d124c9adc4ed7f895690d39e21529f",
+    "new_head": "d30c552750677b5d452715ddc9e60bde15044ff2",
+    "additional_commits": [
+      "7652e76c7e8a109c7ea52150b69d557dfa75b1dd",
+      "4c328face42aef73eff978cd5b29e903094d25d9",
+      "63f6a4144daad5b44eaf105bbb1eecf085f26425",
+      "d30c552750677b5d452715ddc9e60bde15044ff2"
+    ],
+    "additional_capabilities": [
+      "Added declared provenance classes: founder_provided, claimed_observation, derived, assistant_generated, unknown.",
+      "Added submitter-supplied declared_at time claim.",
+      "Bumped chronicle magic marker and record schema to version 2.",
+      "Exact retry/conflict equality now includes declared provenance and declared time.",
+      "Tests verify provenance/time survive persistence and changed provenance causes event-ID conflict; invalid/missing declarations reject."
+    ],
+    "limits": [
+      "Declared provenance is not authenticated.",
+      "Declared time is not a trusted timestamp; append order remains the durable order.",
+      "Evidence references are not independently retrieved or verified."
+    ]
+  },
+  "verification": {
+    "exact_head": "d30c552750677b5d452715ddc9e60bde15044ff2",
+    "workflow_run": 52159875610,
+    "job_id": 161290085653,
+    "status": "SUCCESS",
+    "job_log_inspected": true,
+    "cmake_release_configure": "PASS",
+    "cpp17_build": "PASS",
+    "ctest": "3/3 PASS: world_runtime_tests, institutional_world_tests, world_history_tests",
+    "local_execution": "NOT_RUN",
+    "physical_android_device": "NOT_TESTED"
+  },
+  "pr": {
+    "number": 10,
+    "url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/10",
+    "state": "OPEN_DRAFT_UNMERGED",
+    "base": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+    "mergeable": true,
+    "body_updated_to_exact_head": true
+  },
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "external_publication": false,
+    "credentials_or_permissions": false,
+    "key_or_trust_operation": false,
+    "scheduler_change": false,
+    "worker_a_state_or_prs": false
+  }
+}
