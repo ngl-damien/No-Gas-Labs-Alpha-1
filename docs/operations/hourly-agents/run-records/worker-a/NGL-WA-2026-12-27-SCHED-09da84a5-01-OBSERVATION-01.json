@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "record_type": "POST_CLOSE_OBSERVATION",
+  "record_id": "NGL-WA-2026-12-27-SCHED-09da84a5-01-OBSERVATION-01",
+  "run_id": "NGL-WA-2026-12-27-SCHED-09da84a5-01",
+  "observed_on": "2026-12-27",
+  "alpha1_pr843": {
+    "head": "dc1119d46a0e4d1a7abc374ce5a11a8128ecfe5e",
+    "base": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "state": "OPEN",
+    "draft": true,
+    "mergeable": true,
+    "changed_files": [
+      "docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md",
+      "docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md",
+      "docs/operations/hourly-agents/TRANSITION_MANIFEST.json"
+    ],
+    "exact_head_workflow_runs": [],
+    "prior_head": "263b5a5e7d1ec799a511a329526b67794c54cf61",
+    "prior_head_checks": {
+      "genesis": "52140476908 SUCCESS",
+      "founder_protocol_gate": "52140476858 SUCCESS",
+      "browser": "52140476871 IN_PROGRESS",
+      "verify": "52140476849 IN_PROGRESS",
+      "additional_founder_protocol_gate": "52140500541 QUEUED"
+    },
+    "prior_head_checks_transferable": false,
+    "note": "The current manifest and directive were read back. The manifest now records both exact task IDs active/hourly and both workers' state branches present. No task prompt, schedule, enable state, worker role, access, or authority changed."
+  },
+  "current_transition_manifest": {
+    "status": "TRANSITION_CONTROL_PLANE_MERGED; WORKER_STATE_BRANCHES_INITIALIZED; BOTH_TASKS_ACTIVE; GREENFIELD_CHECKPOINT_RELAY_PROPOSED; PR5_ANDROID_CI_BLOCKED",
+    "alpha1_worker_a_state_revision": 18,
+    "alpha1_worker_b_state_revision": 16,
+    "greenfield_worker_a_state_revision": 5,
+    "greenfield_worker_b_state_revision": 1,
+    "worker_a_lease": "NONE",
+    "worker_b_lease": "NONE"
+  },
+  "authority": {
+    "pr843": "OPEN_DRAFT_UNMERGED; Founder review required",
+    "merged": false,
+    "released": false,
+    "deployed": false,
+    "external_publication": false,
+    "spending": 0,
+    "credential_or_permission_change": false,
+    "scheduler_prompt_or_schedule_change": false
+  }
+}
