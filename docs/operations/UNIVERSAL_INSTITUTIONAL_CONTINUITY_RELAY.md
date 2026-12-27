@@ -631,3 +631,27 @@ This supersedes the earlier current-state snapshot in §9 and v2.10.x/v2.11.x st
 - **Greenfield PR #2:** head `13143ba15370e12f3ad92a14a2daa7a630a38622`; Android run 52115537141 was in progress at last observation. The immediately prior head `6aad5830` produced a hosted APK build and artifact (run 52115253669 PASS), but this is not device acceptance and does not transfer to the current head.
 - **Automation:** exact Worker A task ID was identified from the manifest; this invocation was manual. Current scheduler enabled state remains UNKNOWN; last known observation 2026-12-24 was paused/disabled. No task settings changed.
 - **Next:** poll PR #2 exact current head; keep PR #3 unmerged; establish a Greenfield mainline continuity artifact without conflicting with PR #2; continue cross-cutting ICRH/reliability work and preserve Founder-only authority gates.
+
+
+### Relay v2.11.5 — 2026-12-27 — Exact-head Greenfield Android build and Alpha-1 CI reconciliation
+
+**Greenfield PR #2 exact-head update:** The previously pending Android build on current observed head `13143ba15370e12f3ad92a14a2daa7a630a38622` completed. Android run [52115537141](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115537141) **PASS**. Job steps for SDK setup, NDK/CMake install, Gradle assembleDebug, SHA-256 generation and artifact upload all completed. Log records `BUILD SUCCESSFUL in 26s`. Artifact [17978851653](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115537141/artifacts/17978851653) is `greenfield-debug-apk`, 509,140 bytes, with uploaded-archive digest `sha256:4a32f31cd22f1904af3fd782ce277b1dcaa66745918017282d9cd7d688a8e570`. This is hosted compilation/package evidence on that exact PR head, not physical-device install/launch/acceptance and not checksum re-download verification. PR #2 remains a separate draft proposal.
+
+**Greenfield PR #3 exact-head update:** ICRH Reference Tests run [52115404815](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115404815) completed **PASS** on head `f3f8920763e56846667bce3f0c709b8bfd4541f2`; log: 15 tests, `OK`. PR #3 remains draft/open/unmerged; no Android integration or production trust is established.
+
+**Alpha-1 PR #840 exact-head update before this append:** At head `e1946ff0ffec95c8f35404f11c4bc735ff280985`, Founder Protocol Gate run [52115642541](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115642541) and Genesis Evidence Invariant run [52115642525](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115642525) **PASS**. Full Verify [52115642569](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115642569) and Browser Acceptance [52115642511](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115642511) remained IN_PROGRESS; Android Alpha-1 [52115642609](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115642609) remained QUEUED. Appending this relay entry creates a new PR head; all applicable checks must be observed again on that new exact head.
+
+**Worker A state:** State branch `state/greenfield-transition-worker-a` remains separate from this PR and has revision 1 plus immutable run record `NGL-WA-2026-12-27-MANUAL-01`. The saved task was invoked manually; connected automation status remains UNKNOWN, with 2026-12-24 paused status only a last-known observation. No prompt, recurrence or enable-state change.
+
+**Authority:** No merge, release, deployment, physical-device acceptance claim, external publication, spending, credential/permission change, Founder key/trust enrollment, or authority transition occurred. Additional cash cost: $0.
+
+**Next:** Inspect the new exact-head PR #840 checks after this relay append; retain the Browser/Android test-only classification. Keep Greenfield PRs #2 and #3 open/draft/unmerged for Founder review. Do not treat hosted APK build or ICRH reference CI as an end-to-end Founder workspace.
+
+### Current relay state supersession — 2026-12-27 — Greenfield exact-head build evidence
+
+- **Greenfield PR #2:** current observed head `13143ba15370e12f3ad92a14a2daa7a630a38622`; Android run 52115537141 PASS, debug APK artifact 17978851653 uploaded, 509,140 bytes. No device acceptance.
+- **Greenfield PR #3:** head `f3f8920763e56846667bce3f0c709b8bfd4541f2`; ICRH Reference Tests run 52115404815 PASS, 15 tests.
+- **Alpha-1 PR #840:** prior head `e1946ff0ffec95c8f35404f11c4bc735ff280985` has Founder Protocol Gate and Genesis PASS; Full Verify/Browser still running and Android queued at last poll. The new relay commit creates a new exact head; recheck all applicable workflows before reporting terminal status.
+- **Worker A:** state branch initialized at revision 1; manual run record persisted. Worker B state untouched.
+- **Automation:** current scheduled task state UNKNOWN; no enable/prompt/schedule mutation.
+- **Next:** poll exact-head Alpha-1 checks; preserve draft status and all evidence limits.
