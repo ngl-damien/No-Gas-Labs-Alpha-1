@@ -544,3 +544,34 @@ The first hosted Founder Protocol Gate attempt for PR [#839](https://github.com/
 The PR description has now been updated with the required sections, a governance-only work classification, exact evidence links, a candid local-test NOT RUN statement, all six self-audit standards, and the canonical relay path/status. The body edit alone did not create a new workflow run for the updated event payload. A small append-only checkpoint/relay commit is being used to trigger a fresh synchronize event so the gate can evaluate the corrected body on the same PR head lineage.
 
 No application source, worker state, task prompt, schedule, enable state, or protected setting was changed. The corrected Founder Protocol Gate result remains pending.
+
+
+### Current relay state supersession — 2026-12-27 — Founder-authorized Browser acceptance assertion correction
+
+This addendum supersedes the prior Alpha-1 acceptance snapshot only for the narrow Browser accessible-label discrepancy. It does not reopen Alpha-1 gameplay/runtime development or alter the Greenfield transition.
+
+- **Founder decision:** The Founder explicitly authorized a narrowly scoped Alpha-1 acceptance-test correction as an exception to the transition restriction.
+- **Baseline:** Alpha-1 `main` at merge commit `c90a28c1915a73ca2da14098ba3e4701cf3ca4ce`.
+- **Browser evidence:** Merge-commit Browser run [52098926432](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098926432) built the standalone game and completed the desktop/mobile/shared-world/recovery journey until the Source Observatory accessible-label assertion failed. The actual UI label includes `0 pending author responses, and 0 retained records requiring review`; the test expected the same text without the comma. The canvas rendered and the accessible label was populated. This is a test expectation mismatch, not evidence of a runtime gameplay failure.
+- **Prior-art/ownership check:** Open PR #809 already contains the same punctuation correction, but its branch is 10 commits ahead and 373 commits behind current main and also contains unrelated edits in the same test file and completion ledger. It was not reused or merged. The correction was transplanted as exactly one assertion-string change onto a fresh branch from current main.
+- **Change:** Branch `fix/browser-observatory-label-expectation-20261227`; commit `0c160e3d2cca9b41b1464781ca86f386387e41f4`; only `scripts/verify-browser.py` changed so far. One expected string now matches the actual accessible label, including the comma. No assertion was removed or weakened; no application/runtime source was changed.
+- **Android:** Merge-commit Android run [52098926416](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098926416) was still IN_PROGRESS at the time of this update. APK assembly passed; the offline-world emulator journey and artifact preservation had not completed. No Android result is inferred.
+- **Verification limits:** Local Python/Playwright/preflight execution was unavailable in this connector session. Exact-head hosted Browser, Full Verify, Genesis and Founder Protocol Gate results are required. The Android run remains a separate acceptance check and must be reconciled when terminal.
+- **Scope boundary:** No runtime/gameplay changes, worker-state writes, task prompt/schedule changes, automation activation, credentials, permissions, deployment, merge, release, spending or Greenfield writes. Alpha-1 remains bootstrap/steering control plane apart from this explicit Founder-authorized test-only exception.
+- **Next:** open one draft PR for review; inspect all exact-head checks and artifacts; keep the PR unmerged for Founder review. Reconcile the outstanding Android run separately.
+
+### Relay v2.11 — 2026-12-27 — Founder-authorized Browser assertion correction
+
+**Objective:** Correct the one stale Browser acceptance expectation on the current Alpha-1 mainline without changing runtime behavior or importing unrelated historical branch work.
+
+**Verified baseline and diagnosis:** Alpha-1 main is based at `c90a28c1915a73ca2da14098ba3e4701cf3ca4ce`. Browser run [52098926432](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098926432), job `161095018906`, built the standalone game and completed the exercised journeys until `scripts/verify-browser.py` asserted the Source Observatory canvas accessible label. The actual label contains the comma after `0 pending author responses`; the expected string omitted it. The assertion failed only because of that punctuation difference.
+
+**Prior branch challenge:** PR #809 had the same punctuation correction, but compare against current main showed it was 10 commits ahead and 373 behind, with two changed paths and unrelated modifications in `scripts/verify-browser.py` and `docs/operations/MMORPG_COMPLETION_LEDGER.md`. It was not merged or reused. A clean branch was created from the current main commit.
+
+**Change performed:** On branch `fix/browser-observatory-label-expectation-20261227`, commit `0c160e3d2cca9b41b1464781ca86f386387e41f4`, changed exactly one expected string in `scripts/verify-browser.py` to include the comma already present in the UI. The assertion remains intact. No runtime code changed. The file was updated using the exact fetched blob SHA; read-back and hosted verification are the next steps.
+
+**Android status:** Run [52098926416](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098926416) remained IN_PROGRESS when this entry was written. APK assembly passed; emulator journey and artifact preservation remained pending. Do not claim Android acceptance.
+
+**No consequential action:** No merge, release, deployment, external publication, spending, credential/permission change, worker state update, automation activation, prompt/schedule change, or Greenfield write.
+
+**Compliance / performance self-audit:** Founder authorization was checked and the exception was kept test-only. The old PR solution was inspected and not imported wholesale. The exact one-line correction is implemented; hosted exact-head verification is pending. The next agent should verify the new branch head, create/inspect the draft PR, and preserve all pass/fail/unknown results without promoting the Browser correction into a claim of complete platform acceptance.
