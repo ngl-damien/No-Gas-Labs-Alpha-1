@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 4,
+  "state_revision": 5,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; MANUAL_RUN_RECORDED; SCHEDULED_ACTIVATION_UNKNOWN",
-  "phase": "ICRH_REFERENCE_HARDENING",
+  "phase": "RUNNING",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -45,10 +45,10 @@
     "schedule_modified": false
   },
   "lease": {
-    "status": "NONE",
-    "run_id": null,
-    "claimed_at": null,
-    "expires_at": null
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-27-MANUAL-02",
+    "claimed_at": "2026-12-27T13:41:51.336Z",
+    "expires_at": "2026-12-27T14:36:51.336Z"
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-27-MANUAL-01",
