@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "record_type": "CORRECTION",
+  "record_id": "NGL-WA-2026-12-27-SCHED-09da84a5-01-CORRECTION-01",
+  "supersedes": "NGL-WA-2026-12-27-SCHED-09da84a5-01 timestamps.completed_at",
+  "observed_on": "2026-12-27",
+  "correction": "The original run record was created before all continuity and state closeout operations finished and therefore its completed_at value of 2026-12-27T16:46:00Z is premature. The final Worker A state/lease-release commit occurred after PR #6 was updated at 2026-12-27T16:48:31Z. The exact final completion timestamp was not captured. Do not rely on the original completed_at as the actual run completion time.",
+  "evidence": {
+    "pr6_update_observed_at": "2026-12-27T16:48:31Z",
+    "final_state_commit": "10e769fb5ca96b3135462e1a97b3be3387c425c5",
+    "final_state_lease_status": "NONE"
+  },
+  "history_policy": "The original run record is preserved unchanged. This correction supplements it and does not rewrite history."
+}
