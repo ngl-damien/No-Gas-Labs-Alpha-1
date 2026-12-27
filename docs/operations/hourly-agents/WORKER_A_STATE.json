@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 3,
+  "state_revision": 4,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; MANUAL_RUN_RECORDED; SCHEDULED_ACTIVATION_UNKNOWN",
   "phase": "ICRH_REFERENCE_HARDENING",
@@ -54,7 +54,7 @@
     "run_id": "NGL-WA-2026-12-27-MANUAL-01",
     "observed_on": "2026-12-27",
     "invocation": "MANUAL_USER_REQUEST",
-    "status": "IMPLEMENTATION_PROPOSED; GREENFIELD_CI_PASS; ALPHA1_CURRENT_HEAD_CI_PENDING",
+    "status": "IMPLEMENTATION_PROPOSED; GREENFIELD_CI_PASS; ALPHA1_CURRENT_HEAD_CI_PARTIAL",
     "greenfield_icrh_pr": {
       "number": 3,
       "head": "f3f8920763e56846667bce3f0c709b8bfd4541f2",
@@ -78,14 +78,12 @@
       "head": "8964837299fae96a18a54db880bf5106e45a7690",
       "ahead": 13,
       "behind": 0,
-      "prior_head_gate": "PASS",
-      "prior_head_genesis": "PASS",
       "current_head": {
-        "founder_protocol_gate": "QUEUED",
-        "genesis": "IN_PROGRESS",
-        "full_verify": "PENDING",
-        "browser": "PENDING",
-        "android": "QUEUED"
+        "founder_protocol_gate": "PASS",
+        "genesis": "PASS",
+        "full_verify": "IN_PROGRESS",
+        "browser": "IN_PROGRESS",
+        "android": "IN_PROGRESS"
       }
     }
   },
@@ -93,11 +91,11 @@
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/3#issuecomment-8121412732",
   "last_handoff": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/840",
   "blockers": [
-    "ALPHA1_PR840_CURRENT_HEAD_CHECKS_NOT_TERMINAL",
+    "ALPHA1_PR840_FULL_VERIFY_BROWSER_AND_ANDROID_NOT_TERMINAL",
     "GREENFIELD_MAIN_HAS_NO_CHECKPOINT_OR_CONTINUITY_RELAY; PR2_CHECKPOINT_PROPOSED_ON_UNMERGED_BRANCH",
     "GREENFIELD_NATIVE_ANDROID_SHELL_IS_NOT_MERGED; HOSTED_APK_BUILD_DOES_NOT_ESTABLISH_DEVICE_ACCEPTANCE",
     "ICRH_REFERENCE_ENGINE_NOT_INTEGRATED_IN_ANDROID_APPLICATION",
     "SCHEDULED_TASK_CURRENT_STATE_UNKNOWN; LAST_KNOWN_PAUSED_2026-12-24"
   ],
-  "next_action": "Poll Alpha-1 PR #840 exact-head workflows on 8964837299fae96a18a54db880bf5106e45a7690; inspect terminal Full Verify, Browser and Android logs. Keep PR #2, #3 and #840 unmerged for Founder review. Do not change scheduler state."
+  "next_action": "Poll Alpha-1 PR #840 exact-head runs 52116103420 (Full Verify), 52116103530 (Browser Acceptance), and 52116103404 (Android Alpha-1) on head 8964837299fae96a18a54db880bf5106e45a7690. Inspect exact logs and preserve results. Keep PR #2, #3 and #840 unmerged for Founder review. Do not change scheduler state."
 }
