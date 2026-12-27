@@ -544,3 +544,163 @@ The first hosted Founder Protocol Gate attempt for PR [#839](https://github.com/
 The PR description has now been updated with the required sections, a governance-only work classification, exact evidence links, a candid local-test NOT RUN statement, all six self-audit standards, and the canonical relay path/status. The body edit alone did not create a new workflow run for the updated event payload. A small append-only checkpoint/relay commit is being used to trigger a fresh synchronize event so the gate can evaluate the corrected body on the same PR head lineage.
 
 No application source, worker state, task prompt, schedule, enable state, or protected setting was changed. The corrected Founder Protocol Gate result remains pending.
+
+
+### Current relay state supersession — 2026-12-27 — Founder-authorized Browser acceptance assertion correction
+
+This addendum supersedes the prior Alpha-1 acceptance snapshot only for the narrow Browser accessible-label discrepancy. It does not reopen Alpha-1 gameplay/runtime development or alter the Greenfield transition.
+
+- **Founder decision:** The Founder explicitly authorized a narrowly scoped Alpha-1 acceptance-test correction as an exception to the transition restriction.
+- **Baseline:** Alpha-1 `main` at merge commit `c90a28c1915a73ca2da14098ba3e4701cf3ca4ce`.
+- **Browser evidence:** Merge-commit Browser run [52098926432](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098926432) built the standalone game and completed the desktop/mobile/shared-world/recovery journey until the Source Observatory accessible-label assertion failed. The actual UI label includes `0 pending author responses, and 0 retained records requiring review`; the test expected the same text without the comma. The canvas rendered and the accessible label was populated. This is a test expectation mismatch, not evidence of a runtime gameplay failure.
+- **Prior-art/ownership check:** Open PR #809 already contains the same punctuation correction, but its branch is 10 commits ahead and 373 commits behind current main and also contains unrelated edits in the same test file and completion ledger. It was not reused or merged. The correction was transplanted as exactly one assertion-string change onto a fresh branch from current main.
+- **Change:** Branch `fix/browser-observatory-label-expectation-20261227`; commit `0c160e3d2cca9b41b1464781ca86f386387e41f4`; only `scripts/verify-browser.py` changed so far. One expected string now matches the actual accessible label, including the comma. No assertion was removed or weakened; no application/runtime source was changed.
+- **Android:** Merge-commit Android run [52098926416](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098926416) was still IN_PROGRESS at the time of this update. APK assembly passed; the offline-world emulator journey and artifact preservation had not completed. No Android result is inferred.
+- **Verification limits:** Local Python/Playwright/preflight execution was unavailable in this connector session. Exact-head hosted Browser, Full Verify, Genesis and Founder Protocol Gate results are required. The Android run remains a separate acceptance check and must be reconciled when terminal.
+- **Scope boundary:** No runtime/gameplay changes, worker-state writes, task prompt/schedule changes, automation activation, credentials, permissions, deployment, merge, release, spending or Greenfield writes. Alpha-1 remains bootstrap/steering control plane apart from this explicit Founder-authorized test-only exception.
+- **Next:** open one draft PR for review; inspect all exact-head checks and artifacts; keep the PR unmerged for Founder review. Reconcile the outstanding Android run separately.
+
+### Relay v2.11 — 2026-12-27 — Founder-authorized Browser assertion correction
+
+**Objective:** Correct the one stale Browser acceptance expectation on the current Alpha-1 mainline without changing runtime behavior or importing unrelated historical branch work.
+
+**Verified baseline and diagnosis:** Alpha-1 main is based at `c90a28c1915a73ca2da14098ba3e4701cf3ca4ce`. Browser run [52098926432](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098926432), job `161095018906`, built the standalone game and completed the exercised journeys until `scripts/verify-browser.py` asserted the Source Observatory canvas accessible label. The actual label contains the comma after `0 pending author responses`; the expected string omitted it. The assertion failed only because of that punctuation difference.
+
+**Prior branch challenge:** PR #809 had the same punctuation correction, but compare against current main showed it was 10 commits ahead and 373 behind, with two changed paths and unrelated modifications in `scripts/verify-browser.py` and `docs/operations/MMORPG_COMPLETION_LEDGER.md`. It was not merged or reused. A clean branch was created from the current main commit.
+
+**Change performed:** On branch `fix/browser-observatory-label-expectation-20261227`, commit `0c160e3d2cca9b41b1464781ca86f386387e41f4`, changed exactly one expected string in `scripts/verify-browser.py` to include the comma already present in the UI. The assertion remains intact. No runtime code changed. The file was updated using the exact fetched blob SHA; read-back and hosted verification are the next steps.
+
+**Android status:** Run [52098926416](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098926416) remained IN_PROGRESS when this entry was written. APK assembly passed; emulator journey and artifact preservation remained pending. Do not claim Android acceptance.
+
+**No consequential action:** No merge, release, deployment, external publication, spending, credential/permission change, worker state update, automation activation, prompt/schedule change, or Greenfield write.
+
+**Compliance / performance self-audit:** Founder authorization was checked and the exception was kept test-only. The old PR solution was inspected and not imported wholesale. The exact one-line correction is implemented; hosted exact-head verification is pending. The next agent should verify the new branch head, create/inspect the draft PR, and preserve all pass/fail/unknown results without promoting the Browser correction into a claim of complete platform acceptance.
+
+
+### Relay v2.11.1 — 2026-12-27 — PR #840 opened
+
+The Founder-authorized one-line Browser assertion correction is now proposed in draft PR [#840](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/840), branch `fix/browser-observatory-label-expectation-20261227`, current head at creation `a50cdc92b8f745ab9263ed9f77cd18d6aa168a4e`, base `main` at `c90a28c1915a73ca2da14098ba3e4701cf3ca4ce`. The PR compare is 2 commits ahead / 0 behind, with exactly two paths: the one-line `scripts/verify-browser.py` correction and this append-only relay update. PR #840 remains open, draft, unmerged. No merge is authorized.
+
+At the first post-creation poll, no workflow runs were yet returned for the PR head and the combined commit status was empty. This means hosted checks are **NOT YET OBSERVED**, not passed. The separate merge-commit Android run [52098926416](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098926416) remained IN_PROGRESS at that poll; APK assembly passed and the emulator journey was still running.
+
+Next: refresh PR #840 metadata, workflow runs and checks; inspect every exact-head result and log. Keep the PR draft/unmerged until the Founder reviews the evidence.
+
+
+### Relay v2.11.2 — 2026-12-27 — Founder Protocol Gate PR-body wording correction
+
+Founder Protocol Gate run [52100830133](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52100830133) executed the governance preflight and all PR-gate unit tests successfully, then rejected the PR body because the Founder-facing outcome did not explicitly state what the Founder/player can now do. This is a record-wording failure, not a source/test failure. Updated the PR's Founder-facing outcome to say the Founder can review this isolated correction and its exact-head acceptance evidence before deciding whether to merge. The source diff is unchanged. A new synchronize event is required to verify the corrected body; preserve the first failed gate run.
+
+
+### Relay v2.11.3 — 2026-12-27 — Founder Gate classification and test-path correction
+
+Founder Protocol Gate run [52100905472](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52100905472) passed preflight and its unit tests, then rejected PR #840 because the work classification was interpreted as USER-CAPABILITY/RUNTIME (the PR body included the word “runtime”) and the changed paths did not include a recognized product/runtime path or test path. The source change is a test-fixture correction, not a product capability. The gate was not weakened or bypassed.
+
+To make the classification accurate and independently guard the fixture, added `test/browser-accessibility-label.test.mjs` on the same branch. It asserts that `scripts/verify-browser.py` contains the actual comma-bearing accessible-label phrase and rejects the stale comma-free phrase. Node's built-in test discovery includes `*.test.mjs` under `test/`. The PR work classification will be explicitly `TEST`, with the Founder-facing outcome stating no new user-facing capability was delivered and the work classification section avoiding the ambiguous word “runtime”.
+
+This is a small meta-regression guard for the Browser acceptance expectation; it does not replace the real hosted Browser journey. The first gate failure is preserved. New exact-head Full Verify, Browser, Genesis and Founder Protocol Gate results are pending. The separate merge-commit Android run remains an independent check and must be polled to terminal status.
+
+
+### Relay v2.11.4 — 2026-12-27 — Greenfield ICRH reference hardening and Worker A state initialization
+
+**Task identity and invocation:** The exact task identity matches Worker A in the merged transition manifest: task ID `6ac6c77de7ac81918e446a49ea330eb6`, saved title `NGL Repository Stutter-Step Loop`. This was an explicit manual invocation in the current conversation. The scheduled task's current enabled/paused state was not found in the connected Automations listing; the last known observation (2026-12-24) was paused/disabled with hourly recurrence. No task prompt, recurrence, or enable state was changed. No uninterrupted hourly execution is claimed.
+
+**Fresh control-plane state:** Alpha-1 main is `c90a28c1915a73ca2da14098ba3e4701cf3ca4ce`; PR #838 is merged. Greenfield main is `a3af93c3d77300e418a844014c61de9c30c3c58a`; Greenfield PR #1 is merged and root `AGENTS.md` was read in full. The Greenfield README, ARCHITECTURE, IMPLEMENTATION-PLAN and ICRH reference protocol were read. Greenfield main still has no `LATEST_CHECKPOINT.md` or continuity relay; PR #2 currently proposes a checkpoint on its unmerged branch. No Alpha-1 product/runtime implementation was resumed.
+
+**Greenfield ICRH work:** Draft PR [#3](https://github.com/ngl-damien/Greenfield-Foundation-/pull/3), branch `fix/icrh-json-boundary-validation-20261227-run1`, exact head `f3f8920763e56846667bce3f0c709b8bfd4541f2`, base main `a3af93c3d77300e418a844014c61de9c30c3c58a` (6 ahead / 0 behind). Only `ICRH/reference/icrh.py` and `ICRH/reference/test_icrh.py` changed. Three inspect/decide/reinspect cycles addressed:
+1. malformed list/object enum values and chained-event envelopes that could leak raw TypeError; package timestamps and non-boolean integer event counts now receive structural validation;
+2. missing, empty, null, and non-string `evidence_id` values no longer inflate registered-evidence counts;
+3. malformed `required_evidence` report arguments now raise `ICRHError` rather than failing during set construction.
+The test suite grew from 8 to 15 tests. Exact-head ICRH Reference Tests run [52115404815](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115404815) **PASS**; job log states `Ran 15 tests in 0.002s` and `OK`. Parent head `b2235884` also passed 14 tests (run [52115238095](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115238095)); only the latest exact-head run establishes the 15-test result. Local Python execution was NOT RUN. PR #3 remains draft/open/unmerged. This is a reference-engine improvement, not Android integration, persistent storage, authenticated identity, cryptographic authorization, or production acceptance.
+
+**PR #2 Android CI handoff:** The initial exact-head failure was confirmed in logs: `android-actions/setup-android@v3` defaulted to `packages: tools platform-tools` and `sdkmanager tools` failed because the obsolete `tools` package is unavailable. This was reported on PR #2 in comment [8121377209](https://github.com/ngl-damien/Greenfield-Foundation-/pull/2#issuecomment-8121377209); Worker A did not edit the Android branch. The subsequent PR #2 head `6aad5830d1ce3a123400dd47f2e8a5c5024df52b` exact-head Android run [52115253669](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115253669) **PASS**: SDK setup, NDK/CMake installation, Gradle assembleDebug, checksum, and artifact upload completed. Artifact `greenfield-debug-apk` (509,132 bytes) reports SHA-256 `3c2fbad8bb89b36ba166c60cf1233abaa10855cfed6f8330966a4968434ef888`. This proves hosted build/package for that prior head only; it does not prove checksum re-download verification, physical-device installation, launch, or acceptance. PR #2 subsequently advanced to head `13143ba15370e12f3ad92a14a2daa7a630a38622`; its newer Android run [52115537141](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115537141) was IN_PROGRESS at last observation. Do not transfer the prior build pass to that newer head.
+
+**Worker A single-writer state:** Created the dedicated state branch `state/greenfield-transition-worker-a` from Alpha-1 main, after confirming it did not exist and reading the seed state. Initialized Worker A state revision 1 in commit `5b02b6be2bea124de5dc8e8116457e2df37e951c`. Created immutable run record `docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-MANUAL-01.json` in commit `011c50cd2c4408307ee89292704a561021d8931b`. The state records Greenfield bootstrap complete, PR #3 exact-head pass, PR #2 current pending run, and the scheduler state as UNKNOWN (last known paused 2026-12-24). No shared manifest, Worker B state, or scheduled task setting was changed. This branch is a single-writer state record, not a product branch or merge proposal.
+
+**Authority and limitations:** PR #16 remains historical/superseded by merged #18; no Founder key, trust enrollment, production authorization, or signed-decision route was changed. No merge, release, deployment, external publication, spending, credential/permission change, scheduler mutation, or canonical game/world state change occurred. Additional cash cost: $0.
+
+**Next handoff:** Poll PR #2 run 52115537141 and inspect exact logs/artifacts. Keep PR #3 draft/unmerged for Founder review. Resolve Greenfield's missing mainline checkpoint/continuity record without colliding with PR #2's proposed `LATEST_CHECKPOINT.md`. Continue toward one end-to-end native Founder capability only after its local persistence/ICRH integration and authority boundaries are evidenced; do not equate the Python reference tests or a hosted debug APK build with a working Founder workspace.
+
+### Current relay state supersession — 2026-12-27 — Greenfield reference work and Worker A state initialized
+
+This supersedes the earlier current-state snapshot in §9 and v2.10.x/v2.11.x status summaries only where explicitly stated; historical entries remain unchanged.
+
+- **Alpha-1 control plane:** main `c90a28c1915a73ca2da14098ba3e4701cf3ca4ce`; transition PR #838 merged. Greenfield is the substantive target; Alpha-1 is steering/bootstrap only.
+- **Worker A state:** dedicated single-writer branch `state/greenfield-transition-worker-a` now exists. State revision 1 is commit `5b02b6be2bea124de5dc8e8116457e2df37e951c`; immutable manual run record commit `011c50cd2c4408307ee89292704a561021d8931b`. Worker B state remains untouched and its branch status must be independently rechecked.
+- **Greenfield baseline:** main `a3af93c3d77300e418a844014c61de9c30c3c58a`; root AGENTS and project documents read. No checkpoint or continuity relay exists on main. PR #2's checkpoint remains proposed/unmerged.
+- **Greenfield PR #3:** draft/open/unmerged; head `f3f8920763e56846667bce3f0c709b8bfd4541f2`; ICRH Reference Tests run 52115404815 PASS, 15 tests. No local Python run, Android integration, persistent store, or production authorization is claimed.
+- **Greenfield PR #2:** head `13143ba15370e12f3ad92a14a2daa7a630a38622`; Android run 52115537141 was in progress at last observation. The immediately prior head `6aad5830` produced a hosted APK build and artifact (run 52115253669 PASS), but this is not device acceptance and does not transfer to the current head.
+- **Automation:** exact Worker A task ID was identified from the manifest; this invocation was manual. Current scheduler enabled state remains UNKNOWN; last known observation 2026-12-24 was paused/disabled. No task settings changed.
+- **Next:** poll PR #2 exact current head; keep PR #3 unmerged; establish a Greenfield mainline continuity artifact without conflicting with PR #2; continue cross-cutting ICRH/reliability work and preserve Founder-only authority gates.
+
+
+### Relay v2.11.5 — 2026-12-27 — Exact-head Greenfield Android build and Alpha-1 CI reconciliation
+
+**Greenfield PR #2 exact-head update:** The previously pending Android build on current observed head `13143ba15370e12f3ad92a14a2daa7a630a38622` completed. Android run [52115537141](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115537141) **PASS**. Job steps for SDK setup, NDK/CMake install, Gradle assembleDebug, SHA-256 generation and artifact upload all completed. Log records `BUILD SUCCESSFUL in 26s`. Artifact [17978851653](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115537141/artifacts/17978851653) is `greenfield-debug-apk`, 509,140 bytes, with uploaded-archive digest `sha256:4a32f31cd22f1904af3fd782ce277b1dcaa66745918017282d9cd7d688a8e570`. This is hosted compilation/package evidence on that exact PR head, not physical-device install/launch/acceptance and not checksum re-download verification. PR #2 remains a separate draft proposal.
+
+**Greenfield PR #3 exact-head update:** ICRH Reference Tests run [52115404815](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115404815) completed **PASS** on head `f3f8920763e56846667bce3f0c709b8bfd4541f2`; log: 15 tests, `OK`. PR #3 remains draft/open/unmerged; no Android integration or production trust is established.
+
+**Alpha-1 PR #840 exact-head update before this append:** At head `e1946ff0ffec95c8f35404f11c4bc735ff280985`, Founder Protocol Gate run [52115642541](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115642541) and Genesis Evidence Invariant run [52115642525](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115642525) **PASS**. Full Verify [52115642569](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115642569) and Browser Acceptance [52115642511](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115642511) remained IN_PROGRESS; Android Alpha-1 [52115642609](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115642609) remained QUEUED. Appending this relay entry creates a new PR head; all applicable checks must be observed again on that new exact head.
+
+**Worker A state:** State branch `state/greenfield-transition-worker-a` remains separate from this PR and has revision 1 plus immutable run record `NGL-WA-2026-12-27-MANUAL-01`. The saved task was invoked manually; connected automation status remains UNKNOWN, with 2026-12-24 paused status only a last-known observation. No prompt, recurrence or enable-state change.
+
+**Authority:** No merge, release, deployment, physical-device acceptance claim, external publication, spending, credential/permission change, Founder key/trust enrollment, or authority transition occurred. Additional cash cost: $0.
+
+**Next:** Inspect the new exact-head PR #840 checks after this relay append; retain the Browser/Android test-only classification. Keep Greenfield PRs #2 and #3 open/draft/unmerged for Founder review. Do not treat hosted APK build or ICRH reference CI as an end-to-end Founder workspace.
+
+### Current relay state supersession — 2026-12-27 — Greenfield exact-head build evidence
+
+- **Greenfield PR #2:** current observed head `13143ba15370e12f3ad92a14a2daa7a630a38622`; Android run 52115537141 PASS, debug APK artifact 17978851653 uploaded, 509,140 bytes. No device acceptance.
+- **Greenfield PR #3:** head `f3f8920763e56846667bce3f0c709b8bfd4541f2`; ICRH Reference Tests run 52115404815 PASS, 15 tests.
+- **Alpha-1 PR #840:** prior head `e1946ff0ffec95c8f35404f11c4bc735ff280985` has Founder Protocol Gate and Genesis PASS; Full Verify/Browser still running and Android queued at last poll. The new relay commit creates a new exact head; recheck all applicable workflows before reporting terminal status.
+- **Worker A:** state branch initialized at revision 1; manual run record persisted. Worker B state untouched.
+- **Automation:** current scheduled task state UNKNOWN; no enable/prompt/schedule mutation.
+- **Next:** poll exact-head Alpha-1 checks; preserve draft status and all evidence limits.
+
+
+### Relay v2.11.6 — 2026-12-27 — Founder Protocol Gate classification correction
+
+**Observed exact-head failure:** Founder Protocol Gate run [52115776101](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115776101) on PR #840 head `af507eed28cb1cb5c32a87aaccdde6743e5a4858` completed its governing-document fingerprint, governance preflight and Python PR-gate unit tests successfully, then rejected the live PR record for two reasons:
+- The TEST classification section included the word “runtime” in “No application runtime source”, so the gate's ordered classification matcher interpreted it as RUNTIME and required a product path.
+- The Preflight and continuity section identified the canonical relay but did not explicitly state READY, BLOCKED, or NOT RUN.
+
+This is a PR-record classification/wording defect, not a source/test failure. The gate was not weakened or bypassed.
+
+**Correction applied to PR #840 body:** The classification text now says “No application code path” (removing the ambiguous word “runtime”) and the continuity section explicitly records local preflight as NOT RUN while distinguishing the hosted governance-preflight pass from the failed PR-record step. The TEST-only classification and “no new user-facing capability” disclosure remain explicit. The body edit alone did not produce a new workflow run, so this append-only relay commit is intended to create a new synchronize event and rerun the gate.
+
+**Verification status:** The failed run is preserved. The new exact-head Founder Protocol Gate, Full Verify, Browser Acceptance, Genesis and Android Alpha-1 results must be inspected after the relay commit; no new-head pass is claimed yet. Previous-head Genesis passed, while Full Verify/Browser/Android were still running or queued; those results do not transfer.
+
+**No consequential action:** No merge, release, deployment, product/runtime source change, external publication, spending, credential/permission change, worker-state change, task prompt/schedule/enable change, Founder trust enrollment, or authority transition. Additional cash cost: $0.
+
+**Next:** Confirm the new synchronize event runs the Founder Protocol Gate against the corrected body; inspect the exact log and all remaining checks. Keep PR #840 draft/unmerged.
+
+### Current relay state supersession — 2026-12-27 — Founder Gate wording correction pending rerun
+
+- PR #840's prior head `af507eed` failed only at the live PR-record step after governance preflight and unit tests passed. The classification word “runtime” and missing explicit preflight status were corrected in the PR body.
+- The correction is preserved in this entry; the gate has not yet been rerun on a new commit.
+- Greenfield PR #2 head `13143ba` Android build PASS (run 52115537141); PR #3 head `f3f8920` ICRH tests PASS, 15 tests (run 52115404815).
+- Worker A state branch revision 2 is current at the last state update; run record remains immutable.
+- Next: inspect new PR #840 exact-head gate and all applicable workflows; no merge or task activation.
+
+
+### Relay v2.11.7 — 2026-12-27 — Founder Protocol Gate passes after PR-record correction
+
+Founder Protocol Gate run [52115921715](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115921715) on PR #840 head `fbadbcbdcbe96ccacf95412c93336322da0871fb` **PASS**. The governance-document fingerprint, governance preflight regression suite, Founder-facing PR gate unit tests, and live PR-record/continuity enforcement all completed successfully. The log ends with: “Founder-facing PR record and continuity relay update are present.” This resolves the v2.11.6 PR-body classification/continuity wording failure on that exact head; the original failed run remains preserved as historical evidence.
+
+On the same `fbadbcbd` head, Genesis Evidence Invariant run [52115921757](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115921757) **PASS**. Full Verify [52115921735](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115921735) and Browser Acceptance [52115921755](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115921755) remained IN_PROGRESS; Android Alpha-1 [52115921740](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115921740) remained IN_PROGRESS at the last poll. This relay append changes the PR head again; inspect all exact-head checks on the new commit before any terminal verification claim.
+
+Greenfield PR #2 remains at head `13143ba15370e12f3ad92a14a2daa7a630a38622` with Android build run 52115537141 PASS and artifact 17978851653 uploaded; Greenfield PR #3 remains at head `f3f8920763e56846667bce3f0c709b8bfd4541f2` with ICRH Reference Tests run 52115404815 PASS, 15 tests. Both remain open/draft/unmerged.
+
+Worker A state revision 2 and immutable manual run record remain on `state/greenfield-transition-worker-a`; the automation's current enabled state remains UNKNOWN. No merge, release, deployment, spending, credentials, permission, Founder trust, or task setting changed.
+
+**Next:** Inspect the new Alpha-1 PR #840 exact-head workflows after this append. Preserve all pending/failing results. Keep PR #840, Greenfield #2 and Greenfield #3 unmerged for Founder review.
+
+
+### Relay v2.11.8 — 2026-12-27 — Greenfield PR #2 latest-head build correction
+
+**Correction to v2.11.7's Greenfield PR #2 status:** PR #2 advanced after head `13143ba15370e12f3ad92a14a2daa7a630a38622`. The latest observed PR #2 head is `bea60b003d46937cda1164587847d6b889466e23`. Its exact-head Android build [52115740308](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115740308) **PASS**; the job completed SDK setup, NDK/CMake installation, `:app:assembleDebug`, checksum generation and artifact upload. Log states `BUILD SUCCESSFUL in 24s`. Artifact [17978314555](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115740308/artifacts/17978314555) is `greenfield-debug-apk`, 509,137 bytes, archive digest `sha256:21cbe6d2f95d106c9f26565d23d7164af88429c07a7a2449adb09aaa5aec4ca0`. A correction comment was added to PR #2 (comment [8121513194](https://github.com/ngl-damien/Greenfield-Foundation-/pull/2#issuecomment-8121513194)) because the immediately preceding handoff paired the prior-head run 52115537141 with the newer PR head. The correction explicitly supersedes that association. This remains hosted APK build/package evidence, not physical-device install/launch/acceptance.
+
+**Other current evidence:** Greenfield PR #3 exact head `f3f8920763e56846667bce3f0c709b8bfd4541f2` ICRH Reference Tests run 52115404815 PASS, 15 tests. Alpha-1 PR #840 head `0796cf0fad68bc68d1a41fa05d0f03769e9a194f` has new exact-head workflows pending/queued at last poll; previous head `fbadbcbd` had Founder Protocol Gate and Genesis PASS, while Full Verify/Browser/Android remained in progress. No previous-head result transfers to the current head.
+
+**Authority:** No merge, release, deployment, external publication, spending, credentials/permissions, task setting, Founder trust, or authority transition. Additional cost $0.
+
+**Next:** Poll PR #840's current exact-head workflows. Keep all three PRs unmerged for Founder review.

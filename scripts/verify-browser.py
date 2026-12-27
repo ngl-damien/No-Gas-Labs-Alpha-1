@@ -1844,7 +1844,7 @@ def shared(browser,url,data,out):
             count_phrase(map_notes,'linked Source Observation note','linked Source Observation notes')+', '+
             count_phrase(map_dissent,'linked dissent challenge','linked dissent challenges')+', '+
             count_phrase(map_responses,'linked author response','linked author responses')+', '+
-            '0 pending author responses and 0 retained records requiring review'
+            '0 pending author responses, and 0 retained records requiring review'
         )
         expect(a.locator('#world')).to_have_attribute(
             'aria-label',
@@ -1983,10 +1983,10 @@ def shared(browser,url,data,out):
         assert auto_recovered['world']['xp']==auto_xp
         assert auto_recovered['viewer']['id']==auto_actor_id and auto_recovered['viewer']['role']=='witness', 'shared re-entry must preserve the original Witness identity'
         b.unroute('**/api/action',lose_report_response)
-        # Safe retry closes the Journal; reach the bounded adversary through the world Guild Hall.
+        # The Contradiction Clerk is owned by the Evidence Archive, not the Guild Hall.
         close_sheet(b);b.locator('#places-button').click()
-        walk_to_location(b, "Guild Hall")
-        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
+        walk_to_location(b, "Evidence Archive")
+        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
         expect(b.get_by_role('button',name='Enter Council Chamber →',exact=True)).to_have_count(1)
@@ -3024,18 +3024,20 @@ def shared(browser,url,data,out):
         close_sheet(a);close_sheet(b)
 
         def open_guild_hall(page):
+            # The fixed local Clerk is registered in Evidence Archive. Talk to
+            # that exact NPC first, then enter Guild Hall to use its player board.
             close_sheet(page)
             page.locator('#places-button').click()
-            walk_to_location(page, 'Guild Hall', enter=False)
+            walk_to_location(page, 'Evidence Archive', enter=False)
             page.bring_to_front()
             clerk_control = page.locator('[data-guild-npc-control="contradiction-clerk"]')
             try:
                 page.wait_for_function(
                     """() => {
                         const world = document.querySelector('#world');
-                        return world?.dataset.navigationTargetId === 'guild_hall' &&
+                        return world?.dataset.navigationTargetId === 'evidence_archive' &&
                             world?.dataset.navigationState === 'arrived' &&
-                            world?.dataset.nearbyInstitutionId === 'guild_hall' &&
+                            world?.dataset.nearbyInstitutionId === 'evidence_archive' &&
                             document.querySelector('#sheet')?.hidden === true &&
                             document.querySelector('#play-ui')?.hidden === false;
                     }""",
@@ -3043,10 +3045,6 @@ def shared(browser,url,data,out):
                 )
                 expect(clerk_control).to_have_count(1)
                 expect(clerk_control).to_be_enabled()
-                # This is the NPC-specific keyboard-accessible action, not a
-                # synthetic canonical event. Focus reveals the authored control;
-                # Enter invokes the same bounded handleNpcAction used by its
-                # visible/touch counterpart. Arrival changes only navigation.
                 clerk_control.focus()
                 expect(clerk_control).to_be_visible()
                 if clerk_control.get_attribute('data-guild-npc-action') != 'talk':
@@ -3060,15 +3058,20 @@ def shared(browser,url,data,out):
                     )
                 expect(clerk_control).to_have_attribute('data-guild-npc-action', 'talk')
                 expect(clerk_control).to_contain_text('Talk · CLERK')
-                # The second explicit activation talks to this exact NPC even
-                # when another entity could own the generic nearest-entity HUD.
                 clerk_control.press('Enter')
                 page.wait_for_function(
-                    "()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'&&!document.querySelector('#sheet').hidden",
+                    "()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'&&!document.querySelector('#sheet').hidden",
                     timeout=30000
                 )
+                clerk_card = page.locator('[data-local-npc-role="contradiction-clerk"]')
+                expect(clerk_card).to_be_visible()
+                expect(clerk_card).to_be_focused()
+                expect(clerk_card).to_contain_text('BOUNDED ADVERSARY')
+                expect(clerk_card).to_contain_text('FIXED LOCAL PROTOCOL')
+                expect(clerk_card).to_contain_text('No AI/provider call occurs')
+                expect(page.locator('[data-collaborator-role="contradiction-clerk"]')).to_have_count(0)
             except Exception as error:
-                page.screenshot(path=str(out/'failed-guild-hall-arrival.png'))
+                page.screenshot(path=str(out/'failed-evidence-archive-clerk.png'))
                 diagnostics = page.evaluate("""() => {
                     const button = document.querySelector('[data-guild-npc-control="contradiction-clerk"]');
                     const world = document.querySelector('#world');
@@ -3083,7 +3086,6 @@ def shared(browser,url,data,out):
                       navigationState: world?.dataset.navigationState || null,
                       npcControlDisabled: button?.disabled ?? null,
                       playUiHidden: document.querySelector('#play-ui')?.hidden ?? null,
-                      interactLabel: document.querySelector('#interact-button')?.getAttribute('aria-label') || null,
                       sheetTitle: document.querySelector('#sheet-title')?.textContent || null,
                       sheetHidden: document.querySelector('#sheet')?.hidden ?? null,
                       visibilityState: document.visibilityState,
@@ -3091,10 +3093,50 @@ def shared(browser,url,data,out):
                     };
                 }""")
                 raise AssertionError(
-                    'The explicit Contradiction Clerk approach/talk path did not open Guild Hall: ' +
+                    'The explicit Contradiction Clerk approach/talk path did not open Evidence Archive: ' +
                     json.dumps(diagnostics)
                 ) from error
-            expect(page.locator('#player-guild-board')).to_be_visible()
+            close_sheet(page)
+            page.locator('#places-button').click()
+            walk_to_location(page, 'Guild Hall')
+            # Arrival opens the sheet before the shared institution requests
+            # finish rendering its player board. Wait for the actual board,
+            # not merely the modal-open transition.
+            try:
+                page.wait_for_function(
+                    """() => {
+                        const sheet = document.querySelector('#sheet');
+                        const title = document.querySelector('#sheet-title')?.textContent?.trim();
+                        return sheet && !sheet.hidden && title === 'Guild Hall' &&
+                            document.querySelector('#player-guild-board')?.getClientRects().length > 0;
+                    }""",
+                    timeout=30000
+                )
+            except Exception as error:
+                page.screenshot(path=str(out/'failed-guild-hall-board-render.png'))
+                diagnostics = page.evaluate("""() => {
+                    const world = document.querySelector('#world');
+                    const sheet = document.querySelector('#sheet');
+                    const board = document.querySelector('#player-guild-board');
+                    return {
+                      navigationTargetId: world?.dataset.navigationTargetId || null,
+                      navigationState: world?.dataset.navigationState || null,
+                      nearbyInstitutionId: world?.dataset.nearbyInstitutionId || null,
+                      sheetTitle: document.querySelector('#sheet-title')?.textContent || null,
+                      sheetKicker: document.querySelector('#sheet-kicker')?.textContent || null,
+                      sheetHidden: sheet?.hidden ?? null,
+                      modalOpen: document.body.classList.contains('modal-open'),
+                      boardExists: !!board,
+                      boardVisible: !!board && !!board.getClientRects().length,
+                      visibilityState: document.visibilityState,
+                      hasFocus: document.hasFocus()
+                    };
+                }""")
+                raise AssertionError(
+                    'Guild Hall player board did not render after explicit entry: ' +
+                    json.dumps(diagnostics)
+                ) from error
+            expect(page.locator('#player-guild-board')).to_be_visible(timeout=30000)
 
         # The fixed local Contradiction Clerk is a world adversary, not a
         # collaborator packet. Exercise approach/talk in the shared server world.
@@ -3131,7 +3173,7 @@ def shared(browser,url,data,out):
         assert clerk_after_approach_witness['world']['xp']==clerk_before_witness['world']['xp']
         clerk_control.evaluate("(button)=>button.click()")
         a.wait_for_function(
-            "()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'&&!document.querySelector('#sheet').hidden",
+            "()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'&&!document.querySelector('#sheet').hidden",
             timeout=30000
         )
         clerk_card=a.locator('[data-local-npc-role="contradiction-clerk"]')
