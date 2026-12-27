@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WB-2026-12-27-WAYFINDER-20261227132852",
+  "record_type": "IMMUTABLE_RUN_CLOSEOUT",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "operational_name": "WAYFINDER",
+  "completed_at": "2026-12-27T13:29:13.561Z",
+  "status": "COMPLETED_MANUAL_STEERING_SETUP",
+  "initial_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-20261227132852.json",
+  "verified": {
+    "worker_b_branch": "state/greenfield-transition-worker-b",
+    "branch_initialization_commit": "55f42afeb7d7725ca2e9414adcf52f81bfb02ae6",
+    "state_update_commit": "1d9eabf0b5d498f689d93f647170392bb68891cc",
+    "state_blob_sha": "7c6431db68420bc25be39779e8153b5ae9b69576",
+    "state_readback_sha": "7c6431db68420bc25be39779e8153b5ae9b69576",
+    "immutable_run_record_blob_sha": "c26be4009f3b68d791be40d24fbd0e34aa8fc2fe",
+    "cross_worker_handoff_comment": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/3#issuecomment-8121457775"
+  },
+  "not_run": [
+    "Local npm agent:preflight",
+    "Local Python tests",
+    "Android build/device tests"
+  ],
+  "boundaries": [
+    "No Worker A state/branch changes",
+    "No Greenfield source changes",
+    "No merge/release/deployment/publication/spending/credential or permission change",
+    "No task prompt or schedule change"
+  ],
+  "next_action": "Worker A to establish canonical Greenfield checkpoint/continuity relay under ICRH and reconcile PR #2 checkpoint. Worker B to resume MMORPG lane from its own state after reading that handoff."
+}
