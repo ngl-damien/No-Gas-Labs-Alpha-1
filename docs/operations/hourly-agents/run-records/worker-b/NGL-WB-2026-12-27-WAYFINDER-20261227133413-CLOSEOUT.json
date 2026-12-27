@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WB-2026-12-27-WAYFINDER-20261227133413",
+  "record_type": "IMMUTABLE_RUN_CLOSEOUT",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "operational_name": "WAYFINDER",
+  "observed_on": "2026-12-27",
+  "status": "COMPLETED_WITH_DRAFT_GAMEPLAY_RUNTIME_PR; LOCAL_BUILD_AND_TESTS_PASS; HOSTED_CI_NOT_YET_OBSERVED",
+  "initial_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-20261227133413.json",
+  "verified": {
+    "automation_run_now": "SUCCESS; INLINE_PROMPT_EXECUTED",
+    "scheduler_recurrence": "HOURLY",
+    "scheduler_enabled": true,
+    "schedule_modified": false,
+    "prompt_modified": false,
+    "greenfield_base": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "greenfield_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+    "greenfield_pr": 4,
+    "greenfield_head": "e98008ba85f9333ece9357e00e8c2a5ad1d9bb8d",
+    "changed_files_read_back": 6,
+    "local_release_build": "PASS",
+    "local_ctest": "PASS; 1/1",
+    "local_test_executable": "world runtime tests passed",
+    "worker_b_state_branch": "state/greenfield-transition-worker-b",
+    "worker_b_state_revision": 4,
+    "worker_b_state_update_commit": "2a46c4b8c3f895cec2a6d91e85b887d8a0e2d416",
+    "worker_b_state_blob_sha": "c0c2df9e4b8dc7e71fae336581804828b374dbb3",
+    "worker_b_state_readback_sha": "c0c2df9e4b8dc7e71fae336581804828b374dbb3",
+    "immutable_run_record_blob_sha": "3367c1d2aa002090323b85c6f40f4f15161db248",
+    "worker_a_state_and_prs_untouched": true
+  },
+  "not_verified_or_not_run": [
+    "Exact-head hosted CI for PR #4; no run was returned by workflow lookup at closeout.",
+    "Android integration or physical-device behavior.",
+    "Persistent storage, crash recovery, authenticated evidence, signatures, multiplayer, anti-cheat."
+  ],
+  "boundaries": [
+    "PR #4 remains draft/open/unmerged.",
+    "PR #2 and PR #3 remain under Worker A ownership and were not modified.",
+    "No default-branch write, merge, release, deployment, external publication, spending, credential or permission change.",
+    "No scheduled recurrence or saved prompt change."
+  ],
+  "next_action": "Poll PR #4 checks, review the evidence-verifier boundary, then design persistent append-only world-event storage and recovery tests before Android integration."
+}
