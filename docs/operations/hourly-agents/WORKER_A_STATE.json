@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 27,
+  "state_revision": 28,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "ICRH_WAL_DEADLINE_AND_MODE_GUARDS_FIXED; EXACT_HEAD_45_OF_45_PASS; HANDOFF",
   "phase": "HANDOFF",
@@ -69,5 +69,14 @@
     "PR6 checkpoint/relay are updated proposals; Greenfield mainline continuity remains absent until Founder review/merge.",
     "No physical Android device installation, launch, persistence, or Founder acceptance."
   ],
-  "next_action": "Confirm PR5 source owner. If Worker A is confirmed, fix Android JSONObject.keys() compatibility while preserving Unicode-scalar sorting and rerun exact-head instrumentation; otherwise do not touch the active branch. Keep PR9 and PR6 unmerged."
+  "next_action": "Confirm PR5 source owner. If Worker A is confirmed, fix Android JSONObject.keys() compatibility while preserving Unicode-scalar sorting and rerun exact-head instrumentation; otherwise do not touch the active branch. Keep PR9 and PR6 unmerged.",
+  "last_run_addenda": [
+    {
+      "record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261227T224418Z-07-ADDENDUM-01.json",
+      "purpose": "Confirm Greenfield PR #6 checkpoint/relay append read-back and PR #6/#13 description updates.",
+      "greenfield_pr6_head": "598b2cb1bb9590b1da1ccaf067f21c51c7c10836",
+      "checkpoint_blob": "8628ede2c46375c69494dc12d54af529620daed1",
+      "relay_blob": "c156b912cfb99f1878d52f639f4c7ef47678049a"
+    }
+  ]
 }
