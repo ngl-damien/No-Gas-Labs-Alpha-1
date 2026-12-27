@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 20,
+  "state_revision": 21,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "BOOTSTRAP_RECONCILED; PR5_ANDROID_KVM_BLOCKER_DIAGNOSED; CONTINUITY_UPDATED",
   "phase": "HANDOFF",
@@ -50,7 +50,7 @@
     "status": "COMPLETED",
     "invocation": "USER_DIRECTED_RECONCILIATION_DURING_AUTOMATION_RUN; SCHEDULER_CORRELATION_UNVERIFIED",
     "result": "SEQUENTIAL_BOOTSTRAP_COMPLETE; GREENFIELD_ROOT_CONFIRMED; PR2_BUILD_PASS; PR3_34_TESTS_PASS; PR4_CTEST_2_OF_2_PASS; PR5_ANDROID_FAILED_BEFORE_TESTS_DUE_TO_KVM_PERMISSION; DIAGNOSTIC_COMMENT_AND_CONTINUITY_UPDATE_POSTED",
-    "timestamp_note": "See append-only correction record; exact final completion timestamp was not captured.",
+    "timestamp_note": "The original immutable run record's premature completed_at is superseded by append-only corrections; the host scheduler completion time is recorded exactly in host_scheduler_completed_at.",
     "host_scheduler_status": "COMPLETED",
     "host_scheduler_completed_at": "2026-12-27T16:51:10.297242Z",
     "host_scheduler_chat_ref": {
