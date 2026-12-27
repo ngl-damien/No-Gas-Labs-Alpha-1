@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_CLOSEOUT",
+  "run_id": "NGL-WB-2026-12-27-ALPHA1-ARMOR-BEARER-05",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "observed_on": "2026-12-27",
+  "status": "CANDIDATE_OPEN; EXACT_HEAD_CI_PARTIAL; FOUNDER_PROTOCOL_GATE_CORRECTION_PENDING",
+  "verified": {
+    "target_pr": 842,
+    "head": "eb9057509e5aee755939da87968e5b4241a4653c",
+    "pr_state": "OPEN_DRAFT_UNMERGED",
+    "ahead_by": 17,
+    "behind_by": 0,
+    "merge_base": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "verify": "PASS",
+    "genesis": "PASS",
+    "pwa": "PASS",
+    "academy": "PASS",
+    "browser": "IN_PROGRESS",
+    "android": "IN_PROGRESS",
+    "quest_board": "QUEUED",
+    "founder_protocol_gate": "QUEUED run 135 after body correction",
+    "local_execution": "NOT_RUN"
+  },
+  "changed_paths": [
+    "game/client.mjs",
+    "game/guild-npc-workbench.mjs",
+    "game/pixel-world-view.mjs",
+    "scripts/verify-quest-board.py",
+    "test/game-package.test.mjs",
+    "test/guild-npc-workbench.test.mjs",
+    "test/pixel-world-view.test.mjs",
+    "docs/operations/LATEST_CHECKPOINT.md",
+    "docs/operations/MMORPG_COMPLETION_LEDGER.md",
+    "docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md"
+  ],
+  "preserved_failure": [
+    {
+      "head": "ef3f133bde1ee590682eee2248b63ee698d8caab",
+      "workflow_runs": [
+        52137577162,
+        52137615985
+      ],
+      "conclusion": "FAIL",
+      "cause": "Founder Protocol Gate rejected PR body because three required exact headings and explicit work classification/preflight state were missing. The 42 preflight tests and 26 Python gate unit tests passed; failure was in live PR record evaluation.",
+      "correction": "Updated PR #842 with exact headings ## Work classification, ## What remains / limitations, ## Preflight and continuity; added explicit USER-CAPABILITY + RUNTIME + TEST classification and NOT RUN preflight status. New gate run 135 is queued; correction not yet verified."
+    }
+  ],
+  "limits": [
+    "PR #842 remains draft/open/unmerged; capability is not integrated into main.",
+    "No local Node, Playwright, or Gradle execution; no physical Android device acceptance.",
+    "Browser, Android, Quest Board, Synthesis, Council, Combat Yard and Founder Protocol Gate exact-head checks remain pending/in progress.",
+    "The fixed-local NPC is not a live LLM collaborator and cannot mutate canonical state, award XP, certify truth/ownership/execution, or grant authority.",
+    "No multiplayer identity proof, native Android acceptance, release, or complete MMORPG acceptance."
+  ],
+  "boundaries": [
+    "No merge, release, deployment, spending, credentials/permission change, scheduler change, or external publication.",
+    "Worker A state and PRs were not edited.",
+    "General routing directive remains Greenfield; this Alpha-1 candidate is a scoped Founder-request exception only."
+  ],
+  "next_action": "Inspect exact-head Founder Protocol Gate run 135 and remaining Browser/Android/Quest Board/Synthesis/Council/Combat Yard checks. Repair only reproduced candidate-attributable failures. Keep PR #842 open and unmerged; return to the general Greenfield routing directive unless Founder changes it."
+}
