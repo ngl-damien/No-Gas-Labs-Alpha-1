@@ -535,3 +535,12 @@ This addendum supersedes the earlier current-state snapshot without rewriting hi
 **Next action:** Review the proposed reconciliation PR and its exact-head checks. Keep Alpha-1 limited to bootstrap/steering. Worker A and Worker B must initialize only their own state branches, establish a Greenfield checkpoint/continuity handoff, and complete their respective fresh target inspections before substantive work. The exact saved task records must be located before the Founder can consider reactivation. No merge or reactivation is authorized by this handoff.
 
 **Compliance / performance self-audit:** Scope and authority were respected; source claims were rechecked against repository state and exact workflow logs. Useful advancement is durable correction of stale routing evidence and a regression test, not product delivery. Verification is pending for the new PR head. Additional cash cost: $0.
+
+
+### Relay v2.10.1 — 2026-12-27 — Founder-facing PR record gate correction
+
+The first hosted Founder Protocol Gate attempt for PR [#839](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/839), run [52098136883](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098136883), passed its governing-document preflight and all gate unit tests but rejected the initial PR description because it lacked the seven required Founder-facing sections, six named self-audit standards, and explicit relay/preflight status. This was a PR-record formatting failure, not a source/test failure.
+
+The PR description has now been updated with the required sections, a governance-only work classification, exact evidence links, a candid local-test NOT RUN statement, all six self-audit standards, and the canonical relay path/status. The body edit alone did not create a new workflow run for the updated event payload. A small append-only checkpoint/relay commit is being used to trigger a fresh synchronize event so the gate can evaluate the corrected body on the same PR head lineage.
+
+No application source, worker state, task prompt, schedule, enable state, or protected setting was changed. The corrected Founder Protocol Gate result remains pending.
