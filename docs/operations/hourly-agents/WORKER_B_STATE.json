@@ -5,9 +5,9 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 20,
+  "state_revision": 21,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "GREENFIELD_PR10_WORLD_CHRONICLE_V2_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_3_OF_3_PASS; PR_OPEN_DRAFT_UNMERGED; HANDOFF",
+  "transition_status": "GREENFIELD_PR10_WORLD_CHRONICLE_V2_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_3_OF_3_PASS; ALPHA1_PR842_READONLY_STATUS_REVALIDATED; HANDOFF",
   "phase": "HANDOFF",
   "observed_on": "2026-12-27",
   "source_repository": {
@@ -58,7 +58,7 @@
     "observed_on": "2026-12-27",
     "started_at": "2026-12-27T19:15:15.536743Z",
     "completed_at": "2026-12-27T19:29:32.056891Z",
-    "status": "WORLD_CHRONICLE_V2_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_3_OF_3_PASS; PR_OPEN_DRAFT_UNMERGED",
+    "status": "WORLD_CHRONICLE_V2_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_3_OF_3_PASS; ALPHA1_PR842_READONLY_REVALIDATED; PR_OPEN_DRAFT_UNMERGED",
     "commit_head": "d30c552750677b5d452715ddc9e60bde15044ff2",
     "greenfield_pr": 10,
     "greenfield_branch": "feat/world-chronicle-nonprogression-20261227-run04",
@@ -88,25 +88,55 @@
     ],
     "new_capability": "Append-only non-progression history records with seven report/submission kinds, declared provenance and untrusted time claims, idempotent replay, conflicting-ID rejection, multi-process first-open/delivery tests, and fail-closed torn-tail recovery. History writes cannot alter XP/inventory/quest projections."
   },
-  "last_run_addendum": {
-    "record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-GREENFIELD-WORLD-CHRONICLE-04-ADDENDUM.json",
-    "previous_head": "ceab7886d6d124c9adc4ed7f895690d39e21529f",
-    "current_head": "d30c552750677b5d452715ddc9e60bde15044ff2",
-    "reason": "Added declared provenance and submitter time claims to the event envelope after comparing against ICRH event-envelope requirements; schema v2 exact-head tests passed."
-  },
-  "alpha1_pr842_historical_observation": {
+  "last_run_addenda": [
+    {
+      "record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-GREENFIELD-WORLD-CHRONICLE-04-ADDENDUM.json",
+      "previous_head": "ceab7886d6d124c9adc4ed7f895690d39e21529f",
+      "current_head": "d30c552750677b5d452715ddc9e60bde15044ff2",
+      "reason": "Added declared provenance and submitter time claims to the event envelope after comparing against ICRH event-envelope requirements; schema v2 exact-head tests passed."
+    },
+    {
+      "record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-ALPHA1-PR842-READONLY-OBSERVATION-04B.json",
+      "repository": "ngl-damien/No-Gas-Labs-Alpha-1",
+      "pr": 842,
+      "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+      "status": "READ_ONLY_REVALIDATION; NO PRODUCT OR PR EDITS"
+    }
+  ],
+  "alpha1_pr842_current_observation": {
     "observed_on": "2026-12-27",
     "pr": 842,
     "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+    "base_head": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
     "status": "OPEN_DRAFT_UNMERGED",
-    "last_recorded_exact_head_failures": [
-      "Quest Board refusal-inspection locator",
-      "Browser Contradiction Clerk locator",
-      "Android unexpected Overlook discovery and renderer-process crash"
-    ],
-    "freshly_revalidated_this_run": false,
-    "source_edits": false,
-    "pr_edits": false
+    "exact_head_passed": {
+      "founder_protocol_gate_final": 52144038216,
+      "verify": 52144003108,
+      "genesis_evidence_invariant": 52144003128,
+      "pwa_publication": 52144003097,
+      "academy": 52144003103,
+      "combat_yard": 52144003117,
+      "council_chamber": 52144003134,
+      "synthesis_clerk": 52144003133
+    },
+    "exact_head_failed": {
+      "browser": {
+        "run": 52144003114,
+        "cause": "Expected #contradiction-clerk-npc to contain BOUNDED ADVERSARY; locator did not resolve."
+      },
+      "quest_board": {
+        "run": 52144003143,
+        "cause": "Expected refusal-inspection locator for retained transfer-refusal event event-6c92494d-c365-4242-a767-257d6a262e32; observed count 0."
+      },
+      "android": {
+        "run": 52144003125,
+        "cause": "Source Observatory entry appended an unexpected Overlook discovery; renderer-process-loss test failed with empty JUnit body and instrumentation crashed after 8/15 tests."
+      }
+    },
+    "android_crash_root_cause": "UNKNOWN",
+    "physical_device_acceptance": "NOT_TESTED",
+    "product_edits_this_run": false,
+    "pr_edits_this_run": false
   },
   "other_worker_observation": {
     "worker_a_state_revision": 25,
@@ -130,7 +160,7 @@
     "NO_LIVE_LLM_NPC_TRANSPORT_OR_EXECUTABLE_AGENT_INTERACTIONS",
     "GREENFIELD_MAIN_CHECKPOINT_AND_CONTINUITY_RELAY_REMAIN_UNMERGED_WORKER_A_PR6_PROPOSAL",
     "PR10_IS_DRAFT_CHILD_OF_PR4_AND_NOT_INTEGRATED_MAINLINE_CAPABILITY",
-    "ALPHA1_PR842_FAILURES_ARE_HISTORICAL_AND_NOT_REVALIDATED_THIS_RUN",
+    "ALPHA1_PR842_REMAINS_OPEN_WITH_BROWSER_QUEST_BOARD_AND_ANDROID_FAILURES",
     "NO_MERGE_AUTHORIZED"
   ],
   "next_action": "After review, build a read-only native Android/world-renderer surface that displays chronicle records as inspectable world-history objects. Coordinate with Worker A before touching Android shell/ICRH paths; keep adjudication, authority, XP, and progression transitions separate and Founder-gated."
