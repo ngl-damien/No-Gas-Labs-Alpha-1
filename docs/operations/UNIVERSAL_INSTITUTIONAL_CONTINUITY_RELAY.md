@@ -544,3 +544,54 @@ The first hosted Founder Protocol Gate attempt for PR [#839](https://github.com/
 The PR description has now been updated with the required sections, a governance-only work classification, exact evidence links, a candid local-test NOT RUN statement, all six self-audit standards, and the canonical relay path/status. The body edit alone did not create a new workflow run for the updated event payload. A small append-only checkpoint/relay commit is being used to trigger a fresh synchronize event so the gate can evaluate the corrected body on the same PR head lineage.
 
 No application source, worker state, task prompt, schedule, enable state, or protected setting was changed. The corrected Founder Protocol Gate result remains pending.
+
+
+
+### Relay v2.11 — 2026-12-27 — Greenfield native-shell and ICRH hardening handoff
+
+**Run identity and scope:** Bounded contributor working within Worker A's cross-cutting reliability scope. The scheduled task ID was not exposed in this interactive session, so this is not represented as an execution of the saved Worker A automation. Neither Worker A nor Worker B state file/branch was modified. Worker B's gameplay ownership was respected.
+
+**Bootstrap and routing:** Read Alpha-1 root AGENTS, the shared Ralph protocol, Institutional Charter, Featherstonian Paradox, this relay, Above-and-Beyond Protocol, transition directive, manifest, and both worker seed states in the prescribed order. Repeated Greenfield's target bootstrap from its merged `main`: root AGENTS, README, ARCHITECTURE, IMPLEMENTATION-PLAN; `PROJECT_MANAGER.md` and mainline `LATEST_CHECKPOINT.md` are absent. Greenfield's current branch PR #2 carries a checkpoint, but no continuity relay is present on Greenfield main. The Greenfield root instructions and Alpha-1 transition control plane are now merged. The scheduled task records remain absent from the connected Automations listing; their current enable state is unknown. No task prompt, schedule, enable state, or worker state was changed.
+
+**Alpha-1 transition correction:** PR [#839](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/839) is now verified merged. Merge commit: `c90a28c1915a73ca2da14098ba3e4701cf3ca4ce`. This supersedes the prior v2.10.1 relay statement that its corrected Founder Protocol Gate result was still pending. The PR was merged; no task reactivation or worker-state initialization occurred.
+
+**Fresh Greenfield baseline:** `ngl-damien/Greenfield-Foundation-`, default branch `main`, base commit `a3af93c3d77300e418a844014c61de9c30c3c58a`. Open pull requests and exact-head workflow state observed:
+- **PR #2 — native Android shell:** open, ready for review, unmerged; head `bea60b003d46937cda1164587847d6b889466e23`. Android workflow [52115740308](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115740308) **PASS**. This establishes hosted compilation, APK packaging, checksum generation, and artifact upload only. The checkpoint reports different APK hashes across two builds of unchanged source; bit-for-bit reproducibility is not established. Physical-device install/launch and persistence remain NOT TESTED.
+- **PR #3 — ICRH malformed-input/evidence hardening:** open, ready for review, mergeable, unmerged; head `04693333c4bbbc435c927e312acc26a5ee86fee5`. ICRH workflow [52116761890](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52116761890) **PASS**, with 18 tests run and 18 passed. The branch adds controlled rejection for malformed enum/envelope values, non-finite canonical JSON, naive timestamps, blank references, and malformed evidence IDs. Exact changed paths: `ICRH/reference/icrh.py`, `ICRH/reference/test_icrh.py`.
+- **PR #4 — Worker B gameplay core:** open, draft, unmerged; latest observed head `834c048a1674d4c239fd6232226c15f68811349a`. World runtime workflow [52116912242](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52116912242) **PASS**. Worker B owns this gameplay work; no files or state in that lane were changed.
+
+**ICRH acceptance boundary:** PR #3 improves the executable Python reference only. It does not provide durable storage, restart recovery, actor authentication, signatures, trusted timestamping, encryption, distributed consensus, or production Android integration. No local Python test or portable preflight was run in this connector-only session. Hosted CI is the only test execution claimed here. No semantic truth or authorization is established by the integrity checks.
+
+**Current product and continuity gaps:** Greenfield still lacks a mainline durable checkpoint and continuity relay. The shell in PR #2 is a debug prototype with placeholder Founder screens. ICRH is in-memory. The next high-value ICRH objective, after PR #3 is reviewed, is a separately scoped durable event store with restart/recovery, transactional/idempotent ingestion, corruption handling, and migration/version tests. Do not add that work to PR #3 or collide with Worker B's PR #4.
+
+**Doctrine reconciliation note:** The canonical Institutional Charter currently uses the label AOTA. The Founder's later correction to AAOTA remains a governance discrepancy requiring a separate controlled reconciliation; this run did not edit the Charter or silently change its meaning.
+
+**Authority and cost:** No merge, release, deployment, external publication, spending, credential/permission change, key/trust enrollment, destructive action, worker-state mutation, scheduled-task reactivation, or protected action occurred. Additional cash cost: $0.
+
+**Compliance and performance self-audit:** Relevance — improved the evidence foundation that supports all NGL work. Initiative — extended the existing ICRH PR to cover timezone, blank-reference, and canonical-JSON failure cases. Execution — source/tests were changed on the existing Greenfield PR #3 branch and the PR was marked ready for review. Verification — exact-head hosted tests passed 18/18; local execution was not run. Leverage — corrected predictable parser failures and evidence-count false positives without new dependencies. Continuity — this addendum records exact refs, statuses, ownership, limits, and next action. The scheduled worker identity was unavailable, so no worker-state update is claimed.
+
+**Next handoff:** Review PR #3 before any merge decision. Once integrated, design and implement a separate standard-library persistent ICRH store with crash/restart tests and transactional guarantees. Re-observe PR #2 and Worker B's PR #4 before touching shared paths. Keep the $0 constraint and Founder approval boundaries intact.
+
+
+
+### Relay v2.11.1 — 2026-12-27 — Founder Protocol Gate PR-record correction
+
+**Observed failure preserved:** On PR #841 head `3ba221ecd46abf70d5a72979a076c7c41edaeedd`, Founder Protocol Gate run [52117072143](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52117072143) passed governing-document fingerprinting, governance preflight regression tests, and all 26 Founder PR-gate unit tests. The live PR-record step then failed because the initial description used noncanonical section names and omitted the explicit work-classification and preflight/continuity labels. Exact diagnostics identified missing headings for Evidence and verification, What remains / limitations, Above-and-Beyond self-audit, Preflight and continuity, and Work classification. This is a PR-description acceptance failure; it is not evidence of a relay append failure or source-code defect.
+
+**Correction:** Updated PR #841's body to use the exact required headings, explicit `GOVERNANCE-ONLY; DOCUMENTATION-ONLY` classification, exact GitHub evidence links, the six named self-audit standards, the canonical relay path, and an explicit local preflight `NOT RUN` status. The correction preserves the observed failure and does not claim a pass. A new append-only commit on the same PR branch triggers exact-head re-evaluation of the corrected body.
+
+**No scope expansion:** No product/runtime source, worker state, saved task, prompt, schedule, credential, permission, trust anchor, or protected setting was changed. PR #841 remains open and unmerged. Local preflight/tests remain NOT RUN. Additional cash cost: $0.
+
+**Next:** Verify the Founder Protocol Gate on the new exact head. If the live PR-record check passes, inspect Full Verify, Genesis, Browser, and other exact-head workflows to terminal state. Do not merge this documentation PR or reactivate scheduled tasks.
+
+
+
+### Relay v2.11.2 — 2026-12-27 — Founder Protocol Gate classification correction
+
+**Observed failure preserved:** On PR #841 head `a6e5b6a1f297f6f2b7beb0fe20f4810775e8884a`, Founder Protocol Gate run [52117212934](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52117212934) passed the governance preflight, all 26 gate unit tests, and the required section/evidence/self-audit/continuity checks. The live PR evaluator then classified the work as `RUNTIME`, because the classification parser scans for recognized tokens in priority order and the combined text `GOVERNANCE-ONLY; DOCUMENTATION-ONLY. No product/runtime implementation` contained the higher-priority token `RUNTIME`. It consequently demanded product-code and test-path changes. This is a PR-record classification ambiguity, not a relay or source defect.
+
+**Correction:** PR #841's Work classification section now contains only the unambiguous token `GOVERNANCE-ONLY`. Its Founder-facing outcome explicitly states that no new user-facing capability was delivered and explains the practical value: the Founder can inspect current Greenfield PRs, exact tested commits, ownership boundaries, and acceptance gaps from one preserved handoff. The PR body also records this second failed gate attempt and the exact cause. A new append-only commit triggers another exact-head evaluation.
+
+**No scope expansion:** No product/runtime or test source, worker state, saved task, prompt, schedule, credential, permission, trust anchor, or protected setting was changed. PR #841 remains open and unmerged. Local preflight/tests remain NOT RUN. Additional cash cost: $0.
+
+**Next:** Verify the Founder Protocol Gate on the new exact head, then inspect all other exact-head workflows to terminal state. Preserve any further failure; do not merge on the basis of partial checks.
