@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 9,
+  "state_revision": 10,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; MMORPG_RUNTIME_CORE_AND_DURABLE_JOURNAL_PROPOSED; DRAFT_PR_OPEN; EXACT_HEAD_HOSTED_BUILD_AND_RECOVERY_TESTS_PASS",
-  "phase": "DURABLE_WORLD_EVENT_JOURNAL",
+  "transition_status": "WORKING; RESTORE_EVIDENCE_REVALIDATION",
+  "phase": "RESTORE_EVIDENCE_REVALIDATION",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -38,10 +38,10 @@
     "schedule_modified": false
   },
   "lease": {
-    "status": "NONE",
-    "run_id": null,
-    "claimed_at": null,
-    "expires_at": null
+    "status": "ACTIVE",
+    "run_id": "NGL-WB-2026-12-27-WAYFINDER-03",
+    "claimed_at": "2026-12-27T13:44:37.692Z",
+    "expires_at": "2026-12-27T14:39:37.692Z"
   },
   "last_run": {
     "run_id": "NGL-WB-2026-12-27-WAYFINDER-02",
