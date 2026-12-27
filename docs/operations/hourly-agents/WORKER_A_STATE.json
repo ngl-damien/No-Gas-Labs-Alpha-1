@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 5,
+  "state_revision": 6,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; MANUAL_RUN_RECORDED; SCHEDULED_ACTIVATION_UNKNOWN",
-  "phase": "RUNNING",
+  "transition_status": "GREENFIELD_REFERENCE_CI_PASS; PR2_CHECKPOINT_BUILD_IN_PROGRESS; ALPHA1_ACCEPTANCE_IN_PROGRESS",
+  "phase": "AWAITING_HOSTED_ACCEPTANCE",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -24,78 +24,134 @@
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "work_branch": "fix/icrh-json-boundary-validation-20261227-run1",
     "work_pr": 3,
-    "work_head": "f3f8920763e56846667bce3f0c709b8bfd4541f2",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED",
+    "work_head": "d558d3af5b7c49a9e02d2152cfb2ecbfb2f9056e",
+    "work_pr_status": "OPEN_NON_DRAFT_UNMERGED",
     "exact_head_ci": {
-      "workflow_run": 52115404815,
+      "workflow_run": 52117953250,
       "result": "PASS",
-      "tests": 15
+      "tests": 28
+    },
+    "related_prs": {
+      "android_shell": {
+        "number": 2,
+        "branch": "feat/native-shell-bootstrap-20261227",
+        "head": "13cf0e4cec9b848a87bc0b15f46f517f78b21414",
+        "status": "OPEN_NON_DRAFT_UNMERGED",
+        "workflow_run": 52118212565,
+        "result": "IN_PROGRESS"
+      },
+      "mmorpg": {
+        "number": 4,
+        "branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+        "head": "76305524f9df480b6250254e938722f1d53dfc04",
+        "status": "OPEN_DRAFT_UNMERGED",
+        "workflow_run": 52117941386,
+        "result": "PASS",
+        "ctest": "1_OF_1"
+      }
     }
   },
   "scheduler_observation": {
-    "recurrence": "HOURLY_LAST_KNOWN",
-    "enabled": null,
-    "status": "NOT_FOUND_IN_CONNECTED_AUTOMATIONS; CURRENT_STATE_UNKNOWN",
-    "last_known_observation": {
-      "observed_on": "2026-12-24",
-      "enabled": false,
-      "status": "PAUSED"
+    "recurrence": "HOURLY",
+    "enabled": true,
+    "status": "ACTIVE",
+    "last_scheduled_run": {
+      "id": "50d73a8f-6780-8333-93dc-1356244f7d62",
+      "scheduled_for": "2026-12-27T13:39:54Z",
+      "started_at": "2026-12-27T13:39:03.485697Z",
+      "completed_at": "2026-12-27T13:50:23.229719Z",
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6b31179f-9154-83e8-a618-6fc1edd5b220"
+      },
+      "correlation_to_this_run": "UNVERIFIED"
+    },
+    "worker_b_task": {
+      "id": "6ac307e1e9bc8191ae21d22f94743802",
+      "recurrence": "HOURLY",
+      "enabled": true,
+      "status": "ACTIVE",
+      "next_run_time": "2026-12-27T08:14:00-06:00",
+      "last_completed_scheduled_for": "2026-12-13T07:14:00Z"
     },
     "prompt_modified": false,
     "schedule_modified": false
   },
   "lease": {
-    "status": "ACTIVE",
-    "run_id": "NGL-WA-2026-12-27-MANUAL-02",
-    "claimed_at": "2026-12-27T13:41:51.336Z",
-    "expires_at": "2026-12-27T14:36:51.336Z"
+    "status": "NONE",
+    "run_id": null,
+    "released_at": "2026-12-27T13:51:42.036Z"
   },
   "last_run": {
-    "run_id": "NGL-WA-2026-12-27-MANUAL-01",
+    "run_id": "NGL-WA-2026-12-27-MANUAL-02",
     "observed_on": "2026-12-27",
-    "invocation": "MANUAL_USER_REQUEST",
-    "status": "IMPLEMENTATION_PROPOSED; GREENFIELD_CI_PASS; ALPHA1_CURRENT_HEAD_CI_PARTIAL",
+    "invocation": "USER_REQUESTED_RUN; AUTOMATION_PEEK_CONFIRMS_HOURLY_TASK_ACTIVE; SCHEDULED_OCCURRENCE_CORRELATION_UNVERIFIED",
+    "status": "GREENFIELD_PR3_CI_PASS_28_OF_28; PR4_CI_PASS_1_OF_1; PR2_ANDROID_BUILD_IN_PROGRESS; ALPHA1_GATE_GENESIS_VERIFY_PASS_BROWSER_ANDROID_IN_PROGRESS",
     "greenfield_icrh_pr": {
       "number": 3,
-      "head": "f3f8920763e56846667bce3f0c709b8bfd4541f2",
-      "workflow_run": 52115404815,
+      "head": "d558d3af5b7c49a9e02d2152cfb2ecbfb2f9056e",
+      "workflow_run": 52117953250,
       "result": "PASS",
-      "tests": 15
+      "tests": 28
     },
     "greenfield_android_pr": {
       "number": 2,
-      "state": "OPEN_UNMERGED",
-      "head": "bea60b003d46937cda1164587847d6b889466e23",
-      "workflow_run": 52115740308,
-      "result": "PASS",
-      "artifact_id": 17978314555,
-      "artifact_sha256": "21cbe6d2f95d106c9f26565d23d7164af88429c07a7a2449adb09aaa5aec4ca0",
-      "device_acceptance": "NOT_ESTABLISHED"
+      "head": "13cf0e4cec9b848a87bc0b15f46f517f78b21414",
+      "workflow_run": 52118212565,
+      "result": "IN_PROGRESS",
+      "prior_exact_head_pass": {
+        "head": "73058cd5779b2aa7a18b6a2a3dab0e42a4ecccde",
+        "workflow_run": 52117624536,
+        "artifact_id": 17978404538,
+        "archive_sha256": "e20d752194827c5f731c2b77d9bdc2d871ec8a57dc2ed6cb8c6cbcc0bd6bdf5d"
+      }
     },
-    "alpha1_relay_pr": {
-      "number": 840,
+    "greenfield_mmorpg_pr": {
+      "number": 4,
+      "head": "76305524f9df480b6250254e938722f1d53dfc04",
+      "workflow_run": 52117941386,
+      "result": "PASS",
+      "ctest": "1_OF_1",
+      "worker_owner": "B",
+      "worker_b_lease": "ACTIVE"
+    },
+    "alpha1_pr840": {
+      "head": "5ccb887cdaf2d40b1584b60e5c9d4c9f43f56c21",
       "state": "OPEN_DRAFT_UNMERGED",
-      "head": "8964837299fae96a18a54db880bf5106e45a7690",
-      "ahead": 13,
-      "behind": 0,
-      "current_head": {
-        "founder_protocol_gate": "PASS",
-        "genesis": "PASS",
-        "full_verify": "IN_PROGRESS",
-        "browser": "IN_PROGRESS",
-        "android": "IN_PROGRESS"
+      "founder_protocol_gate": {
+        "workflow_run": 52118128132,
+        "result": "PASS"
+      },
+      "genesis": {
+        "workflow_run": 52118128077,
+        "result": "PASS"
+      },
+      "full_verify": {
+        "workflow_run": 52118128079,
+        "result": "IN_PROGRESS"
+      },
+      "browser": {
+        "workflow_run": 52118128062,
+        "result": "IN_PROGRESS"
+      },
+      "android": {
+        "workflow_run": 52118128102,
+        "result": "IN_PROGRESS"
       }
     }
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-MANUAL-01.json",
-  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/3#issuecomment-8121412732",
-  "last_handoff": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/840",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-MANUAL-02.json",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/blob/feat/native-shell-bootstrap-20261227/LATEST_CHECKPOINT.md",
+  "last_handoff": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/840#issuecomment-8121898628",
   "blockers": [
-    "ALPHA1_PR840_FULL_VERIFY_BROWSER_AND_ANDROID_NOT_TERMINAL",
-    "GREENFIELD_MAIN_HAS_NO_CHECKPOINT_OR_CONTINUITY_RELAY; PR2_CHECKPOINT_PROPOSED_ON_UNMERGED_BRANCH",
-    "GREENFIELD_NATIVE_ANDROID_SHELL_IS_NOT_MERGED; HOSTED_APK_BUILD_DOES_NOT_ESTABLISH_DEVICE_ACCEPTANCE",
-    "ICRH_REFERENCE_ENGINE_NOT_INTEGRATED_IN_ANDROID_APPLICATION",
-    "SCHEDULED_TASK_CURRENT_STATE_UNKNOWN; LAST_KNOWN_PAUSED_2026-12-24"
+    "ALPHA1_PR840_BROWSER_ACCEPTANCE_AND_ANDROID_ALPHA1_NOT_TERMINAL_ON_HEAD_5ccb887",
+    "GREENFIELD_PR2_CHECKPOINT_HEAD_13cf0e4_ANDROID_BUILD_IN_PROGRESS",
+    "GREENFIELD_MAIN_HAS_NO_CHECKPOINT_ON_MAIN; ROOT_CHECKPOINT_EXISTS_ONLY_ON_UNMERGED_PR2_BRANCH",
+    "ICRH_SQLITE_REFERENCE_PERSISTENCE_NOT_INTEGRATED_IN_NATIVE_ANDROID_APPLICATION",
+    "MMORPG_REFERENCE_REMAINS_DRAFT; EVIDENCE_VERIFIER_FIXTURE_NOT_PRODUCTION_AUTHENTICATION; JOURNAL_UNBOUNDED_READ_AND_NO_FSYNC_OR_CROSS_PROCESS_LOCK",
+    "ALPHA1_TRANSITION_MANIFEST_HAS_STALE_BRANCH_AND_SCHEDULER_OBSERVATIONS; SHARED_FOUNDER_CONTROLLED; NOT_MODIFIED",
+    "INITIAL_BOOTSTRAP_ORDER_DEVIATION_RECORDED; REQUIRED_DOCUMENT_SEQUENCE_REPEATED_BEFORE_SOURCE_EDITS"
   ],
-  "next_action": "Poll Alpha-1 PR #840 exact-head runs 52116103420 (Full Verify), 52116103530 (Browser Acceptance), and 52116103404 (Android Alpha-1) on head 8964837299fae96a18a54db880bf5106e45a7690. Inspect exact logs and preserve results. Keep PR #2, #3 and #840 unmerged for Founder review. Do not change scheduler state."
+  "next_action": "Poll Greenfield PR #2 Android run 52118212565 and Alpha-1 PR #840 Browser 52118128062 and Android 52118128102. If Browser fails, inspect the new Guild Hall diagnostics before any further test-only correction. Keep PRs #2, #3, #4 and #840 unmerged for Founder review. Do not modify either automation schedule or prompt.",
+  "last_run_record_blob_sha": "2be78792699a58651915e14c38a40325aca1a1c0"
 }
