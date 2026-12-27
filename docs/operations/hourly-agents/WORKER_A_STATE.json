@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 18,
+  "state_revision": 19,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "BOOTSTRAP_RECONCILED; PR5_ANDROID_KVM_BLOCKER_DIAGNOSED; CONTINUITY_UPDATED",
   "phase": "HANDOFF",
@@ -63,5 +63,15 @@
     "NATIVE_ANDROID_ICRH_PERSISTENCE_AND_CROSS_LANGUAGE_SERIALIZATION_NOT_YET_ACCEPTED_AS_A_COMPLETE_FOUNDER_WORKFLOW"
   ],
   "next_action": "Confirm PR5 owner. If Worker A owns the active branch, add a guarded runner-local /dev/kvm permission/ACL setup and rerun exact-head Android instrumentation. If not, leave the change to the owner and review exact-head results. Keep PR4 Worker B-owned; no merges or protected actions.",
-  "last_run_record_correction": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-09da84a5-01-CORRECTION-01.json"
+  "last_run_record_correction": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-09da84a5-01-CORRECTION-01.json",
+  "related_steering_pr": {
+    "repository": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "number": 843,
+    "head": "dc1119d46a0e4d1a7abc374ce5a11a8128ecfe5e",
+    "base": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "status": "OPEN_DRAFT_UNMERGED",
+    "exact_head_workflows": "NONE_RETURNED_AT_LAST_POLL",
+    "latest_observation_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-09da84a5-01-OBSERVATION-01.json"
+  },
+  "last_run_record_observation": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-09da84a5-01-OBSERVATION-01.json"
 }
