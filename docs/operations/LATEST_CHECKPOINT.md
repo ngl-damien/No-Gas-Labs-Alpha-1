@@ -4100,3 +4100,10 @@ G6 remains IN PROGRESS. Android acceptance remains unresolved; no physical-devic
 - **Verification:** Local Node/preflight/Playwright execution was NOT RUN in this connector-only session. Hosted checks for the new direct-main candidate are required; no pass is inferred from the source branch's earlier checks.
 - **Limits:** This is a proposed fixed-local guide and route, not a live LLM NPC, not a new transfer authority, not multiplayer identity proof, and not a completed MMORPG. It is not integrated into main until reviewed and merged. No canonical world state, player XP, inventory, Founder authority, credentials, permissions, release, or deployment changed.
 - **Next:** inspect exact-head hosted Verify, Genesis, Browser, Android, and relevant mobile acceptance; repair only attributable failures. Keep the PR open for Founder review. No merge or deployment requested.
+
+### Founder Protocol Gate correction — 2026-12-27
+
+- Exact PR #842 head `ef3f133bde1ee590682eee2248b63ee698d8caab` failed the live Founder-facing PR-record check because the gate requires exact headings `## What remains / limitations`, `## Preflight and continuity`, and `## Work classification`, plus explicit classification and preflight state. The source/test checks are not implicated by this failure.
+- The same run completed the 42-case governance preflight suite and all 26 Founder Protocol Gate Python unit tests successfully. The failure occurred only in the live PR metadata/relay evaluation.
+- Corrected PR #842's body to include the exact required headings, explicit USER-CAPABILITY + RUNTIME + TEST classification, canonical relay path, and NOT RUN preflight status.
+- A small append-only checkpoint/relay commit is being added to trigger a fresh synchronize event so the live gate re-evaluates the corrected body. The previous failure remains preserved. No code behavior was changed by this correction.
