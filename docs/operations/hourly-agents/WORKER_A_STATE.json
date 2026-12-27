@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 2,
+  "state_revision": 3,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; MANUAL_RUN_RECORDED; SCHEDULED_ACTIVATION_UNKNOWN",
   "phase": "ICRH_REFERENCE_HARDENING",
@@ -25,7 +25,12 @@
     "work_branch": "fix/icrh-json-boundary-validation-20261227-run1",
     "work_pr": 3,
     "work_head": "f3f8920763e56846667bce3f0c709b8bfd4541f2",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED"
+    "work_pr_status": "OPEN_DRAFT_UNMERGED",
+    "exact_head_ci": {
+      "workflow_run": 52115404815,
+      "result": "PASS",
+      "tests": 15
+    }
   },
   "scheduler_observation": {
     "recurrence": "HOURLY_LAST_KNOWN",
@@ -49,7 +54,7 @@
     "run_id": "NGL-WA-2026-12-27-MANUAL-01",
     "observed_on": "2026-12-27",
     "invocation": "MANUAL_USER_REQUEST",
-    "status": "IMPLEMENTATION_PROPOSED; GREENFIELD_CHECKS_PASS; ALPHA1_EXACT_HEAD_CHECKS_PENDING",
+    "status": "IMPLEMENTATION_PROPOSED; GREENFIELD_CI_PASS; ALPHA1_CURRENT_HEAD_CI_PENDING",
     "greenfield_icrh_pr": {
       "number": 3,
       "head": "f3f8920763e56846667bce3f0c709b8bfd4541f2",
@@ -59,31 +64,40 @@
     },
     "greenfield_android_pr": {
       "number": 2,
-      "head": "13143ba15370e12f3ad92a14a2daa7a630a38622",
-      "workflow_run": 52115537141,
+      "state": "OPEN_UNMERGED",
+      "head": "bea60b003d46937cda1164587847d6b889466e23",
+      "workflow_run": 52115740308,
       "result": "PASS",
-      "artifact_id": 17978851653,
-      "artifact_sha256": "4a32f31cd22f1904af3fd782ce277b1dcaa66745918017282d9cd7d688a8e570"
+      "artifact_id": 17978314555,
+      "artifact_sha256": "21cbe6d2f95d106c9f26565d23d7164af88429c07a7a2449adb09aaa5aec4ca0",
+      "device_acceptance": "NOT_ESTABLISHED"
     },
     "alpha1_relay_pr": {
       "number": 840,
-      "head": "af507eed28cb1cb5c32a87aaccdde6743e5a4858",
-      "genesis": "PASS",
-      "founder_protocol_gate": "IN_PROGRESS",
-      "full_verify": "PENDING",
-      "browser": "PENDING",
-      "android": "IN_PROGRESS"
+      "state": "OPEN_DRAFT_UNMERGED",
+      "head": "8964837299fae96a18a54db880bf5106e45a7690",
+      "ahead": 13,
+      "behind": 0,
+      "prior_head_gate": "PASS",
+      "prior_head_genesis": "PASS",
+      "current_head": {
+        "founder_protocol_gate": "QUEUED",
+        "genesis": "IN_PROGRESS",
+        "full_verify": "PENDING",
+        "browser": "PENDING",
+        "android": "QUEUED"
+      }
     }
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-MANUAL-01.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/3#issuecomment-8121412732",
   "last_handoff": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/840",
   "blockers": [
-    "ALPHA1_PR840_EXACT_HEAD_FULL_VERIFY_BROWSER_ANDROID_AND_FOUNDER_GATE_NOT_ALL_TERMINAL",
-    "GREENFIELD_MAIN_HAS_NO_CHECKPOINT_OR_CONTINUITY_RELAY; PR2 CHECKPOINT PROPOSED_ONLY",
-    "GREENFIELD_NATIVE_ANDROID_SHELL_IS_DRAFT_PROPOSAL; HOSTED_BUILD_PASS_DOES_NOT_ESTABLISH_DEVICE_ACCEPTANCE",
+    "ALPHA1_PR840_CURRENT_HEAD_CHECKS_NOT_TERMINAL",
+    "GREENFIELD_MAIN_HAS_NO_CHECKPOINT_OR_CONTINUITY_RELAY; PR2_CHECKPOINT_PROPOSED_ON_UNMERGED_BRANCH",
+    "GREENFIELD_NATIVE_ANDROID_SHELL_IS_NOT_MERGED; HOSTED_APK_BUILD_DOES_NOT_ESTABLISH_DEVICE_ACCEPTANCE",
     "ICRH_REFERENCE_ENGINE_NOT_INTEGRATED_IN_ANDROID_APPLICATION",
     "SCHEDULED_TASK_CURRENT_STATE_UNKNOWN; LAST_KNOWN_PAUSED_2026-12-24"
   ],
-  "next_action": "Poll Alpha-1 PR #840 exact-head workflows on af507eed28cb1cb5c32a87aaccdde6743e5a4858; preserve failures and update relay/state after terminal outcomes. Keep PRs #2, #3 and #840 draft/unmerged. Do not change scheduler state."
+  "next_action": "Poll Alpha-1 PR #840 exact-head workflows on 8964837299fae96a18a54db880bf5106e45a7690; inspect terminal Full Verify, Browser and Android logs. Keep PR #2, #3 and #840 unmerged for Founder review. Do not change scheduler state."
 }
