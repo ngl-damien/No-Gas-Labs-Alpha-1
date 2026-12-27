@@ -5,76 +5,55 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 23,
+  "state_revision": 24,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "GREENFIELD_ANDROID_CI_COMPILE_BLOCKER_IDENTIFIED; PR8_FAILED_EXACT_HEAD; OWNER_HANDOFF",
-  "phase": "HANDOFF",
+  "transition_status": "WORKING; ICRH_FIRST_OPEN_CONCURRENCY_REGRESSION",
+  "phase": "WORKING",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
-    "role": "BOOTSTRAP_AND_STEERING_ONLY"
+    "role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY"
   },
   "target_repository": {
     "full_name": "ngl-damien/Greenfield-Foundation-",
     "default_branch": "main",
     "root_agents_path": "AGENTS.md",
     "root_agents_status": "PRESENT_ON_MAIN; FETCHED_AND_READ_IN_FULL",
-    "target_protocol_status": "GREENFIELD_ROOT_AND_PROJECT_DOCS_AND_ICRH_PROTOCOL_READ; CHECKPOINT_AND_RELAY_RECONCILED",
-    "source_inspection": "PR2_PR3_PR4_PR5_EXACT_HEAD_AND_CI_RECONCILED",
+    "target_protocol_status": "PROJECT_DOCS_AND_ICRH_PROTOCOL_READ; GREENFIELD_CHECKPOINT_RELAY_PROPOSAL_READ",
+    "source_inspection": "PR2_PR3_PR4_PR5_PR6_PR7_PR8_RECONCILED",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
-    "work_branch": "fix/android-ci-maven-429-retry-20261227-run02",
-    "work_pr": 8,
-    "work_head": "58c7a427396d8e3ec65a99f4c28f6e6970c59836",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; EXACT_HEAD_ANDROID_RUN_FAILED_AT_JAVA_COMPILATION"
+    "work_branch": "test/icrh-concurrent-first-open-20261227-run03",
+    "work_pr": 9,
+    "work_head": null,
+    "work_pr_status": "BRANCH_CREATED; TEST_PROPOSAL_NOT_YET_VERIFIED"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
     "enabled": true,
     "status": "ACTIVE",
-    "observed_last_run_id": "09da84a5-0608-832c-92a1-7b3a4120408d",
-    "observed_scheduled_for": "2026-12-27T16:39:54Z",
-    "observed_started_at": "2026-12-27T16:42:44.723583Z",
-    "correlation_to_this_execution": "UNVERIFIED",
+    "current_run_id": "530fc2ac-bc24-832e-baff-156bfb556548",
     "prompt_modified": false,
     "schedule_modified": false
   },
   "lease": {
-    "status": "NONE",
-    "run_id": null,
-    "claimed_at": null,
-    "expires_at": null,
-    "released_at": "2026-12-27T17:51:00Z"
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-27-AUTO-530fc2ac",
+    "claimed_at": "2026-12-27T18:43:43Z",
+    "expires_at": "2026-12-27T19:38:43Z"
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-27-SCHED-20261227T173954Z-02",
     "status": "COMPLETED_WITH_OWNER_BLOCKER",
-    "invocation": "SCHEDULED_AUTOMATION_RUNTIME; EXACT_TASK_TITLE_MATCHED; SCHEDULE_OCCURRENCE_CORRELATION_NOT_INDEPENDENTLY_ESTABLISHED",
-    "result": "PR7_KVM_AND_EMULATOR_STEPS_PASS; PR8_EXACT_HEAD_FAILS_AT_ANDROID_JAVA_COMPILATION_ON_UNSUPPORTED_JSONOBJECT_KEYSET; PR5_OWNER_UNKNOWN; DIAGNOSTIC_HANDOFF_POSTED",
     "completed_at": "2026-12-27T17:51:00Z",
-    "process_deviation": "Mandatory Alpha-1 relay and Worker B state were read after initial repository inspection and implementation had begun; this is recorded in the append-only correction."
+    "result": "PR7_KVM_AND_EMULATOR_PASS; PR8_EXACT_HEAD_FAILS_AT_ANDROID_JAVA_COMPILATION; PR5_OWNER_UNKNOWN; DIAGNOSTIC_HANDOFF_POSTED"
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-20261227T173954Z-02.json",
-  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/8",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/5#issuecomment-8126656200",
   "blockers": [
-    "PR5_ANDROID_JAVA_COMPILATION: IcrhStore.java lines 455 and 491 call JSONObject.keySet(), unavailable in Android platform org.json.JSONObject; instrumentation not executed.",
-    "PR5_ACTIVE_SOURCE_OWNER_NOT_ESTABLISHED; Worker A has not edited the active application source.",
-    "PR8_EXACT_HEAD_ANDROID_RUN_52147304273_FAILED_BEFORE_INSTRUMENTATION; APK assembly/checksum/artifact upload skipped.",
-    "PR8_MAVEN_429_RETRY_BRANCH_NOT_EXERCISED; retry is implemented but not demonstrated by the current run.",
-    "NO_PHYSICAL_DEVICE_INSTALL_LAUNCH_OR_FOUNDER_ACCEPTANCE.",
-    "GREENFIELD_MAIN_CHECKPOINT_AND_CONTINUITY_RELAY_REMAIN_UNMERGED_PROPOSALS."
+    "PR5_ANDROID_JAVA_COMPILATION: Android JSONObject.keySet() unsupported; PR5 owner not confirmed.",
+    "GREENFIELD_MAIN_CHECKPOINT_AND_RELAY_REMAIN_UNMERGED_PR6.",
+    "NO_PHYSICAL_DEVICE_INSTALL_OR_FOUNDER_ACCEPTANCE."
   ],
-  "next_action": "Poll for PR5 owner response to comment 8126656200. Once the owner repairs Android JSONObject key enumeration, rerun exact-head PR8 Android workflow and require instrumentation, APK assembly, checksum, and artifact upload to pass. Do not edit PR5 source without ownership confirmation; do not merge.",
-  "last_run_record_correction": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-20261227T173954Z-02-CORRECTION-01.json",
-  "related_steering_pr": {
-    "repository": "ngl-damien/No-Gas-Labs-Alpha-1",
-    "number": 843,
-    "head": "dc1119d46a0e4d1a7abc374ce5a11a8128ecfe5e",
-    "base": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
-    "status": "OPEN_DRAFT_UNMERGED",
-    "exact_head_workflows": "NONE_RETURNED_AT_LAST_POLL",
-    "latest_observation_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-09da84a5-01-OBSERVATION-01.json"
-  },
-  "last_run_record_observation": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-09da84a5-01-OBSERVATION-01.json",
-  "last_run_record_completion_correction": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-09da84a5-01-CORRECTION-02.json"
+  "next_action": "Verify whether simultaneous first-open initialization of independent SQLiteEventLedger connections is safe; add a focused hosted regression without touching Worker B gameplay or PR5 app paths."
 }
