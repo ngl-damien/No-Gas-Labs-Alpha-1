@@ -655,3 +655,28 @@ This supersedes the earlier current-state snapshot in §9 and v2.10.x/v2.11.x st
 - **Worker A:** state branch initialized at revision 1; manual run record persisted. Worker B state untouched.
 - **Automation:** current scheduled task state UNKNOWN; no enable/prompt/schedule mutation.
 - **Next:** poll exact-head Alpha-1 checks; preserve draft status and all evidence limits.
+
+
+### Relay v2.11.6 — 2026-12-27 — Founder Protocol Gate classification correction
+
+**Observed exact-head failure:** Founder Protocol Gate run [52115776101](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52115776101) on PR #840 head `af507eed28cb1cb5c32a87aaccdde6743e5a4858` completed its governing-document fingerprint, governance preflight and Python PR-gate unit tests successfully, then rejected the live PR record for two reasons:
+- The TEST classification section included the word “runtime” in “No application runtime source”, so the gate's ordered classification matcher interpreted it as RUNTIME and required a product path.
+- The Preflight and continuity section identified the canonical relay but did not explicitly state READY, BLOCKED, or NOT RUN.
+
+This is a PR-record classification/wording defect, not a source/test failure. The gate was not weakened or bypassed.
+
+**Correction applied to PR #840 body:** The classification text now says “No application code path” (removing the ambiguous word “runtime”) and the continuity section explicitly records local preflight as NOT RUN while distinguishing the hosted governance-preflight pass from the failed PR-record step. The TEST-only classification and “no new user-facing capability” disclosure remain explicit. The body edit alone did not produce a new workflow run, so this append-only relay commit is intended to create a new synchronize event and rerun the gate.
+
+**Verification status:** The failed run is preserved. The new exact-head Founder Protocol Gate, Full Verify, Browser Acceptance, Genesis and Android Alpha-1 results must be inspected after the relay commit; no new-head pass is claimed yet. Previous-head Genesis passed, while Full Verify/Browser/Android were still running or queued; those results do not transfer.
+
+**No consequential action:** No merge, release, deployment, product/runtime source change, external publication, spending, credential/permission change, worker-state change, task prompt/schedule/enable change, Founder trust enrollment, or authority transition. Additional cash cost: $0.
+
+**Next:** Confirm the new synchronize event runs the Founder Protocol Gate against the corrected body; inspect the exact log and all remaining checks. Keep PR #840 draft/unmerged.
+
+### Current relay state supersession — 2026-12-27 — Founder Gate wording correction pending rerun
+
+- PR #840's prior head `af507eed` failed only at the live PR-record step after governance preflight and unit tests passed. The classification word “runtime” and missing explicit preflight status were corrected in the PR body.
+- The correction is preserved in this entry; the gate has not yet been rerun on a new commit.
+- Greenfield PR #2 head `13143ba` Android build PASS (run 52115537141); PR #3 head `f3f8920` ICRH tests PASS, 15 tests (run 52115404815).
+- Worker A state branch revision 2 is current at the last state update; run record remains immutable.
+- Next: inspect new PR #840 exact-head gate and all applicable workflows; no merge or task activation.
