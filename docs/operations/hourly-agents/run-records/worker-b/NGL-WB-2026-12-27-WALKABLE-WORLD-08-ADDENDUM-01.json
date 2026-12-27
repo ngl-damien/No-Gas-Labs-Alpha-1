@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_ADDENDUM",
+  "run_id": "NGL-WB-2026-12-27-WALKABLE-WORLD-08",
+  "observed_at": "2026-12-27T23:21:59Z",
+  "repository": "ngl-damien/Greenfield-Foundation-",
+  "pr": 12,
+  "latest_pr_head": "ee1bce533a4c6aa6c096e26dd420d7f52d52ea64",
+  "observations": {
+    "world_runtime": {
+      "workflow": 52187276274,
+      "status": "SUCCESS",
+      "ctest": "5/5 PASS"
+    },
+    "android_build": {
+      "workflow": 52187276277,
+      "status": "IN_PROGRESS_AT_CLOSEOUT",
+      "job": 161378491448,
+      "stage": "Assemble debug APK",
+      "conclusion": null
+    }
+  },
+  "interpretation": "The latest PR head is a checkpoint-only commit after the exact application-code head 9f152ea4f47d0aa97ce90f5417597631e91a1250. The exact code-head host and Android builds both passed. The latest checkpoint-head host workflow also passed; the checkpoint-head Android build had not completed at this observation. Do not transfer the code-head Android pass into a claim that the latest checkpoint-head Android workflow passed.",
+  "limits": [
+    "Physical Android device acceptance NOT TESTED",
+    "No local build/test execution",
+    "No merge, release, deployment, or Founder acceptance"
+  ],
+  "next_action": "Next scheduled run should poll workflow 52187276277 and inspect its job log before reporting the final PR-head Android disposition."
+}
