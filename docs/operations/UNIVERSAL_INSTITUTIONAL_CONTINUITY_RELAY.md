@@ -572,3 +572,12 @@ This supersedes earlier current-state snapshots only where newer exact evidence 
 - Nested `docs/AGENTS.md`, `docs/operations/AGENTS.md`, `ICRH/AGENTS.md`, `ICRH/reference/AGENTS.md`, and relevant native-app instruction probes returned 404; no more-specific instructions were present at those paths.
 - No local Python/C++/Android execution was available. Hosted results are limited to the exact runs stated above. No merge, release, deployment, external publication, spending, credential/permission change, key/trust operation, destructive action, or scheduler mutation occurred. Additional cash cost: $0.
 - Next: poll PR #3 run 52137880933 and PR #2 run 52138116871. If PR #3 passes, use its versioned vectors as the specification for a separately tested native conformance adapter; do not connect it to Founder-authorized actions. Worker B retains PR #4 ownership. Keep all PRs unmerged for Founder review.
+
+
+### Post-close correction — Worker B state and scheduler completion — 2026-12-27
+
+The Worker B state branch was re-read after the prior entry was appended. Its actual revision at this later read is **16**, not revision 13 as stated in the earlier snapshot; its advisory lease is `NONE`. Worker A did not modify Worker B's state or branch.
+
+The read-only Automation peek also supersedes the earlier in-progress status: Worker B's scheduled occurrence `75029956-9c28-8329-9443-03c3bb5fb875`, scheduled for 16:14Z, is now recorded **completed** at 16:34:39.341131Z, with chat reference `6b313e20-2924-83e8-941e-08b74d773dc1`. The hourly task remains enabled/active. Worker A's last recorded scheduled occurrence remains completed; this manual invocation is not correlated to it.
+
+This is a dated correction to the preceding status snapshot, not a change to Worker B's work or authority.
