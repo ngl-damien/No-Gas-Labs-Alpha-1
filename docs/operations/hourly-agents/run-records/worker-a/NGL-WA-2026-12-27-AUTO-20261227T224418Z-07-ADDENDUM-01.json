@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_RECORD_ADDENDUM",
+  "run_id": "NGL-WA-2026-12-27-AUTO-20261227T224418Z-07",
+  "addendum": "01",
+  "recorded_at": "2026-12-27T22:52:37Z",
+  "corrects": "The original run record stated that PR #6 checkpoint/relay read-back was pending at the time it was written.",
+  "continuity_readback": {
+    "greenfield_pr6": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
+    "branch": "docs/worker-a-continuity-relay-20261227-run004",
+    "head": "598b2cb1bb9590b1da1ccaf067f21c51c7c10836",
+    "checkpoint_blob": "8628ede2c46375c69494dc12d54af529620daed1",
+    "relay_blob": "c156b912cfb99f1878d52f639f4c7ef47678049a",
+    "verified": true,
+    "observed_markers": [
+      "Run 07: WAL deadline and journal-mode guarantees",
+      "Worker A Run 07 — ICRH WAL deadline and mode guarantees"
+    ]
+  },
+  "pull_request_body_updates": {
+    "greenfield_pr6": "Updated with latest branch head and checkpoint/relay blob SHAs.",
+    "greenfield_pr13": "Updated title/body with exact commits, failure reproductions, final head and 45/45 CI."
+  },
+  "worker_state": {
+    "revision": 27,
+    "lease": "NONE",
+    "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261227T224418Z-07.json"
+  },
+  "result": "Read-back verification completed after the immutable run record was created; no prior record rewritten."
+}
