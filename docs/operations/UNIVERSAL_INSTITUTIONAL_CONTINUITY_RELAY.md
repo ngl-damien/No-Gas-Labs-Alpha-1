@@ -589,3 +589,12 @@ Next: refresh PR #840 metadata, workflow runs and checks; inspect every exact-he
 ### Relay v2.11.2 — 2026-12-27 — Founder Protocol Gate PR-body wording correction
 
 Founder Protocol Gate run [52100830133](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52100830133) executed the governance preflight and all PR-gate unit tests successfully, then rejected the PR body because the Founder-facing outcome did not explicitly state what the Founder/player can now do. This is a record-wording failure, not a source/test failure. Updated the PR's Founder-facing outcome to say the Founder can review this isolated correction and its exact-head acceptance evidence before deciding whether to merge. The source diff is unchanged. A new synchronize event is required to verify the corrected body; preserve the first failed gate run.
+
+
+### Relay v2.11.3 — 2026-12-27 — Founder Gate classification and test-path correction
+
+Founder Protocol Gate run [52100905472](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52100905472) passed preflight and its unit tests, then rejected PR #840 because the work classification was interpreted as USER-CAPABILITY/RUNTIME (the PR body included the word “runtime”) and the changed paths did not include a recognized product/runtime path or test path. The source change is a test-fixture correction, not a product capability. The gate was not weakened or bypassed.
+
+To make the classification accurate and independently guard the fixture, added `test/browser-accessibility-label.test.mjs` on the same branch. It asserts that `scripts/verify-browser.py` contains the actual comma-bearing accessible-label phrase and rejects the stale comma-free phrase. Node's built-in test discovery includes `*.test.mjs` under `test/`. The PR work classification will be explicitly `TEST`, with the Founder-facing outcome stating no new user-facing capability was delivered and the work classification section avoiding the ambiguous word “runtime”.
+
+This is a small meta-regression guard for the Browser acceptance expectation; it does not replace the real hosted Browser journey. The first gate failure is preserved. New exact-head Full Verify, Browser, Genesis and Founder Protocol Gate results are pending. The separate merge-commit Android run remains an independent check and must be polled to terminal status.
