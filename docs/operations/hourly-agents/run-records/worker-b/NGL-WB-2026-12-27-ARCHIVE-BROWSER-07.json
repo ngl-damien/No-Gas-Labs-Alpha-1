@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WB-2026-12-27-ARCHIVE-BROWSER-07",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "automation_run_id": "729884ed-e448-8331-b9fe-deeb4b35ac68",
+  "scheduled_for": "2026-12-27T22:14:00Z",
+  "started_at": "2026-12-27T22:13:55Z",
+  "completed_at": "2026-12-27T22:26:09Z",
+  "status": "COMPLETED_WITH_NATIVE_CHRONICLE_PAGINATION_AND_REPORT_DETAIL; HOST_CTEST_4_OF_4_PASS; ANDROID_APK_BUILD_PASS_ON_CODE_HEAD_91C8; PR12_OPEN_DRAFT_UNMERGED; LATEST_CHECKPOINT_ONLY_BUILD_IN_PROGRESS",
+  "routing": {
+    "alpha1": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "target": "ngl-damien/Greenfield-Foundation-",
+    "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+    "task_identity": "EXACT_AUTOMATION_ID_CONFIRMED_BY_AUTOMATIONS_PEEK"
+  },
+  "baseline": {
+    "alpha1_main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "worker_b_state_revision_before_run": 23,
+    "worker_a_state_revision_observed": 8,
+    "worker_a_lease": "NONE"
+  },
+  "implementation": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "branch": "work/native-institutional-world-chronicle-20261227-run06",
+    "pr": 12,
+    "pr_url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/12",
+    "latest_pr_head": "642be5c8601e572f78b0ad2628f00ebb08304b5f",
+    "exact_code_head": "91c8e07475255235b74ea469d0fbe971eb11f04f",
+    "latest_pr_head_change": "CHECKPOINT-ONLY; APPLICATION SOURCE UNCHANGED AFTER EXACT_CODE_HEAD",
+    "changed_paths": [
+      "world/include/ngl/world_history_view.hpp",
+      "world/src/world_history_view.cpp",
+      "world/tests/world_history_view_test.cpp",
+      "world/CMakeLists.txt",
+      "app/src/main/cpp/main.cpp",
+      "LATEST_CHECKPOINT.md"
+    ],
+    "changes": [
+      "Added deterministic read-only WorldHistoryPage projection with clamped page requests and half-open record ranges.",
+      "Added host regression coverage for empty histories, zero page size, exact/partial page boundaries, previous/next availability, out-of-range clamping, and size_t-limit arithmetic.",
+      "Native Evidence Archive now paginates all retained Chronicle records two per page, in append order.",
+      "Tapping a record opens a report-detail view showing kind, event ID, subject, actor label, summary, related event references, evidence references, declared provenance, and submitter time claim.",
+      "Actor labels, provenance, evidence references, and submitter time claims are explicitly not authenticated, verified, or trusted by the viewer.",
+      "Older/Newer controls and Back navigation are wired to native touch/key input; Back returns report detail to list before returning to world.",
+      "Browsing remains read-only and cannot append history, create evidence, award XP, change inventory, complete quests, grant authority, or mutate canonical world state."
+    ],
+    "verification": {
+      "host": {
+        "status": "SUCCESS",
+        "workflow_run": 52180175887,
+        "job_id": 161355484216,
+        "exact_world_source_commit": "c2c5b35ba6540c58f2b98c0aa76b3c786c5fbe08",
+        "cmake_release": "PASS",
+        "cpp17_build": "PASS",
+        "ctest": "4/4 PASS",
+        "tests": [
+          "world_runtime_tests",
+          "institutional_world_tests",
+          "world_history_tests",
+          "world_history_view_tests"
+        ],
+        "job_log_inspected": true,
+        "local_build": "NOT_RUN"
+      },
+      "android_exact_code_head": {
+        "status": "SUCCESS",
+        "workflow_run": 52180449366,
+        "job_id": 161356381272,
+        "exact_head": "91c8e07475255235b74ea469d0fbe971eb11f04f",
+        "native_cpp_compile": "PASS",
+        "gradle_assemble_debug": "PASS",
+        "apk_sha256": "a42fa361884361de2650955f6dea2cbab949d411f06aa079f9920517e11946d3",
+        "artifact_id": 18004890621,
+        "artifact_zip_sha256": "e67e5202db8390249c3ce9740350f4d3caa99573dea6737ecb2a9379f036fc1b",
+        "job_log_inspected": true
+      },
+      "android_checkpoint_head": {
+        "status": "SUCCESS",
+        "workflow_run": 52180574181,
+        "job_id": 161356787273,
+        "exact_head": "d761ce3d0d6afa76deb570f1f2d09c3239437485",
+        "apk_sha256": "c9853b7520f60c9ea4ba39ce9da17d2e2ac9f6f43eaec474031a39c126a1e5c6",
+        "artifact_id": 18003123503,
+        "artifact_zip_sha256": "47f40857eaafc31f22e8f994fdcbee2281f6c0cd2d97867996bcd33b9b7054f2",
+        "job_log_inspected": true
+      },
+      "android_latest_checkpoint_head": {
+        "status": "IN_PROGRESS_AT_CLOSEOUT",
+        "workflow_run": 52180819978,
+        "job_id": 161357598201,
+        "exact_head": "642be5c8601e572f78b0ad2628f00ebb08304b5f",
+        "note": "Checkpoint-only commit; application source remains the already verified 91c8... code head."
+      },
+      "physical_android_device": "NOT_TESTED",
+      "founder_acceptance": "NOT_TESTED"
+    },
+    "pr_status": {
+      "pr12": "OPEN_DRAFT_UNMERGED_MERGEABLE; native Chronicle browser candidate",
+      "pr4": "OPEN_DRAFT_UNMERGED; host CTest 2/2 PASS on bfff8eb4; workflow 52166850034",
+      "pr10": "OPEN_DRAFT_UNMERGED; host CTest 3/3 PASS on 12ad063f; workflow 52166762232",
+      "pr13": "OPEN_DRAFT_UNMERGED; ICRH reference tests 42/42 PASS on 38e5c9c6; workflow 52176190995",
+      "pr9": "OPEN_DRAFT_UNMERGED; earlier first-open concurrency suite 38/38 PASS",
+      "pr2": "OPEN_NON_DRAFT_UNMERGED; Android APK build PASS on f99a3b5d; workflow 52138786742",
+      "pr3": "OPEN_NON_DRAFT_UNMERGED; ICRH reference tests PASS on 174ed30b; workflow 52139957154",
+      "pr5_pr7_pr8": "OPEN_STACKED_PROPOSALS; KVM and Maven retry fixes address CI setup, but parent Android source still has JSONObject.keySet() compile incompatibility; Worker A ownership preserved",
+      "pr6": "OPEN_DRAFT_UNMERGED; checkpoint/continuity relay proposal, read before source work"
+    }
+  },
+  "alpha1_read_only_observation": {
+    "pr842": {
+      "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+      "status": "OPEN_DRAFT_UNMERGED",
+      "passing": [
+        "Founder Protocol Gate final 52144038216",
+        "Verify 52144003108",
+        "Genesis Evidence Invariant 52144003128",
+        "PWA publication 52144003097",
+        "Academy 52144003103",
+        "Combat Yard 52144003117",
+        "Council Chamber 52144003134",
+        "Synthesis Clerk 52144003133"
+      ],
+      "failing": {
+        "browser": {
+          "run": 52144003114,
+          "cause": "Expected #contradiction-clerk-npc to contain BOUNDED ADVERSARY; locator did not resolve."
+        },
+        "quest_board": {
+          "run": 52144003143,
+          "cause": "Expected data-evidence-archive-inspect-refusal locator for retained transfer-refusal event event-6c92494d-c365-4242-a767-257d6a262e32; observed count 0."
+        },
+        "android": {
+          "run": 52144003125,
+          "cause": "Explicit Source Observatory entry appended an unexpected Overlook discovery, violating the read-only assertion; renderer-process-loss instrumentation had an empty JUnit failure after 8/15 tests."
+        }
+      },
+      "android_crash_root_cause": "UNKNOWN",
+      "product_edits_this_run": false,
+      "pr_edits_this_run": false
+    },
+    "pr840": {
+      "head": "8964837299fae96a18a54db880bf5106e45a7690",
+      "status": "OPEN_DRAFT_UNMERGED",
+      "result": "Browser acceptance still failed; Android workflow was cancelled; not a verified repair of PR #842."
+    },
+    "pr843": {
+      "head": "dc1119d46a0e4d1a7abc374ce5a11a8128ecfe5e",
+      "status": "OPEN_DRAFT_UNMERGED",
+      "type": "DOCUMENTATION/CONTINUITY ONLY; not product implementation"
+    },
+    "product_edits": "NONE; Alpha-1 remained bootstrap/steering-only."
+  },
+  "donor_reuse": {
+    "pr2": "NativeActivity shell and Android build structure",
+    "pr4": "Institutional world catalog, nine locations, nine quest definitions and NPC role data",
+    "pr10": "Append-only non-progression WorldChronicle and fail-closed restore behavior",
+    "pr9_pr13": "SQLite concurrency/retry boundary tests inspected; not transplanted into Chronicle viewer because unrelated to read-only pagination",
+    "pr5": "Android ICRH SQLite bridge inspected but not copied; its Java compile blocker remains Worker A-owned"
+  },
+  "other_worker_handoff": {
+    "worker_a_state_revision": 8,
+    "worker_a_lease": "NONE",
+    "pr13_head": "38e5c9c6017b3eecddb0661d02c7fbeef7c33652",
+    "pr13_run": 52176190995,
+    "pr13_result": "42/42 PASS; classifier now trusts structured SQLite result codes over misleading message text",
+    "pr5_blocker": "Android JSONObject.keySet() unavailable at IcrhStore.java lines 455 and 491; ownership not assumed",
+    "pr6": "checkpoint/relay remains an open draft proposal"
+  },
+  "scheduler": {
+    "automation_id": "6ac307e1e9bc8191ae21d22f94743802",
+    "title": "Build NGL MMORPG",
+    "enabled": true,
+    "status": "ACTIVE",
+    "recurrence": "HOURLY",
+    "current_automation_run_id": "729884ed-e448-8331-b9fe-deeb4b35ac68",
+    "current_automation_run_status": "IN_PROGRESS_DURING_EXECUTION",
+    "prompt_modified": false,
+    "schedule_modified": false
+  },
+  "blockers": [
+    "NO_PHYSICAL_ANDROID_DEVICE_INSTALLATION_OR_TOUCH_ACCEPTANCE",
+    "NATIVE_CHRONICLE_VIEW_IS_READ_ONLY; NO_EVENT_SUBMISSION_UI",
+    "NO_PRODUCTION_EVIDENCE_VERIFIER_OR_AUTHENTICATED_ACTOR_IDENTITY",
+    "NO_OFFLINE_MULTI_DEVICE_SYNCHRONIZATION_OR_MULTIPLAYER",
+    "NO_LIVE_BOUNDED_LLM_NPC_EXECUTION",
+    "ALPHA1_PR842_BROWSER_QUEST_BOARD_AND_ANDROID_FAILURES_REMAIN",
+    "WORKER_A_PR5_ANDROID_JSONOBJECT_KEYSET_COMPILATION_BLOCKER"
+  ],
+  "authority": {
+    "merged": false,
+    "released": false,
+    "deployed": false,
+    "external_publication": false,
+    "spending": 0,
+    "credentials_or_permissions_changed": false,
+    "scheduler_changed": false,
+    "protected_decisions_changed": false
+  },
+  "next_action": "Obtain physical-device acceptance for native Archive paging/detail/back navigation; then implement event submission only after authenticated actor identity and independent evidence-verification boundaries exist. Keep Alpha-1 product code untouched while the merged routing directive designates Greenfield as the substantive target."
+}
