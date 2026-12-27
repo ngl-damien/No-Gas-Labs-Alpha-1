@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_RECORD",
+  "run_id": "NGL-WA-2026-12-27-AUTO-20261227T224418Z-07",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "invocation": "SCHEDULED_AUTOMATION_RUNTIME; EXACT_TASK_ID_CONFIRMED_BY_AUTOMATION_PEEK",
+  "timestamps": {
+    "started_at": "2026-12-27T22:44:18Z",
+    "completed_at": "2026-12-27T22:52:37Z"
+  },
+  "routing": {
+    "control_plane": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "target": "ngl-damien/Greenfield-Foundation-",
+    "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+    "worker_b_state_read_only": true
+  },
+  "objective": "Harden the SQLite ICRH WAL initialization contract against retry-deadline overruns and silent failure to enter WAL mode, while preserving Founder authority and cross-worker ownership.",
+  "bootstrap": {
+    "alpha1_governing_documents": [
+      "AGENTS.md",
+      "RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "INSTITUTIONAL-CHARTER.md",
+      "FEATHERSTONIAN-PARADOX.md",
+      "UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (read in consecutive bounded ranges)",
+      "NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "FOUNDER_REPOSITORY_TRANSITION.md",
+      "TRANSITION_MANIFEST.json",
+      "WORKER_A_STATE.json",
+      "WORKER_B_STATE.json"
+    ],
+    "greenfield_documents": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "PROJECT_MANAGER.md (404)",
+      "root LATEST_CHECKPOINT.md (404)",
+      "root CONTINUITY_RELAY.md (404)",
+      "PR #6 LATEST_CHECKPOINT.md and CONTINUITY_RELAY.md (read in full)",
+      "ICRH/AGENTS.md (404)",
+      "ICRH/reference/AGENTS.md (404)",
+      "ICRH/reference/icrh.py",
+      "ICRH/reference/test_sqlite_wal_retry.py",
+      "ICRH/reference/test_icrh.py",
+      "app/AGENTS.md (404)",
+      "app/src/main/java/com/nogaslabs/greenfield/IcrhStore.java (read-only lines 440-505)"
+    ],
+    "process_deviation": "Initial parallel repository inventory occurred before the mandatory sequential bootstrap. Those observations were discarded. The complete Alpha-1 governing sequence was then read sequentially, Greenfield root AGENTS was fetched alone as the first target operation, project docs were read in order, and the PR #6 checkpoint/relay were read before implementation review. This run does not claim perfect first-operation ordering.",
+    "local_preflight": "NOT RUN; connector-only execution environment"
+  },
+  "fresh_state": {
+    "alpha1_main": "current main read during bootstrap; Alpha-1 used only for steering/control-plane work",
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "greenfield_pr5": {
+      "head": "f6019e02a2aa2070c361b809abfca3122ccdfa03",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "owner": "UNKNOWN",
+      "blocker": "Android JSONObject.keySet() calls remain at IcrhStore.java lines 455 and 491; current exact-head Android run 52139214430 failed at KVM stage; no ownership confirmation; no edits."
+    },
+    "greenfield_pr9": {
+      "head": "69a6818a59df1a0e52eed73de9cded2028187ef3",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "base": "fix/icrh-json-boundary-validation-20261227-run1"
+    },
+    "greenfield_pr12": {
+      "head": "642be5c8601e572f78b0ad2628f00ebb08304b5f",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "owner": "WORKER_B",
+      "world_run": 52180824792,
+      "world_result": "SUCCESS",
+      "android_run": 52180824742,
+      "android_result": "SUCCESS; hosted build only; physical device NOT TESTED"
+    },
+    "greenfield_pr13": {
+      "head": "f51e38db4dd1d82f1494a1b2f9a4ddfcb4f615a1",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "base": "test/icrh-concurrent-first-open-20261227-run03"
+    },
+    "alpha1_pr16": {
+      "state": "CLOSED_UNMERGED",
+      "superseded_by_pr18": true
+    },
+    "alpha1_pr18": {
+      "state": "CLOSED_MERGED",
+      "merge_commit": "213f3b5c7771da24b36f9ce6ebdde871d22e4602"
+    },
+    "alpha1_founder_trust": {
+      "status": "NOT_ENROLLED",
+      "file_blob": "b3e805c2e7233ff866db1aabe004c0859fe7cde1"
+    },
+    "alpha1_live_signed_route": "SIGNED_DECISION_ROUTE_NOT_INTEGRATED; remains fail-closed"
+  },
+  "ranked_work": [
+    {
+      "rank": 1,
+      "task": "Harden the WAL retry deadline boundary",
+      "reason": "A retry could still be issued after backoff consumed the retry budget."
+    },
+    {
+      "rank": 2,
+      "task": "Require SQLite to confirm WAL mode",
+      "reason": "PRAGMA journal_mode=WAL may return a different mode without raising; in-memory SQLite reports memory, yet the durable ledger accepted it."
+    },
+    {
+      "rank": 3,
+      "task": "Android bridge compile blocker",
+      "reason": "High priority but PR #5 owner remains unknown; no app-source edit permitted."
+    },
+    {
+      "rank": 4,
+      "task": "Founder authorization",
+      "reason": "PR #16 is superseded by merged PR #18; trust remains NOT_ENROLLED and the live signed route is fail-closed. Founder key operations are not authorized."
+    }
+  ],
+  "work": {
+    "branch": "test/icrh-wal-retry-boundaries-20261227-run06",
+    "pull_request": 13,
+    "pull_request_url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/13",
+    "commits": [
+      "22c2d20ca98ffcaa65a1bd8fd34e5c807ca7d0dd",
+      "b89be29a6513b57736cc7b6e892834c97fc2c6d4",
+      "6f418e0bb8d588c0ae53e443118d4a994dbcaa4e",
+      "50ca8d1450596c83224dcf7626f64dba5ebe2a31",
+      "70a649f656c0373b75692b12afddb48b1efa604c",
+      "bf73d16f1a7ae5cddb92cc1de98e6e5ff85398f1",
+      "f51e38db4dd1d82f1494a1b2f9a4ddfcb4f615a1"
+    ],
+    "changed_paths": [
+      "ICRH/reference/icrh.py",
+      "ICRH/reference/test_sqlite_wal_retry.py",
+      "ICRH/reference/test_icrh.py"
+    ],
+    "implementation": "Added post-backoff monotonic deadline guard; validates the result of PRAGMA journal_mode=WAL and fails closed unless SQLite returns wal; rejects SQLiteEventLedger(':memory:') rather than silently accepting non-durable journal mode; added deadline, non-WAL, extended BUSY/LOCKED, and in-memory database regression tests.",
+    "source_blob": "d0315b4ea21ebc3dd48fa6b65aa2225288e9a9f7",
+    "retry_test_blob": "6b4a5f450ba1233a839530f88a9c8d177cc3fbaa",
+    "main_test_blob": "f2f23819942f1a0118ad0d8e51302d9c843268b7",
+    "pull_request_status": "OPEN_DRAFT_UNMERGED; EXACT_HEAD_HOSTED_CI_45_OF_45_PASS; NO_MERGE"
+  },
+  "verification": {
+    "deadline": {
+      "run": 52183410159,
+      "result": "SUCCESS",
+      "tests": "42/42"
+    },
+    "extended_codes": {
+      "run": 52183458757,
+      "result": "SUCCESS",
+      "tests": "43/43"
+    },
+    "first_nonwal_regression": {
+      "run": 52183611505,
+      "result": "FAILURE_EXPECTED_DEFECT_REPRODUCED",
+      "tests": "44 tests; memory journal accepted; assertion failed"
+    },
+    "intermediate_fixture": {
+      "run": 52183674681,
+      "result": "FAILURE_TEST_FIXTURE_DEFECT",
+      "tests": "45 tests; extended-code fake returned a bare object instead of a cursor row"
+    },
+    "final": {
+      "run": 52183779441,
+      "result": "SUCCESS",
+      "tests": "45/45",
+      "job_id": 161367168348,
+      "log_inspected": true,
+      "observed": "memory database rejected; non-WAL mode rejected; deadline and extended BUSY/LOCKED tests passed; full ICRH suite and C++17 canonicalization passed"
+    },
+    "local_tests": "NOT_RUN"
+  },
+  "continuity": {
+    "greenfield_pr6": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
+    "branch": "docs/worker-a-continuity-relay-20261227-run004",
+    "checkpoint_blob": "8628ede2c46375c69494dc12d54af529620daed1",
+    "relay_blob": "c156b912cfb99f1878d52f639f4c7ef47678049a",
+    "status": "OPEN_DRAFT_UNMERGED; latest checkpoint and relay append readback pending"
+  },
+  "limits": [
+    "PR #5 owner unknown; Android source not edited.",
+    "No physical-device installation/launch/acceptance.",
+    "PR #13 and parent #9 remain unmerged.",
+    "No Founder key enrollment or live signed-route integration."
+  ],
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "external_publication": false,
+    "credentials_or_permissions": false,
+    "key_or_trust_operation": false,
+    "scheduler_change": false
+  },
+  "additional_cash_cost_usd": 0
+}
