@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 8,
+  "state_revision": 9,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "GREENFIELD_PR2_PR3_PR4_HOSTED_CI_PASS; ALPHA1_ACCEPTANCE_IN_PROGRESS",
   "phase": "AWAITING_ALPHA1_ACCEPTANCE",
@@ -24,12 +24,12 @@
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "work_branch": "fix/icrh-json-boundary-validation-20261227-run1",
     "work_pr": 3,
-    "work_head": "42ea422509759ae3df8617b83e0fc601bf67483f",
+    "work_head": "3487d0faacdf8e7bb4a55c4d31a6ef97e71f3829",
     "work_pr_status": "OPEN_NON_DRAFT_UNMERGED",
     "exact_head_ci": {
-      "workflow_run": 52118504252,
+      "workflow_run": 52118586922,
       "result": "PASS",
-      "tests": 29
+      "tests": 30
     },
     "related_prs": {
       "android_shell": {
@@ -153,7 +153,7 @@
   "next_action": "Poll Alpha-1 PR #840 Browser Acceptance run 52118128062 and Android Alpha-1 run 52118128102 on head 5ccb887cdaf2d40b1584b60e5c9d4c9f43f56c21. Full Verify, Genesis and Founder Gate pass. If Browser fails, inspect the new Guild Hall diagnostics before any further test-only correction. Keep all PRs unmerged and do not modify automation prompts or schedules.",
   "last_run_record_blob_sha": "2be78792699a58651915e14c38a40325aca1a1c0",
   "post_close_observation": {
-    "observed_at": "2026-12-27T13:54:14.375Z",
+    "observed_at": "2026-12-27T13:54:56.911Z",
     "note": "PR #2 exact-head Android workflow completed after immutable run record MANUAL-02 was written.",
     "pr2_head": "13cf0e4cec9b848a87bc0b15f46f517f78b21414",
     "pr2_workflow_run": 52118212565,
@@ -166,14 +166,15 @@
     "alpha1_full_verify": "PASS",
     "alpha1_browser": "IN_PROGRESS",
     "alpha1_android": "IN_PROGRESS",
-    "pr3_head": "42ea422509759ae3df8617b83e0fc601bf67483f",
-    "pr3_workflow_run": 52118504252,
+    "pr3_head": "3487d0faacdf8e7bb4a55c4d31a6ef97e71f3829",
+    "pr3_workflow_run": 52118586922,
     "pr3_result": "PASS",
-    "pr3_tests": "29/29",
+    "pr3_tests": "30/30",
     "pr2_checkpoint_head": "bb5a09aef21dc79fe0e3dfe2494b70fd3bfcc9ae",
     "pr2_latest_commit_scope": "LATEST_CHECKPOINT.md only",
     "pr2_android_source_head": "13cf0e4cec9b848a87bc0b15f46f517f78b21414",
     "pr2_android_workflow_run": 52118212565,
-    "pr2_android_result": "PASS"
+    "pr2_android_result": "PASS",
+    "pr3_latest_test": "Detects event tampering after ordinary SQLite trigger bypass"
   }
 }
