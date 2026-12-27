@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 12,
+  "state_revision": 13,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "ICRH_CPP_HOST_CONFORMANCE_PASS; ANDROID_CHECKPOINT_BUILD_IN_PROGRESS; ALPHA1_RELAY_GATES_PASS_BROWSER_PENDING; ALPHA1_PR840_ACCEPTANCE_FAILED",
   "phase": "AWAITING_EXTERNAL_ACCEPTANCE",
@@ -39,8 +39,10 @@
         "head": "f99a3b5d4dc0178254c82b7500926fa5062c2070",
         "status": "OPEN_NON_DRAFT_UNMERGED",
         "workflow_run": 52138786742,
-        "result": "IN_PROGRESS",
-        "checkpoint_commit": "f99a3b5d4dc0178254c82b7500926fa5062c2070"
+        "result": "PASS",
+        "checkpoint_commit": "f99a3b5d4dc0178254c82b7500926fa5062c2070",
+        "artifact_id": 17986689294,
+        "archive_sha256": "6989d526a18516ea3d320d4934db48e900c187b684912e6ce7a552ff7df02c26"
       },
       "mmorpg": {
         "number": 4,
@@ -145,43 +147,77 @@
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-MANUAL-03.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/blob/feat/native-shell-bootstrap-20261227/LATEST_CHECKPOINT.md",
-  "last_handoff": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/843#issuecomment-8125205894",
+  "last_handoff": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/843#issuecomment-8125238928",
   "blockers": [
-    "GREENFIELD_PR2_CHECKPOINT_HEAD_F99A3B5_ANDROID_BUILD_52138786742_IN_PROGRESS",
-    "ALPHA1_PR843_BROWSER_ACCEPTANCE_52138227231_IN_PROGRESS",
-    "ALPHA1_PR840_BROWSER_AND_ANDROID_ACCEPTANCE_FAILED_ON_5CCB887; ROOT_CAUSE_ANDROID_UNKNOWN",
-    "ICRH_CXX17_HOST_SERIALIZER_NOT_LINKED_TO_ANDROID",
+    "ALPHA1_PR843_RELAY_CORRECTION_HEAD_F1B1_HAS_FOUNDER_GATE_GENESIS_VERIFY_BROWSER_CHECKS_PENDING",
+    "ALPHA1_PR840_BROWSER_AND_ANDROID_ACCEPTANCE_FAILED_ON_5CCB887; ANDROID_ROOT_CAUSE_UNKNOWN",
+    "ICRH_CPP17_HOST_SERIALIZER_NOT_LINKED_TO_ANDROID",
     "PYTHON_SQLITE_REFERENCE_NOT_INTEGRATED_WITH_NATIVE_ANDROID_STORAGE",
     "GREENFIELD_MAIN_HAS_NO_CHECKPOINT_ON_MAIN; CHECKPOINT_REMAINS_ON_UNMERGED_PR2_BRANCH",
-    "NO_PHYSICAL_DEVICE_INSTALL_OR_FOUNDER_WORKFLOW_ACCEPTANCE",
-    "INITIAL_BOOTSTRAP_ORDER_DEVIATION_RECORDED"
+    "NO_PHYSICAL_DEVICE_INSTALL_OR_FOUNDER_WORKFLOW_ACCEPTANCE"
   ],
-  "next_action": "Poll Greenfield PR #2 Android workflow 52138786742 on checkpoint head f99a3b5d4dc0178254c82b7500926fa5062c2070 and Alpha-1 PR #843 Browser Acceptance workflow 52138227231. Then reconcile results in state/checkpoint. Native Android persistence adapter is the next substantive design task; keep Worker B's PR #4 files untouched and all PRs unmerged.",
+  "next_action": "Poll Alpha-1 PR #843 corrected head f1b1d6e1a1f8d6408bef44e767fa172500dfb7a6: Founder Gate 52139032450, Genesis 52139032475, Verify 52139032381, Browser 52139032438. If Browser fails, inspect its diagnostics. Keep all PRs unmerged. Next substantive design: native Android storage adapter around the tested C++17 canonical serializer, with explicit app-private persistence/lifecycle/recovery semantics; do not modify Worker B's PR #4.",
   "last_run_record_blob_sha": "4a58f72e01d91bc5407103fe4b49c19ade7d5804",
   "post_close_observation": {
-    "observed_at": "2026-12-27T13:54:56.911Z",
-    "note": "PR #2 exact-head Android workflow completed after immutable run record MANUAL-02 was written.",
-    "pr2_head": "13cf0e4cec9b848a87bc0b15f46f517f78b21414",
-    "pr2_workflow_run": 52118212565,
-    "pr2_result": "PASS",
-    "pr2_artifact_id": 17980130141,
-    "pr2_archive_sha256": "14633e8723d56aa83dd675b8758a7b87075673b6981d810f1b039c55232cead9",
-    "alpha1_head": "5ccb887cdaf2d40b1584b60e5c9d4c9f43f56c21",
-    "alpha1_founder_gate": "PASS",
-    "alpha1_genesis": "PASS",
-    "alpha1_full_verify": "PASS",
-    "alpha1_browser": "IN_PROGRESS",
-    "alpha1_android": "IN_PROGRESS",
-    "pr3_head": "3487d0faacdf8e7bb4a55c4d31a6ef97e71f3829",
-    "pr3_workflow_run": 52118586922,
-    "pr3_result": "PASS",
-    "pr3_tests": "30/30",
-    "pr2_checkpoint_head": "bb5a09aef21dc79fe0e3dfe2494b70fd3bfcc9ae",
-    "pr2_latest_commit_scope": "LATEST_CHECKPOINT.md only",
-    "pr2_android_source_head": "13cf0e4cec9b848a87bc0b15f46f517f78b21414",
-    "pr2_android_workflow_run": 52118212565,
-    "pr2_android_result": "PASS",
-    "pr3_latest_test": "Detects event tampering after ordinary SQLite trigger bypass"
+    "observed_at": "2026-12-27T16:39:35.733Z",
+    "greenfield_pr2": {
+      "head": "f99a3b5d4dc0178254c82b7500926fa5062c2070",
+      "workflow_run": 52138786742,
+      "result": "PASS",
+      "artifact_id": 17986689294,
+      "archive_sha256": "6989d526a18516ea3d320d4934db48e900c187b684912e6ce7a552ff7df02c26"
+    },
+    "greenfield_pr3": {
+      "head": "6c051ccf7da101c3f78fda4f9d85003ddeff72b6",
+      "workflow_run": 52138632350,
+      "result": "PASS",
+      "tests": 34
+    },
+    "greenfield_pr4": {
+      "head": "d40da0f31cf755950fc3ee19cafb8f2cdd67307e",
+      "workflow_run": 52137665469,
+      "result": "PASS",
+      "worker_b_owner": true
+    },
+    "alpha1_pr843": {
+      "head": "f1b1d6e1a1f8d6408bef44e767fa172500dfb7a6",
+      "founder_gate": {
+        "run": 52139032450,
+        "status": "IN_PROGRESS"
+      },
+      "genesis": {
+        "run": 52139032475,
+        "status": "IN_PROGRESS"
+      },
+      "verify": {
+        "run": 52139032381,
+        "status": "QUEUED"
+      },
+      "browser": {
+        "run": 52139032438,
+        "status": "IN_PROGRESS"
+      }
+    },
+    "worker_b_state": {
+      "revision": 16,
+      "lease": {
+        "status": "NONE"
+      },
+      "worker_a_modifications": false
+    },
+    "scheduler_worker_b": {
+      "task_enabled": true,
+      "recurrence": "HOURLY",
+      "last_occurrence": {
+        "id": "75029956-9c28-8329-9443-03c3bb5fb875",
+        "status": "COMPLETED",
+        "completed_at": "2026-12-27T16:34:39.341131Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b313e20-2924-83e8-941e-08b74d773dc1"
+        }
+      }
+    }
   },
   "last_run_record_commit": "d3629115b65b0a1d00127ee8c69c09c4e0b936d5"
 }
