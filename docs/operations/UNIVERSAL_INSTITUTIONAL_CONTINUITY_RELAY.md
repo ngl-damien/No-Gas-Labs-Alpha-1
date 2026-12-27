@@ -693,3 +693,14 @@ Greenfield PR #2 remains at head `13143ba15370e12f3ad92a14a2daa7a630a38622` with
 Worker A state revision 2 and immutable manual run record remain on `state/greenfield-transition-worker-a`; the automation's current enabled state remains UNKNOWN. No merge, release, deployment, spending, credentials, permission, Founder trust, or task setting changed.
 
 **Next:** Inspect the new Alpha-1 PR #840 exact-head workflows after this append. Preserve all pending/failing results. Keep PR #840, Greenfield #2 and Greenfield #3 unmerged for Founder review.
+
+
+### Relay v2.11.8 — 2026-12-27 — Greenfield PR #2 latest-head build correction
+
+**Correction to v2.11.7's Greenfield PR #2 status:** PR #2 advanced after head `13143ba15370e12f3ad92a14a2daa7a630a38622`. The latest observed PR #2 head is `bea60b003d46937cda1164587847d6b889466e23`. Its exact-head Android build [52115740308](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115740308) **PASS**; the job completed SDK setup, NDK/CMake installation, `:app:assembleDebug`, checksum generation and artifact upload. Log states `BUILD SUCCESSFUL in 24s`. Artifact [17978314555](https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52115740308/artifacts/17978314555) is `greenfield-debug-apk`, 509,137 bytes, archive digest `sha256:21cbe6d2f95d106c9f26565d23d7164af88429c07a7a2449adb09aaa5aec4ca0`. A correction comment was added to PR #2 (comment [8121513194](https://github.com/ngl-damien/Greenfield-Foundation-/pull/2#issuecomment-8121513194)) because the immediately preceding handoff paired the prior-head run 52115537141 with the newer PR head. The correction explicitly supersedes that association. This remains hosted APK build/package evidence, not physical-device install/launch/acceptance.
+
+**Other current evidence:** Greenfield PR #3 exact head `f3f8920763e56846667bce3f0c709b8bfd4541f2` ICRH Reference Tests run 52115404815 PASS, 15 tests. Alpha-1 PR #840 head `0796cf0fad68bc68d1a41fa05d0f03769e9a194f` has new exact-head workflows pending/queued at last poll; previous head `fbadbcbd` had Founder Protocol Gate and Genesis PASS, while Full Verify/Browser/Android remained in progress. No previous-head result transfers to the current head.
+
+**Authority:** No merge, release, deployment, external publication, spending, credentials/permissions, task setting, Founder trust, or authority transition. Additional cost $0.
+
+**Next:** Poll PR #840's current exact-head workflows. Keep all three PRs unmerged for Founder review.
