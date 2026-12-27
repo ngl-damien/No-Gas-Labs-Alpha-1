@@ -3,7 +3,7 @@
   "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
   "directive_version": "1.0",
   "issued_on": "2026-12-24",
-  "status": "TRANSITION_CONTROL_PLANE_MERGED; OPERATIONAL_ACTIVATION_BLOCKED",
+  "status": "TRANSITION_CONTROL_PLANE_MERGED; WORKER_STATE_BRANCHES_INITIALIZED; BOTH_TASKS_ACTIVE; GREENFIELD_CHECKPOINT_RELAY_PROPOSED; PR5_ANDROID_CI_BLOCKED",
   "authority_provenance": {
     "source": "Founder-authored direction in the current ChatGPT session, transcribed into this repository artifact",
     "cryptographic_signature": "NOT_PRESENT",
@@ -19,7 +19,7 @@
       "full_name": "ngl-damien/Greenfield-Foundation-",
       "default_branch": "main",
       "root_instructions_path": "AGENTS.md",
-      "bootstrap_status": "ROOT_AGENTS_MERGED_AND_READ_ON_MAIN; PROJECT_DOCS_READ; CHECKPOINT_AND_RELAY_NOT_PRESENT",
+      "bootstrap_status": "ROOT_AGENTS_MERGED_AND_READ_ON_MAIN; README_ARCHITECTURE_IMPLEMENTATION_PLAN_AND_ICRH_PROTOCOL_READ; WORKER_CHECKPOINT_AND_RELAY_READ_FROM_PROPOSAL_BRANCHES; MAINLINE_CHECKPOINT_RELAY_ABSENT",
       "root_agents_observation": {
         "observed_on": "2026-12-24",
         "result": "PR_OPEN_PENDING_MERGE",
@@ -56,11 +56,13 @@
           "AGENTS.md",
           "README.md",
           "ARCHITECTURE.md",
-          "IMPLEMENTATION-PLAN.md"
+          "IMPLEMENTATION-PLAN.md",
+          "ICRH/PROTOCOL.md",
+          "ICRH/reference/README.md"
         ],
         "project_manager": "HTTP_404_NOT_PRESENT",
-        "latest_checkpoint": "HTTP_404_NOT_PRESENT",
-        "continuity_relay": "NOT_PRESENT_IN_ROOT_LISTING",
+        "latest_checkpoint": "HTTP_404_ON_MAIN; READ_FROM_PR2_BRANCH_AND_WORKER_A_STATE_BRANCH",
+        "continuity_relay": "NOT_PRESENT_ON_MAIN_OR_WORKER_A_STATE_BRANCH; READ_FROM_PR6_PROPOSAL_BRANCH",
         "root_listing": [
           ".github/",
           "AGENTS.md",
@@ -69,8 +71,9 @@
           "IMPLEMENTATION-PLAN.md",
           "README.md"
         ],
-        "implementation_inspection": "NOT_PERFORMED",
-        "note": "Root instructions and the project documents named by README were read. No current checkpoint or continuity relay was present. The root listing contains no native Android source/build project; no application source was inspected."
+        "implementation_inspection": "PR2_PR3_PR4_PR5_AND_PR6_REVIEWED; PR5_ANDROID_CI_FAILURE_DIAGNOSED",
+        "local_preflight": "NOT_RUN; NO_LOCAL_CHECKOUT_OR_RUNTIME_IN_CONNECTOR_SESSION",
+        "note": "The root bootstrap and named project documents are complete. Mainline checkpoint/relay remain absent; the latest available proposals were read and updated on PR #6. No source edit was made in this run."
       }
     }
   },
@@ -131,31 +134,40 @@
   },
   "scheduler_observation": {
     "observed_on": "2026-12-27",
-    "recurrence": "HOURLY (last recorded observation 2026-12-24; current schedule not reverified)",
+    "recurrence": "HOURLY",
     "worker_a": {
       "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
-      "enabled": null,
-      "status": "NOT_FOUND_IN_CONNECTED_AUTOMATIONS; CURRENT_STATE_UNKNOWN",
-      "last_known_observation": {
-        "observed_on": "2026-12-24",
-        "enabled": false,
-        "status": "PAUSED"
+      "enabled": true,
+      "status": "ACTIVE",
+      "last_run": {
+        "id": "09da84a5-0608-832c-92a1-7b3a4120408d",
+        "scheduled_for": "2026-12-27T16:39:54Z",
+        "started_at": "2026-12-27T16:42:44.723583Z",
+        "recorded_status": "IN_PROGRESS_AT_LAST_PEEK",
+        "chat_ref": null,
+        "correlation_to_worker_a_state_run": "UNVERIFIED"
       }
     },
     "worker_b": {
       "task_id": "6ac307e1e9bc8191ae21d22f94743802",
-      "enabled": null,
-      "status": "NOT_FOUND_IN_CONNECTED_AUTOMATIONS; CURRENT_STATE_UNKNOWN",
-      "last_known_observation": {
-        "observed_on": "2026-12-24",
-        "enabled": false,
-        "status": "PAUSED"
+      "enabled": true,
+      "status": "ACTIVE",
+      "last_run": {
+        "id": "75029956-9c28-8329-9443-03c3bb5fb875",
+        "scheduled_for": "2026-12-27T16:14:00Z",
+        "started_at": "2026-12-27T16:14:50.145558Z",
+        "completed_at": "2026-12-27T16:34:39.341131Z",
+        "recorded_status": "COMPLETED",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b313e20-2924-83e8-941e-08b74d773dc1"
+        }
       }
     },
     "prompt_modified_by_this_audit": false,
     "schedule_modified_by_this_audit": false,
-    "reactivation": "FOUNDER_ACTION_REQUIRED; locate the exact task IDs before any enable-state change",
-    "note": "The connected Automations listing returned six other records; neither exact task ID was present. Absence from this connected listing does not prove deletion or current pause state."
+    "reactivation": "NO CHANGE REQUIRED AT THIS OBSERVATION; BOTH EXACT TASK IDS ARE ALREADY ENABLED/ACTIVE WITH HOURLY RECURRENCE. DO NOT MUTATE.",
+    "note": "Exact task IDs were read with read-only Automation peeks. Worker A's latest scheduler occurrence remained IN_PROGRESS at last peek; correlation to this execution is unverified. Worker B's latest occurrence was completed. No prompt, schedule, or enable-state change occurred."
   },
   "activation_gates": [
     "Directive and manifest merged to Alpha-1 main",
@@ -165,16 +177,39 @@
   ],
   "worker_state_observation": {
     "observed_on": "2026-12-27",
-    "worker_a_state_file": "UNCHANGED_SINGLE_WRITER_SEED; BLOCKED_TARGET_BOOTSTRAP",
-    "worker_b_state_file": "UNCHANGED_SINGLE_WRITER_SEED; BLOCKED_TARGET_BOOTSTRAP",
-    "worker_a_state_branch": "NOT_FOUND_IN_EXACT_BRANCH_SEARCH",
-    "worker_b_state_branch": "NOT_FOUND_IN_EXACT_BRANCH_SEARCH",
-    "note": "No state file or state branch was created or updated by this audit. Each worker must initialize and maintain only its own state branch."
+    "alpha1": {
+      "worker_a": {
+        "branch": "state/greenfield-transition-worker-a",
+        "state_revision": 18,
+        "lease": "NONE",
+        "last_run": "NGL-WA-2026-12-27-SCHED-09da84a5-01"
+      },
+      "worker_b": {
+        "branch": "state/greenfield-transition-worker-b",
+        "state_revision": 16,
+        "lease": "NONE"
+      }
+    },
+    "greenfield": {
+      "worker_a": {
+        "branch": "state/greenfield-transition-worker-a",
+        "state_revision": 5,
+        "lease": "NONE",
+        "last_run": "NGL-WA-2026-12-27-SCHED-09da84a5-01"
+      },
+      "worker_b": {
+        "branch": "state/greenfield-transition-worker-b",
+        "state_revision": 1,
+        "lease": "NONE"
+      }
+    },
+    "main_seed_files": "UNCHANGED_SEED_FILES_ON_ALPHA1_MAIN; OPERATIONAL_STATE_IS_ON_SINGLE-WRITER_BRANCHES",
+    "note": "Both exact state branch names were found in both repositories and read. Worker A updated only Worker A state/run records. Worker B state was read-only and unchanged."
   },
   "activation_gate_observations": {
-    "directive_and_manifest_on_alpha1_main": "PASSED; PR #838 merged at 7b92f0fb7bf407471b6e55ad2df2633cdeb5930f",
-    "greenfield_root_bootstrap": "ROOT AGENTS AND NAMED PROJECT DOCUMENTS READ ON MAIN; CHECKPOINT AND CONTINUITY RELAY ABSENT; IMPLEMENTATION AUDIT NOT PERFORMED",
-    "worker_state_branches": "BLOCKED; BOTH EXACT BRANCH NAMES NOT FOUND",
-    "founder_task_reactivation": "BLOCKED; EXACT TASK IDS NOT FOUND IN CONNECTED AUTOMATIONS; NO CHANGE MADE"
+    "directive_and_manifest_on_alpha1_main": "PASSED; PR #838 merged at 7b92f0fb7bf407471b6e55ad2df2633cdeb5930f; current Alpha-1 main c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "greenfield_root_bootstrap": "PASSED; ROOT AGENTS AND README/ARCHITECTURE/IMPLEMENTATION PLAN/ICRH PROTOCOL READ ON MAIN; PROJECT_MANAGER AND ROOT CHECKPOINT/RELAY ABSENT; PROPOSAL CHECKPOINT/RELAY READ",
+    "worker_state_branches": "PASSED; BOTH STATE BRANCHES FOUND IN BOTH REPOSITORIES; A REV18/REV5, B REV16/REV1; BOTH LEASES NONE AT OBSERVATION",
+    "founder_task_reactivation": "CURRENTLY_SATISFIED_BY_OBSERVED_STATE; BOTH EXACT TASK IDS ENABLED/ACTIVE HOURLY; NO CHANGE MADE"
   }
 }
