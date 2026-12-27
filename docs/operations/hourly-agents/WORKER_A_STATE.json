@@ -5,11 +5,11 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 0,
+  "state_revision": 1,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "BLOCKED_TARGET_BOOTSTRAP",
-  "phase": "TARGET_BOOTSTRAP",
-  "observed_on": "2026-12-24",
+  "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; MANUAL_RUN_RECORDED; SCHEDULED_ACTIVATION_UNKNOWN",
+  "phase": "ICRH_REFERENCE_HARDENING",
+  "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
     "role": "BOOTSTRAP_AND_STEERING_ONLY"
@@ -18,17 +18,23 @@
     "full_name": "ngl-damien/Greenfield-Foundation-",
     "default_branch": "main",
     "root_agents_path": "AGENTS.md",
-    "root_agents_status": "HTTP_404",
-    "target_protocol_status": "NOT_READ_BLOCKED",
-    "source_inspection": "NOT_PERFORMED",
-    "last_verified_head": null,
-    "work_branch": null,
-    "work_pr": null
+    "root_agents_status": "PRESENT_ON_MAIN; READ_IN_FULL",
+    "target_protocol_status": "ROOT_INSTRUCTIONS_AND_PROJECT_DOCUMENTS_READ; ICRH_REFERENCE_PROTOCOL_READ",
+    "source_inspection": "ICRH_REFERENCE_ENGINE_TESTS_AND_CI_INSPECTED",
+    "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "work_branch": "fix/icrh-json-boundary-validation-20261227-run1",
+    "work_pr": 3,
+    "work_head": "f3f8920763e56846667bce3f0c709b8bfd4541f2"
   },
   "scheduler_observation": {
-    "recurrence": "HOURLY",
-    "enabled": false,
-    "status": "PAUSED",
+    "recurrence": "HOURLY_LAST_KNOWN",
+    "enabled": null,
+    "status": "NOT_FOUND_IN_CONNECTED_AUTOMATIONS; CURRENT_STATE_UNKNOWN",
+    "last_known_observation": {
+      "observed_on": "2026-12-24",
+      "enabled": false,
+      "status": "PAUSED"
+    },
     "prompt_modified": false,
     "schedule_modified": false
   },
@@ -38,13 +44,25 @@
     "claimed_at": null,
     "expires_at": null
   },
-  "last_run": null,
-  "last_run_record": null,
-  "last_checkpoint": null,
-  "last_handoff": null,
+  "last_run": {
+    "run_id": "NGL-WA-2026-12-27-MANUAL-01",
+    "observed_on": "2026-12-27",
+    "invocation": "MANUAL_USER_REQUEST",
+    "status": "IMPLEMENTATION_PROPOSED; EXACT_HEAD_CI_IN_PROGRESS; HANDOFF_PENDING",
+    "commit_head": "f3f8920763e56846667bce3f0c709b8bfd4541f2",
+    "pull_request": 3,
+    "exact_head_workflow_run": 52115404815,
+    "exact_head_workflow_status": "IN_PROGRESS"
+  },
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-MANUAL-01.json",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/3#issuecomment-8121412732",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/2#issuecomment-8121377209",
   "blockers": [
-    "GREENFIELD_ROOT_AGENTS_MISSING",
-    "SCHEDULED_TASK_PAUSED"
+    "GREENFIELD_MAIN_HAS_NO_CHECKPOINT_OR_CONTINUITY_RELAY",
+    "PR_3_EXACT_HEAD_ICRH_WORKFLOW_PENDING",
+    "PR_2_ANDROID_SDK_SETUP_DEFAULT_REQUESTS_UNAVAILABLE_TOOLS_PACKAGE",
+    "SCHEDULED_TASK_CURRENT_STATE_UNKNOWN; LAST_KNOWN_PAUSED_2026-12-24",
+    "NO_NATIVE_ANDROID_BUILD_OR_DEVICE_ACCEPTANCE_ON_GREENFIELD_MAIN"
   ],
-  "next_action": "Do not inspect or modify Greenfield beyond the root AGENTS.md probe until the Founder supplies or authorizes a valid target bootstrap. Do not resume Alpha-1 product work."
+  "next_action": "Poll Greenfield PR #3 exact-head run 52115404815 and PR #2 run 52115253669; append current evidence to Alpha-1 continuity relay; preserve manual-run-only status and do not change scheduler state."
 }
