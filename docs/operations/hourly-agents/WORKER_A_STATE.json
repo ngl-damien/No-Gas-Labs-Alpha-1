@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 21,
+  "state_revision": 22,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "BOOTSTRAP_RECONCILED; PR5_ANDROID_KVM_BLOCKER_DIAGNOSED; CONTINUITY_UPDATED",
-  "phase": "HANDOFF",
+  "transition_status": "GREENFIELD_ACTIVE; ANDROID_CI_KVM_RESOLVED; MAVEN_429_RETRY_PROPOSAL_UNDER_VERIFICATION",
+  "phase": "WORKING",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -39,24 +39,17 @@
     "schedule_modified": false
   },
   "lease": {
-    "status": "NONE",
-    "run_id": null,
-    "claimed_at": null,
-    "expires_at": null,
-    "released_at": "2026-12-27T16:48:31Z"
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-27-SCHED-20261227T173954Z-02",
+    "claimed_at": "2026-12-27T17:43:15Z",
+    "expires_at": "2026-12-27T18:38:15Z"
   },
   "last_run": {
-    "run_id": "NGL-WA-2026-12-27-SCHED-09da84a5-01",
-    "status": "COMPLETED",
-    "invocation": "USER_DIRECTED_RECONCILIATION_DURING_AUTOMATION_RUN; SCHEDULER_CORRELATION_UNVERIFIED",
-    "result": "SEQUENTIAL_BOOTSTRAP_COMPLETE; GREENFIELD_ROOT_CONFIRMED; PR2_BUILD_PASS; PR3_34_TESTS_PASS; PR4_CTEST_2_OF_2_PASS; PR5_ANDROID_FAILED_BEFORE_TESTS_DUE_TO_KVM_PERMISSION; DIAGNOSTIC_COMMENT_AND_CONTINUITY_UPDATE_POSTED",
-    "timestamp_note": "The original immutable run record's premature completed_at is superseded by append-only corrections; the host scheduler completion time is recorded exactly in host_scheduler_completed_at.",
-    "host_scheduler_status": "COMPLETED",
-    "host_scheduler_completed_at": "2026-12-27T16:51:10.297242Z",
-    "host_scheduler_chat_ref": {
-      "type": "chatgpt",
-      "id": "6b3141fe-afc4-83e8-b4f8-6422e7121c67"
-    }
+    "run_id": "NGL-WA-2026-12-27-SCHED-20261227T173954Z-02",
+    "status": "IN_PROGRESS",
+    "invocation": "SCHEDULED_AUTOMATION_RUNTIME; EXACT_TASK_TITLE_MATCHED; SCHEDULE_OCCURRENCE_CORRELATION_NOT_INDEPENDENTLY_ESTABLISHED",
+    "result": "BOOTSTRAP_RECONCILED; GREENFIELD_PR7_KVM_FIX_VERIFIED_BY_EXACT_HEAD_CI_STEP; PR8_MAVEN_429_RETRY_PROPOSAL_OPEN; EXACT_HEAD_CI_IN_PROGRESS",
+    "started_at": "2026-12-27T17:43:15Z"
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-09da84a5-01.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
@@ -68,7 +61,7 @@
     "NO_PHYSICAL_DEVICE_INSTALL_OR_FOUNDER_WORKFLOW_ACCEPTANCE",
     "NATIVE_ANDROID_ICRH_PERSISTENCE_AND_CROSS_LANGUAGE_SERIALIZATION_NOT_YET_ACCEPTED_AS_A_COMPLETE_FOUNDER_WORKFLOW"
   ],
-  "next_action": "Confirm PR5 owner. If Worker A owns the active branch, add a guarded runner-local /dev/kvm permission/ACL setup and rerun exact-head Android instrumentation. If not, leave the change to the owner and review exact-head results. Keep PR4 Worker B-owned; no merges or protected actions.",
+  "next_action": "Inspect PR #8 exact-head Android workflow 52147304273. If instrumentation and APK checks pass, record exact artifact evidence; if failure occurs, diagnose exact failed step. Do not merge PRs or edit Worker B paths.",
   "last_run_record_correction": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-SCHED-09da84a5-01-CORRECTION-01.json",
   "related_steering_pr": {
     "repository": "ngl-damien/No-Gas-Labs-Alpha-1",
