@@ -4107,3 +4107,11 @@ G6 remains IN PROGRESS. Android acceptance remains unresolved; no physical-devic
 - The same run completed the 42-case governance preflight suite and all 26 Founder Protocol Gate Python unit tests successfully. The failure occurred only in the live PR metadata/relay evaluation.
 - Corrected PR #842's body to include the exact required headings, explicit USER-CAPABILITY + RUNTIME + TEST classification, canonical relay path, and NOT RUN preflight status.
 - A small append-only checkpoint/relay commit is being added to trigger a fresh synchronize event so the live gate re-evaluates the corrected body. The previous failure remains preserved. No code behavior was changed by this correction.
+
+### Run 273 extension — Armor Bearer mobile encounter acceptance
+
+- Selectively transplanted the mobile encounter acceptance from PR #813 onto current main. The transplant was applied as a bounded patch, not by replacing the 373-commits-behind donor file.
+- `scripts/verify-quest-board.py` now exercises the fixed-local Armor Bearer from the actor-scoped Quest Board at both supported mobile widths (320px and 390px): explicit Approach, exact Forge routing, explicit Talk, focused guide, four steps, progress equality with the same actor's Quest Board objective, unique retained evidence links, and zero XP/artifact/version mutation from guide inspection.
+- `test/game-package.test.mjs` now requires `guild-npc-workbench.mjs` in the offline core-shell precache.
+- Current-main compare after the selective patch: 10 paths; the Quest Board script shows 129 additions and 0 deletions, and the package test adds 2 lines. No current-main script content was reverted.
+- This extension is included in the direct-main PR #842 candidate. Exact-head hosted acceptance is pending; the old PR #813's workflow results are not transferred.
