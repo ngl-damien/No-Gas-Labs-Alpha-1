@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "parent_run_id": "NGL-WB-2026-12-27-ARCHIVE-BROWSER-07",
+  "recorded_at": "2026-12-27T22:26:09Z",
+  "reason": "The checkpoint-only latest PR head's Android workflow completed after the original immutable run record was written.",
+  "latest_pr_head": "642be5c8601e572f78b0ad2628f00ebb08304b5f",
+  "application_code_head": "91c8e07475255235b74ea469d0fbe971eb11f04f",
+  "workflow_run": 52180819978,
+  "job_id": 161357598201,
+  "status": "SUCCESS",
+  "steps": {
+    "checkout": "PASS",
+    "java_gradle_sdk_setup": "PASS",
+    "ndk_cmake_install": "PASS",
+    "native_cpp_compile_and_gradle_assemble_debug": "PASS",
+    "apk_checksum": "PASS",
+    "artifact_upload": "PASS"
+  },
+  "apk_sha256": "2c444d948773c55d4d9227b080f286fdedb128a2961cd9245d2325a57cc7f6f7",
+  "artifact_id": 18004261518,
+  "artifact_zip_sha256": "7f3f38594e84b77f3407ad70bbf32864f5857b96fff7ef4435d18dc9944f66d9",
+  "interpretation": "The workflow checked out the checkpoint-only PR head. Application source is unchanged from code head 91c8..., which independently passed Android workflow 52180449366. This confirms the complete current PR head also assembles.",
+  "physical_device": "NOT_TESTED",
+  "merge_release_deployment": "NONE"
+}
