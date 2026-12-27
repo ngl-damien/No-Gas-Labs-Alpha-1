@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "record_type": "READ_ONLY_CI_OBSERVATION",
+  "run_id": "NGL-WB-2026-12-27-ALPHA1-PR842-OBSERVATION-02",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "observed_on": "2026-12-27",
+  "repository": "ngl-damien/No-Gas-Labs-Alpha-1",
+  "pr": 842,
+  "branch_head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+  "pr_status": "OPEN_DRAFT_UNMERGED",
+  "base_head": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+  "exact_head_workflows": {
+    "verify": {"run": 52144003108, "result": "SUCCESS"},
+    "pwa_publication": {"run": 52144003097, "result": "SUCCESS"},
+    "genesis_evidence_invariant": {"run": 52144003128, "result": "SUCCESS"},
+    "academy": {"run": 52144003103, "result": "SUCCESS"},
+    "combat_yard": {"run": 52144003117, "result": "SUCCESS"},
+    "council_chamber": {"run": 52144003134, "result": "SUCCESS"},
+    "synthesis_clerk": {"run": 52144003133, "result": "SUCCESS"},
+    "founder_protocol_gate": {"run": 52144038216, "result": "SUCCESS"},
+    "quest_board_mobile": {
+      "run": 52144003143,
+      "result": "FAILURE",
+      "job_id": 161239276302,
+      "failure": "scripts/verify-quest-board.py:2179 run_guild_dissent_circuit expected one refusal-inspection locator under the retained transfer-refusal event; actual count was zero."
+    },
+    "browser_acceptance": {
+      "run": 52144003114,
+      "result": "FAILURE",
+      "job_id": 161239379670,
+      "failure": "scripts/verify-browser.py:1990 expected #contradiction-clerk-npc to contain BOUNDED ADVERSARY; locator did not resolve."
+    },
+    "android_alpha1": {
+      "run": 52144003125,
+      "result": "FAILURE",
+      "job_id": 161239279381,
+      "failure": "Android instrumentation failed. privateSynthesisClerkSnapshotLeadBecomesLocalObservationWithoutXp found an unexpected Overlook discovery while explicitly entering Source Observatory; rendererProcessLossRecreatesOfflineWorldWithoutResettingSavedState also failed. Instrumentation reported process crash after 8 of 15 tests; root cause of process crash remains unknown."
+    }
+  },
+  "verification_scope": "All listed workflow runs were queried with exact head SHA 42fd87bbcb317eadadbae2c1e05c99f47b99ad85. Failure job logs were fetched and inspected. No test result from a different head was substituted.",
+  "actions": {
+    "source_edits": false,
+    "pr_edits": false,
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "worker_a_state": false
+  },
+  "disposition": "Read-only observation. Alpha-1 product changes were not made because the merged transition directive routes substantive MMORPG work to Greenfield; PR #842 remains a scoped historical candidate, not a mainline product implementation."
+}
