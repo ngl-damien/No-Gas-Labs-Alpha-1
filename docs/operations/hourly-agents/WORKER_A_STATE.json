@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 11,
+  "state_revision": 12,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "ICRH_CPP_HOST_CONFORMANCE_PASS; ANDROID_CHECKPOINT_BUILD_IN_PROGRESS; ALPHA1_RELAY_GATES_PASS_BROWSER_PENDING; ALPHA1_PR840_ACCEPTANCE_FAILED",
   "phase": "AWAITING_EXTERNAL_ACCEPTANCE",
@@ -144,7 +144,7 @@
     }
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-MANUAL-03.json",
-  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/blob/feat/native-android-shell-bootstrap-20261227/LATEST_CHECKPOINT.md",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/blob/feat/native-shell-bootstrap-20261227/LATEST_CHECKPOINT.md",
   "last_handoff": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/843#issuecomment-8125205894",
   "blockers": [
     "GREENFIELD_PR2_CHECKPOINT_HEAD_F99A3B5_ANDROID_BUILD_52138786742_IN_PROGRESS",
@@ -157,7 +157,7 @@
     "INITIAL_BOOTSTRAP_ORDER_DEVIATION_RECORDED"
   ],
   "next_action": "Poll Greenfield PR #2 Android workflow 52138786742 on checkpoint head f99a3b5d4dc0178254c82b7500926fa5062c2070 and Alpha-1 PR #843 Browser Acceptance workflow 52138227231. Then reconcile results in state/checkpoint. Native Android persistence adapter is the next substantive design task; keep Worker B's PR #4 files untouched and all PRs unmerged.",
-  "last_run_record_blob_sha": null,
+  "last_run_record_blob_sha": "4a58f72e01d91bc5407103fe4b49c19ade7d5804",
   "post_close_observation": {
     "observed_at": "2026-12-27T13:54:56.911Z",
     "note": "PR #2 exact-head Android workflow completed after immutable run record MANUAL-02 was written.",
@@ -182,5 +182,6 @@
     "pr2_android_workflow_run": 52118212565,
     "pr2_android_result": "PASS",
     "pr3_latest_test": "Detects event tampering after ordinary SQLite trigger bypass"
-  }
+  },
+  "last_run_record_commit": "d3629115b65b0a1d00127ee8c69c09c4e0b936d5"
 }
