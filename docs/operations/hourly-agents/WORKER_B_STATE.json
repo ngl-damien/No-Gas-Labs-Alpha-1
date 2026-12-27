@@ -5,9 +5,9 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 17,
+  "state_revision": 18,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "GREENFIELD_PR4_INSTITUTIONAL_QUEST_PACK_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_PASS; HANDOFF",
+  "transition_status": "GREENFIELD_PR4_INSTITUTIONAL_QUEST_PACK_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_PASS; ALPHA1_PR842_EXACT_HEAD_FAILURES_OBSERVED; HANDOFF",
   "phase": "HANDOFF",
   "observed_on": "2026-12-27",
   "source_repository": {
@@ -80,6 +80,43 @@
       "world/README.md"
     ]
   },
+  "alpha1_pr842_latest_observation": {
+    "observed_on": "2026-12-27",
+    "pr": 842,
+    "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+    "status": "OPEN_DRAFT_UNMERGED",
+    "exact_head_passed": [
+      "verify",
+      "pwa_publication",
+      "genesis_evidence_invariant",
+      "academy",
+      "combat_yard",
+      "council_chamber",
+      "synthesis_clerk",
+      "founder_protocol_gate"
+    ],
+    "exact_head_failed": {
+      "quest_board": {
+        "run": 52144003143,
+        "cause": "run_guild_dissent_circuit could not find the expected refusal-inspection locator under the retained transfer-refusal event."
+      },
+      "browser": {
+        "run": 52144003114,
+        "cause": "The Contradiction Clerk NPC locator #contradiction-clerk-npc did not resolve for the expected BOUNDED ADVERSARY assertion."
+      },
+      "android": {
+        "run": 52144003125,
+        "cause": "Entering Source Observatory produced an unexpected Overlook discovery; renderer-process-loss test also failed and instrumentation process crashed after 8/15 tests. Crash root cause remains unknown."
+      }
+    },
+    "founder_protocol_gate_final": {
+      "run": 52144038216,
+      "result": "SUCCESS"
+    },
+    "observation_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-ALPHA1-PR842-OBSERVATION-02.json",
+    "source_edits": false,
+    "pr_edits": false
+  },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-GREENFIELD-QUEST-PACK-03.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4#issuecomment-8127351584",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4#issuecomment-8127351584",
@@ -90,8 +127,8 @@
     "NO_LIVE_LLM_NPC_TRANSPORT_OR_EXECUTABLE_AGENT_INTERACTIONS",
     "NON_PROGRESSION_WORLD_HISTORY_FOR_REJECTED_CLAIMS_DISSENT_CONTRADICTIONS_AND_FAILURES_NOT_IMPLEMENTED",
     "GREENFIELD_MAIN_CHECKPOINT_AND_CONTINUITY_RELAY_REMAIN_UNMERGED_PR6_PROPOSAL",
-    "ALPHA1_PR842_REMAINS_OPEN_DRAFT_UNMERGED_AND_NOT_MAINLINE_CAPABILITY",
+    "ALPHA1_PR842_OPEN_DRAFT_UNMERGED_WITH_QUEST_BOARD_BROWSER_AND_ANDROID_EXACT_HEAD_FAILURES",
     "NO_MERGE_AUTHORIZED"
   ],
-  "next_action": "Implement append-only, idempotent non-progression world-history records for proposals, dissent, contradictions, rejected claims, and failed/cancelled actions with evidence/authority context; prove they cannot grant XP, inventory, skills, approval, or canonical success. Keep PR #4 open/unmerged."
+  "next_action": "Implement append-only, idempotent non-progression world-history records for proposals, dissent, contradictions, rejected claims, and failed/cancelled actions with evidence/authority context; prove they cannot grant XP, inventory, skills, approval, or canonical success. Keep Greenfield PR #4 open/unmerged; do not resume Alpha-1 product implementation without a new routing authorization."
 }
