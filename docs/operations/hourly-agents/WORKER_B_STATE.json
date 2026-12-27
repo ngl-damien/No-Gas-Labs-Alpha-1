@@ -5,9 +5,9 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 18,
+  "state_revision": 19,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "GREENFIELD_PR4_INSTITUTIONAL_QUEST_PACK_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_PASS; ALPHA1_PR842_EXACT_HEAD_FAILURES_OBSERVED; HANDOFF",
+  "transition_status": "GREENFIELD_PR10_INSTITUTIONAL_WORLD_CHRONICLE_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_3_OF_3_PASS; PR_OPEN_DRAFT_UNMERGED; HANDOFF",
   "phase": "HANDOFF",
   "observed_on": "2026-12-27",
   "source_repository": {
@@ -19,23 +19,27 @@
     "default_branch": "main",
     "root_agents_path": "AGENTS.md",
     "root_agents_status": "PRESENT_ON_MAIN; READ_IN_FULL",
-    "target_protocol_status": "README_ARCHITECTURE_IMPLEMENTATION_PLAN_ICRH_PROTOCOL_AND_REFERENCE_READ",
-    "work_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
-    "work_pr": 4,
-    "work_head": "27bfb16272929e6ec7741ab6a30901f57eacc8fd",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED",
+    "target_protocol_status": "README_ARCHITECTURE_IMPLEMENTATION_PLAN_ICRH_PROTOCOL_AND_REFERENCE_READ; WORKER_A_PR6_CHECKPOINT_RELAY_READ",
+    "work_branch": "feat/world-chronicle-nonprogression-20261227-run04",
+    "work_pr": 10,
+    "work_head": "ceab7886d6d124c9adc4ed7f895690d39e21529f",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; MERGEABLE",
+    "parent_pr": 4,
+    "parent_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+    "parent_head": "27bfb16272929e6ec7741ab6a30901f57eacc8fd",
     "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
-    "last_verified_head": "27bfb16272929e6ec7741ab6a30901f57eacc8fd",
-    "latest_run_workflow": 52151959407,
-    "latest_run_result": "PASS; CMAKE_CONFIGURE_PASS; CPP17_BUILD_PASS; CTEST_2_OF_2_PASS"
+    "last_verified_head": "ceab7886d6d124c9adc4ed7f895690d39e21529f",
+    "latest_run_workflow": 52159178902,
+    "latest_run_result": "SUCCESS; CMAKE_RELEASE_CONFIGURE_PASS; CPP17_BUILD_PASS; CTEST_3_OF_3_PASS"
   },
   "scheduler_observation": {
-    "recurrence": "HOURLY_LAST_RECORDED",
-    "enabled": null,
-    "status": "UNKNOWN_NOT_REVERIFIED",
+    "recurrence": "HOURLY",
+    "enabled": true,
+    "status": "ACTIVE",
+    "current_run_id": "791f7745-9fbc-8322-9d9b-46fad1d8a829",
     "prompt_modified": false,
     "schedule_modified": false,
-    "invocation": "CURRENT AUTOMATION RUNTIME MATCHED EXACT SAVED TASK TITLE; SCHEDULE OCCURRENCE CORRELATION NOT INDEPENDENTLY ESTABLISHED"
+    "invocation": "CURRENT AUTOMATION RUNTIME EXACT TASK ID MATCHED; THIS RUN IS CLOSING"
   },
   "lease": {
     "status": "NONE",
@@ -44,91 +48,83 @@
     "expires_at": null
   },
   "previous_run": {
-    "run_id": "NGL-WB-2026-12-27-ALPHA1-ARMOR-BEARER-05",
-    "status": "ALPHA1_PR842_CANDIDATE_OPEN; EXACT_HEAD_CI_PARTIAL",
-    "head": "eb9057509e5aee755939da87968e5b4241a4653c",
-    "pr": 842,
-    "note": "Historical scoped Alpha-1 candidate; it does not change the general Alpha-1-to-Greenfield routing directive."
+    "run_id": "NGL-WB-2026-12-27-GREENFIELD-QUEST-PACK-03",
+    "status": "INSTITUTIONAL_QUEST_PACK_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_PASS; PR_OPEN_DRAFT_UNMERGED",
+    "head": "27bfb16272929e6ec7741ab6a30901f57eacc8fd",
+    "pr": 4
   },
   "last_run": {
-    "run_id": "NGL-WB-2026-12-27-GREENFIELD-QUEST-PACK-03",
+    "run_id": "NGL-WB-2026-12-27-GREENFIELD-WORLD-CHRONICLE-04",
     "observed_on": "2026-12-27",
-    "status": "INSTITUTIONAL_QUEST_PACK_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_PASS; PR_OPEN_DRAFT_UNMERGED",
-    "commit_head": "27bfb16272929e6ec7741ab6a30901f57eacc8fd",
-    "greenfield_pr": 4,
-    "greenfield_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+    "started_at": "2026-12-27T19:15:15.536743Z",
+    "completed_at": "2026-12-27T19:23:40.395558Z",
+    "status": "WORLD_CHRONICLE_IMPLEMENTED; EXACT_HEAD_HOSTED_TESTS_3_OF_3_PASS; PR_OPEN_DRAFT_UNMERGED",
+    "commit_head": "ceab7886d6d124c9adc4ed7f895690d39e21529f",
+    "greenfield_pr": 10,
+    "greenfield_branch": "feat/world-chronicle-nonprogression-20261227-run04",
+    "parent_pr": 4,
     "hosted_ci": {
       "status": "SUCCESS",
-      "workflow_run_ids": {
-        "primary": 52151959407,
-        "duplicate_exact_head": 52151954615
-      },
+      "workflow_run_id": 52159178902,
+      "job_id": 161287815908,
       "passed": [
-        "cmake_configure",
+        "cmake_release_configure",
         "cpp17_build",
         "world_runtime_tests",
-        "institutional_world_tests"
+        "institutional_world_tests",
+        "world_history_tests"
       ],
-      "ctest": "2/2 PASS",
+      "ctest": "3/3 PASS",
+      "job_log_inspected": true,
       "local_execution": "NOT_RUN",
       "physical_android_device": "NOT_TESTED"
     },
     "changed_paths": [
-      "world/include/ngl/world.hpp",
-      "world/src/institutional_world.cpp",
-      "world/tests/institutional_world_test.cpp",
+      "world/include/ngl/world_history.hpp",
+      "world/src/world_history.cpp",
+      "world/tests/world_history_test.cpp",
+      "world/CMakeLists.txt",
       "world/README.md"
-    ]
+    ],
+    "new_capability": "Append-only non-progression history records with idempotent replay, conflicting-ID rejection, multi-process first-open/delivery tests, and fail-closed torn-tail recovery. History writes cannot alter XP/inventory/quest projections."
   },
-  "alpha1_pr842_latest_observation": {
+  "alpha1_pr842_historical_observation": {
     "observed_on": "2026-12-27",
     "pr": 842,
     "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
     "status": "OPEN_DRAFT_UNMERGED",
-    "exact_head_passed": [
-      "verify",
-      "pwa_publication",
-      "genesis_evidence_invariant",
-      "academy",
-      "combat_yard",
-      "council_chamber",
-      "synthesis_clerk",
-      "founder_protocol_gate"
+    "last_recorded_exact_head_failures": [
+      "Quest Board refusal-inspection locator",
+      "Browser Contradiction Clerk locator",
+      "Android unexpected Overlook discovery and renderer-process crash"
     ],
-    "exact_head_failed": {
-      "quest_board": {
-        "run": 52144003143,
-        "cause": "run_guild_dissent_circuit could not find the expected refusal-inspection locator under the retained transfer-refusal event."
-      },
-      "browser": {
-        "run": 52144003114,
-        "cause": "The Contradiction Clerk NPC locator #contradiction-clerk-npc did not resolve for the expected BOUNDED ADVERSARY assertion."
-      },
-      "android": {
-        "run": 52144003125,
-        "cause": "Entering Source Observatory produced an unexpected Overlook discovery; renderer-process-loss test also failed and instrumentation process crashed after 8/15 tests. Crash root cause remains unknown."
-      }
-    },
-    "founder_protocol_gate_final": {
-      "run": 52144038216,
-      "result": "SUCCESS"
-    },
-    "observation_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-ALPHA1-PR842-OBSERVATION-02.json",
+    "freshly_revalidated_this_run": false,
     "source_edits": false,
     "pr_edits": false
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-GREENFIELD-QUEST-PACK-03.json",
-  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4#issuecomment-8127351584",
-  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4#issuecomment-8127351584",
+  "other_worker_observation": {
+    "worker_a_state_revision": 25,
+    "worker_a_state_blob": "8048d1218f633d4711d5f65f4881bc4e0efa2aa8",
+    "worker_a_lease": "NONE",
+    "worker_a_current_work": "Greenfield PR #9 ICRH first-open multiprocess SQLite concurrency; exact-head 38/38 hosted pass",
+    "worker_a_android_blocker": "PR #5 Android JSONObject.keySet() compile incompatibility; source owner not established",
+    "worker_a_continuity_pr": "Greenfield PR #6 checkpoint/relay; open/draft/unmerged",
+    "worker_a_handoff_comment": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6#issuecomment-8128542132"
+  },
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-GREENFIELD-WORLD-CHRONICLE-04.json",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/10",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6#issuecomment-8128542132",
   "blockers": [
     "NO_PRODUCTION_EVIDENCE_VERIFIER_OR_AUTHENTICATED_ACTOR_IDENTITY",
+    "WORLD_CHRONICLE_ACTOR_LABELS_ARE_ATTRIBUTION_ONLY",
+    "WORLD_CHRONICLE_EVIDENCE_REFERENCES_ARE_NOT_FETCHED_OR_VERIFIED",
     "NO_NATIVE_ANDROID_WORLD_RENDERING_OR_PHYSICAL_DEVICE_ACCEPTANCE",
-    "NO_OFFLINE_SYNC_OR_DISTRIBUTED_MULTIPLAYER",
+    "NO_OFFLINE_MULTI_DEVICE_SYNC_OR_DISTRIBUTED_MULTIPLAYER",
     "NO_LIVE_LLM_NPC_TRANSPORT_OR_EXECUTABLE_AGENT_INTERACTIONS",
-    "NON_PROGRESSION_WORLD_HISTORY_FOR_REJECTED_CLAIMS_DISSENT_CONTRADICTIONS_AND_FAILURES_NOT_IMPLEMENTED",
-    "GREENFIELD_MAIN_CHECKPOINT_AND_CONTINUITY_RELAY_REMAIN_UNMERGED_PR6_PROPOSAL",
-    "ALPHA1_PR842_OPEN_DRAFT_UNMERGED_WITH_QUEST_BOARD_BROWSER_AND_ANDROID_EXACT_HEAD_FAILURES",
+    "GREENFIELD_MAIN_CHECKPOINT_AND_CONTINUITY_RELAY_REMAIN_UNMERGED_WORKER_A_PR6_PROPOSAL",
+    "PR10_IS_DRAFT_CHILD_OF_PR4_AND_NOT_INTEGRATED_MAINLINE_CAPABILITY",
+    "ALPHA1_PR842_FAILURES_ARE_HISTORICAL_AND_NOT_REVALIDATED_THIS_RUN",
     "NO_MERGE_AUTHORIZED"
   ],
-  "next_action": "Implement append-only, idempotent non-progression world-history records for proposals, dissent, contradictions, rejected claims, and failed/cancelled actions with evidence/authority context; prove they cannot grant XP, inventory, skills, approval, or canonical success. Keep Greenfield PR #4 open/unmerged; do not resume Alpha-1 product implementation without a new routing authorization."
+  "next_action": "After review, build a read-only native Android/world-renderer surface that displays chronicle records as inspectable world-history objects. Coordinate with Worker A before touching Android shell/ICRH paths; keep adjudication, authority, XP, and progression transitions separate and Founder-gated."
 }
