@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 6,
+  "state_revision": 7,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; MMORPG_RUNTIME_SLICE_PROPOSED; DRAFT_PR_OPEN; EXACT_HEAD_HOSTED_CI_PASS; RUN_RECORDS_CLOSED",
-  "phase": "WORLD_RUNTIME_REFERENCE_CORE",
+  "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; MMORPG_RUNTIME_CORE_AND_DURABLE_JOURNAL_PROPOSED; DRAFT_PR_OPEN; EXACT_HEAD_HOSTED_BUILD_AND_RECOVERY_TESTS_PASS",
+  "phase": "DURABLE_WORLD_EVENT_JOURNAL",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -20,12 +20,11 @@
     "root_agents_path": "AGENTS.md",
     "root_agents_status": "PRESENT_ON_MAIN; READ_IN_FULL",
     "target_protocol_status": "README_ARCHITECTURE_IMPLEMENTATION_PLAN_AND_ICRH_PROTOCOL_READ",
-    "source_inspection": "WORKER_A_STATE_AND_PR2_PR3_OWNERSHIP_REVALIDATED; MMORPG_LANE_IMPLEMENTED_AS_SEPARATE_PORTABLE_CXX17_CORE",
-    "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "work_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
     "work_pr": 4,
-    "work_head": "e98008ba85f9333ece9357e00e8c2a5ad1d9bb8d",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED"
+    "work_head": "0ee47397c2718f6b319fcd548554ca4b8ad55107",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED",
+    "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
@@ -36,18 +35,7 @@
     "immediate_run_now": "SUCCESS; INLINE_PROMPT_EXECUTED_IN_THIS_CONVERSATION",
     "invocation_was_scheduled_occurrence": false,
     "prompt_modified": false,
-    "schedule_modified": false,
-    "worker_a": {
-      "enabled": null,
-      "status": "CURRENT_ENABLE_STATE_NOT_RECHECKED_IN_THIS_RUN",
-      "last_known_observation": {
-        "observed_on": "2026-12-24",
-        "enabled": false,
-        "status": "PAUSED"
-      },
-      "prompt_modified": false,
-      "schedule_modified": false
-    }
+    "schedule_modified": false
   },
   "lease": {
     "status": "NONE",
@@ -56,34 +44,31 @@
     "expires_at": null
   },
   "last_run": {
-    "run_id": "NGL-WB-2026-12-27-WAYFINDER-20261227133413",
+    "run_id": "NGL-WB-2026-12-27-WAYFINDER-02",
     "observed_on": "2026-12-27",
     "invocation": "FOUNDER_REQUESTED_AUTOMATION_RUN_NOW_INLINE_EXECUTION",
-    "status": "COMPLETED_WITH_DRAFT_GAMEPLAY_RUNTIME_PR; LOCAL_AND_EXACT_HEAD_HOSTED_BUILD_TESTS_PASS",
-    "commit_head": "e98008ba85f9333ece9357e00e8c2a5ad1d9bb8d",
+    "status": "COMPLETED_WITH_DURABLE_EVENT_JOURNAL; EXACT_HEAD_HOSTED_BUILD_AND_RECOVERY_TESTS_PASS",
+    "commit_head": "0ee47397c2718f6b319fcd548554ca4b8ad55107",
     "greenfield_pr": 4,
-    "local_verification": "CMAKE_RELEASE_CONFIGURE_PASS; CXX17_BUILD_PASS; CTEST_1_OF_1_PASS; EXECUTABLE_OUTPUT_CONFIRMED",
     "hosted_ci": {
       "status": "PASS",
-      "workflow_run_id": 52116311026,
-      "job_id": 161150613388,
-      "exact_checkout_sha": "e98008ba85f9333ece9357e00e8c2a5ad1d9bb8d",
+      "workflow_run_id": 52116919934,
+      "job_id": 161152570772,
+      "exact_checkout_sha": "0ee47397c2718f6b319fcd548554ca4b8ad55107",
       "ctest": "1_OF_1_PASS"
     }
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-20261227133413-CLOSEOUT.json",
-  "last_run_initial_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-20261227133413.json",
-  "last_run_closeout_blob_sha": "beccd3bdcac3311210bdab3311bd9cde94297b62",
-  "last_run_ci_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-20261227133413-CI-ADDENDUM.json",
-  "last_run_ci_addendum_blob_sha": "6759c2a3f0eec784f2fc32a1da4b38a03ca9e227",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-02.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4",
-  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4#issuecomment-8121585726",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4#issuecomment-8121665783",
   "blockers": [
-    "GREENFIELD_MAIN_CANONICAL_CHECKPOINT_AND_CONTINUITY_RELAY_ABSENT; WORKER_A_OWNS_CROSS_CUTTING_FOUNDATION",
-    "WORLD_RUNTIME_IS_A_DRAFT_REFERENCE_CORE; NOT_MERGED_OR_INTEGRATED_INTO_ANDROID",
-    "EVIDENCE_VERIFIER_IS_AN_INJECTED_POLICY_BOUNDARY; PRODUCTION_AUTHENTICITY_AND_TRUST_ANCHOR_NOT_IMPLEMENTED",
-    "EVENT_LEDGER_IS_IN_MEMORY; DURABLE_PERSISTENCE_AND_CRASH_RECOVERY_NOT_IMPLEMENTED",
-    "NO_ANDROID_DEVICE_OR_END_TO_END_MMORPG_ACCEPTANCE"
+    "WORLD_RUNTIME_AND_JOURNAL_ARE_DRAFT_PROPOSAL; NOT_MERGED_OR_INTEGRATED_INTO_ANDROID",
+    "CRC32_IS_NOT_AUTHENTICATION_OR_TAMPER_PROTECTION",
+    "JOURNAL_RESTORE_DOES_NOT_REAUTHENTICATE_ORIGINAL_EVIDENCE",
+    "STANDARD_FLUSH_IS_NOT_FSYNC_LEVEL_POWER_LOSS_DURABILITY; NO_CROSS_PROCESS_LOCK",
+    "NO_PRODUCTION_EVIDENCE_RECEIPTS_AUTHENTICATED_ACTORS_PROTECTED_STORAGE_OR_CATALOG_MIGRATION",
+    "NO_ANDROID_DEVICE_OR_END_TO_END_MMORPG_ACCEPTANCE",
+    "GREENFIELD_MAIN_CANONICAL_CHECKPOINT_AND_CONTINUITY_RELAY_ABSENT; WORKER_A_OWNS_CROSS_CUTTING_FOUNDATION"
   ],
-  "next_action": "Review the verifier trust boundary, then design a durable append-only world event store with schema/versioning, deduplication receipts and crash-recovery tests before Android integration. Do not duplicate Worker A's ICRH or Android work."
+  "next_action": "Review the event-journal trust boundary and design a platform-backed durable storage adapter with explicit flush/fsync semantics, single-writer locking and authenticated evidence receipt recovery; then add Android offline lifecycle integration only after the platform adapter is verified. Do not duplicate Worker A's ICRH or Android work."
 }
