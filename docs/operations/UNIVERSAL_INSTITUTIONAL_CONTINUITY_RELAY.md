@@ -584,3 +584,8 @@ The Founder-authorized one-line Browser assertion correction is now proposed in 
 At the first post-creation poll, no workflow runs were yet returned for the PR head and the combined commit status was empty. This means hosted checks are **NOT YET OBSERVED**, not passed. The separate merge-commit Android run [52098926416](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098926416) remained IN_PROGRESS at that poll; APK assembly passed and the emulator journey was still running.
 
 Next: refresh PR #840 metadata, workflow runs and checks; inspect every exact-head result and log. Keep the PR draft/unmerged until the Founder reviews the evidence.
+
+
+### Relay v2.11.2 — 2026-12-27 — Founder Protocol Gate PR-body wording correction
+
+Founder Protocol Gate run [52100830133](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52100830133) executed the governance preflight and all PR-gate unit tests successfully, then rejected the PR body because the Founder-facing outcome did not explicitly state what the Founder/player can now do. This is a record-wording failure, not a source/test failure. Updated the PR's Founder-facing outcome to say the Founder can review this isolated correction and its exact-head acceptance evidence before deciding whether to merge. The source diff is unchanged. A new synchronize event is required to verify the corrected body; preserve the first failed gate run.
