@@ -571,3 +571,15 @@ No application source, worker state, task prompt, schedule, enable state, or pro
 **Compliance and performance self-audit:** Relevance — improved the evidence foundation that supports all NGL work. Initiative — extended the existing ICRH PR to cover timezone, blank-reference, and canonical-JSON failure cases. Execution — source/tests were changed on the existing Greenfield PR #3 branch and the PR was marked ready for review. Verification — exact-head hosted tests passed 18/18; local execution was not run. Leverage — corrected predictable parser failures and evidence-count false positives without new dependencies. Continuity — this addendum records exact refs, statuses, ownership, limits, and next action. The scheduled worker identity was unavailable, so no worker-state update is claimed.
 
 **Next handoff:** Review PR #3 before any merge decision. Once integrated, design and implement a separate standard-library persistent ICRH store with crash/restart tests and transactional guarantees. Re-observe PR #2 and Worker B's PR #4 before touching shared paths. Keep the $0 constraint and Founder approval boundaries intact.
+
+
+
+### Relay v2.11.1 — 2026-12-27 — Founder Protocol Gate PR-record correction
+
+**Observed failure preserved:** On PR #841 head `3ba221ecd46abf70d5a72979a076c7c41edaeedd`, Founder Protocol Gate run [52117072143](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52117072143) passed governing-document fingerprinting, governance preflight regression tests, and all 26 Founder PR-gate unit tests. The live PR-record step then failed because the initial description used noncanonical section names and omitted the explicit work-classification and preflight/continuity labels. Exact diagnostics identified missing headings for Evidence and verification, What remains / limitations, Above-and-Beyond self-audit, Preflight and continuity, and Work classification. This is a PR-description acceptance failure; it is not evidence of a relay append failure or source-code defect.
+
+**Correction:** Updated PR #841's body to use the exact required headings, explicit `GOVERNANCE-ONLY; DOCUMENTATION-ONLY` classification, exact GitHub evidence links, the six named self-audit standards, the canonical relay path, and an explicit local preflight `NOT RUN` status. The correction preserves the observed failure and does not claim a pass. A new append-only commit on the same PR branch triggers exact-head re-evaluation of the corrected body.
+
+**No scope expansion:** No product/runtime source, worker state, saved task, prompt, schedule, credential, permission, trust anchor, or protected setting was changed. PR #841 remains open and unmerged. Local preflight/tests remain NOT RUN. Additional cash cost: $0.
+
+**Next:** Verify the Founder Protocol Gate on the new exact head. If the live PR-record check passes, inspect Full Verify, Genesis, Browser, and other exact-head workflows to terminal state. Do not merge this documentation PR or reactivate scheduled tasks.
