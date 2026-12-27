@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_CLOSEOUT",
+  "run_id": "NGL-WB-2026-12-27-WAYFINDER-02",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "operational_name": "WAYFINDER",
+  "observed_on": "2026-12-27",
+  "status": "COMPLETED_WITH_DURABLE_EVENT_JOURNAL; EXACT_HEAD_HOSTED_BUILD_AND_RECOVERY_TESTS_PASS",
+  "verified": {
+    "automation_run_now": "SUCCESS; INLINE PROMPT EXECUTED",
+    "schedule": "HOURLY; ENABLED; ACTIVE; UNCHANGED",
+    "target_pr": 4,
+    "target_head": "0ee47397c2718f6b319fcd548554ca4b8ad55107",
+    "hosted_workflow_run": 52116919934,
+    "hosted_job": 161152570772,
+    "exact_checkout_sha": "0ee47397c2718f6b319fcd548554ca4b8ad55107",
+    "configure": "PASS",
+    "build": "PASS",
+    "ctest": "PASS; 1/1",
+    "run_record_blob_sha": "e7d42603b2c447787acbf07aca5a1e99f0316e35",
+    "worker_b_state_revision": 7,
+    "worker_b_state_blob_sha": "e5f8603e97cde1245f48e224c1692a13a299fb37"
+  },
+  "implemented": [
+    "Versioned NGLWAL1 append-only journal",
+    "Bounded length-prefixed records with CRC32",
+    "Append accepted event plus catalog-owned reward before updating in-memory projection",
+    "Rebuild player progress and idempotency indexes after restart",
+    "Validate complete journal before exposing restored projections",
+    "Fail closed on torn tail and corrupted/unsupported records",
+    "Restart/replay and torn-tail tests"
+  ],
+  "limits": [
+    "CRC32 is not authenticity or tamper protection.",
+    "Restored journal entries do not independently reauthenticate original evidence.",
+    "flush() is not fsync-level durability; no cross-process lock.",
+    "No automatic repair of damaged journal.",
+    "No protected Android storage, authenticated actors, production evidence receipts, catalog migration or Android integration."
+  ],
+  "boundaries": [
+    "PR #4 remains draft/open/unmerged.",
+    "Worker A's state and PRs were not changed.",
+    "No default-branch write, merge, release, deployment, spending, credential or permission change.",
+    "No scheduled recurrence or saved prompt change."
+  ],
+  "next_action": "Design and verify a platform-backed storage adapter with explicit fsync and single-writer semantics, plus authenticated evidence receipt recovery, before Android offline lifecycle integration."
+}
