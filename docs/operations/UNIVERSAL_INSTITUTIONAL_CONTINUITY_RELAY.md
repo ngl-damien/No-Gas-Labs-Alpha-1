@@ -575,3 +575,12 @@ This addendum supersedes the prior Alpha-1 acceptance snapshot only for the narr
 **No consequential action:** No merge, release, deployment, external publication, spending, credential/permission change, worker state update, automation activation, prompt/schedule change, or Greenfield write.
 
 **Compliance / performance self-audit:** Founder authorization was checked and the exception was kept test-only. The old PR solution was inspected and not imported wholesale. The exact one-line correction is implemented; hosted exact-head verification is pending. The next agent should verify the new branch head, create/inspect the draft PR, and preserve all pass/fail/unknown results without promoting the Browser correction into a claim of complete platform acceptance.
+
+
+### Relay v2.11.1 — 2026-12-27 — PR #840 opened
+
+The Founder-authorized one-line Browser assertion correction is now proposed in draft PR [#840](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/840), branch `fix/browser-observatory-label-expectation-20261227`, current head at creation `a50cdc92b8f745ab9263ed9f77cd18d6aa168a4e`, base `main` at `c90a28c1915a73ca2da14098ba3e4701cf3ca4ce`. The PR compare is 2 commits ahead / 0 behind, with exactly two paths: the one-line `scripts/verify-browser.py` correction and this append-only relay update. PR #840 remains open, draft, unmerged. No merge is authorized.
+
+At the first post-creation poll, no workflow runs were yet returned for the PR head and the combined commit status was empty. This means hosted checks are **NOT YET OBSERVED**, not passed. The separate merge-commit Android run [52098926416](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52098926416) remained IN_PROGRESS at that poll; APK assembly passed and the emulator journey was still running.
+
+Next: refresh PR #840 metadata, workflow runs and checks; inspect every exact-head result and log. Keep the PR draft/unmerged until the Founder reviews the evidence.
