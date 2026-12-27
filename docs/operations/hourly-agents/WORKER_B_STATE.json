@@ -5,11 +5,11 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 0,
+  "state_revision": 1,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "BLOCKED_TARGET_BOOTSTRAP",
-  "phase": "TARGET_BOOTSTRAP",
-  "observed_on": "2026-12-24",
+  "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; WORKER_B_STATE_BRANCH_INITIALIZED; MANUAL_RUN_IN_PROGRESS",
+  "phase": "HANDOFF",
+  "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
     "role": "BOOTSTRAP_AND_STEERING_ONLY"
@@ -18,33 +18,41 @@
     "full_name": "ngl-damien/Greenfield-Foundation-",
     "default_branch": "main",
     "root_agents_path": "AGENTS.md",
-    "root_agents_status": "HTTP_404",
-    "target_protocol_status": "NOT_READ_BLOCKED",
-    "source_inspection": "NOT_PERFORMED",
-    "last_verified_head": null,
+    "root_agents_status": "PRESENT_ON_MAIN; READ_IN_FULL",
+    "target_protocol_status": "ROOT_INSTRUCTIONS_AND_PROJECT_DOCUMENTS_READ; ICRH_REFERENCE_PROTOCOL_READ",
+    "source_inspection": "ICRH_REFERENCE_AND_WORKER_A_ACTIVE_PR_OWNERSHIP_INSPECTED",
+    "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "work_branch": null,
     "work_pr": null
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
-    "enabled": false,
-    "status": "PAUSED",
+    "enabled": true,
+    "status": "ACTIVE",
+    "next_run_time": "2026-12-27T08:14:00-06:00",
+    "last_run_time": "2026-12-13T07:17:45.533447+00:00",
     "prompt_modified": false,
     "schedule_modified": false
   },
   "lease": {
-    "status": "NONE",
-    "run_id": null,
-    "claimed_at": null,
-    "expires_at": null
+    "status": "CLAIMED",
+    "run_id": "NGL-WB-2026-12-27-WAYFINDER-20261227132852",
+    "claimed_at": "2026-12-27T13:28:52.290Z",
+    "expires_at": "2026-12-27T14:23:52.290Z"
   },
-  "last_run": null,
-  "last_run_record": null,
-  "last_checkpoint": null,
-  "last_handoff": null,
+  "last_run": {
+    "run_id": "NGL-WB-2026-12-27-WAYFINDER-20261227132852",
+    "observed_on": "2026-12-27",
+    "invocation": "FOUNDER_DIRECTED_MANUAL_STEERING_SETUP",
+    "status": "STATE_BRANCH_INITIALIZED; RUN_RECORD_WRITTEN; HANDOFF_PENDING",
+    "commit_head": "55f42afeb7d7725ca2e9414adcf52f81bfb02ae6"
+  },
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-20261227132852.json",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/3#issuecomment-8121412732",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/2#issuecomment-8121377209",
   "blockers": [
-    "GREENFIELD_ROOT_AGENTS_MISSING",
-    "SCHEDULED_TASK_PAUSED"
+    "GREENFIELD_MAIN_CANONICAL_CHECKPOINT_AND_CONTINUITY_RELAY_ABSENT; WORKER_A_OWNED_FOUNDATION_IN_PROGRESS",
+    "NO_WORKER_B_GAMEPLAY_IMPLEMENTATION_STARTED_IN_THIS_MANUAL_STEERING_SETUP"
   ],
-  "next_action": "Do not inspect or modify Greenfield beyond the root AGENTS.md probe until the Founder supplies or authorizes a valid target bootstrap. Do not resume Alpha-1 product work."
+  "next_action": "Resume from Worker B's own state and latest immutable run record; read Worker A's latest continuity handoff, avoid ICRH/Android ownership collisions, and select the next unowned MMORPG capability only after the canonical Greenfield checkpoint/relay is established."
 }
