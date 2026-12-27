@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "run_id": "d96397a3-c11c-8326-96a4-df13e241ff73",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "started_at": "2026-12-27T21:09:50.251964Z",
+  "completed_at": "2026-12-27T21:26:42Z",
+  "status": "COMPLETED_WITH_NATIVE_WORLD_AND_CHRONICLE_INTEGRATION; EXACT_SOURCE_HEAD_HOST_CTEST_3_OF_3_PASS; ANDROID_APK_BUILD_PASS; PR12_OPEN_DRAFT_UNMERGED; ALPHA1_PR842_READONLY_FAILURES_RECORDED",
+  "routing": {
+    "alpha1": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "target": "ngl-damien/Greenfield-Foundation-",
+    "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+    "task_identity": "EXACT_TASK_ID_MATCHED_BY_AUTOMATIONS_PEEK"
+  },
+  "baseline": {
+    "alpha1_main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "worker_b_state_revision_before_run": 21,
+    "worker_a_state_revision_observed": 25,
+    "worker_a_lease": "NONE"
+  },
+  "implementation": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "branch": "work/native-institutional-world-chronicle-20261227-run06",
+    "pr": 12,
+    "pr_url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/12",
+    "latest_pr_head": "6835e293878bb8531dfdb799161744d042468dfd",
+    "exact_verified_source_head": "bed140229cc334f450583173b842ba40b2e9c669",
+    "changes": [
+      "Recovered native C++17 Android NativeActivity shell and APK build configuration from PR #2 without importing its branch history.",
+      "Linked native Android CMake to the same ngl_world_runtime library used by host tests.",
+      "Integrated the nine-location/nine-quest institutional catalog from the PR #4 lineage into a touch-operated 3x3 native world map.",
+      "Added native location inspection for institutional purpose, descriptions, quest objectives, catalog reward metadata, and bounded NPC collaborator/adversary roles.",
+      "Integrated WorldChronicle file storage and fail-closed reading from the PR #10 lineage into the shared C++17 runtime.",
+      "Evidence Archive reads the app-private Chronicle and displays the latest two retained reports in append order, with declared provenance explicitly marked unauthenticated.",
+      "Corrupt Chronicle restore is displayed as an integrity error without exposing a partial history.",
+      "Browsing remains read-only: no event submission, XP, inventory, quest completion, evidence, approval, authority, or world mutation.",
+      "Added NGL_WORLD_BUILD_TESTS option to keep host test executables out of Android ABI builds while retaining host CTest targets.",
+      "Removed two non-fatal native C++ compiler warnings before the verified source head."
+    ],
+    "verification": {
+      "world_runtime": {
+        "status": "SUCCESS",
+        "workflow_run": 52173552575,
+        "job_id": 161334044431,
+        "exact_head": "bed140229cc334f450583173b842ba40b2e9c669",
+        "cmake_release": "PASS",
+        "cpp17_build": "PASS",
+        "ctest": "3/3 PASS",
+        "tests": [
+          "world_runtime_tests",
+          "institutional_world_tests",
+          "world_history_tests"
+        ],
+        "_job_log_inspected": true
+      },
+      "android": {
+        "status": "SUCCESS",
+        "workflow_run": 52173552654,
+        "job_id": 161334044695,
+        "exact_head": "bed140229cc334f450583173b842ba40b2e9c669",
+        "native_cpp_compile": "PASS",
+        "gradle_assemble_debug": "PASS",
+        "apk_sha256": "0d06311cac7b9fdbfd4a178b93baf1c07162d4bfab6399447ac4004087495bf8",
+        "artifact_id": "18000817792",
+        "artifact_zip_sha256": "568202cf6148b9fee51581944cf42de3428778c841cc889b112a362638bad56e",
+        "_job_log_inspected": true
+      },
+      "local_build": "NOT_RUN",
+      "physical_android_device": "NOT_TESTED",
+      "founder_acceptance": "NOT_TESTED"
+    },
+    "pr_status": {
+      "pr12": "OPEN_DRAFT_UNMERGED; MERGEABLE; SUCCESSOR_INTEGRATION_CANDIDATE",
+      "pr11": "CLOSED_UNMERGED_AS_DUPLICATE_SUPERSEDED_BY_PR12",
+      "pr4": "OPEN_DRAFT_UNMERGED_SOURCE_LINEAGE",
+      "pr10": "OPEN_DRAFT_UNMERGED; DIVERGED_FROM_CURRENT_PR4_BASE; SELECTED_FILES_TRANSPLANTED_TO_PR12"
+    }
+  },
+  "alpha1_read_only_observation": {
+    "pr842": {
+      "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+      "status": "OPEN_DRAFT_UNMERGED",
+      "passing": [
+        "Founder Protocol Gate",
+        "Full Verify",
+        "Genesis Evidence Invariant",
+        "PWA publication",
+        "Academy",
+        "Combat Yard",
+        "Council Chamber",
+        "Synthesis Clerk"
+      ],
+      "failing": {
+        "browser": "Contradiction Clerk expected bounded-adversary locator did not resolve (run 52144003114).",
+        "quest_board": "Retained transfer-refusal inspection locator count 0 (run 52144003143).",
+        "android": "Unexpected Overlook discovery in Source Observatory journey; renderer-process-loss instrumentation crashed after 8/15 tests; root cause UNKNOWN (run 52144003125)."
+      }
+    },
+    "pr840": {
+      "head": "5ccb887cdaf2d40b1584b60e5c9d4c9f43f56c21",
+      "status": "OPEN_DRAFT_UNMERGED_OLDER_BRANCH",
+      "failures": "Browser acceptance and Android Alpha-1 workflows failed; not a verified repair of PR #842."
+    },
+    "product_edits": "NONE; Alpha-1 remained bootstrap/steering-only."
+  },
+  "other_worker_handoff": {
+    "worker_a_state_revision": 25,
+    "worker_a_lease": "NONE",
+    "pr9_head": "69a6818a59df1a0e52eed73de9cded2028187ef3",
+    "pr9_status": "OPEN_DRAFT_UNMERGED; HOSTED_TESTS_38_OF_38_PASS",
+    "pr5_blocker": "Android org.json JSONObject.keySet() unavailable at IcrhStore.java lines 455 and 491; retry resolved prior Maven 429 but javac fails; Worker A ownership must be respected.",
+    "pr6": "Project checkpoint/continuity relay remains open/draft/unmerged proposal."
+  },
+  "scheduler": {
+    "automation_id": "6ac307e1e9bc8191ae21d22f94743802",
+    "enabled": true,
+    "status": "ACTIVE",
+    "recurrence": "HOURLY",
+    "current_run_id": "d96397a3-c11c-8326-96a4-df13e241ff73",
+    "prompt_modified": false,
+    "schedule_modified": false
+  },
+  "process_deviation": "Worker B state branch was not read before substantive work because the initial lookup used the wrong path and returned 404. The correct branch/path was subsequently read at revision 21 with lease NONE. No other worker's state was changed; this deviation is preserved rather than represented as compliant bootstrap.",
+  "blockers": [
+    "NO_PHYSICAL_ANDROID_DEVICE_INSTALLATION_OR_TOUCH_ACCEPTANCE",
+    "NATIVE_CHRONICLE_VIEW_IS_READ_ONLY; NO_EVENT_SUBMISSION_UI",
+    "NO_PRODUCTION_EVIDENCE_VERIFIER_OR_AUTHENTICATED_ACTOR_IDENTITY",
+    "NO_OFFLINE_MULTI_DEVICE_SYNCHRONIZATION_OR_MULTIPLAYER",
+    "NO_LIVE_BOUNDED_LLM_NPC_EXECUTION",
+    "ALPHA1_PR842_BROWSER_QUEST_BOARD_AND_ANDROID_FAILURES_REMAIN",
+    "WORKER_A_PR5_ANDROID_JSONOBJECT_KEYSET_COMPILATION_BLOCKER"
+  ],
+  "authority": {
+    "merged": false,
+    "released": false,
+    "deployed": false,
+    "external_publication": false,
+    "spending": 0,
+    "credentials_or_permissions_changed": false,
+    "scheduler_changed": false,
+    "protected_decisions_changed": false
+  },
+  "next_action": "Inspect PR #12 review state and exact source verification; obtain physical Android install/touch acceptance when available. Then add the first event-backed player interaction only after independent evidence-verification and authenticated actor boundaries are implemented. Keep PR #12 unmerged pending Founder review."
+}
