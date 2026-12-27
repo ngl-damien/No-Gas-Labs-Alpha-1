@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_OBSERVATION",
+  "run_id": "NGL-WB-2026-12-27-ALPHA1-ARMOR-BEARER-05",
+  "worker": "B",
+  "observed_on": "2026-12-27",
+  "observed_at_utc": "2026-12-27T16:31Z",
+  "exact_head": "eb9057509e5aee755939da87968e5b4241a4653c",
+  "workflows": {
+    "verify": {
+      "run_id": 52137577110,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "genesis": {
+      "run_id": 52137577201,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "pwa_publication": {
+      "run_id": 52137577117,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "academy": {
+      "run_id": 52137577090,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "combat_yard": {
+      "run_id": 52137577197,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "council_chamber": {
+      "run_id": 52137577165,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "browser": {
+      "run_id": 52137577133,
+      "status": "in_progress"
+    },
+    "android": {
+      "run_id": 52137577120,
+      "status": "in_progress"
+    },
+    "quest_board": {
+      "run_id": 52137577155,
+      "status": "in_progress"
+    },
+    "synthesis": {
+      "run_id": 52137577104,
+      "status": "in_progress"
+    },
+    "founder_protocol_gate": {
+      "run_id": 52137839490,
+      "status": "queued",
+      "prior_runs": [
+        52137577162,
+        52137615985
+      ],
+      "prior_conclusion": "failure before corrected PR body"
+    }
+  },
+  "android_detail": "Debug APK assembly completed successfully; offline-world emulator journey remains in progress.",
+  "quest_board_detail": "Playwright and Chromium installed; standalone game build completed; the 320px and 390px Quest Board journey is in progress.",
+  "browser_detail": "Browser dependencies and standalone game build completed; desktop/mobile/shared-world/recovery journey is in progress.",
+  "interpretation": "Six exact-head hosted checks are complete and successful. Browser, Android, Quest Board, Synthesis, and Founder Protocol Gate are not yet complete. No final acceptance is claimed."
+}
