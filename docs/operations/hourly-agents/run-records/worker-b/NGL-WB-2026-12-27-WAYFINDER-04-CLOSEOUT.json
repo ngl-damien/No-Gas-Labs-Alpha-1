@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_CLOSEOUT",
+  "run_id": "NGL-WB-2026-12-27-WAYFINDER-04",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "observed_on": "2026-12-27",
+  "status": "COMPLETED; EXACT_HEAD_HOSTED_TESTS_PASS",
+  "verified": {
+    "target_pr": 4,
+    "head": "2d2f137e21ca86a09c5e914976c3fa39aa818f49",
+    "pr_state": "OPEN_DRAFT_UNMERGED",
+    "workflow_run": 52121386722,
+    "job_id": 161166842170,
+    "configure": "PASS",
+    "build": "PASS",
+    "ctest": "PASS; 1/1",
+    "concurrent_process_tests": "8/8 unique appends retained; same event ID race accepted exactly once",
+    "local_execution": "NOT_RUN",
+    "pr_comment_id": 8122412543
+  },
+  "changed_paths": [
+    "world/src/event_store.cpp",
+    "world/include/ngl/world.hpp",
+    "world/tests/world_test.cpp",
+    "world/README.md"
+  ],
+  "preserved_failure": {
+    "head": "0bf64dcaea88ffe3280c1a5345dcf57e4dd8c07e",
+    "runs": [
+      52121317266,
+      52121325250
+    ],
+    "reason": "duplicate stream insertion in test closeout caused compilation failure",
+    "fixed_on": "2d2f137e21ca86a09c5e914976c3fa39aa818f49"
+  },
+  "limits": [
+    "No physical Android acceptance or native application integration.",
+    "No production cryptographic evidence verification, authenticated actors, protected storage, multiplayer, or anti-cheat.",
+    "Whole-journal read materialization and append-time full rescan remain unbounded."
+  ],
+  "boundaries": [
+    "PR #4 remains draft/open/unmerged.",
+    "Worker A state and PRs #2/#3 were not edited.",
+    "No merge, release, deployment, spending, credential/permission change, external publication, or scheduler mutation."
+  ],
+  "next_action": "Bound journal read memory and remove append-time full scan while preserving replay/conflict guarantees; coordinate native Android integration through Worker A-owned seam."
+}
