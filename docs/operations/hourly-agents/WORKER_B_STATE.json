@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 3,
+  "state_revision": 4,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; WORKER_B_STATE_BRANCH_INITIALIZED; MANUAL_RUN_COMPLETED",
-  "phase": "HANDOFF",
+  "transition_status": "GREENFIELD_BOOTSTRAP_COMPLETE; MMORPG_RUNTIME_SLICE_PROPOSED; DRAFT_PR_OPEN",
+  "phase": "WORLD_RUNTIME_REFERENCE_CORE",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -19,23 +19,27 @@
     "default_branch": "main",
     "root_agents_path": "AGENTS.md",
     "root_agents_status": "PRESENT_ON_MAIN; READ_IN_FULL",
-    "target_protocol_status": "ROOT_INSTRUCTIONS_AND_PROJECT_DOCUMENTS_READ; ICRH_REFERENCE_PROTOCOL_READ",
-    "source_inspection": "ICRH_REFERENCE_AND_WORKER_A_ACTIVE_PR_OWNERSHIP_INSPECTED",
+    "target_protocol_status": "README_ARCHITECTURE_IMPLEMENTATION_PLAN_AND_ICRH_PROTOCOL_READ",
+    "source_inspection": "WORKER_A_STATE_AND_PR2_PR3_OWNERSHIP_REVALIDATED; MMORPG_LANE_IMPLEMENTED_AS_SEPARATE_PORTABLE_CXX17_CORE",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
-    "work_branch": null,
-    "work_pr": null
+    "work_branch": "feat/world-runtime-evidence-progression-20261227-wayfinder",
+    "work_pr": 4,
+    "work_head": "e98008ba85f9333ece9357e00e8c2a5ad1d9bb8d",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
     "enabled": true,
     "status": "ACTIVE",
     "next_run_time": "2026-12-27T08:14:00-06:00",
-    "last_run_time": "2026-12-13T07:17:45.533447+00:00",
+    "last_scheduled_run_time": "2026-12-13T07:17:45.533447+00:00",
+    "immediate_run_now": "SUCCESS; INLINE_PROMPT_EXECUTED_IN_THIS_CONVERSATION",
+    "invocation_was_scheduled_occurrence": false,
     "prompt_modified": false,
     "schedule_modified": false,
     "worker_a": {
       "enabled": null,
-      "status": "NOT_PRESENT_IN_CURRENT_AUTOMATIONS_PEEK; CURRENT_STATE_UNKNOWN",
+      "status": "CURRENT_ENABLE_STATE_NOT_RECHECKED_IN_THIS_RUN",
       "last_known_observation": {
         "observed_on": "2026-12-24",
         "enabled": false,
@@ -52,20 +56,24 @@
     "expires_at": null
   },
   "last_run": {
-    "run_id": "NGL-WB-2026-12-27-WAYFINDER-20261227132852",
+    "run_id": "NGL-WB-2026-12-27-WAYFINDER-20261227133413",
     "observed_on": "2026-12-27",
-    "invocation": "FOUNDER_DIRECTED_MANUAL_STEERING_SETUP",
-    "status": "COMPLETED_MANUAL_STEERING_SETUP; STATE_AND_RUN_RECORD_READBACK_VERIFIED; CROSS_WORKER_HANDOFF_POSTED",
-    "commit_head": "55f42afeb7d7725ca2e9414adcf52f81bfb02ae6",
-    "completed_at": "2026-12-27T13:29:13.561Z"
+    "invocation": "FOUNDER_REQUESTED_AUTOMATION_RUN_NOW_INLINE_EXECUTION",
+    "status": "COMPLETED_WITH_DRAFT_GAMEPLAY_RUNTIME_PR; LOCAL_BUILD_AND_TESTS_PASS; HOSTED_CI_NOT_YET_OBSERVED",
+    "commit_head": "e98008ba85f9333ece9357e00e8c2a5ad1d9bb8d",
+    "greenfield_pr": 4,
+    "local_verification": "CMAKE_RELEASE_CONFIGURE_PASS; CXX17_BUILD_PASS; CTEST_1_OF_1_PASS; EXECUTABLE_OUTPUT_CONFIRMED",
+    "hosted_ci": "UNKNOWN; NO_EXACT_HEAD_WORKFLOW_RUN_RETURNED_AT_CLOSEOUT"
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-20261227132852-CLOSEOUT.json",
-  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/3#issuecomment-8121412732",
-  "last_handoff": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/840#issuecomment-8121467356",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WAYFINDER-20261227133413.json",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/4",
   "blockers": [
-    "GREENFIELD_MAIN_CANONICAL_CHECKPOINT_AND_CONTINUITY_RELAY_ABSENT; WORKER_A_OWNED_FOUNDATION_IN_PROGRESS",
-    "NO_WORKER_B_GAMEPLAY_IMPLEMENTATION_STARTED_IN_THIS_MANUAL_STEERING_SETUP",
-    "WORKER_A_EXACT_TASK_ID_NOT_PRESENT_IN_CURRENT_AUTOMATIONS_PEEK; CURRENT_ENABLE_STATE_UNKNOWN"
+    "GREENFIELD_MAIN_CANONICAL_CHECKPOINT_AND_CONTINUITY_RELAY_ABSENT; WORKER_A_OWNS_CROSS_CUTTING_FOUNDATION",
+    "WORLD_RUNTIME_IS_A_DRAFT_REFERENCE_CORE; NOT_MERGED_OR_INTEGRATED_INTO_ANDROID",
+    "EVIDENCE_VERIFIER_IS_AN_INJECTED_POLICY_BOUNDARY; PRODUCTION_AUTHENTICITY_AND_TRUST_ANCHOR_NOT_IMPLEMENTED",
+    "EVENT_LEDGER_IS_IN_MEMORY; DURABLE_PERSISTENCE_AND_CRASH_RECOVERY_NOT_IMPLEMENTED",
+    "NO_ANDROID_DEVICE_OR_END_TO_END_MMORPG_ACCEPTANCE"
   ],
-  "next_action": "Next Worker B run: rehydrate from this state branch and immutable run records; recheck both exact task IDs in the live scheduler; read the newest Alpha-1 relay and Worker A handoff; inspect Greenfield PR #2/#3 exact heads and ownership; then resume the highest-value unowned MMORPG capability without duplicating ICRH or Android work."
+  "next_action": "Poll PR #4 exact-head hosted checks. Review the verifier trust boundary, then design a durable append-only world event store with schema/versioning, deduplication receipts and recovery tests before Android integration. Do not duplicate Worker A's ICRH or Android work."
 }
