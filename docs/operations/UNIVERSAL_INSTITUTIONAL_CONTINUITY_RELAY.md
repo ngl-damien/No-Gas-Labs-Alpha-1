@@ -569,3 +569,10 @@ No application source, worker state, task prompt, schedule, enable state, or pro
 **Next action:** Open the direct-main candidate for review, inspect exact-head Full Verify, Genesis, Browser, Android, and applicable mobile acceptance, and repair only reproduced candidate-attributable failures. Keep PR open/unmerged. The separate Alpha-1/Greenfield routing directive remains a future governance decision if the Founder wants to change the scheduled workers' general target rather than grant a scoped exception.
 
 **Performance self-audit:** Relevance: direct in-world NPC/quest interaction. Initiative: converted stale, divergent feature work into a clean current-main candidate. Execution: five source/test paths plus three durable records updated. Verification: GitHub compare independently confirms exact ancestry and changed paths; hosted CI for the new head is pending. Leverage: player sees a real NPC and evidence-linked next steps rather than a report. Continuity: exact branch/head, prior failures, ownership, limits, and next action preserved.
+
+### Founder Protocol Gate correction — 2026-12-27
+
+- Exact PR #842 head `ef3f133bde1ee590682eee2248b63ee698d8caab` failed the live Founder-facing PR-record check because the gate requires exact headings `## What remains / limitations`, `## Preflight and continuity`, and `## Work classification`, plus explicit classification and preflight state. The source/test checks are not implicated by this failure.
+- The same run completed the 42-case governance preflight suite and all 26 Founder Protocol Gate Python unit tests successfully. The failure occurred only in the live PR metadata/relay evaluation.
+- Corrected PR #842's body to include the exact required headings, explicit USER-CAPABILITY + RUNTIME + TEST classification, canonical relay path, and NOT RUN preflight status.
+- A small append-only checkpoint/relay commit is being added to trigger a fresh synchronize event so the live gate re-evaluates the corrected body. The previous failure remains preserved. No code behavior was changed by this correction.
