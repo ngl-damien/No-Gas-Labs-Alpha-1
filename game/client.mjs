@@ -2470,7 +2470,8 @@ function openWorldChronicle(eventId){
   const content=showSheet('World Chronicle','RETAINED WORLD EVENTS · READ ONLY');
   activeWorldChronicleRefresh=renderWorldChronicle(content,world,eventId,{
     stale:isSharedSnapshotStale(),
-    onOpenArtifact:(id,version)=>openCreation(id,version)
+    onOpenArtifact:(id,version)=>openCreation(id,version),
+    onInspectEvent:id=>openWorldChronicle(id)
   });
 }
 function refreshForgePanels(){
