@@ -5,9 +5,9 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 49,
+  "state_revision": 50,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "PR19_NATIVE_WORLD_LIFECYCLE_TEST_1_OF_1_PASS; PR20_DIAGNOSTICS_EMPTY_PC_FIX_AND_3_CASE_LOCAL_TESTS; HOSTED_VERIFICATION_PENDING",
+  "transition_status": "PR21_APK_INSTALL_LAUNCH_ACCEPTANCE_ADDED; LOCAL_FAKE_ADB_9_OF_9_PASS; EXACT_HEAD_HOSTED_WORKFLOW_52278582527_IN_PROGRESS",
   "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
@@ -38,29 +38,50 @@
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1040Z-17",
     "claimed_at": "2026-12-28T10:40:07Z",
     "expires_at": "2026-12-28T11:35:07Z",
-    "note": "Worker A single-writer lease claimed before implementation."
+    "released_at": "2026-12-28T10:46:00Z",
+    "note": "Lease released after immutable Run 17 record and current-state checkpoint. Hosted exact-head workflow remains in progress."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1040Z-17",
-    "status": "WORKING",
-    "objective": "Add a post-assembly Android APK install-and-launch acceptance gate so the exact packaged artifact is installed and observed running on the emulator, not merely assembled and checksummed.",
-    "started_at": "2026-12-28T10:40:07Z"
+    "status": "IMPLEMENTED_WITH_LOCAL_9_OF_9_PASS; HOSTED_EXACT_HEAD_WORKFLOW_IN_PROGRESS",
+    "objective": "Add a post-assembly Android APK install-and-launch acceptance gate for the exact debug APK artifact, with fail-closed helper tests and bounded ADB operations.",
+    "completed_at": "2026-12-28T10:46:00Z",
+    "result": "Created draft PR #21 with post-assembly APK install/launch smoke test. Current exact head 71a6eb63c5a6282cae518eb6312a01d5f4012e4c. Workflow 52278582527 has helper test and Java/Gradle/SDK setup passed; NDK/CMake/emulator installation in progress. Prior head  fec04bcb... failed because generated helper source was malformed; logs inspected and source rewritten in 71a6eb6...",
+    "verification": {
+      "local_shell_syntax": "PASS on both scripts",
+      "local_fake_adb": "9/9 PASS: happy path; missing/empty APK; install failure; install timeout; launch command failure; non-ok launch status; missing process; fatal signal",
+      "previous_head_run": {
+        "id": 52278463239,
+        "result": "FAIL",
+        "cause": "helper source malformed; hosted log showed unexpected EOF while looking for matching single quote at helper line 68; source rewritten in commit 71a6eb63c5a6282cae518eb6312a01d5"
+      },
+      "current_exact_head_run": {
+        "id": 52278582527,
+        "status": "IN_PROGRESS",
+        "observed": "new helper regression step PASS; Java/Gradle/Android SDK setup PASS; NDK/CMake/emulator install IN_PROGRESS"
+      },
+      "physical_device": "NOT_TESTED"
+    },
+    "process_deviations": [
+      "Nested scripts/AGENTS.md and scripts/ci/AGENTS.md were checked after initial implementation writes; both returned 404. Disclosed in PR #21.",
+      "An intermediate helper replacement produced malformed source; exact-head hosted CI exposed it, logs were inspected, and the helper was rewritten completely. The failed intermediate head is not represented as passing."
+    ]
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1040Z-17.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
-  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/20",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/21",
   "blockers": [
-    "No physical Android device installation, force-stop/relaunch, touch acceptance, or Founder acceptance.",
-    "PR #19 and PR #20 remain draft/open/unmerged; emulator CI is not mainline integration.",
-    "Greenfield checkpoint and continuity relay remain proposed on PR #6; mainline continuity is not established.",
-    "Alpha-1 Founder trust remains NOT_ENROLLED; live signed-decision route remains fail-closed and not integrated.",
-    "Worker B retains ownership of main.cpp/native renderer; no C++ change made by Worker A."
+    "PR21 exact-head Android workflow 52278582527 remains in progress; real emulator APK install/launch, APK checksum and upload are pending.",
+    "PR21 remains draft/open/unmerged; physical-device installation and Founder acceptance are NOT_TESTED.",
+    "Greenfield continuity checkpoint/relay remain draft/open/unmerged on PR #6; mainline continuity is not established.",
+    "Alpha-1 Founder trust remains NOT_ENROLLED; live signed decision route remains fail-closed with SIGNED_DECISION_ROUTE_NOT_INTEGRATED.",
+    "Worker B retains ownership of native gameplay/renderer C++ source; Worker A PR21 changes CI/helper scripts only."
   ],
-  "next_action": "Coordinate physical-device installation, force-stop/relaunch, touch and persistence acceptance for the native world. Keep PR #19 and PR #20 unmerged pending Founder review. Continue only unowned cross-cutting reliability work; preserve Worker B's C++ renderer ownership and Alpha-1 fail-closed Founder trust boundary.",
+  "next_action": "Poll Greenfield PR21 exact-head workflow 52278582527. Verify helper tests, emulator launch, installed APK process liveness, fatal log scan, checksum and artifact upload. Fix only observed failures; preserve PR21 unmerged and Worker B source ownership.",
   "last_run_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T024140Z-11-ADDENDUM-01.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16-ADDENDUM-01.json",
