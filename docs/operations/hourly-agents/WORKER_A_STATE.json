@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 67,
+  "state_revision": 68,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN_18_COMPLETE; EXACT_HEAD_WORKFLOW_52330830139_SUCCESS; ANDROID_EMULATOR_PROCESS_RESTART_1_OF_1_PASS; APK_SMOKE_AND_SHA256_VERIFIED; PHYSICAL_DEVICE_AND_NONDEFAULT_MOVEMENT_PENDING",
-  "phase": "HANDOFF",
+  "transition_status": "RUN_19_IN_PROGRESS; FRESH_BOOTSTRAP_COMPLETE; SELECTING_NONDEFAULT_MOVEMENT_ACCEPTANCE",
+  "phase": "WORKING",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -38,42 +38,18 @@
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1537Z-18",
-    "claimed_at": "2026-12-28T15:37:25Z",
-    "expires_at": "2026-12-28T16:32:25Z",
-    "released_at": "2026-12-28T15:43:00Z",
-    "note": "Run 18 implementation, local verification, PR update and durable checkpoint/relay read-back completed; exact-head hosted Android workflow 52328322812 remains in progress."
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1605Z-19",
+    "claimed_at": "2026-12-28T16:05:04Z",
+    "expires_at": "2026-12-28T17:00:04Z",
+    "note": "Single-writer lease claimed for Run 19; substantive work is limited to test/CI acceptance paths, not Worker B gameplay source."
   },
   "last_run": {
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1537Z-18",
-    "status": "COMPLETE; EXACT_HEAD_HOSTED_WORKFLOW_SUCCESS; EMULATOR_PROCESS_RESTART_1_OF_1_PASS; APK_SMOKE_AND_CHECKSUM_VERIFIED; PHYSICAL_DEVICE_NOT_TESTED",
-    "objective": "Repair PR21 process-restart harness after exact-head workflow 52318714431 showed the target APK package was missing when only the instrumentation APK was reinstalled.",
-    "completed_at": "2026-12-28T15:43:00Z",
-    "result": "Workflow 52330830139 on PR21 head 22e9ee9cd817fdd3431242b1b6d265865375db19 completed SUCCESS. Emulator process-restart test passed 1/1; valid NGLPOS2 baseline and exact pre/post-relaunch byte equality asserted; host force-stop verified no PID; APK smoke passed; downloaded APK SHA-256 matched embedded checksum; diagnostics/APK artifacts downloaded and inspected.",
-    "verification": {
-      "local_shell_syntax": "PASS for both scripts",
-      "local_fake_adb": "10/10 PASS",
-      "prior_exact_head": {
-        "workflow": 52318714431,
-        "status": "FAILURE",
-        "reason": "First instrumentation passed; baseline captured; force-stop removed PID; second direct instrumentation could not find target package. APK assembly/install/launch and artifact upload succeeded."
-      },
-      "current_exact_head": {
-        "commit": "22e9ee9cd817fdd3431242b1b6d265865375db19",
-        "workflow": 52330830139,
-        "status": "SUCCESS",
-        "instrumentation": "1/1 PASS",
-        "apk_smoke": "PASS",
-        "apk_sha256": "29aa19110183e2d60f1ff806bf68cdfa2cc37d127df0221bb4256c2d7960b91d",
-        "diagnostics_artifact": 18063029619,
-        "apk_artifact": 18063873511,
-        "physical_device": "NOT_TESTED"
-      },
-      "physical_device": "NOT_TESTED"
-    },
-    "founder_authorization": "PR16 is closed/unmerged Experiment 001; historical self-signing allegation superseded. Current server route remains fail-closed HTTP 503 SIGNED_DECISION_ROUTE_NOT_INTEGRATED; trust NOT_ENROLLED. No key/trust action.",
-    "next_action": "Coordinate a non-default adjacent-location movement acceptance test with Worker B. Verify touch-driven movement changes the position record and that exact new position survives process death/relaunch. Then plan physical-device acceptance."
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1605Z-19",
+    "status": "IN_PROGRESS",
+    "objective": "Extend hosted Android acceptance from default-spawn process restart to a player-selected adjacent non-default location, preserving Worker B's gameplay source ownership.",
+    "started_at": "2026-12-28T16:05:04Z",
+    "next_action": "Inspect exact Worker B source and current PR ancestry; add a test-only vertical slice only if it can target the current source head without colliding with Worker B."
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
