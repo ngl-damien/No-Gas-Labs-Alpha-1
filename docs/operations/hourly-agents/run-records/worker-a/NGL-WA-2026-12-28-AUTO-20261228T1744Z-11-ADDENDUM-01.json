@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1744Z-11",
+  "addendum": 1,
+  "observed_on": "2026-12-28",
+  "cycle": "Second independent hardening cycle after the workflow false-negative correction.",
+  "observation": "The instrumentation runner accepted any numeric JUnit count, including OK (0 tests), which could falsely pass a filtered method invocation that executed no tests.",
+  "implementation": [
+    {
+      "commit": "4b85fad0e724c463def8e0d7142dcd73d724347f",
+      "change": "Require exact JUnit summary OK (1 test).",
+      "blob": "438df9c32476379f80ee2b345686eb944a902ac7"
+    },
+    {
+      "commit": "63ceab830a3ab362163c660fbdd58aeb2aaaad8e",
+      "change": "Add fake-ADB OK (0 tests) negative case.",
+      "blob": "6255e1ee36c9dfb8b4652ac96aed6e130661dc72"
+    }
+  ],
+  "workflow": {
+    "intermediate_run": 52350818226,
+    "status": "QUEUED",
+    "latest_run": 52350989608,
+    "local_tests": "NOT RUN"
+  },
+  "branch_head": "63ceab830a3ab362163c660fbdd58aeb2aaaad8e",
+  "pr": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/22",
+  "next": "Poll workflow 52350989608; require helper regression and full Android movement/restart acceptance on this exact head. Preserve 52350818226 as intermediate evidence only."
+}
