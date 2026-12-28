@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 50,
+  "state_revision": 51,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "PR21_APK_INSTALL_LAUNCH_ACCEPTANCE_ADDED; LOCAL_FAKE_ADB_9_OF_9_PASS; EXACT_HEAD_HOSTED_WORKFLOW_52278582527_IN_PROGRESS",
   "phase": "HANDOFF",
@@ -50,7 +50,7 @@
     "status": "IMPLEMENTED_WITH_LOCAL_9_OF_9_PASS; HOSTED_EXACT_HEAD_WORKFLOW_IN_PROGRESS",
     "objective": "Add a post-assembly Android APK install-and-launch acceptance gate for the exact debug APK artifact, with fail-closed helper tests and bounded ADB operations.",
     "completed_at": "2026-12-28T10:46:00Z",
-    "result": "Created draft PR #21 with post-assembly APK install/launch smoke test. Current exact head 71a6eb63c5a6282cae518eb6312a01d5f4012e4c. Workflow 52278582527 has helper test and Java/Gradle/SDK setup passed; NDK/CMake/emulator installation in progress. Prior head  fec04bcb... failed because generated helper source was malformed; logs inspected and source rewritten in 71a6eb6...",
+    "result": "PR #21 head 71a6eb63c5a6282cae518eb6312a01d5f4012e4c. Current workflow 52278582527 has helper tests and all emulator setup steps passed; native lifecycle instrumentation is in progress. Earlier head run 52278463239 failed due malformed intermediate helper source; its decoded logs were inspected and the helper was rewritten in 71a6eb6...",
     "verification": {
       "local_shell_syntax": "PASS on both scripts",
       "local_fake_adb": "9/9 PASS: happy path; missing/empty APK; install failure; install timeout; launch command failure; non-ok launch status; missing process; fatal signal",
@@ -62,13 +62,16 @@
       "current_exact_head_run": {
         "id": 52278582527,
         "status": "IN_PROGRESS",
-        "observed": "new helper regression step PASS; Java/Gradle/Android SDK setup PASS; NDK/CMake/emulator install IN_PROGRESS"
+        "observed": "helper test PASS; Android SDK/NDK/CMake/emulator setup PASS; emulator startup PASS; native lifecycle instrumentation IN_PROGRESS; artifact smoke/checksum/upload pending"
       },
       "physical_device": "NOT_TESTED"
     },
     "process_deviations": [
       "Nested scripts/AGENTS.md and scripts/ci/AGENTS.md were checked after initial implementation writes; both returned 404. Disclosed in PR #21.",
       "An intermediate helper replacement produced malformed source; exact-head hosted CI exposed it, logs were inspected, and the helper was rewritten completely. The failed intermediate head is not represented as passing."
+    ],
+    "last_run_addenda": [
+      "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1040Z-17-ADDENDUM-01.json"
     ]
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1040Z-17.json",
