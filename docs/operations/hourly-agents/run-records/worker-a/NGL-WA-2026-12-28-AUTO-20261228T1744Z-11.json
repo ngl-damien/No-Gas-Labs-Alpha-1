@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1744Z-11",
+  "observed_on": "2026-12-28",
+  "objective": "Complete the non-default Android movement/restart acceptance loop by diagnosing exact-head CI, fixing the demonstrated workflow false negative, and preserving exact evidence.",
+  "bootstrap": {
+    "alpha1_sequential_documents": [
+      "AGENTS.md",
+      "docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "docs/institution/INSTITUTIONAL-CHARTER.md",
+      "docs/institution/FEATHERSTONIAN-PARADOX.md",
+      "docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (read in three complete line-range chunks)",
+      "docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md",
+      "docs/operations/hourly-agents/TRANSITION_MANIFEST.json",
+      "WORKER_A_STATE.json",
+      "WORKER_B_STATE.json"
+    ],
+    "greenfield": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "PR6 checkpoint proposal"
+    ],
+    "nested_instructions": "scripts/AGENTS.md and scripts/ci/AGENTS.md returned 404; no nested instructions found at those paths."
+  },
+  "ownership": {
+    "target_repository": "ngl-damien/Greenfield-Foundation-",
+    "worker_b_pr18_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+    "worker_a_pr": 22,
+    "branch": "test/android-nondefault-position-restart-20261228-run19",
+    "prior_head": "bb02581b11b3dbfc4912dc19736af8e718e6c479",
+    "new_head": "996b994caec87585bf7af8999e1fbf823c6cad65",
+    "new_commit": "996b994caec87585bf7af8999e1fbf823c6cad65"
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "observation": "Workflow 52339601400 failed at the redundant Stage 5 JUnit summary grep. Job logs show movement JUnit OK (1 test), 76-hex NGLPOS2 record captured and validated for research_observatory/c09179eb, host force-stop with no PID, restart JUnit OK (1 test), APK smoke success, and checksum/artifact upload.",
+      "challenge": "Read NativeWorldLaunchTest.java and confirmed restart test asserts the exact host baseline before startup and exact bytes after startup, plus location/checksum and NativeActivity liveness. The failure is in wrapper parsing, not these assertions."
+    },
+    {
+      "cycle": 2,
+      "action": "Removed the duplicate malformed JUnit regex from .github/workflows/android.yml; android-instrumentation-runner.sh already owns and enforces clean JUnit output.",
+      "verification": "Workflow fetched back; blob df7394ba977f6d6f09816553a269b193e84814e2; malformed duplicate parser absent; replacement comment present."
+    },
+    {
+      "cycle": 3,
+      "review": "Compared PR #22 base/head: 15 commits ahead, 0 behind Worker B PR #18 head 5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f; changed paths remain Android workflow/config/tests/helpers, no Worker B C++ gameplay files.",
+      "next": "New exact-head hosted workflow not yet returned by fetch_commit_workflow_runs; do not claim repair verified until it completes."
+    }
+  ],
+  "verification": {
+    "workflow_52339601400": {
+      "status": "FAILURE",
+      "head": "bb02581b11b3dbfc4912dc19736af8e718e6c479",
+      "cause": "duplicate workflow JUnit grep over-escaped; helper passed actual output"
+    },
+    "movement_instrumentation": "PASS JUnit OK (1 test); non-default position record captured (76 hex chars), validator accepted research_observatory/c09179eb",
+    "host_force_stop": "PASS; no application PID remained",
+    "restart_instrumentation": "PASS JUnit OK (1 test); source asserts exact bytes pre-launch and post-launch",
+    "apk_smoke": "PASS; package com.nogaslabs.greenfield.debug; component com.nogaslabs.greenfield.debug/com.nogaslabs.greenfield.ObjectiveEntryActivity; PID 4683",
+    "apk_sha256": "c44547ea4dc48979630c05518280910cb64e3580103e813a7b7a9a2e430a5d10",
+    "apk_artifact": 18068631955,
+    "diagnostics_artifact": 18067658392,
+    "helper_regressions": "native symbolization 3 cases; APK install/launch 9 cases; instrumentation runner 11 cases; position record 5 cases — all passed in workflow before emulator stages",
+    "local_tests": "NOT RUN in connector-only session",
+    "new_head_hosted_ci": "PENDING; no run returned at last lookup",
+    "physical_device": "NOT TESTED"
+  },
+  "authority": "No key, trust, credential, permission, Founder authorization, merge, release, deployment, spending or canonical world-state change. PR #16 historical self-signing allegation remains superseded; current Founder authorization remains a separate unresolved gate.",
+  "limitations": [
+    "New exact-head hosted workflow is pending.",
+    "Emulator evidence is not physical-device acceptance.",
+    "Greenfield checkpoint/relay remain proposed in PR #6, not mainline."
+  ],
+  "next_action": "Poll exact-head workflow for 996b994caec87585bf7af8999e1fbf823c6cad65; require Stage 5 to pass, inspect artifacts/checksum, then update checkpoint. Do not merge. Physical device acceptance remains separate."
+}
