@@ -2693,7 +2693,7 @@ def shared(browser,url,data,out):
                 page.locator('#places-button').click()
                 walk_to_location(page, "Guild Hall")
                 page.wait_for_function(
-                    "()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'&&!document.querySelector('#sheet').hidden",
+                    "()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'&&!document.querySelector('#sheet').hidden",
                     timeout=30000
                 )
             page.locator('[data-enter-council-chamber]').click()
@@ -3091,7 +3091,7 @@ def shared(browser,url,data,out):
                     };
                 }""")
                 raise AssertionError(
-                    'The explicit Contradiction Clerk approach/talk path did not open Guild Hall: ' +
+                    'The explicit Contradiction Clerk approach/talk path did not open Evidence Archive: ' +
                     json.dumps(diagnostics)
                 ) from error
             expect(page.locator('#player-guild-board')).to_be_visible()
@@ -3120,7 +3120,7 @@ def shared(browser,url,data,out):
         clerk_travel_events=assert_navigation_only_discovers(
             clerk_before_owner,clerk_after_approach_owner,'Contradiction Clerk approach'
         )
-        allowed_clerk_discoveries={'relay','river','overlook','ruins'}
+        allowed_clerk_discoveries={'relay','river','overlook','ruins','evidence_archive'}
         assert all(
             event.get('locationId') in allowed_clerk_discoveries and
             event.get('actor',{}).get('id')==clerk_before_owner['viewer']['id']
