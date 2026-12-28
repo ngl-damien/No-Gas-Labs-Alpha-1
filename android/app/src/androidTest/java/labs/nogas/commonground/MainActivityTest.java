@@ -1024,7 +1024,7 @@ public final class MainActivityTest {
                 "button.getAttribute('aria-label') === 'Walk to Founder Gate').click(); 'walk'");
 
         // The map route only approaches the institution; entering the Founder Gate is explicit.
-        enterNearbyInstitution(activity, "decision_chamber", "Decision Chamber");
+        enterNearbyInstitution(activity, "decision_chamber", "Founder Gate");
         awaitJavaScript(activity,
                 "document.getElementById('sheet').getAttribute('role') === 'dialog' && " +
                 "document.getElementById('sheet').getAttribute('aria-modal') === 'true' && " +
