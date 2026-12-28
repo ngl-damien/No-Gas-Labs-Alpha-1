@@ -69,7 +69,7 @@ test('NPC controls are mounted inside the app stacking context above the world c
     textContent: '',
     setAttribute() {},
     addEventListener() {},
-    appendChild(child) { this.children.push(child); }
+    appendChild(child) { child.parentNode = this; this.children.push(child); }
   });
   globalThis.document = {
     body: { classList: { contains: () => false } },
@@ -88,10 +88,10 @@ test('NPC controls are mounted inside the app stacking context above the world c
 
     assert.equal(view.npcControlGroup.parentNode, app);
     assert.equal(view.npcControlGroup.style.position, 'absolute');
-    assert.equal(view.npcControlGroup.style.zIndex, '5');
+    assert.equal(view.npcControlGroup.style.zIndex, '2147483647');
     view.setNpcControlsVisible(true);
     assert.equal(view.npcControlGroup.style.pointerEvents, 'auto');
-    assert.equal(view.npcControlGroup.style.zIndex, '5');
+    assert.equal(view.npcControlGroup.style.zIndex, '2147483647');
     view.setNpcControlsVisible(false);
     assert.equal(view.npcControlGroup.style.pointerEvents, 'none');
   } finally {
