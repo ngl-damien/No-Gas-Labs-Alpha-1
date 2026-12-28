@@ -262,6 +262,25 @@ def talk_to_local_npc(page, role, institution, timeout=30000):
         timeout=timeout
     )
     expect(control).to_have_count(1)
+    # The production runtime hides and disables NPC controls while a modal or
+    # pending navigation makes the play surface unavailable. Wait for that
+    # eligibility gate to clear before focusing the real accessible control;
+    # a disabled button cannot receive focus and cannot trigger focusin.
+    page.wait_for_function(
+        """role => {
+            const group = document.querySelector('[data-world-npc-controls]');
+            const button = Array.from(document.querySelectorAll('[data-guild-npc-control]'))
+                .find(candidate => candidate.dataset.guildNpcControl === role);
+            const playUi = document.querySelector('#play-ui');
+            const world = document.querySelector('#world');
+            return !!group && !group.hidden && !!button && !button.disabled &&
+                !!playUi && playUi.hidden === false &&
+                !document.body.classList.contains('modal-open') &&
+                world?.dataset.navigationState !== 'walking';
+        }""",
+        arg=role,
+        timeout=timeout
+    )
     # The NPC control group is intentionally collapsed until keyboard focus
     # enters it. Focus the real accessible button first; the production
     # focusin handler reveals the group. This is not a synthetic DOM click and
