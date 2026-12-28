@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 58,
+  "state_revision": 59,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "PR21_PROCESS_RESTART_HARNESS_REPAIRED; EXACT_HEAD_WORKFLOW_52307072496_IN_PROGRESS",
   "phase": "HANDOFF",
@@ -47,10 +47,10 @@
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1335Z-13",
-    "status": "IMPLEMENTED; EXACT_HEAD_VERIFICATION_IN_PROGRESS",
+    "status": "IMPLEMENTED; EXACT_HEAD_ANDROID_VERIFICATION_IN_PROGRESS; AUTHORIZATION_PRIORITY_RECONCILED",
     "objective": "Repair the process-restart acceptance harness after exact-head workflow 52296594835 showed second-invocation baseline retrieval failure; strengthen the test to require state bytes exist before app relaunch.",
-    "completed_at": "2026-12-28T13:42:30Z",
-    "result": "PR21 head 2369a2b28fd8edab74e006c65e41786d129d4598. Host captures exact app-private position bytes, force-stops and verifies PID absence, then invokes installed instrumentation directly with expectedPositionHex. The second test verifies the exact file exists and matches before Activity launch and remains byte-identical after launch.",
+    "completed_at": "2026-12-28T13:44:30Z",
+    "result": "PR21 head 2369a2b28fd8edab74e006c65e41786d129d4598. Host captures exact app-private position bytes, force-stops and verifies PID absence, then invokes installed instrumentation directly with expectedPositionHex. The second test verifies the exact file exists and matches before Activity launch and remains byte-identical after launch. Fresh Alpha-1 inspection corrected the PR #16 priority: it is closed/unmerged Experiment 001; the old self-signing allegation is superseded. Issue #17 remains open but its detailed security lineage is stale and must be revalidated. Current server route still fails closed with HTTP 503; no key/trust action.",
     "verification": {
       "prior_head": {
         "workflow": 52296594835,
@@ -64,7 +64,7 @@
         "commit": "2369a2b28fd8edab74e006c65e41786d129d4598",
         "workflow": 52307072496,
         "status": "IN_PROGRESS",
-        "observed": "Helper regression tests, Java, Gradle, Android SDK and emulator prerequisites 1-8 passed; NDK/CMake/emulator installation step 9 in progress; instrumentation not started."
+        "observed": "Android SDK/NDK/CMake/AVD/KVM/emulator startup passed; native instrumentation step in progress; diagnostics/APK steps pending."
       },
       "superseded_head_workflow": {
         "commit": "8ba333acabc3111c3b525ecc16669346f4adf68b",
@@ -80,12 +80,16 @@
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/21",
   "blockers": [
-    "PR21 exact-head workflow 52307072496 is in progress; Android process-restart instrumentation has not run yet.",
+    "PR21 exact-head workflow 52307072496 is in progress; native instrumentation step has not completed and diagnostics/APK steps are pending.",
     "Physical-device installation and Founder acceptance remain NOT_TESTED.",
     "Greenfield continuity checkpoint/relay remain draft/open/unmerged on PR #6; mainline continuity is not established.",
     "Founder trust remains NOT_ENROLLED; live signed decision route remains fail-closed.",
     "Worker B latest automation result surfaced Alpha-1 PR #845 despite transition routing; no Worker B state or source was modified."
   ],
-  "next_action": "Poll workflow 52307072496 to terminal status; inspect host byte capture, process absence, direct instrumentation runner, pre-launch record existence, exact post-launch bytes, APK install/launch, checksum and artifacts.",
-  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1335Z-13-ADDENDUM-01.json"
+  "next_action": "Poll workflow 52307072496 to terminal status; inspect host byte capture, force-stop/PID check, direct instrumentation runner output, pre-launch file existence, exact post-launch bytes, APK install/launch, checksum and artifacts. Revalidate Issue #17 security proposal lineage before selecting any later security work; do not revive PR #16's superseded allegation.",
+  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1335Z-13-ADDENDUM-01.json",
+  "last_run_record_addenda": [
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1335Z-13-ADDENDUM-01.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1335Z-13-ADDENDUM-02.json"
+  ]
 }
