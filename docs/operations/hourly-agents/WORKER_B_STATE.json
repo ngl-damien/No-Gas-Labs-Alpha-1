@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 45,
+  "state_revision": 46,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "RUN 15 FINAL ADDENDUM ACTIVE; EXACT-HEAD WORLD RUNTIME 9/9 AND ANDROID APK BUILD PASS",
-  "phase": "WORKING",
+  "transition_status": "RUN 15 COMPLETE; FINAL EXACT-HEAD WORLD RUNTIME 9/9 AND ANDROID APK BUILD PASS",
+  "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -40,11 +40,12 @@
     "invocation": "EXACT_TASK_TITLE_MATCHED_TO_WORKER_B"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
     "claimed_at": "2026-12-28T15:28:00Z",
     "expires_at": "2026-12-28T16:23:00Z",
-    "note": "Reopened briefly to record terminal Android build result for the exact final head."
+    "released_at": "2026-12-28T15:29:00Z",
+    "note": "Run 15 final exact-head verification and addendum 03 recorded; lease released."
   },
   "last_run": {
     "run_id": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
@@ -87,7 +88,7 @@
     "performance_scope": "One redundant full-journal read removed from enqueue and acknowledgement; validated snapshot transferred by move rather than copy. Append-time locked scan remains; no wall-clock latency measurement."
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15.json",
-  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-02.json",
+  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-03.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/18",
   "blockers": [
     "New exact-head CI is queued after move-without-copy refinement.",
@@ -96,7 +97,7 @@
     "Physical Moto G Play acceptance not tested.",
     "No inbox compaction or measured on-device JNI fsync latency."
   ],
-  "next_action": "Next run: continue with crash-safe operational inbox compaction design and tests, then measure synchronous enqueue/fsync latency on an Android device. Preserve the distinction between durable report delivery and evidence, adjudication, or progression.",
+  "next_action": "Design crash-safe compaction for the operational inbox journal only, with cross-process lock exclusion, atomic temp-file replacement, file and parent-directory fsync, crash-injection/restart tests, exact pending order and stable event IDs. Separately measure synchronous JNI enqueue/fsync latency on an Android device. Do not equate inbox delivery with evidence, adjudication, quest completion, XP, or authority.",
   "current_repository": "ngl-damien/Greenfield-Foundation-",
   "current_branch": "fix/world-report-queue-retain-on-storage-failure-20261228-run13",
   "current_pr": 18,
@@ -105,7 +106,7 @@
   "last_verified_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
   "last_verification": {
     "world_runtime": "PASS 9/9 CTest; run 52325335666",
-    "android": "IN_PROGRESS; run 52325335736; APK assembly/checksum/artifact pending",
+    "android": "PASS APK build/checksum/artifact; run 52325335736",
     "instrumentation": "NOT RUN",
     "physical_device": "NOT TESTED"
   },
