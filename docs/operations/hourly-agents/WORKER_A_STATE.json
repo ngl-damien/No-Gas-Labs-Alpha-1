@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 33,
+  "state_revision": 34,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "PR15_ANDROID_COMPAT_FIX_REPAIRED; EXACT_HEAD_RETRY_CI_PENDING",
-  "phase": "WORKING",
+  "transition_status": "PR15_ANDROID_SOURCE_COMPAT_FIXED; INHERITED_TEST_FIXTURE_REPAIRED; RETRY_CI_IN_PROGRESS; HANDOFF",
+  "phase": "HANDOFF",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -36,37 +36,41 @@
     "schedule_modified": false
   },
   "lease": {
-    "status": "CLAIMED",
-    "run_id": "NGL-WA-2026-12-27-AUTO-20261228T0139Z-10",
-    "claimed_at": "2026-12-28T01:47:00Z",
-    "expires_at": "2026-12-28T02:42:00Z"
+    "status": "NONE",
+    "run_id": null,
+    "claimed_at": null,
+    "expires_at": null,
+    "released_at": "2026-12-28T01:50:00Z"
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-27-AUTO-20261228T0139Z-10",
-    "status": "IN_PROGRESS_AFTER_TEST_FIX",
+    "status": "COMPLETED_WITH_SOURCE_AND_TEST_FIXES; RETRY_ANDROID_CI_IN_PROGRESS",
     "started_at": "2026-12-28T01:39:56Z",
     "objective": "Resolve the source-backed Android org.json.JSONObject.keySet compilation defect without changing canonicalization semantics, then run the full exact-head emulator instrumentation and APK workflow.",
-    "result": "First PR15 Android run 52204233966 passed SDK/AVD/KVM/emulator setup and compiled main app source (therefore keySet repair cleared), but failed Android test compilation due inherited malformed Java escaping in canonicalizer tests. Corrected five pre-existing malformed string literals in commit 30e92b32d421b8099523041a2afad91cb334739b; new exact-head run 52204735648 queued.",
+    "result": "PR15 source repair removed both unsupported JSONObject.keySet calls; first exact-head Android run confirmed main app Java compile now passes but exposed inherited malformed test-string escapes before instrumentation. Corrected five literals; retry workflow 52204735648 is in progress at SDK install. No Android instrumentation pass or APK artifact yet.",
     "verification": {
-      "first_run": 52204233966,
-      "first_run_result": "FAIL at compileDebugAndroidTestJavaWithJavac; inherited malformed string escaping; main app source compile passed",
+      "first_workflow": 52204233966,
+      "first_workflow_result": "FAIL at compileDebugAndroidTestJavaWithJavac due inherited malformed string escaping; main app Java compile passed",
       "test_fix_commit": "30e92b32d421b8099523041a2afad91cb334739b",
-      "new_exact_head_workflow": 52204735648,
-      "new_workflow_status": "QUEUED",
+      "retry_workflow": 52204735648,
+      "retry_workflow_status": "IN_PROGRESS_AT_SDK_INSTALL",
       "local_tests": "NOT_RUN"
     },
     "next_action": "Inspect exact-head Android workflow 52204735648. Verify all instrumentation tests and APK artifact; diagnose further source-backed failures.",
-    "completed_at": "2026-12-28T01:46:30Z"
+    "completed_at": "2026-12-28T01:50:00Z"
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T0139Z-10.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6 (proposal branch only)",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/15",
   "blockers": [
-    "PR15 exact-head Android workflow 52204233966 remains IN_PROGRESS at instrumentation; no instrumentation result, APK, checksum or artifact is yet verified.",
-    "PR15 is OPEN/DRAFT/UNMERGED and stacked on PR8, itself OPEN/DRAFT/UNMERGED, plus PR7 and PR5.",
-    "PR6 checkpoint/relay remain OPEN/DRAFT/UNMERGED; Greenfield mainline continuity is not established.",
-    "No physical Android installation or Founder acceptance.",
-    "Founder trust anchor remains NOT_ENROLLED; live signed decision route remains fail-closed and Founder-controlled."
+    "PR15 retry Android workflow 52204735648 remains IN_PROGRESS at SDK install; instrumentation has not run, APK/checksum/artifact not produced.",
+    "PR15 OPEN/DRAFT/UNMERGED; stacked on PR8, PR7 and PR5; no merge authorized.",
+    "PR6 continuity checkpoint/relay remain OPEN/DRAFT/UNMERGED; Greenfield mainline continuity absent.",
+    "No physical-device installation or Founder acceptance.",
+    "Founder trust anchor NOT_ENROLLED; live signed decision route remains fail-closed and Founder-controlled."
   ],
-  "next_action": "Poll exact-head Android run 52204735648. Do not claim test pass until instrumentation and APK upload complete."
+  "next_action": "Next run: inspect exact-head Android workflow 52204735648. Verify instrumentation methods and all APK artifact evidence. Diagnose any new failure; keep all PRs unmerged pending Founder review.",
+  "last_run_addenda": [
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T0139Z-10-ADDENDUM-01.json"
+  ]
 }
