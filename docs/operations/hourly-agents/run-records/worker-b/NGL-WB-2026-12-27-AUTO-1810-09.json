@@ -1,0 +1,105 @@
+{
+  "run_id": "NGL-WB-2026-12-27-AUTO-1810-09",
+  "worker": "B",
+  "task_title": "Build NGL MMORPG",
+  "observed_on": "2026-12-27",
+  "status": "IMPLEMENTED_LOCAL_WORLD_POSITION_CHECKPOINT; EXACT_HEAD_WORLD_RUNTIME_5_OF_5_PASS; ANDROID_CODE_HEAD_APK_PASS; LATEST_DOC_HEAD_ANDROID_RUN_PENDING",
+  "founder_objective": "Advance the native institutional MMORPG world as the primary interface while preserving evidence, provenance, and Founder authority boundaries.",
+  "selected_objective": "Persist the player's last selected institutional location across native Android process restarts without treating navigation as visit evidence or progression.",
+  "routing": {
+    "alpha1_main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "alpha1_role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "greenfield_pr": 12,
+    "greenfield_branch": "work/native-institutional-world-chronicle-20261227-run06",
+    "latest_pr_head": "fbdc00a8716fefaaff89032cf5953cafe51ab211",
+    "code_and_test_head": "4ec3bb1a6d8b511ff862ccd6f30ef9c963c305f9",
+    "app_code_head": "7d2089dc429947f2502252eb12711c3a57189e6d"
+  },
+  "bootstrap": {
+    "alpha1_sequential_governance_read": true,
+    "greenfield_root_agents_sha": "8498891871eb19a7d2c4de574ee8249cee750415",
+    "greenfield_readme_sha": "721604e96eed9c4472977c7cd305eaf6e0344687",
+    "greenfield_architecture_sha": "e56595eeff8cd4b172ec8db08e6f9d9e7bfe5646",
+    "greenfield_implementation_plan_sha": "48fccebcccbd2422d2de5ca5a418429d9351e39f",
+    "project_manager": "HTTP_404",
+    "main_checkpoint": "HTTP_404",
+    "main_continuity_relay": "NOT_PRESENT; PR6 PROPOSAL READ",
+    "worker_a_state_read": true,
+    "worker_b_state_read": true,
+    "worker_b_state_revision_before_run": 28,
+    "lease_claim_commit": "2216bb77ed4fa39bebb03115ea748dc9b8804466"
+  },
+  "changed_paths": [
+    "world/include/ngl/world_navigation.hpp",
+    "world/src/world_navigation.cpp",
+    "world/tests/world_navigation_test.cpp",
+    "app/src/main/cpp/main.cpp",
+    "LATEST_CHECKPOINT.md"
+  ],
+  "implementation": {
+    "summary": "Added FileWorldPositionStore as a local resume preference separate from Chronicle and EventLedger.",
+    "storage": "Bounded versioned location-ID record in Android app-private internalDataPath; file fsync, same-directory atomic rename, parent-directory fsync.",
+    "validation": "Read validates the stored ID against the current InstitutionalWorldCatalog; malformed, oversized, corrupt, or unknown locations return no trusted location.",
+    "fallback": "Missing state initializes and saves Guild Hall. Corrupt/unreadable state falls back to Guild Hall without trusting or automatically overwriting it.",
+    "integration": "Successful adjacent movement saves the current location. Footer explicitly says POSITION SAVED / NOT VISIT EVIDENCE.",
+    "non_progression": "No Chronicle event, visit evidence, quest completion, XP, inventory, skill, approval, authority, or world adjudication is created."
+  },
+  "commits": [
+    "2647a5a8d6fb48a65e77971addf428b217ca9dfa",
+    "5bee38c6aa73770581209f24c4141fe6f45b4e85",
+    "941be7a451a412fc1dd1890f09b6014beaa78b22",
+    "ef3c4bb523950f68a6c3c1f0081a05fb2d5cc042",
+    "ef07b5a1925b38b4340216c30b6300a79d9588ac",
+    "7d2089dc429947f2502252eb12711c3a57189e6d",
+    "4ec3bb1a6d8b511ff862ccd6f30ef9c963c305f9",
+    "fbdc00a8716fefaaff89032cf5953cafe51ab211"
+  ],
+  "verification": {
+    "world_runtime_run": 52193718825,
+    "world_runtime_result": "SUCCESS; CMAKE_RELEASE_CONFIGURE_PASS; CPP17_BUILD_PASS; CTEST_5_OF_5_PASS",
+    "world_runtime_log_inspected": true,
+    "process_restart_regression": "Separate child process writes the location, exits, and a new parent-side store instance reads/restores it.",
+    "android_code_head_run": 52193540141,
+    "android_code_head_result": "SUCCESS; NDK/CMAKE COMPILE FOR ALL CONFIGURED ABIS; GRADLE DEBUG APK ASSEMBLY; CHECKSUM; ARTIFACT UPLOAD",
+    "apk_sha256": "e2d59d8984e3c4775cb82f9a7bef4186b4553f23c5b6fa434c46ecf30e2e9b34",
+    "artifact_id": 18008989023,
+    "artifact_zip_sha256": "b5d5c4976752319af3c6d33e96be00f22ade709718fbf28c7ca8a04e8768bc5d",
+    "latest_head_android_run": 52193821141,
+    "latest_head_android_status": "IN_PROGRESS_AT_RECORD_CREATION",
+    "local_build": "NOT_RUN",
+    "physical_device": "NOT_TESTED"
+  },
+  "donor_reinspection": {
+    "guild_hall_pr195": "Read current PR metadata and collaborator-response/contracts patch: bounded packets, exact role schemas, duplicate-JSON-key rejection, response validation for human review only; no model truth/authority/progression.",
+    "townsquare_pr349": "Read current PR metadata and changed-file list: bounded Commons posts, private reports, Founder-only moderation with append-only history, no XP/evidence/authority.",
+    "armor_bearer_pr830": "Read current PR metadata and changed-file list: descriptor-based snapshots, accessor/proxy-safe fail-closed projection and hostile input tests."
+  },
+  "alpha1_reinspection": {
+    "pr842_head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+    "pr842_status": "OPEN_DRAFT_UNMERGED",
+    "founder_protocol_gate": "PASS",
+    "verify_and_genesis": "PASS",
+    "browser": "FAIL; Contradiction Clerk bounded-adversary locator missing",
+    "quest_board": "FAIL; transfer-refusal inspection locator missing",
+    "android": "FAIL; Source Observatory read-only journey records unexpected Overlook discovery; renderer-process crash root cause unknown"
+  },
+  "failures_and_limitations": [
+    "No physical Android installation or force-stop/relaunch test.",
+    "No authenticated actor identity or production evidence verifier.",
+    "No Chronicle event submission UI.",
+    "No offline multi-device synchronization or multiplayer.",
+    "No live LLM NPC transport.",
+    "Latest PR-head Android workflow remained pending at record creation."
+  ],
+  "authority": {
+    "merged": false,
+    "released": false,
+    "deployed": false,
+    "spending": 0,
+    "credentials_or_permissions_changed": false,
+    "founder_key_or_trust_changed": false,
+    "canonical_game_state_changed": false
+  },
+  "next_action": "Inspect terminal result of latest-head Android workflow 52193821141. If it passes, update this run's addendum and Worker B state. Next product gate is physical-device install/force-stop/relaunch acceptance; do not infer it from hosted APK CI."
+}
