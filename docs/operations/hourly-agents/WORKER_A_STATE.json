@@ -5,9 +5,9 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 61,
+  "state_revision": 62,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN_11_IMPLEMENTED; PR21_EXACT_HEAD_WORKFLOW_52318714431_IN_PROGRESS; CONTINUITY_READBACK_VERIFIED",
+  "transition_status": "RUN_11_IMPLEMENTED; LOCAL_8_OF_8_PASS; HOSTED_WORKFLOW_52318714431_INSTRUMENTATION_IN_PROGRESS; CHECKPOINT_READBACK_VERIFIED",
   "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
@@ -47,7 +47,7 @@
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1442Z-11",
-    "status": "IMPLEMENTED; LOCAL_8_OF_8_PASS; HOSTED_ANDROID_CI_IN_PROGRESS; CONTINUITY_READBACK_VERIFIED",
+    "status": "IMPLEMENTED; LOCAL_8_OF_8_PASS; HOSTED_ANDROID_INSTRUMENTATION_IN_PROGRESS; CONTINUITY_READBACK_VERIFIED",
     "objective": "Repair PR21 process-restart harness after exact-head workflow 52307072496 found zero instrumentation runners after Gradle connectedDebugAndroidTest teardown.",
     "completed_at": "2026-12-28T14:54:00Z",
     "result": "Added explicit installation of the generated androidTest APK before direct instrumentation, plus a reusable runner helper and eight fail-closed fixture tests. PR21 head 082c8169b08e51c134a32264dbf6a8e9cb59e67d.",
@@ -63,12 +63,12 @@
         "commit": "082c8169b08e51c134a32264dbf6a8e9cb59e67d",
         "workflow": 52318714431,
         "status": "IN_PROGRESS",
-        "observed": "Runner fixture, crash-symbolization fixture, APK helper fixture, Java/Gradle/SDK, NDK/CMake, AVD creation and KVM passed; emulator startup in progress."
+        "observed": "Hosted regression helper, Java/Gradle/SDK, NDK/CMake, AVD, KVM, and emulator startup passed; process-restart instrumentation is now IN_PROGRESS. Runner result pending."
       },
       "physical_device": "NOT_TESTED"
     },
     "founder_authorization": "PR16 is closed/unmerged Experiment 001, not the live self-signing defect. Current main authorizationEvent uses host-configured trust and durable nonce consumption, but game/server.mjs does not call it and /api/decisions/choose remains fail-closed HTTP 503. Founder trust NOT_ENROLLED. PR441 and PR164 candidate branches diverge from current main by 1370 and 1588 commits respectively; no security candidate merged or enrolled.",
-    "next_action": "Poll workflow 52318714431; verify test APK installation, unique runner, direct JUnit pass, exact position bytes before and after relaunch, APK install/launch, checksum and artifact. If process persistence passes, coordinate a tap-driven non-default location persistence test with Worker B."
+    "next_action": "Poll workflow 52318714431 and inspect direct instrumentation runner install/discovery, JUnit output, exact persisted bytes before and after relaunch, APK smoke, checksum and artifacts. Then coordinate a tap-driven non-default position test with Worker B."
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1442Z-11.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
@@ -81,9 +81,8 @@
     "Worker B owns PR18 renderer/gameplay source; next touch-driven test must preserve that ownership."
   ],
   "next_action": "Poll workflow 52318714431 to terminal status and inspect direct instrumentation output. Require test APK install, one matching runner, JUnit success, pre-launch record existence, exact post-launch byte equality, packaged APK smoke, checksum and artifacts. Then coordinate a non-default player-position persistence test with Worker B.",
-  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1335Z-13-ADDENDUM-02.json",
+  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1442Z-11-ADDENDUM-01.json",
   "last_run_record_addenda": [
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1335Z-13-ADDENDUM-01.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1335Z-13-ADDENDUM-02.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1442Z-11-ADDENDUM-01.json"
   ]
 }
