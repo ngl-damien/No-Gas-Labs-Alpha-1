@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 37,
+  "state_revision": 38,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "TARGET_READY; OBJECTIVE_REPORT_SUBMISSION_CONCURRENCY_HARDENING_HOST_VERIFIED",
-  "phase": "VERIFYING",
+  "transition_status": "TARGET_READY; NATIVE_RGBA_SURFACE_BOUNDS_HARDENING_HOST_VERIFIED; EMULATOR_INSTRUMENTATION_PENDING",
+  "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -19,16 +19,16 @@
     "default_branch": "main",
     "root_agents_path": "AGENTS.md",
     "root_agents_status": "PRESENT_ON_MAIN; READ_IN_FULL",
-    "target_protocol_status": "GREENFIELD_BOOTSTRAP_COMPLETE; CHECKPOINT_AND_RELAY_PROPOSAL_READ; WORKER_B_STATE_REHYDRATED",
-    "source_inspection": "CURRENT_MAIN; PR12_NATIVE_WORLD; PR14_POSITION_PERSISTENCE; PR16_ACTIONABLE_OBJECTIVES; PR13_ICRH_AND_PR15_ANDROID_BRIDGE_OWNER_A; DONOR_PR195_PR349_PR830",
+    "target_protocol_status": "GREENFIELD_BOOTSTRAP_COMPLETE; PR6 CONTINUITY PROPOSAL READ; WORKER_A_HANDOFF REHYDRATED",
+    "source_inspection": "CURRENT_MAIN; PR17/PR18 OBJECTIVE REPORT PIPELINE; PR15 WORKER_A ANDROID DIAGNOSTICS; ALPHA1 PR842 CI; DONOR PR195/349/830",
     "last_verified_main_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a",
-    "work_branch": "fix/world-report-main-thread-queue-20261228-run12",
-    "work_pr": 17,
-    "work_head": "f041a93d499ebf8351d50ab2c87650c5dabd5bfc",
-    "application_code_head": "e71c6c3875ef766bb83249c31210e8493fba03f3",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; EXACT_PR_HEAD_WORLD_RUNTIME_7_OF_7_PASS; EXACT_PR_HEAD_ANDROID_APK_BUILD_SUCCESS; MERGEABLE_OBSERVED",
+    "work_branch": "fix/world-report-queue-retain-on-storage-failure-20261228-run13",
+    "work_pr": 18,
+    "work_head": "1ad0e6b67e870f4bf5bfb87ee56b4492002314c9",
+    "application_code_head": "1ad0e6b67e870f4bf5bfb87ee56b4492002314c9",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; MERGEABLE; EXACT_HEAD_WORLD_RUNTIME_8_OF_8_PASS; ANDROID_APK_BUILD_SUCCESS; EMULATOR_INSTRUMENTATION_NOT_RUN",
     "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
-    "selected_objective": "Complete the first real player objective-report loop: native objective entry, bounded C++ validation, local append-only Chronicle retention, and inspection in the Evidence Archive without progression side effects.",
+    "selected_objective": "Harden the first native Android world render after a symbolicated Surface::rect SIGSEGV, with RGBA format request, buffer metadata validation, overflow-safe raster bounds, and host regression coverage.",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a"
   },
   "scheduler_observation": {
@@ -40,62 +40,69 @@
     "invocation": "EXACT_TASK_TITLE_MATCHED_TO_WORKER_B"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WB-2026-12-28-AUTO-20261228T062057Z-13",
     "claimed_at": "2026-12-28T06:20:57Z",
-    "expires_at": "2026-12-28T07:15:57Z",
-    "note": "Lease claimed after initial source action; procedural deviation recorded. No competing Worker B lease was present at re-read."
+    "released_at": "2026-12-28T06:22:44Z",
+    "note": "Lease released after exact-head CTest 8/8, Android APK build pass, immutable run record and PR handoff comments were recorded."
   },
   "last_run": {
-    "run_id": "NGL-WB-2026-12-28-AUTO-20261228T041825Z-12",
-    "status": "COMPLETE; EXACT_PR_HEAD_WORLD_RUNTIME_7_OF_7_PASS_AND_ANDROID_APK_BUILD_SUCCESS",
-    "objective": "Harden the native Android objective-report submission path so JNI callbacks cannot concurrently mutate the Chronicle or non-atomic UI state, and stale Activity callbacks cannot dereference a destroyed AppState.",
-    "work_pr": 17,
-    "pr_head": "8adae6e5fcea6d7d2a67b3b9cfa2dbfb1ca6dcf9",
-    "application_code_head": "e71c6c3875ef766bb83249c31210e8493fba03f3",
-    "world_runtime": {
-      "workflow_id": 52224272971,
-      "status": "SUCCESS",
-      "ctest": "7/7 PASS"
-    },
-    "android_code_head": {
-      "workflow_id": 52223781247,
-      "status": "SUCCESS",
-      "apk_sha256": "ae71462535c199baa87a4801da11e8ea53e975e945d81578ba9777eec745834f",
-      "artifact_id": 18020923587
-    },
-    "android_latest_pr_head": {
-      "workflow_id": 52224016396,
-      "status": "IN_PROGRESS at 2026-12-28T04:26:29Z"
+    "run_id": "NGL-WB-2026-12-28-AUTO-20261228T062057Z-13",
+    "status": "COMPLETE_WITH_EXACT_HEAD_HOST_AND_ANDROID_BUILD_PASS; EMULATOR_INSTRUMENTATION_PENDING",
+    "objective": "Diagnose and harden native Android renderer's first full-screen buffer write after Worker A's symbolicated Surface::rect/std::fill crash; preserve Worker A instrumentation ownership.",
+    "work_pr": 18,
+    "pr_head": "1ad0e6b67e870f4bf5bfb87ee56b4492002314c9",
+    "commits": [
+      "882a54933b5c8f6bc068d20d8bfa1cd9e5686489",
+      "1ad0e6b67e870f4bf5bfb87ee56b4492002314c9"
+    ],
+    "verification": {
+      "world_runtime": {
+        "workflow": 52238600513,
+        "status": "SUCCESS",
+        "ctest": "8/8 PASS"
+      },
+      "android": {
+        "workflow": 52238600532,
+        "status": "SUCCESS",
+        "apk_sha256": "10e91417c5b433ba246caad5e3b6d98d9fe74818fb71139762f90b88af3c3938",
+        "artifact_id": 18026743649
+      },
+      "exact_head": "1ad0e6b67e870f4bf5bfb87ee56b4492002314c9",
+      "instrumentation": "NOT_RUN_ON_PR18_HEAD",
+      "physical_device": "NOT_TESTED",
+      "local_tests": "NOT_RUN"
     },
     "cross_worker": {
-      "pr": 15,
-      "workflow_id": 52218356088,
-      "status": "FAILURE; 16/17 pass; instrumentation process crash; Worker A owned"
+      "worker_a_pr": 15,
+      "worker_a_head": "c4dee6d4573fd9ea32272abcf7039ebcd4c0afa6",
+      "workflow": 52233613598,
+      "result": "FAILURE; 16/17 instrumentation tests passed; nativeWorkspaceCardTapPersistsThroughJniBridge SIGSEGV in Surface::rect/std::fill",
+      "diagnostics_artifact": 18025037230,
+      "handoff_comment": 8141402901,
+      "worker_a_files_changed": false
     },
-    "physical_device": "NOT_TESTED",
-    "alpha1_pr842": "OPEN_DRAFT_UNMERGED; Browser, Quest Board, Android acceptance fail.",
-    "android": {
-      "workflow_id": 52224272978,
-      "status": "SUCCESS",
-      "apk_sha256": "2b330bb094d293e208016ba949a1726db0e4205bbe10f299cd6598a8faff0964",
-      "artifact_id": 18020799518,
-      "artifact_zip_sha256": "35db0c37754da686289ec69b913177cbed765a3c7e48ebc0579bb0df17da4f2c"
+    "alpha1_pr842": {
+      "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "browser": "FAIL",
+      "quest_board": "FAIL",
+      "android": "FAIL",
+      "founder_protocol_gate": "PASS in 52144038216; another run failed"
     },
-    "latest_pr_head": "f041a93d499ebf8351d50ab2c87650c5dabd5bfc",
-    "instrumentation": "NOT_RUN_BY_ANDROID_BUILD_WORKFLOW"
+    "donor_review": "PR195 Guild bounded multi-agent packets; PR349 TownSquare Commons; PR830 fail-closed Armor Bearer projections. Read-only; no transplant this run."
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T041825Z-12.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T062057Z-13.json",
   "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T041825Z-12-ADDENDUM-01.json",
-  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/17",
-  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/17#issuecomment-8139110157",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/18",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/15#issuecomment-8141402901",
   "blockers": [
-    "NO_PHYSICAL_ANDROID_INSTALLATION_OR_TOUCH_AND_ARCHIVE_ACCEPTANCE",
-    "NO_AUTHENTICATED_ACTOR_IDENTITY_OR_PRODUCTION_EVIDENCE_VERIFIER",
-    "NO_MULTIPLAYER_OR_OFFLINE_MULTI_DEVICE_SYNC",
-    "NO_LIVE_LLM_NPC_TRANSPORT",
-    "PR15_WORKER_A_ANDROID_NATIVE_TAP_INSTRUMENTATION_FAILURE_REMAINS_OPEN",
-    "ALPHA1_PR842_BROWSER_QUEST_BOARD_AND_ANDROID_ACCEPTANCE_FAILURES_REMAIN_OPEN"
+    "PR18 renderer hardening has not yet been exercised by the crash-reproducing emulator instrumentation journey; exact Surface::rect invalid-buffer cause remains unknown.",
+    "No physical Android installation or Moto G Play acceptance.",
+    "Pending report queue remains in-memory; process death before Chronicle acknowledgement can lose pending work.",
+    "No authenticated actor identity or independent artifact verifier.",
+    "No deterministic quest progression, multiplayer or offline multi-device synchronization.",
+    "Alpha-1 PR842 Browser, Quest Board and Android acceptance lanes remain failing."
   ],
   "next_action": "Keep PR #17 draft/open/unmerged for Founder review. Next gameplay work: authenticated actor/session provenance and independently verifiable artifact references before deterministic progression; separately obtain physical Android acceptance. Worker A retains PR #15."
 }
