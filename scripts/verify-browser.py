@@ -262,6 +262,11 @@ def talk_to_local_npc(page, role, institution, timeout=30000):
         timeout=timeout
     )
     expect(control).to_have_count(1)
+    # The NPC control group is intentionally collapsed until keyboard focus
+    # enters it. Focus the real accessible button first; the production
+    # focusin handler reveals the group. This is not a synthetic DOM click and
+    # keeps the subsequent Approach/Talk actions as real pointer interactions.
+    control.focus()
     expect(control).to_be_visible()
     expect(control).to_be_enabled()
 
