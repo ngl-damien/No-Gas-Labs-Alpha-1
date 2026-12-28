@@ -1552,8 +1552,15 @@ export class PixelWorldView extends WorldView {
     const nearest = this.nearest(id, 'npc');
     if (nearest?.type !== 'npc') return;
     const interactionRadius = Number.isFinite(nearest.interactionRadius) ? nearest.interactionRadius : 160;
-    if (nearest.distance < interactionRadius) this.interact(id, 'npc');
-    else this.goTo(id, 'npc');
+    if (nearest.distance < interactionRadius) {
+      this.interact(id, 'npc');
+      // Once the NPC workbench opens, dismiss the floating control tray so it
+      // cannot remain above and intercept unrelated world/quest controls.
+      this.setNpcControlsVisible(false);
+      this.npcControlButtons?.get?.(nearest.roleId)?.blur?.();
+    } else {
+      this.goTo(id, 'npc');
+    }
   }
 
   resize() {
