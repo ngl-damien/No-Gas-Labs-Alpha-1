@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WB-2026-12-28-AUTO-20261228T031241Z-11",
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "run_number": 11,
+  "started_at_utc": "2026-12-28T03:12:41Z",
+  "closed_at_utc": "2026-12-28T03:22:00Z",
+  "status": "COMPLETE",
+  "target": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "base_branch": "main",
+    "base_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "branch": "feat/actionable-institutional-objectives-20261227-run11",
+    "pull_request": 16,
+    "pull_request_url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/16",
+    "latest_pr_head": "b0db62f74ebe168a3f51bec4dbb4f9d145a8c49c",
+    "last_verified_application_code_head": "c3a37fe29732094d0d3bb419bcef92c59ccc6db1",
+    "state": "OPEN_DRAFT_UNMERGED",
+    "mergeable_observed": true
+  },
+  "authority_and_bootstrap": {
+    "alpha1_repository": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "alpha1_role": "STEERING_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "greenfield_role": "SUBSTANTIVE_MMORPG_IMPLEMENTATION",
+    "governing_docs_read": [
+      "AGENTS.md",
+      "docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "docs/institution/INSTITUTIONAL-CHARTER.md",
+      "docs/institution/FEATHERSTONIAN-PARADOX.md",
+      "docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md",
+      "docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md",
+      "docs/operations/hourly-agents/TRANSITION_MANIFEST.json",
+      "docs/operations/hourly-agents/WORKER_A_STATE.json",
+      "docs/operations/hourly-agents/WORKER_B_STATE.json",
+      "Greenfield AGENTS.md, README.md, ARCHITECTURE.md, IMPLEMENTATION-PLAN.md",
+      "Greenfield PR #6 checkpoint and continuity relay proposal",
+      "Greenfield Worker B state branch and prior run record"
+    ],
+    "nested_agents_files_in_touched_app_world_docs_paths": "CHECKED; NONE FOUND",
+    "ownership": "Worker B's PR #16 gameplay branch updated; Worker A PR #13/#15 and state untouched."
+  },
+  "implementation": {
+    "outcome": "Native player-authored objective report submission retained in local non-progression Chronicle.",
+    "files_added": [
+      "world/include/ngl/world_submission.hpp",
+      "world/src/world_submission.cpp",
+      "world/tests/world_submission_test.cpp",
+      "app/src/main/java/com/nogaslabs/greenfield/ObjectiveEntryActivity.java"
+    ],
+    "files_updated": [
+      "world/CMakeLists.txt",
+      "app/src/main/cpp/main.cpp",
+      "app/src/main/AndroidManifest.xml",
+      "world/README.md",
+      "LATEST_CHECKPOINT.md"
+    ],
+    "behavior": [
+      "Objective hitboxes in the native location screen open a native multiline Android entry dialog.",
+      "C++ submission boundary verifies quest/objective catalog membership.",
+      "Blank, oversized, malformed, and unbounded input rejected.",
+      "Accepted report is retained as proposal_submitted in the existing local Chronicle.",
+      "Evidence Archive can inspect the retained report through existing history rendering.",
+      "Exact retries are idempotent; event-ID/content conflicts rejected.",
+      "Corrupt/unavailable Chronicle fails closed."
+    ],
+    "provenance_boundary": {
+      "actor_label": "local-device-session",
+      "actor_authenticated": false,
+      "timestamp": "Device clock claim only; not trusted.",
+      "declared_provenance": "unknown",
+      "evidence_refs": [],
+      "progression_effect": false,
+      "calls_evidence_verifier": false,
+      "calls_event_ledger": false,
+      "grants_xp_inventory_skills_or_completion": false,
+      "authority_or_approval_effect": false
+    },
+    "code_commits": [
+      "30ea4cc3d23043569d8829143c7b9f2e5f9a2a06",
+      "d499c0acfd9dd77a51c22e99e2a73472a6cf6fea",
+      "0db5a5e29269b598c9b686ce48fd62baffed7079",
+      "1c99454f728b3af5a2db5ac7bf7776268eb85242",
+      "f135f29b0910535a09cca73f012ba9645f4554f5",
+      "37608878068a5bbc55d28bea852c7572b25d7190",
+      "c3a37fe29732094d0d3bb419bcef92c59ccc6db1",
+      "79ecdd3bee912e1260977b90fa75edd26524136e",
+      "b0db62f74ebe168a3f51bec4dbb4f9d145a8c49c"
+    ]
+  },
+  "verification": {
+    "world_runtime": {
+      "workflow_id": 52216070362,
+      "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52216070362",
+      "status": "SUCCESS",
+      "ctest": "6/6 PASS",
+      "includes": "world_submission_tests",
+      "log_inspected": true
+    },
+    "android": {
+      "workflow_id": 52216070340,
+      "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52216070340",
+      "status": "SUCCESS",
+      "gradle_debug_apk": "SUCCESS",
+      "checksum_step": "SUCCESS",
+      "artifact_upload": "SUCCESS",
+      "apk_sha256": "6a3be7788cb643965839d54feee7b7e118987a965129e04599dd05f96433ae43",
+      "artifact_id": 18017912868,
+      "artifact_zip_sha256": "4ce26e9b1d633ab306afaaa2d542a2de30e81e64c9237d28e2f6e3dd588b7fcf",
+      "log_inspected": true
+    },
+    "local_build_and_tests": "NOT_RUN",
+    "physical_android_installation": "NOT_TESTED",
+    "native_dialog_touch_input_archive_roundtrip": "NOT_TESTED"
+  },
+  "donor_review": {
+    "guild_hall_pr195": "Source-bound bounded multi-agent packets, exact role schemas and packet-reference validation; human review only. Read-only; not transplanted wholesale.",
+    "townsquare_pr349": "Commons posts, private reports, Founder moderation, append-only history, no XP/evidence/truth verdict. Read-only; not transplanted wholesale.",
+    "armor_bearer_pr830": "Own-data-descriptor snapshots and fail-closed hostile-projection handling. Read-only; not transplanted wholesale.",
+    "reuse": "Greenfield Chronicle append-only/idempotency and existing catalog objective definitions."
+  },
+  "residual_blockers": [
+    "No physical-device installation or touch/IME/Archive acceptance.",
+    "No authenticated actor identity/session provenance.",
+    "No production independently observable evidence verifier for report artifacts.",
+    "No offline multi-device synchronization or multiplayer.",
+    "No live LLM NPC transport.",
+    "Worker A PR #15 Android instrumentation/input-injection failure remains separately owned and untouched."
+  ],
+  "disposition": {
+    "merge": "NOT PERFORMED",
+    "release": "NOT PERFORMED",
+    "deployment": "NOT PERFORMED",
+    "external_publication": "NOT PERFORMED",
+    "spending": 0,
+    "credentials_permissions_or_key_trust_changes": "NONE",
+    "scheduler_prompt_or_schedule_changes": "NONE",
+    "protected_authority_or_canonical_world_mutation": "NONE",
+    "next": "Physically test objective dialog and Archive round-trip; then implement authenticated actor provenance and independent artifact verification before progression."
+  }
+}
