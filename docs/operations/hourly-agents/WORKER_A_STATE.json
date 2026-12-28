@@ -5,9 +5,9 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 81,
+  "state_revision": 82,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 12 EXTENSION — INVESTIGATE PR #23 ANDROID INSTRUMENTATION FAILURE",
+  "transition_status": "RUN 12 EXTENSION — PR23 ACCESSIBILITY CORRECTION COMMITTED; SECOND ANDROID CI IN PROGRESS",
   "phase": "WORKING",
   "observed_on": "2026-12-28",
   "source_repository": {
@@ -24,8 +24,8 @@
     "last_verified_main_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "work_branch": "test/android-objective-report-acceptance-20261228-run12",
     "work_pr": 23,
-    "work_head": "ff885247cc06bea4747797a6d8800ffe44e81d7f",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; TEST-ONLY CHILD OF PR #22; ANDROID WORKFLOW 52411962393 IN PROGRESS AT CLOSEOUT; NO PASS CLAIM",
+    "work_head": "e4fe3dbfc79d4b05e227c87868c48fa38d592e9a",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; FIRST ANDROID WORKFLOW 52411962393 FAILED IN ACCESSIBILITY TEST HELPER; CORRECTION COMMITTED; SECOND WORKFLOW 52412738142 IN PROGRESS; NO REPORT ACCEPTANCE CLAIM",
     "last_verified_head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a"
   },
   "scheduler_observation": {
@@ -69,10 +69,25 @@
       "branch": "test/android-objective-report-acceptance-20261228-run12",
       "head": "ff885247cc06bea4747797a6d8800ffe44e81d7f",
       "workflow": 52411962393,
-      "status": "IN_PROGRESS_AT_CLOSEOUT",
+      "status": "FIRST_ANDROID_ATTEMPT_FAILED_IN_TEST_HELPER; CORRECTION_COMMITTED; SECOND_ATTEMPT_IN_PROGRESS",
       "result": "NOT YET OBSERVED",
       "addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-01.json",
-      "next_action": "Inspect workflow 52411962393 to terminal status; if failed, inspect logs/artifacts and correct only test code; if passed, record exact-head evidence."
+      "next_action": "Inspect workflow 52411962393 to terminal status; if failed, inspect logs/artifacts and correct only test code; if passed, record exact-head evidence.",
+      "first_attempt": {
+        "workflow": 52411962393,
+        "status": "FAILURE",
+        "failure": "EditText found and populated; Retain report positive action not found in accessibility tree. No report submission occurred; no product/runtime defect established.",
+        "job_id": 162125945526,
+        "artifact_id": 18098423696
+      },
+      "correction_commit": "e4fe3dbfc79d4b05e227c87868c48fa38d592e9a",
+      "second_attempt": {
+        "workflow": 52412738142,
+        "head": "e4fe3dbfc79d4b05e227c87868c48fa38d592e9a",
+        "status": "IN_PROGRESS",
+        "last_observed": "SDK setup completed; NDK/CMake/emulator provisioning in progress",
+        "result": "NOT YET OBSERVED"
+      }
     }
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12.json",
@@ -84,7 +99,7 @@
     "Founder trust NOT_ENROLLED; live signed Decision route remains fail-closed/not integrated.",
     "Alpha-1 PR #848 contains pre-bootstrap Worker A product/test edits; quarantine pending Founder review."
   ],
-  "next_action": "Wait for workflow 52411962393 job to finish, retrieve logs/artifacts, identify exact failure, fix only test code, and rerun exact head. Update addendum/checkpoint/relay and release lease.",
+  "next_action": "Inspect workflow 52412738142 to terminal status. If it fails, inspect diagnostics and repair only test code; if it passes, record exact-head report/inbox/Chronicle/ack/restart evidence. No C++ or Worker B ownership changes.",
   "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T223642Z-11-ADDENDUM-01.json",
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-01.json",
@@ -95,6 +110,7 @@
   ],
   "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
   "last_run_addenda": [
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-01.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-01.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-02.json"
   ]
 }
