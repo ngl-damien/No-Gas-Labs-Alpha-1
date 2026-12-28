@@ -55,7 +55,7 @@
     "verification": {
       "local_tests": "NOT_RUN_CONNECTOR_ONLY_SESSION",
       "workflow": 52339601400,
-      "workflow_status": "IN_PROGRESS",
+      "workflow_status": "IN_PROGRESS; all four shell helper suites PASS; Android emulator stages pending",
       "helper_regression": "PASS",
       "native_symbolization": "PASS",
       "apk_helper": "PASS",
@@ -64,7 +64,8 @@
       "android_movement": "PENDING",
       "process_restart": "PENDING",
       "apk_checksum": "PENDING",
-      "physical_device": "NOT_TESTED"
+      "physical_device": "NOT_TESTED",
+      "repository_tree_repair": "VERIFIED: compare 9a3d...bb025 shows only workflow modification plus two new helper files; no repository files deleted."
     },
     "founder_authorization": "No merges, deployments, releases, credentials, trust anchors, permissions, Founder decisions, or canonical world state changes. Alpha-1 PR16 remains superseded; live decision route remains fail-closed and Founder trust NOT_ENROLLED.",
     "next_action": "Poll workflow 52339601400. Inspect the full emulator movement and restart stages, exact position bytes, APK checksum and artifacts. If workflow failure occurs, inspect exact job logs before further edits. Physical-device acceptance remains separate."
@@ -85,5 +86,8 @@
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-02.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-03.json"
   ],
-  "last_verified_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f"
+  "last_verified_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+  "last_run_addenda": [
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1639Z-11-ADDENDUM-01.json"
+  ]
 }
