@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+  "worker": "B",
+  "task_title": "Build NGL MMORPG",
+  "run_id": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
+  "started_at": "2026-12-28T15:12:45Z",
+  "completed_at": "2026-12-28T15:23:30Z",
+  "repository_routing": {
+    "alpha1": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "alpha1_role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "greenfield": "ngl-damien/Greenfield-Foundation-",
+    "greenfield_role": "SUBSTANTIVE_NATIVE_ANDROID_AND_MMORPG_IMPLEMENTATION_TARGET",
+    "alpha1_main_sha": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "greenfield_main_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "note": "The current transition directive routes this task to Greenfield. No Alpha-1 product code or PR was modified in this run."
+  },
+  "bootstrap": {
+    "alpha1_governing_sequence": "Read in prescribed order: AGENTS, shared scheduler protocol, Charter, Featherstonian Paradox, continuity relay in bounded chunks, Above-and-Beyond Protocol, transition directive, manifest, Worker A and Worker B states.",
+    "greenfield_sequence": "Read root AGENTS, README, ARCHITECTURE, IMPLEMENTATION-PLAN, ICRH protocol, and PR #6 checkpoint plus complete continuity relay.",
+    "greenfield_project_manager": "PROJECT_MANAGER.md absent on main.",
+    "greenfield_mainline_checkpoint": "LATEST_CHECKPOINT.md and CONTINUITY_RELAY.md absent on main; latest Worker A proposal PR #6 was read in full."
+  },
+  "baseline": {
+    "worker_b_state_revision": 41,
+    "worker_b_lease": "ACTIVE at start; released at closeout",
+    "pr18": {
+      "state": "OPEN_DRAFT_UNMERGED",
+      "branch": "fix/world-report-queue-retain-on-storage-failure-20261228-run13",
+      "prior_head": "6f1e4f6926e924a36a41a5d116656cfdbf8069aa",
+      "latest_head": "e9641b1647a03a1bf7c87b9c5482cf3a28a53239",
+      "mergeable": true,
+      "changed_paths": [
+        "world/include/ngl/world_submission_inbox.hpp",
+        "world/src/world_submission_inbox.cpp",
+        "world/tests/world_submission_inbox_test.cpp"
+      ]
+    },
+    "current_world_runtime": "9 CTest suites",
+    "current_android_baseline": "APK build-only workflow; no instrumentation or physical-device test"
+  },
+  "implementation": {
+    "objective": "Remove redundant full-journal reads from durable inbox enqueue and acknowledgement while preserving idempotency, missing-journal status, capacity, and corruption behavior.",
+    "changes": [
+      "load_pending_unlocked can return the already validated journal snapshot to its caller.",
+      "enqueue uses that snapshot for event-ID exact-replay/conflict detection rather than issuing a second read_all().",
+      "acknowledge uses that snapshot to locate the pending event rather than issuing a second read_all().",
+      "FileWorldHistoryStore append-time exclusive lock, full scan, exact idempotency check, append, fsync, and cross-process protection remain unchanged.",
+      "Added CountingWorldHistoryStore regression coverage asserting one inbox snapshot read per enqueue, exact retry, event-ID conflict, acknowledgement, and peek.",
+      "Added a missing-journal acknowledgement regression to preserve the prior storage_error disposition."
+    ],
+    "commits": [
+      "8660464b305c879e1084460bcee9836d0252431c",
+      "f5e2ada69e1aee2a85edee1a802508211b0a36e8",
+      "df37faa066b15e4c668f3cccbde9f41ab433b573",
+      "6444cce264045a074e2ead2856f1b5190452aa1a",
+      "23d8562a8b37c66be8404081036fcf6831b05425",
+      "e9641b1647a03a1bf7c87b9c5482cf3a28a53239"
+    ],
+    "readback_blobs": {
+      "header": "0fe6f5c53c11ec1d83dd2b47a1829ed35393a23d",
+      "implementation": "1b58e11fd07ddcfc76e056d696528b5b3faf2aea",
+      "test": "ede0094b53254d3ea99f90e6654ca239769b6384"
+    },
+    "measured_impact": "One redundant full-journal read removed from each enqueue and acknowledgement call. No wall-clock latency claim; append() still performs its own locked journal scan."
+  },
+  "verification": {
+    "world_runtime": {
+      "workflow": 52324653976,
+      "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52324653976",
+      "status": "SUCCESS",
+      "ctest": "9/9 PASS",
+      "log_observation": "All nine CTest suites ran; world_submission_inbox_tests passed."
+    },
+    "android": {
+      "workflow": 52324653821,
+      "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52324653821",
+      "status": "SUCCESS",
+      "steps": "NDK/CMake setup, :app:assembleDebug, checksum, artifact upload all passed.",
+      "apk_sha256": "92a14fed902b433fd39533626cde72b49dfea543259c45e530bdbd1854a11265",
+      "artifact_id": 18063400180,
+      "artifact_size_bytes": 1832999,
+      "instrumentation": "NOT_RUN",
+      "physical_device": "NOT_TESTED"
+    },
+    "local_tests": "NOT_RUN; verification used exact-head hosted GitHub Actions.",
+    "source_readback": "PASS; all three changed files fetched from exact PR branch and blob SHAs recorded."
+  },
+  "donor_review": {
+    "guild_pr195": "Bounded, source-bound collaborator packets and strict response validation; read-only review.",
+    "townsquare_pr349": "Attributed Commons and retained moderation history; read-only review.",
+    "armor_bearer_pr830": "Fail-closed projections and hostile-input defenses; read-only review.",
+    "integration": "No donor code transplanted this run."
+  },
+  "limitations": [
+    "The inbox journal remains un-compacted and can grow with pending and acknowledgement records.",
+    "No real-device synchronous fsync latency measurement.",
+    "The JNI enqueue remains synchronous and performs durable file I/O before returning.",
+    "The FileWorldHistoryStore append-time locked scan remains.",
+    "No authenticated actor identity or independent artifact verifier.",
+    "No deterministic quest completion, XP, inventory, or skill progression.",
+    "No multiplayer or offline multi-device synchronization.",
+    "Physical Moto G Play acceptance not tested."
+  ],
+  "next_action": "Design a crash-safe, atomic inbox compaction protocol for the operational journal (not the canonical Chronicle), including cross-process exclusion, file and parent-directory fsync, crash-injection/restart tests, exact pending-order preservation, stable event IDs, and idempotent acknowledgement semantics. Separately plan on-device enqueue latency measurement. Do not add XP/progression or actor authority until independent verification and Founder-gate boundaries exist.",
+  "authority": {
+    "merges": 0,
+    "releases": 0,
+    "deployments": 0,
+    "external_publications": 0,
+    "spending": 0,
+    "credential_permission_changes": 0,
+    "key_trust_changes": 0,
+    "protected_authority_transitions": 0,
+    "canonical_game_state_mutations": 0
+  }
+}
