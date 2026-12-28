@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1145Z-11",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "date": "2026-12-28",
+  "objective": "Extend Greenfield Android acceptance from successful packaged APK launch to verified local world-position persistence across an actual application-process force-stop and relaunch.",
+  "repositories": {
+    "control_plane": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "target": "ngl-damien/Greenfield-Foundation-"
+  },
+  "bootstrap": {
+    "alpha1": [
+      "AGENTS.md",
+      "docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "docs/institution/INSTITUTIONAL-CHARTER.md",
+      "docs/institution/FEATHERSTONIAN-PARADOX.md",
+      "docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (read in consecutive ranges through EOF)",
+      "docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md",
+      "docs/operations/hourly-agents/TRANSITION_MANIFEST.json",
+      "WORKER_A_STATE.json",
+      "WORKER_B_STATE.json"
+    ],
+    "greenfield": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "PROJECT_MANAGER.md (404)",
+      "docs/operations/LATEST_CHECKPOINT.md on main (404; PR #6 checkpoint read)",
+      "docs/operations/CONTINUITY_RELAY.md on PR #6 branch"
+    ],
+    "nested_instructions_checked": [
+      "scripts/AGENTS.md (404)",
+      "scripts/ci/AGENTS.md (404)",
+      "app/AGENTS.md (404)",
+      "app/src/AGENTS.md (404)",
+      "app/src/androidTest/AGENTS.md (404)",
+      "app/src/androidTest/java/AGENTS.md (404)",
+      "app/src/androidTest/java/com/AGENTS.md (404)",
+      "app/src/androidTest/java/com/nogaslabs/AGENTS.md (404)",
+      "app/src/androidTest/java/com/nogaslabs/greenfield/AGENTS.md (404)"
+    ]
+  },
+  "baseline": {
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "pr21_previous_head": "a053e29133d8cb4787f2edc3b5c2350105737214",
+    "pr21_current_head": "c4b40fd513f11cb97c0bb13020180ebf92375164",
+    "pr18_worker_b_head": "6f1e4f6926e924a36a41a5d116656cfdbf8069aa",
+    "pr6_continuity_head": "e628d7c0dba3decd377f24f1468b01f32c3f8516",
+    "alpha1_historical_pr16": "CLOSED_UNMERGED",
+    "alpha1_historical_pr18": "CLOSED_MERGED",
+    "founder_trust": "NOT_ENROLLED",
+    "live_signed_decision_route": "SIGNED_DECISION_ROUTE_NOT_INTEGRATED"
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "action": "Rechecked prior PR21 exact head and inspected terminal Android job log.",
+      "evidence": "Workflow 52283976558 SUCCESS; APK install succeeded; fully qualified NativeActivity returned Status: ok; process PID 4469 remained live; APK SHA-256 b88e2325f1bf40aed5f93679a393e244afebe1c2fc80898a3dababbcc7c5d9e4; APK artifact 18046475051."
+    },
+    {
+      "cycle": 2,
+      "action": "Added Android instrumentation regression nativeWorldPositionSurvivesForceStopAndProcessRelaunch on existing PR21 branch.",
+      "commits": [
+        "3123733ae82e5715f379d3786be521c55901383a",
+        "c4b40fd513f11cb97c0bb13020180ebf92375164"
+      ],
+      "path": "app/src/androidTest/java/com/nogaslabs/greenfield/NativeWorldLaunchTest.java",
+      "behavior": [
+        "validate NGLPOS2 guild_hall record and FNV-1a checksum",
+        "capture exact position bytes",
+        "force-stop target app and assert pidof returns empty",
+        "relaunch app and assert identical position bytes and live attached Activity"
+      ],
+      "readback_blob": "6a8c4b5888cfae1a78871782ce49d3aaafd051d1"
+    },
+    {
+      "cycle": 3,
+      "action": "Reinspected current PR head, source read-back, Worker B ownership and exact-head CI.",
+      "evidence": "Workflow 52288650425 IN_PROGRESS; helper regression, Java/Gradle/SDK, NDK/CMake/emulator install, AVD and KVM setup passed; emulator startup IN_PROGRESS; new instrumentation and APK steps pending."
+    }
+  ],
+  "verification": {
+    "prior_exact_head": {
+      "workflow": 52283976558,
+      "status": "SUCCESS",
+      "apk_install_launch": "PASS",
+      "apk_sha256": "b88e2325f1bf40aed5f93679a393e244afebe1c2fc80898a3dababbcc7c5d9e4",
+      "apk_artifact_id": 18046475051,
+      "apk_archive_sha256": "e6c8a2e2f3ce35b1aead44a8377a45028074e692727403ad55e9b01943f30a81",
+      "diagnostics_artifact_id": 18046365187
+    },
+    "current_exact_head": {
+      "workflow": 52288650425,
+      "status": "IN_PROGRESS",
+      "observed": "helper tests PASS; emulator setup through KVM PASS; emulator startup IN_PROGRESS; instrumentation and APK smoke/checksum/upload pending"
+    },
+    "local_android_tests": "NOT_RUN",
+    "physical_device": "NOT_TESTED"
+  },
+  "authority": "No merge, release, deployment, external publication, spending, credential/permission change, key/trust enrollment, scheduler mutation, or canonical world-state change.",
+  "additional_cash_cost": 0,
+  "process_deviations": [
+    "Initial repository search/tool inventory occurred before the mandatory root AGENTS read; those pre-bootstrap repository observations were discarded. The full sequential bootstrap was then completed and the baseline restarted. No perfect procedural compliance is claimed."
+  ],
+  "next_actions": [
+    "Poll exact-head workflow 52288650425 to terminal status.",
+    "Inspect JUnit XML for both Android tests; require process-death test to pass.",
+    "Inspect force-stop/pidof and relaunch results, APK checksum and uploaded artifacts.",
+    "Repair only a demonstrated failure; keep PR21 and PR6 open/draft/unmerged.",
+    "Keep Alpha-1 Founder authorization fail-closed until Founder-controlled trust enrollment and explicit authorization."
+  ]
+}
