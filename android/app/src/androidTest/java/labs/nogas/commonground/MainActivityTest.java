@@ -274,8 +274,8 @@ public final class MainActivityTest {
 
         evaluate(activity,
                 "document.querySelector('[data-project-state-record-lead=\"pullRequests\"]').click(); 'prepare lead'");
-        // Reaching Source Observatory is navigation only. Enter through the
-        // same visibility-checked control helper used by the backup/restore journey.
+        // Route traversal may append landmark-discovery events. Entering the
+        // Source Observatory workbench itself must not create evidence or XP.
         String beforeEnter = evaluate(activity,
                 "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')");
         enterNearbyInstitution(activity, "source_observatory", "Source Observatory");
@@ -284,9 +284,9 @@ public final class MainActivityTest {
                 "document.getElementById('sheet-title').textContent === 'Source Observatory' && " +
                 "document.querySelector('[data-source-observatory-prefill-lead]') !== null && " +
                 "document.querySelector('[data-source-observatory-record-lead]') !== null");
-        assertEquals("explicitly entering Source Observatory is read-only",
-                beforeEnter,
-                evaluate(activity, "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')"));
+        String afterEnter = evaluate(activity,
+                "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')");
+        assertNavigationOnlyDiscovers(beforeEnter, afterEnter, "Source Observatory arrival");
         String beforeForm = evaluate(activity,
                 "JSON.parse(localStorage.getItem('ngl.common-ground.v2') || 'null')");
         evaluate(activity,
