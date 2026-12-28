@@ -54,3 +54,48 @@ test('an out-of-range NPC Approach preserves the tray for the separate Talk acti
     assert.deepEqual(events, ['approach']);
   });
 });
+
+test('NPC controls are mounted inside the app stacking context above the world canvas', () => {
+  const previous = globalThis.document;
+  const app = {
+    appendChild(child) { child.parentNode = this; }
+  };
+  const element = () => ({
+    style: {},
+    dataset: {},
+    children: [],
+    hidden: false,
+    disabled: false,
+    textContent: '',
+    setAttribute() {},
+    addEventListener() {},
+    appendChild(child) { this.children.push(child); }
+  });
+  globalThis.document = {
+    body: { classList: { contains: () => false } },
+    getElementById: id => id === 'app' ? app : null,
+    createElement: element
+  };
+  try {
+    const view = Object.create(PixelWorldView.prototype);
+    Object.assign(view, {
+      mapOverlayVisibility: true,
+      player: { x: 0, y: 0 },
+      guildNpcReadiness: []
+    });
+
+    view.createNpcControls();
+
+    assert.equal(view.npcControlGroup.parentNode, app);
+    assert.equal(view.npcControlGroup.style.position, 'absolute');
+    assert.equal(view.npcControlGroup.style.zIndex, '5');
+    view.setNpcControlsVisible(true);
+    assert.equal(view.npcControlGroup.style.pointerEvents, 'auto');
+    assert.equal(view.npcControlGroup.style.zIndex, '5');
+    view.setNpcControlsVisible(false);
+    assert.equal(view.npcControlGroup.style.pointerEvents, 'none');
+  } finally {
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  }
+});
