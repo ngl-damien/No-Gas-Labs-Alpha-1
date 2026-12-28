@@ -1,0 +1,37 @@
+{
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T0947Z-16",
+  "addendum": "02",
+  "recorded_at": "2026-12-28T09:49:00Z",
+  "update": "Hosted CI started on the exact PR20 head after the initial record.",
+  "workflow": {
+    "id": 52269108327,
+    "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52269108327",
+    "head": "27b1b0038fe5ac6f511ad524f4709f389f2cd0f5",
+    "status": "IN_PROGRESS",
+    "completed_steps": {
+      "Test Android native crash-address extraction": "SUCCESS",
+      "Set up Java": "SUCCESS",
+      "Set up Gradle": "SUCCESS",
+      "Set up Android SDK": "SUCCESS",
+      "Install Android NDK, CMake, and emulator": "SUCCESS",
+      "Create Android test emulator": "SUCCESS",
+      "Enable KVM access": "SUCCESS"
+    },
+    "current_step": "Start Android test emulator",
+    "pending": [
+      "Native instrumentation",
+      "Diagnostics capture",
+      "Diagnostics artifact upload",
+      "APK assembly/checksum/upload"
+    ],
+    "overall_conclusion": "NOT_AVAILABLE"
+  },
+  "greenfield_continuity": {
+    "checkpoint_commit": "b46504ed2856e4144079e5bc6826e5c6970203a7",
+    "checkpoint_blob": "dc28e8efd5086bccb520a7e868bebbc252d4921a",
+    "relay_commit": "74188759a06cdc3deb50ebdd6c09476e569566ae",
+    "relay_blob": "66f797b9998f15541f5c9b635784bb509689d376",
+    "readback_pending": "Next run must fetch back after this append; previous append was read back successfully."
+  },
+  "correction": "PR20 hosted verification is no longer wholly unobserved; only the helper test and setup steps are verified. Overall workflow remains in progress. The original immutable Run 16 record remains unchanged."
+}
