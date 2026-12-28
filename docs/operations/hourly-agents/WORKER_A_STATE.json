@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 41,
+  "state_revision": 42,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "WORKER_A_RUN15_CLAIMED; ANDROID_RENDERER_ACCEPTANCE_INTEGRATION",
-  "phase": "EXECUTING",
+  "transition_status": "RUN15_DRAFT_PR19_CREATED; EXACT_HEAD_ANDROID_INSTRUMENTATION_PENDING",
+  "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -36,45 +36,47 @@
     "schedule_modified": false
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T083822Z-15",
     "claimed_at": "2026-12-28T08:38:22Z",
     "expires_at": "2026-12-28T09:00:00Z",
-    "released_at": null,
-    "note": "Single-writer Worker A lease claimed before any source/checkpoint writes."
+    "released_at": "2026-12-28T08:46:00.386Z",
+    "note": "Worker A Run 15 handoff persisted; next run must poll exact-head PR #19 workflow before further implementation."
   },
   "last_run": {
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T0538Z-14",
-    "status": "COMPLETED_WITH_PR15_ABI_SPECIFIC_SYMBOLIZATION_COMMITTED; EXACT_HEAD_CI_IN_PROGRESS",
-    "objective": "Correct native crash symbolization so backtrace addresses are resolved only against the emulator's primary ABI; preserve Worker B ownership of the C++ renderer.",
-    "result": "PR #15 workflow diagnostics now query the emulator ABI and select only the matching unstripped native library. Exact prior run 52226720762 confirmed 17 instrumentation tests: 16 passed, one native process crash; JNI class-loader regression passed. Native crash maps to Surface::rect() at main.cpp:65. Exact-head workflow 52233613598 was in progress at last poll.",
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T083822Z-15",
+    "status": "COMPLETED_WITH_DRAFT_PR19_NATIVE_WORLD_ACCEPTANCE; CI_IN_PROGRESS",
+    "objective": "Establish emulator-backed acceptance for Worker B's current native world without modifying Worker B's C++ source.",
+    "result": "Created draft child PR #19 with a native launch/window-recreation instrumentation test and emulator-backed CI. Exact-head workflow 52259280322 was still installing Android NDK/CMake/emulator at final poll; no instrumentation result or APK is claimed.",
     "commits": [
-      "c4dee6d4573fd9ea32272abcf7039ebcd4c0afa6"
+      "cc71328be67ac5883613d5eeb162c4f1098d7863",
+      "db726c59732b5f079f89cf7fa770ef212bfb64e4",
+      "8971802ec3ad6da891ca21a293696b9c511412e0"
     ],
     "verification": {
-      "artifact_id": 18022108835,
-      "artifact_sha256": "289bbe6fd780a754900997193fa419b2cd913e73cb70c28105155eee3f12d92d",
-      "bash_n": "PASS",
-      "synthetic_primary_abi_selection": "PASS",
-      "synthetic_malformed_abi_fail_closed": "PASS",
-      "synthetic_missing_matching_library_fail_closed": "PASS",
-      "current_workflow": 52233613598,
-      "current_workflow_status": "IN_PROGRESS_AT_LAST_POLL",
-      "hosted_instrumentation": "PENDING",
-      "apk": "PENDING",
+      "pr18_world_runtime_run": 52248070721,
+      "pr18_world_runtime_conclusion": "success",
+      "pr18_android_build_run": 52248070697,
+      "pr18_android_build_conclusion": "success",
+      "pr19_android_workflow": 52259280322,
+      "pr19_status": "IN_PROGRESS_AT_LAST_POLL",
+      "pr19_instrumentation": "PENDING",
+      "pr19_diagnostics": "PENDING",
+      "pr19_apk": "PENDING",
       "local_gradle": "NOT_RUN"
-    }
+    },
+    "security": "Alpha-1 PR #16 closed/unmerged; PR #18 merged; issue #17 open. Live /api/decisions/choose remains fail-closed with SIGNED_DECISION_ROUTE_NOT_INTEGRATED. Trust anchor NOT_ENROLLED. Existing tests assert no mutation. No key/trust changes."
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0538Z-14.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T083822Z-15.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
-  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/15",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/19",
   "blockers": [
-    "PR15 nativeWorkspaceCardTapPersistsThroughJniBridge still crashes with SIGSEGV at Worker B-owned Surface::rect() main.cpp:65; exact invalid buffer cause unknown.",
-    "PR15 exact-head workflow 52233613598 has not yet completed; instrumentation and APK evidence pending.",
+    "PR #19 exact-head Android emulator workflow 52259280322 was still installing NDK/CMake/emulator at last poll; instrumentation, diagnostics artifact, APK checksum and upload remain pending.",
     "No physical-device installation or Founder acceptance.",
-    "Founder trust anchor remains NOT_ENROLLED; live signed-decision route remains fail-closed and Founder-controlled."
+    "Alpha-1 Founder trust remains NOT_ENROLLED; /api/decisions/choose is intentionally fail-closed until Founder-controlled trust/key custody and live signed-decision integration are independently established.",
+    "Greenfield PR #18 and child PR #19 remain open/draft/unmerged; PR #19 is an acceptance proposal, not mainline integration."
   ],
-  "next_action": "Inspect exact-head Android workflow 52233613598 and its artifact. Worker B should diagnose/fix Surface::rect on PR #17 using observed buffer metadata; Worker A remains within PR #15 Java/test/workflow ownership.",
+  "next_action": "Poll PR #19 workflow 52259280322 to terminal state; inspect test reports and ABI-matched native diagnostics. Repair only demonstrated failures. If it passes, verify APK checksum/artifact and coordinate physical-device acceptance. Keep PRs unmerged and preserve Worker B C++ ownership.",
   "last_run_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T024140Z-11-ADDENDUM-01.json"
   ]
