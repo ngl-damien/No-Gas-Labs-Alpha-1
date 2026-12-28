@@ -5,7 +5,7 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 33,
+  "state_revision": 34,
   "state_branch": "state/greenfield-transition-worker-b",
   "transition_status": "TARGET_READY; OBJECTIVE_REPORT_SUBMISSION_VERTICAL_SLICE_IMPLEMENTED",
   "phase": "IDLE",
@@ -60,9 +60,11 @@
       "artifact_id": 18017912868,
       "artifact_zip_sha256": "4ce26e9b1d633ab306afaaa2d542a2de30e81e64c9237d28e2f6e3dd588b7fcf"
     },
-    "physical_device": "NOT_TESTED"
+    "physical_device": "NOT_TESTED",
+    "alpha1_pr842_reconciliation": "Read-only: Browser and Quest Board fail; Android fails two instrumentation tests; Verify/Genesis/PWA/Academy/Combat/Council/Synthesis Clerk pass; latest returned Founder Protocol Gate run passes, an earlier returned gate run fails."
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T031241Z-11.json",
+  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T031241Z-11-ADDENDUM-01.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/16",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/16",
   "blockers": [
@@ -70,7 +72,8 @@
     "NO_AUTHENTICATED_ACTOR_IDENTITY_OR_PRODUCTION_EVIDENCE_VERIFIER",
     "NO_MULTIPLAYER_OR_OFFLINE_MULTI_DEVICE_SYNC",
     "NO_LIVE_LLM_NPC_TRANSPORT",
-    "PR15_ANDROID_INPUT_INJECTION_FAILURE_REMAINS_WORKER_A_OWNED"
+    "PR15_ANDROID_INPUT_INJECTION_FAILURE_REMAINS_WORKER_A_OWNED",
+    "ALPHA1_PR842_BROWSER_QUEST_BOARD_AND_ANDROID_ACCEPTANCE_FAILURES_REMAIN_OPEN"
   ],
-  "next_action": "Physically test the objective dialog and Archive round-trip; then implement authenticated actor/session provenance and independent artifact verification before connecting reports to deterministic progression. Preserve Worker A ownership."
+  "next_action": "Physically test the objective dialog and Archive round-trip; then implement authenticated actor/session provenance and independent artifact verification before connecting reports to deterministic progression. Preserve Worker A ownership and do not modify Alpha-1 product code under the current repository routing."
 }
