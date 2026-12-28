@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 80,
+  "state_revision": 81,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 12 IMPLEMENTATION COMPLETE; PR #23 EXACT-HEAD ANDROID ACCEPTANCE CI PENDING",
-  "phase": "COMPLETE_WITH_PENDING_VERIFICATION",
+  "transition_status": "RUN 12 EXTENSION — INVESTIGATE PR #23 ANDROID INSTRUMENTATION FAILURE",
+  "phase": "WORKING",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -37,10 +37,11 @@
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "RELEASED",
+    "status": "ACTIVE",
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
-    "released_at": "2026-12-28T23:56:28.518Z",
-    "note": "Run 12 extension checkpointed; PR #23 exact-head Android workflow 52411962393 remains in progress. Next hourly run must inspect terminal CI status before claiming report-submission acceptance."
+    "claimed_at": "2026-12-28T23:56:49.197Z",
+    "expires_at": "2026-12-29T00:33:31Z",
+    "note": "Reopened the same scheduled Run 12 after PR #23 exact-head Android workflow reported an instrumentation failure; only test code is in scope, Worker B runtime ownership remains protected."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
@@ -83,7 +84,7 @@
     "Founder trust NOT_ENROLLED; live signed Decision route remains fail-closed/not integrated.",
     "Alpha-1 PR #848 contains pre-bootstrap Worker A product/test edits; quarantine pending Founder review."
   ],
-  "next_action": "First inspect PR #23 Android workflow 52411962393 to terminal status. It was in progress at Run 12 closeout; no report-submission acceptance result is yet claimed. If failed, fetch logs/artifacts and repair only test code, preserving Worker B C++ ownership. If passed, record exact-head evidence. Then prioritize physical-device acceptance and server-side Founder authorization coordination; trust remains NOT_ENROLLED.",
+  "next_action": "Wait for workflow 52411962393 job to finish, retrieve logs/artifacts, identify exact failure, fix only test code, and rerun exact head. Update addendum/checkpoint/relay and release lease.",
   "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T223642Z-11-ADDENDUM-01.json",
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-01.json",
