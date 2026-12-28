@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
+  "addendum": 3,
+  "recorded_at": "2026-12-28T15:28:30Z",
+  "exact_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+  "verification": {
+    "world_runtime": {
+      "workflow": 52325335666,
+      "status": "SUCCESS",
+      "ctest": "9/9 PASS"
+    },
+    "android": {
+      "workflow": 52325335736,
+      "status": "SUCCESS",
+      "steps": "NDK/CMake setup, :app:assembleDebug, SHA-256, artifact upload",
+      "apk_sha256": "4f9b1a7bf2647261ad7d4e620e489cccef8c547be8b0f378728508079a6581d1",
+      "artifact_id": 18063310492,
+      "artifact_size_bytes": 1822241
+    },
+    "android_instrumentation": "NOT RUN",
+    "packaged_apk_install_launch": "NOT RUN",
+    "force_stop_relaunch": "NOT RUN",
+    "physical_device": "NOT TESTED"
+  },
+  "conclusion": "The final exact head 5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f passed both hosted World Runtime 9/9 and Android APK build. The Android workflow is build-only; no instrumentation or device acceptance is implied.",
+  "pr18": {
+    "state": "OPEN_DRAFT_UNMERGED",
+    "mergeable": true,
+    "head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f"
+  },
+  "next_action": "Proceed to crash-safe compaction design for the operational inbox journal, with explicit cross-process locking, atomic replacement, fsync ordering, and crash-injection tests; separately measure on-device JNI enqueue latency.",
+  "authority": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "credentials_or_permissions_changed": false,
+    "key_or_trust_changed": false,
+    "canonical_world_state_mutation": false,
+    "additional_cash_cost_usd": 0
+  }
+}
