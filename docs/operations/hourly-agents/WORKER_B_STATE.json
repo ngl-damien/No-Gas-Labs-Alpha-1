@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 43,
+  "state_revision": 44,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "RUN 15 ADDENDUM ACTIVE; PR18 JOURNAL SNAPSHOT NOW MOVED WITHOUT COPY; EXACT-HEAD CI QUEUED",
-  "phase": "WORKING",
+  "transition_status": "RUN 15 COMPLETE WITH FOLLOW-UP CI PENDING; PR18 CURRENT HEAD WORLD RUNTIME 9/9 PASS; ANDROID BUILD IN PROGRESS",
+  "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -26,10 +26,10 @@
     "work_pr": 18,
     "work_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
     "application_code_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; PREVIOUS HEAD 9/9 RUNTIME AND ANDROID BUILD PASS; NEW EXACT-HEAD CI QUEUED",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; MERGEABLE; CURRENT EXACT-HEAD WORLD RUNTIME 9/9 PASS; ANDROID BUILD IN PROGRESS",
     "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "selected_objective": "Avoid duplicating the validated inbox journal snapshot when returning it from load_pending_unlocked.",
-    "last_verified_head": "e9641b1647a03a1bf7c87b9c5482cf3a28a53239"
+    "last_verified_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
@@ -40,15 +40,16 @@
     "invocation": "EXACT_TASK_TITLE_MATCHED_TO_WORKER_B"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
     "claimed_at": "2026-12-28T15:24:00Z",
     "expires_at": "2026-12-28T16:19:00Z",
-    "note": "Reopened for exact-head verification of a small follow-up move-without-copy optimization; original Run 15 record remains immutable."
+    "released_at": "2026-12-28T15:27:00Z",
+    "note": "Run 15 follow-up move-without-copy source commit verified by exact-head World Runtime 9/9; Android build remains in progress for next-run polling."
   },
   "last_run": {
     "run_id": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
-    "status": "IMPLEMENTED; PRIOR EXACT-HEAD 9/9 RUNTIME AND ANDROID BUILD PASS; FOLLOW-UP MOVE OPTIMIZATION CI QUEUED",
+    "status": "IMPLEMENTED; EXACT-HEAD WORLD RUNTIME 9/9 PASS; ANDROID BUILD IN PROGRESS; PR18 OPEN_DRAFT_UNMERGED",
     "objective": "Reduce redundant journal reads and avoid copying the validated journal snapshot.",
     "work_pr": 18,
     "pr_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
@@ -66,13 +67,28 @@
         "android_workflow": 52325335736,
         "status": "QUEUED"
       },
-      "physical_device": "NOT_TESTED"
+      "physical_device": "NOT TESTED",
+      "world_runtime": {
+        "workflow": 52325335666,
+        "status": "SUCCESS",
+        "ctest": "9/9 PASS",
+        "new_inbox_test": "PASS"
+      },
+      "android": {
+        "workflow": 52325335736,
+        "status": "IN_PROGRESS",
+        "observed_step": "assembleDebug",
+        "apk_sha256": null,
+        "artifact_id": null
+      },
+      "android_instrumentation": "NOT RUN"
     },
     "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15.json",
-    "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-01.json"
+    "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-02.json",
+    "performance_scope": "One redundant full-journal read removed from enqueue and acknowledgement; validated snapshot transferred by move rather than copy. Append-time locked scan remains; no wall-clock latency measurement."
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15.json",
-  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-01.json",
+  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-02.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/18",
   "blockers": [
     "New exact-head CI is queued after move-without-copy refinement.",
@@ -81,16 +97,23 @@
     "Physical Moto G Play acceptance not tested.",
     "No inbox compaction or measured on-device JNI fsync latency."
   ],
-  "next_action": "Poll exact-head workflows 52325335666 and 52325335736. If both pass, record final results and release lease. Then design crash-safe operational inbox compaction and real-device latency measurement.",
+  "next_action": "Poll Android workflow 52325335736 to terminal status and inspect APK checksum/artifact. Do not transfer prior-head APK pass. After exact-head build closes, resume with crash-safe inbox compaction design and on-device latency measurement.",
   "current_repository": "ngl-damien/Greenfield-Foundation-",
   "current_branch": "fix/world-report-queue-retain-on-storage-failure-20261228-run13",
   "current_pr": 18,
   "current_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
   "last_run_id": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
-  "last_verified_head": "e9641b1647a03a1bf7c87b9c5482cf3a28a53239",
+  "last_verified_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
   "last_verification": {
-    "world_runtime": "Prior head 9/9 PASS; current head queued",
-    "android": "Prior head APK build PASS; current head queued",
+    "world_runtime": "PASS 9/9 CTest; run 52325335666",
+    "android": "IN_PROGRESS; run 52325335736; APK assembly/checksum/artifact pending",
+    "instrumentation": "NOT RUN",
     "physical_device": "NOT TESTED"
-  }
+  },
+  "last_run_addenda": [
+    "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-01.json",
+    "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-02.json"
+  ],
+  "last_run_record_blob": "a024144aa958b45e5404994fd3435e165cc273ca",
+  "last_run_addendum_blob": ""
 }
