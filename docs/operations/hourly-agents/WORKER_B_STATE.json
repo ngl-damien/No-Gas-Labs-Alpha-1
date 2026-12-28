@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 29,
+  "state_revision": 30,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "WORLD_POSITION_PERSISTENCE_IMPLEMENTATION_IN_PROGRESS",
-  "phase": "WORKING",
+  "transition_status": "LOCAL_WORLD_POSITION_CHECKPOINT_IMPLEMENTED; EXACT_HEAD_CTEST_5_OF_5_AND_ANDROID_APK_PASS; PR12_OPEN_DRAFT_UNMERGED",
+  "phase": "HANDOFF",
   "observed_on": "2026-12-27",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -19,16 +19,22 @@
     "default_branch": "main",
     "root_agents_path": "AGENTS.md",
     "root_agents_status": "PRESENT_ON_MAIN; READ_IN_FULL",
-    "target_protocol_status": "ALPHA1_SEQUENTIAL_BOOTSTRAP_COMPLETE; GREENFIELD_ROOT_AGENTS_READ; README_ARCHITECTURE_IMPLEMENTATION_PLAN_AND_PR6_CONTINUITY_READ",
-    "source_inspection": "PR12_WALKABLE_WORLD_AND_CHRONICLE; WORLD_NAVIGATION_AND_ANDROID_NATIVE_ACTIVITY",
+    "target_protocol_status": "ALPHA1_BOOTSTRAP_COMPLETE; GREENFIELD_ROOT_AGENTS_AND_PROJECT_PROTOCOL_READ; PR6_CONTINUITY_PROPOSAL_READ; PR12_CURRENT_SOURCE_AND_TESTS_INSPECTED",
+    "source_inspection": "PR12_WALKABLE_WORLD_CHRONICLE_AND_NATIVE_ANDROID; POSITION_STORE; ALPHA1_PR842_PR843; DONOR_PR195_PR349_PR830",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "work_branch": "work/native-institutional-world-chronicle-20261227-run06",
     "work_pr": 12,
-    "work_head": "ee1bce533a4c6aa6c096e26dd420d7f52d52ea64",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; EXACT_HEAD_WORLD_RUNTIME_AND_ANDROID_BUILD_PASS",
+    "work_head": "23871a17cc1fbfa357a821675ff4bdbbf2a862d0",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; CTEST_5_OF_5_PASS_ON_CODE_TEST_HEAD; ANDROID_APK_BUILD_PASS_ON_LATEST_PR_HEAD; PHYSICAL_DEVICE_NOT_TESTED",
     "base_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
-    "last_code_head": "9f152ea4f47d0aa97ce90f5417597631e91a1250",
-    "selected_objective": "Persist the player's last entered institutional location across native Android process restarts without creating visit evidence or progression."
+    "last_code_head": "ef07b5a1925b38b4340216c30b6300a79d9588ac",
+    "selected_objective": "Persist the player's last entered institutional location across native Android process restarts without creating visit evidence or progression.",
+    "last_test_head": "4ec3bb1a6d8b511ff862ccd6f30ef9c963c305f9",
+    "latest_pr_head": "23871a17cc1fbfa357a821675ff4bdbbf2a862d0",
+    "latest_android_run": 52193821141,
+    "latest_world_runtime_run": 52193718825,
+    "latest_apk_sha256": "e6f0db6499bcb391f5d3a390603dcdb7ed20816aab1ad05a76918853dfe2288f",
+    "latest_apk_artifact_id": 18009476703
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
@@ -39,28 +45,33 @@
     "invocation": "EXACT_TASK_TITLE_MATCHED_TO_WORKER_B"
   },
   "lease": {
-    "status": "ACTIVE",
-    "run_id": "NGL-WB-2026-12-27-AUTO-1810-09",
-    "claimed_at": "2026-12-27T18:10:04-06:00",
-    "expires_at": "2026-12-27T19:05:04-06:00"
+    "status": "NONE"
   },
   "last_run": {
-    "run_id": "NGL-WB-2026-12-27-WALKABLE-WORLD-08",
-    "status": "WALKABLE_INSTITUTIONAL_WORLD_IMPLEMENTED; CODE_HEAD_CTEST_5_OF_5_AND_ANDROID_APK_PASS; CHECKPOINT_HEAD_WORLD_TESTS_PASS; CHECKPOINT_HEAD_ANDROID_BUILD_PASS",
-    "head": "ee1bce533a4c6aa6c096e26dd420d7f52d52ea64",
-    "pr": 12,
-    "workflow_runs": {
-      "world_runtime": 52187276274,
-      "android_build": 52187276277
-    },
-    "verification": "EXACT_PR_HEAD_WORLD_RUNTIME_5_OF_5_PASS_AND_ANDROID_BUILD_PASS; PHYSICAL_DEVICE_NOT_TESTED"
+    "run_id": "NGL-WB-2026-12-27-AUTO-1810-09",
+    "status": "LOCAL_WORLD_POSITION_CHECKPOINT_IMPLEMENTED; WORLD_RUNTIME_CTEST_5_OF_5_PASS; ANDROID_APK_BUILD_PASS_ON_LATEST_PR_HEAD; PHYSICAL_DEVICE_NOT_TESTED",
+    "started_at": "2026-12-27T18:10:04-06:00",
+    "completed_at": "2026-12-27T18:10:04-06:00",
+    "automation_task_title": "Build NGL MMORPG",
+    "latest_pr_head": "23871a17cc1fbfa357a821675ff4bdbbf2a862d0",
+    "code_and_test_head": "4ec3bb1a6d8b511ff862ccd6f30ef9c963c305f9",
+    "application_code_head": "ef07b5a1925b38b4340216c30b6300a79d9588ac",
+    "greenfield_pr": 12,
+    "greenfield_branch": "work/native-institutional-world-chronicle-20261227-run06",
+    "world_runtime_workflow": 52193718825,
+    "world_runtime_result": "SUCCESS; CTEST_5_OF_5_PASS; LOG_INSPECTED",
+    "android_workflow": 52193821141,
+    "android_result": "SUCCESS; NDK_BUILD; GRADLE_APK_ASSEMBLY; CHECKSUM; ARTIFACT_UPLOAD",
+    "apk_sha256": "e6f0db6499bcb391f5d3a390603dcdb7ed20816aab1ad05a76918853dfe2288f",
+    "artifact_id": 18009476703,
+    "physical_device_acceptance": "NOT_TESTED"
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-WALKABLE-WORLD-08.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-AUTO-1810-09.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/12",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/12",
   "blockers": [
-    "NO_PHYSICAL_ANDROID_DEVICE_INSTALLATION_OR_TOUCH_ACCEPTANCE",
-    "WORLD_POSITION_CURRENTLY_SESSION_LOCAL_AND_NOT_PERSISTED; THIS RUN IS IMPLEMENTING A NON-PROGRESSION LOCAL CHECKPOINT",
+    "NO_PHYSICAL_ANDROID_INSTALLATION_FORCE_STOP_RELAUNCH_OR_TOUCH_ACCEPTANCE",
+    "LOCAL_POSITION_CHECKPOINT_IS_NOT_AUTHENTICATED_AND_IS_NOT_VISIT_EVIDENCE",
     "NATIVE_CHRONICLE_VIEW_IS_READ_ONLY; NO_EVENT_SUBMISSION_UI",
     "NO_PRODUCTION_EVIDENCE_VERIFIER_OR_AUTHENTICATED_ACTOR_IDENTITY",
     "NO_OFFLINE_MULTI_DEVICE_SYNCHRONIZATION_OR_DISTRIBUTED_MULTIPLAYER",
@@ -68,5 +79,6 @@
     "ALPHA1_PR842_BROWSER_QUEST_BOARD_AND_ANDROID_FAILURES_REMAIN",
     "WORKER_A_PR5_ANDROID_JSONOBJECT_KEYSET_COMPILATION_BLOCKER"
   ],
-  "next_action": "Implement and verify app-private last-location persistence with fail-closed validation; do not treat restored position as evidence of physical visit, quest activity, XP, inventory, or authority."
+  "next_action": "Obtain physical-device install, adjacent-location navigation, force-stop/relaunch and restore acceptance for the native world. Then prioritize Chronicle-backed, authenticated actor interactions only after independent evidence verification is integrated; do not award progression from local position.",
+  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-AUTO-1810-09-ADDENDUM-01.json"
 }
