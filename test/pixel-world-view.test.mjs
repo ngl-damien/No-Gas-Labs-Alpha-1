@@ -1840,11 +1840,12 @@ test('accessible world-collaborator controls expose bounded approach/talk action
   }
 
   const body = new FakeElement('body');
+  const app = new FakeElement('div');
   const playUi = { hidden: true };
   const document = {
     body,
     createElement: tagName => new FakeElement(tagName),
-    getElementById: id => id === 'play-ui' ? playUi : null,
+    getElementById: id => id === 'play-ui' ? playUi : id === 'app' ? app : null,
     querySelectorAll: () => body.children
   };
 
