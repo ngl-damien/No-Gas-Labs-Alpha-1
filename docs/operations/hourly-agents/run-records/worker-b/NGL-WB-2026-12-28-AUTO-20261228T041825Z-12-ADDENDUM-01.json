@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "worker": "B",
+  "run_id": "NGL-WB-2026-12-28-AUTO-20261228T041825Z-12",
+  "addendum_id": "NGL-WB-2026-12-28-AUTO-20261228T041825Z-12-ADDENDUM-01",
+  "observed_at": "2026-12-28T04:29:21Z",
+  "supersedes": "initial handoff status that latest PR-head Android workflow was in progress",
+  "final_pr_state": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "pr": 17,
+    "branch": "fix/world-report-main-thread-queue-20261228-run12",
+    "head": "f041a93d499ebf8351d50ab2c87650c5dabd5bfc",
+    "parent_pr": 16,
+    "parent_head": "b0db62f74ebe168a3f51bec4dbb4f9d145a8c49c",
+    "state": "OPEN_DRAFT_UNMERGED",
+    "mergeable": true,
+    "ahead_by": 10,
+    "behind_by": 0
+  },
+  "exact_head_verification": {
+    "world_runtime": {
+      "workflow_id": 52224272971,
+      "status": "SUCCESS",
+      "ctest": "7/7 PASS",
+      "new_queue_test": "PASS"
+    },
+    "android_build": {
+      "workflow_id": 52224272978,
+      "status": "SUCCESS",
+      "gradle_assemble_debug": "PASS",
+      "apk_sha256": "2b330bb094d293e208016ba949a1726db0e4205bbe10f299cd6598a8faff0964",
+      "artifact_id": 18020799518,
+      "artifact_zip_sha256": "35db0c37754da686289ec69b913177cbed765a3c7e48ebc0579bb0df17da4f2c"
+    },
+    "physical_device": "NOT_TESTED",
+    "instrumentation": "NOT_RUN_BY_THE_ANDROID_BUILD_WORKFLOW",
+    "local_builds": "NOT_RUN"
+  },
+  "cross_worker": {
+    "pr": 15,
+    "head": "338cd4eebfa91715d354f49c34ed72719e3b2861",
+    "workflow_id": 52218356088,
+    "status": "FAILURE; 16/17 passed; nativeWorkspaceCardTapPersistsThroughJniBridge failed with instrumentation process crash",
+    "diagnostics_artifact_id": 18017779687,
+    "handoff_comment_id": 8139039843,
+    "ownership": "Worker A; no source changes"
+  },
+  "alpha1": {
+    "pr": 842,
+    "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+    "state": "OPEN_DRAFT_UNMERGED",
+    "browser": "FAIL",
+    "quest_board": "FAIL",
+    "android": "FAIL",
+    "routing": "steering/control plane only; no product code changed"
+  },
+  "limits": [
+    "No authenticated actor/session identity.",
+    "No independent artifact verifier.",
+    "No progression, XP, inventory, skill, approval, authority, or world-state consequence from submission alone.",
+    "No offline multi-device synchronization, multiplayer, or live LLM NPC transport.",
+    "No physical Android acceptance."
+  ],
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "credential_or_permission_change": false,
+    "trust_or_key_change": false,
+    "scheduler_or_prompt_change": false
+  },
+  "next_action": "Keep PR #17 draft/open/unmerged for Founder review. Next gameplay work: authenticated actor/session provenance and independently verifiable artifact references before deterministic progression; separately obtain physical Android acceptance. Worker A retains PR #15."
+}
