@@ -1,0 +1,30 @@
+{
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T0947Z-16",
+  "addendum": "04",
+  "recorded_at": "2026-12-28T09:52:00Z",
+  "workflow": {
+    "id": 52269108327,
+    "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52269108327",
+    "head": "27b1b0038fe5ac6f511ad524f4709f389f2cd0f5",
+    "conclusion": "SUCCESS",
+    "helper_test": "PASS",
+    "android_instrumentation": "PASS; JUnit 1 test, 0 failures, 0 errors, 0 skipped",
+    "test_name": "nativeWorldInitialRenderAndActivityRecreationRemainLive",
+    "diagnostics_capture": "PASS",
+    "symbolization": "primary ABI x86_64; matching unstripped x86_64 library selected; zero fatal-signal/SIGSEGV matches",
+    "diagnostics_artifact": 18039597683,
+    "diagnostics_zip_sha256": "25c7637648bbef139949708588fc84aba701a42fa6e6294e15ceda69c9ca6e71",
+    "apk_artifact": 18040130459,
+    "apk_zip_sha256": "98fedd664b64097c37225efc97d40db2a4cbfc27824c80c3e0c31e13d69795bc",
+    "apk_file_sha256": "33a25621a97c1b9f03514465031d1585c13c7101a2b96c775c70684be11c4076",
+    "checksum_verification": "Downloaded APK hash independently recomputed and matched checksum file in artifact."
+  },
+  "continuity": {
+    "checkpoint_commit": "1bf69707aef3c34b5e6c26e52939f76a7e0612fc",
+    "checkpoint_blob": "0c35ff1b07b3a82c5c03d1779f6c9d552c00cb3f",
+    "relay_commit": "8ac763b9d6b4824d269b3a94362f083ecbde8f65",
+    "relay_blob": "b5cd3ece886a689688f0c36cb3f248d49737eda7",
+    "pr6": "OPEN_DRAFT_UNMERGED"
+  },
+  "boundary": "Emulator CI acceptance only. Physical-device install/force-stop/relaunch and Founder acceptance remain untested. PR #19 and #20 remain draft/open/unmerged."
+}
