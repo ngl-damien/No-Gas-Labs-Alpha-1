@@ -1,0 +1,160 @@
+{
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T083822Z-15",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "worker": "A",
+  "started_at": "2026-12-28T08:38:22Z",
+  "recorded_at": "2026-12-28T08:45:53.155Z",
+  "repository_routing": {
+    "alpha1_main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "disposition": "Alpha-1 is the steering/control plane; Greenfield Foundation is the native Android/MMORPG implementation target."
+  },
+  "governance_bootstrap": {
+    "status": "COMPLETE",
+    "alpha1_documents": [
+      "AGENTS.md",
+      "RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "INSTITUTIONAL-CHARTER.md",
+      "FEATHERSTONIAN-PARADOX.md",
+      "UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (bounded line ranges through end)",
+      "NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "FOUNDER_REPOSITORY_TRANSITION.md",
+      "TRANSITION_MANIFEST.json",
+      "Worker A state",
+      "Worker B state"
+    ],
+    "greenfield_documents": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "ICRH/PROTOCOL.md",
+      "ICRH/reference/README.md",
+      "PR #6 latest checkpoint and complete continuity relay"
+    ],
+    "absent_files": [
+      "Greenfield main PROJECT_MANAGER.md",
+      "Greenfield main LATEST_CHECKPOINT.md",
+      "Greenfield main CONTINUITY_RELAY.md; latest checkpoint/relay read from PR #6 branch"
+    ]
+  },
+  "inspected_current_work": {
+    "greenfield_open_prs": [
+      {
+        "number": 6,
+        "title": "Continuity checkpoint and relay",
+        "head": "7e2450530bbf4c27dab8273acb46c7622a7edc93",
+        "draft": true
+      },
+      {
+        "number": 13,
+        "title": "ICRH WAL retry boundaries",
+        "head": "40f75aebe074d1ece39a4e976b595377ad5ffef4",
+        "draft": true
+      },
+      {
+        "number": 15,
+        "title": "Android ICRH bridge",
+        "head": "c4dee6d4573fd9ea32272abcf7039ebcd4c0afa6",
+        "draft": true
+      },
+      {
+        "number": 17,
+        "title": "Native event-loop objective report queue",
+        "head": "f041a93d499ebf8351d50ab2c87650c5dabd5bfc",
+        "draft": true
+      },
+      {
+        "number": 18,
+        "title": "Durable objective report inbox",
+        "head": "6f1e4f6926e924a36a41a5d116656cfdbf8069aa",
+        "draft": true
+      },
+      {
+        "number": 19,
+        "title": "Native world launch and surface recreation instrumentation",
+        "head": "8971802ec3ad6da891ca21a293696b9c511412e0",
+        "draft": true
+      }
+    ],
+    "alpha1_security": {
+      "pr16": "closed/unmerged",
+      "pr18": "merged",
+      "issue17": "open; historical follow-up requires reconciliation",
+      "main_route": "/api/decisions/choose fails closed with 503 SIGNED_DECISION_ROUTE_NOT_INTEGRATED",
+      "tests": "game-decisions.test.mjs and game-server.test.mjs assert fail-closed/no mutation for unintegrated route and non-enrolled/test-only/malformed trust states",
+      "trust_anchor": "NOT_ENROLLED",
+      "decision": "No key enrollment or authorization route activation without Founder-controlled key custody and explicit authorization."
+    }
+  },
+  "implementation": {
+    "pr": 19,
+    "url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/19",
+    "branch": "test/android-native-world-launch-20261228-run15",
+    "base_branch": "fix/world-report-queue-retain-on-storage-failure-20261228-run13",
+    "base_sha": "6f1e4f6926e924a36a41a5d116656cfdbf8069aa",
+    "head_sha": "8971802ec3ad6da891ca21a293696b9c511412e0",
+    "commits": [
+      "cc71328be67ac5883613d5eeb162c4f1098d7863",
+      "db726c59732b5f079f89cf7fa770ef212bfb64e4",
+      "8971802ec3ad6da891ca21a293696b9c511412e0"
+    ],
+    "changes": [
+      "Enabled AndroidJUnitRunner and AndroidX instrumentation dependencies.",
+      "Added NativeWorldLaunchTest for first native launch, default spawn-position persistence, attached/live NativeActivity, and Activity/window recreation.",
+      "Extended Android CI to run emulator-backed connectedDebugAndroidTest, capture diagnostics even on failure, symbolize only the emulator's primary ABI, and assemble/checksum/upload the APK."
+    ],
+    "ownership": "No Worker B C++ or gameplay source modified; PR #19 is a child acceptance-test/CI proposal on PR #18."
+  },
+  "verification": {
+    "worker_b_pr18": {
+      "world_runtime_run": 52248070721,
+      "world_runtime_conclusion": "success",
+      "worker_b_reported_ctest": "9/9 passed; count is from Worker B's durable record",
+      "android_build_run": 52248070697,
+      "android_build_conclusion": "success",
+      "instrumentation": "not run for PR #18 exact head",
+      "physical_device": "not tested"
+    },
+    "worker_a_pr19": {
+      "workflow_run": 52259280322,
+      "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52259280322",
+      "status": "in_progress_at_last_poll",
+      "observed_steps": [
+        "Java setup passed",
+        "Gradle setup passed",
+        "Android SDK setup passed",
+        "virtual-device directories configured"
+      ],
+      "current_step": "Install Android NDK, CMake, and emulator",
+      "instrumentation": "pending",
+      "diagnostics_artifact": "pending",
+      "apk_checksum": "pending",
+      "local_gradle": "not run"
+    },
+    "icrh_pr13": {
+      "exact_head": "40f75aebe074d1ece39a4e976b595377ad5ffef4",
+      "run": 52197008681,
+      "conclusion": "success",
+      "test_count": "47/47 reported in PR #13 durable checkpoint",
+      "action": "No duplicate malformed-input patch; existing branch already contains relevant guards and regression tests."
+    }
+  },
+  "protected_actions": {
+    "merged": false,
+    "released": false,
+    "deployed": false,
+    "external_publication_beyond_draft_pr": false,
+    "spending": false,
+    "credentials_or_permissions_changed": false,
+    "founder_trust_changed": false
+  },
+  "continuity": {
+    "checkpoint_branch": "docs/worker-a-continuity-relay-20261227-run004",
+    "checkpoint_commit": "1e0d4dc7451893dacec94792b323e88fceb45263",
+    "relay_commit": "b22a45108476d9da8b00d4950bc7fab1364667a5",
+    "checkpoint_pr": 6,
+    "readback": "pending final verification"
+  },
+  "next_action": "Poll workflow 52259280322. If it fails, inspect the exact instrumentation report and diagnostic artifact, then repair only the demonstrated test/runtime defect on PR #19. If it passes, verify the instrumentation result, APK checksum and artifact, then coordinate physical-device acceptance. Keep PR #19 draft/unmerged and preserve Worker B ownership."
+}
