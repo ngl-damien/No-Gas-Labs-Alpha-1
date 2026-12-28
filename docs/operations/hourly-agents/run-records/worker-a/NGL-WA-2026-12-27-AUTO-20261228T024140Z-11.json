@@ -1,0 +1,123 @@
+{
+  "run_id": "NGL-WA-2026-12-27-AUTO-20261228T024140Z-11",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "observed_on": "2026-12-28",
+  "started_at": "2026-12-28T02:41:40Z",
+  "status": "ANDROID_INPUT_INJECTION_TEST_REPAIR_COMMITTED; EXACT_HEAD_ANDROID_WORKFLOW_IN_PROGRESS",
+  "founder_objective": "Advance Greenfield's native evidence-governed Android workspace through cross-cutting reliability and integration work while preserving Founder authority and Worker B gameplay ownership.",
+  "routing": {
+    "alpha1_role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "greenfield_role": "SUBSTANTIVE_DEVELOPMENT_TARGET",
+    "greenfield_default_branch": "main"
+  },
+  "bootstrap": {
+    "alpha1_sequential_documents_read": [
+      "AGENTS.md",
+      "RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "INSTITUTIONAL_CHARTER.md",
+      "FEATHERSTONIAN_PARADOX.md",
+      "UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (bounded sequential line ranges through end)",
+      "NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "FOUNDER_REPOSITORY_TRANSITION.md",
+      "TRANSITION_MANIFEST.json",
+      "WORKER_A_STATE.json main seed",
+      "WORKER_B_STATE.json main seed",
+      "Worker A state branch",
+      "Worker B state branch",
+      "Worker A Run 10 record",
+      "Worker B latest Run 09 record"
+    ],
+    "greenfield_sequential_documents_read": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md"
+    ],
+    "project_manager": "HTTP_404",
+    "greenfield_main_checkpoint": "HTTP_404",
+    "greenfield_main_continuity_relay": "NOT_PRESENT; PR6 PROPOSAL READ",
+    "pr6_checkpoint_relay_read": true,
+    "worker_a_state_revision_before_run": 34,
+    "worker_b_state_revision_read": 31,
+    "worker_a_lease_claim_commit": "edeb9b38c666f72270b43fc4db870e5f2325381b"
+  },
+  "ranked_objective": {
+    "selected": "Repair the native Android UI instrumentation test's cross-UID input injection failure so the end-to-end native workspace tap and ICRH persistence path can be exercised.",
+    "evidence": "Exact prior-head Android run 52204735648 executed 16 instrumentation tests; 15 passed and nativeWorkspaceCardTapPersistsThroughJniBridge failed with IllegalArgumentException that the target window was not owned by the instrumentation UID.",
+    "challenge": "Re-read exact test source, native main.cpp card coordinates/input handler, GreenfieldActivity JNI bridge, manifest, nested AGENTS probes (all absent), PR15 head, PR15 parent branch, Worker B state and new Greenfield PR16. The native C++ input handler records only ACTION_UP; the test targets NativeActivity. Android docs state sendPointerSync is restricted to an instrumented-app-owned window while UiAutomation supports cross-window injection. Worker B PR16 is gameplay-only and no Worker B files were changed."
+  },
+  "implementation": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "pr": 15,
+    "url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/15",
+    "branch": "fix/android-json-object-keys-compat-20261228-run10",
+    "parent_branch": "fix/android-ci-maven-429-retry-20261227-run02",
+    "prior_head": "3b3272eb5205effe94f89cb38a4a4e9078345183",
+    "head_commit": "f0a63459366ff3f067a81d971936af6482c6766c",
+    "changed_paths": [
+      "app/src/androidTest/java/com/nogaslabs/greenfield/IcrhStoreInstrumentedTest.java"
+    ],
+    "new_blob": "0686eb7330b50f5c2e2b19a8f52723e87a053874",
+    "summary": "Replaced cross-UID Instrumentation.sendPointerSync calls with UiAutomation.injectInputEvent; set InputDevice.SOURCE_TOUCHSCREEN explicitly; assert both injections succeed; recycle each MotionEvent in finally; use current monotonic time for ACTION_UP. No production source or workflow changed."
+  },
+  "verification": {
+    "prior_workflow": 52204735648,
+    "prior_result": "FAIL; 16 tests executed, 15 passed, one native workspace tap test failed with cross-UID/window ownership IllegalArgumentException; APK assembly/checksum/upload skipped.",
+    "current_exact_head_workflow": 52211699464,
+    "current_status": "IN_PROGRESS",
+    "last_observed_steps": {
+      "SDK": "PASS",
+      "NDK_CMAKE_EMULATOR_INSTALL": "PASS",
+      "AVD": "PASS",
+      "KVM": "PASS",
+      "EMULATOR_START": "PASS",
+      "INSTRUMENTATION": "IN_PROGRESS",
+      "APK_ASSEMBLY": "PENDING",
+      "CHECKSUM": "PENDING",
+      "ARTIFACT_UPLOAD": "PENDING"
+    },
+    "github_readback": "PASS; updated test blob matches; UiAutomation present; sendPointerSync absent; explicit touchscreen source and finally recycling present.",
+    "local_gradle_tests": "NOT_RUN",
+    "android_instrumentation": "PENDING; no pass claimed"
+  },
+  "security_adjudication": {
+    "alpha1_historical_pr16": "CLOSED_UNMERGED; SELF_SIGNING_ALLEGATION_SUPERSEDED",
+    "alpha1_pr18": "MERGED",
+    "trust_anchor": "NOT_ENROLLED",
+    "authorizationEvent": "CURRENT MAIN SOURCE LOADS HOST TRUST, VERIFIES SIGNATURE AND CONSUMES NONCE",
+    "live_server_choose_route": "FAIL_CLOSED_BEFORE_MUTATION; SIGNED AUTHORIZATION NOT INTEGRATED",
+    "founder_key_or_trust_action": "NONE"
+  },
+  "cross_worker": {
+    "worker_b_state_revision": 31,
+    "worker_b_latest_run_record": "NGL-WB-2026-12-27-AUTO-1810-09",
+    "greenfield_pr16": "OPEN_DRAFT_UNMERGED; Worker B gameplay/objective-content lane",
+    "worker_b_files_changed": false
+  },
+  "continuity": {
+    "greenfield_pr6": "OPEN_DRAFT_UNMERGED; proposal only",
+    "branch": "docs/worker-a-continuity-relay-20261227-run004",
+    "checkpoint_commit": "23772c8250b1a9a5378c4591bb69acc3bc0f70df",
+    "checkpoint_blob": "829a88da3f778eaf1ce1501d15dc2d44e01cf80a",
+    "relay_commit": "9170731beba482c55bc9440c2cd87b3b8ffa7c97",
+    "relay_blob": "2794f7f6d6211db62e982252c3667d2bf76d8172",
+    "readback": "PASS"
+  },
+  "process_deviations": [
+    "Initial exploratory repository metadata/file requests were mistakenly bundled before completing the required sequential Alpha-1 bootstrap. Those preliminary observations were discarded; Alpha-1 AGENTS and all required steering documents were re-fetched/read sequentially, followed by a fresh sequential Greenfield bootstrap before source inspection and writes.",
+    "Connector-only environment: local Gradle/Android execution unavailable; exact-head hosted workflow is the verification route."
+  ],
+  "authority": {
+    "merged": false,
+    "released": false,
+    "deployed": false,
+    "external_publication": false,
+    "spending": 0,
+    "credentials_or_permissions_changed": false,
+    "key_or_trust_changed": false,
+    "canonical_world_state_changed": false
+  },
+  "next_action": "Poll exact-head Android workflow 52211699464 to terminal state. Require all 16 instrumentation tests to pass; then inspect APK assembly, SHA-256 and uploaded artifact. Preserve and diagnose any further failure without weakening tests."
+}
