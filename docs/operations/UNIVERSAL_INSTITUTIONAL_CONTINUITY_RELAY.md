@@ -665,3 +665,8 @@ No application source, worker state, task prompt, schedule, enable state, or pro
 - **Correction committed:** Browser helper update `77c4523f1df2f032fabb27a61e0a8881852323c3`; exact change moves the visibility assertion after `control.focus()`, invoking the existing production focus-reveal behavior before actual pointer interaction.
 - **Verification:** New exact-head workflows must run after this commit. Local execution was not performed in this connector session. No success is claimed for the helper correction yet.
 - **Authority:** PR #846 remains a proposal. No merge, release, deployment, canonical world mutation, XP, evidence, authority or approval was performed.
+
+
+### Run 11 diagnostic refinement — Android failure identity — 2026-12-28
+
+A second read of the complete Android job log for run [52312963497](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52312963497) identifies the first reported failing instrumentation case as `labs.nogas.commonground.MainActivityTest.privateSynthesisClerkSnapshotLeadBecomesLocalObservationWithoutXp`. The instrumentation runner then reports `Process crashed` after 6 of 15 tests, with one failure. The available log does not include the assertion/stack trace or establish whether the app process, instrumentation process, or emulator caused the termination. Therefore the failing test identity is VERIFIED; its root cause remains UNKNOWN. Do not label this a generic emulator-only crash or attribute it to the app without the test report/logcat evidence.
