@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "worker": "A",
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1335Z-13",
+  "recorded_at": "2026-12-28T13:42:30Z",
+  "status": "IMPLEMENTATION_COMPLETE; EXACT_HEAD_ANDROID_WORKFLOW_IN_PROGRESS",
+  "supersedes_record": "NGL-WA-2026-12-28-AUTO-20261228T1335Z-13.json",
+  "latest_pr21_head": "2369a2b28fd8edab74e006c65e41786d129d4598",
+  "additional_commit": "2369a2b28fd8edab74e006c65e41786d129d4598",
+  "additional_file_blob": "aa525f8d0cb3c678cd71daec0ebb6ec773e9bc61",
+  "additional_change": "Assert the exact position file exists and matches the host-captured bytes before launching the NativeActivity after force-stop, then compare again after launch; prevents default-spawn recreation from masking loss of persisted state.",
+  "current_workflow": {
+    "id": 52307072496,
+    "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52307072496",
+    "status": "IN_PROGRESS",
+    "observed_steps": "Helper regression tests, Java, Gradle, Android SDK and emulator prerequisites 1-8 passed; NDK/CMake/emulator installation step 9 in progress; instrumentation not started."
+  },
+  "superseded_workflow": {
+    "id": 52306724735,
+    "head": "8ba333acabc3111c3b525ecc16669346f4adf68b",
+    "status": "IN_PROGRESS",
+    "note": "Do not transfer to latest head."
+  },
+  "readback": {
+    "test_blob": "aa525f8d0cb3c678cd71daec0ebb6ec773e9bc61",
+    "workflow_blob": "32fb3aee4fc0fbde36bbafa50f88fef5e6bc7afd",
+    "checkpoint_blob": "b5fef810884593deacd6d1424ffb560324bee717",
+    "relay_blob": "1b5ae27d43a46ea4cd002ba870bd712494e72d8b"
+  },
+  "local_tests": "NOT_RUN",
+  "physical_device": "NOT_TESTED",
+  "next_action": "Poll 52307072496 to terminal status; inspect direct runner output, host PID check, pre-launch file presence, restored byte equality, APK smoke, checksum and artifacts."
+}
