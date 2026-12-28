@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_RECORD",
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T004048Z-09",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "invocation": "SCHEDULED_AUTOMATION_RUNTIME; TASK_TITLE_MATCHED; EXACT_SCHEDULER_RUN_CORRELATION_NOT_INDEPENDENTLY_OBSERVED",
+  "timestamps": {
+    "started_at": "2026-12-28T00:40:48Z",
+    "completed_at": "2026-12-28T00:45:27Z"
+  },
+  "routing": {
+    "control_plane": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "target": "ngl-damien/Greenfield-Foundation-",
+    "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+    "worker_b_state_read_only": true
+  },
+  "bootstrap": {
+    "alpha1_documents": [
+      "AGENTS.md",
+      "RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "INSTITUTIONAL-CHARTER.md",
+      "FEATHERSTONIAN-PARADOX.md",
+      "UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (read in bounded sequential ranges)",
+      "NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "FOUNDER_REPOSITORY_TRANSITION.md",
+      "TRANSITION_MANIFEST.json",
+      "WORKER_A_STATE.json",
+      "WORKER_B_STATE.json"
+    ],
+    "greenfield_documents": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "PROJECT_MANAGER.md (404)",
+      "root LATEST_CHECKPOINT.md (404)",
+      "PR #6 LATEST_CHECKPOINT.md and CONTINUITY_RELAY.md (read in full using bounded line ranges)",
+      "ICRH/AGENTS.md (404)",
+      "ICRH/reference/AGENTS.md (404)",
+      "ICRH/PROTOCOL.md",
+      "ICRH/reference/README.md",
+      "ICRH/reference/SQLITE_LEDGER.md",
+      "ICRH/reference/icrh.py (target function)",
+      "ICRH/reference/test_sqlite_wal_retry.py"
+    ],
+    "process_deviation": "Initial repository metadata and PR searches were performed before the mandated sequential bootstrap. Those observations were discarded. The complete Alpha-1 sequence was then read, Greenfield AGENTS.md was fetched alone for the restarted target bootstrap, project docs and continuity artifacts were read sequentially, and the implementation baseline was re-established. This run does not claim perfect first-operation ordering.",
+    "local_preflight": "NOT_RUN; connector-only execution environment"
+  },
+  "fresh_state": {
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "pr5": {
+      "head": "f6019e02a2aa2070c361b809abfca3122ccdfa03",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "owner": "UNKNOWN",
+      "source_blob": "5532e60d67c95e65a9235f2ccf2dcdbe0c379f38",
+      "blocker": "JSONObject.keySet() at IcrhStore.java lines 455 and 491; PR7 child CI reached KVM/emulator then javac failed before instrumentation."
+    },
+    "pr7": {
+      "head": "9f9151476c1156786673e37d257e771d6a3096b2",
+      "run": 52139857189,
+      "result": "FAILURE_AT_JAVA_COMPILATION; KVM_AND_EMULATOR_PASS; instrumentation and APK assembly skipped"
+    },
+    "pr9": {
+      "head": "69a6818a59df1a0e52eed73de9cded2028187ef3",
+      "state": "OPEN_DRAFT_UNMERGED"
+    },
+    "pr12": {
+      "head": "23871a17cc1fbfa357a821675ff4bdbbf2a862d0",
+      "state": "OPEN_DRAFT_UNMERGED; WORKER_B_OWNED",
+      "world_run": 52194021022,
+      "world_result": "SUCCESS; CTEST_5_OF_5",
+      "android_run": 52194021004,
+      "android_result": "SUCCESS; APK_BUILD_AND_UPLOAD",
+      "apk_sha256": "3c960fc5823dc33a4d1d1c98ed71efb4601dbc9c8d8e5dfc86bd491601a7aa80",
+      "artifact_id": 18007749912
+    },
+    "pr13": {
+      "head": "40f75aebe074d1ece39a4e976b595377ad5ffef4",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "base": "test/icrh-concurrent-first-open-20261227-run03"
+    },
+    "pr6": {
+      "head": "95c391970b312f44c4f9b3d46c45c1ae4e938f1e",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "checkpoint_blob": "73ae1ab707c5acd59e0d2b79b89163b7dd23ab61",
+      "relay_blob": "a95bc98840f2cfadbb7d97e0a35aafe53d1166f0"
+    },
+    "alpha1_pr16": {
+      "state": "CLOSED_UNMERGED",
+      "superseded_by_pr18": true
+    },
+    "alpha1_pr18": {
+      "state": "CLOSED_MERGED",
+      "merge_commit": "213f3b5c7771da24b36f9ce6ebdde871d22e4602"
+    },
+    "alpha1_issue17": "OPEN; body contains stale November source/head assertions",
+    "founder_trust": {
+      "status": "NOT_ENROLLED",
+      "blob": "b3e805c2e7233ff866db1aabe004c0859fe7cde1"
+    },
+    "live_signed_route": "Fail-closed; /api/decisions/choose returns unavailable before decision mutation; signed authority helper is not yet integrated into live route."
+  },
+  "work": {
+    "branch": "test/icrh-wal-retry-boundaries-20261227-run06",
+    "pr": 13,
+    "head": "40f75aebe074d1ece39a4e976b595377ad5ffef4",
+    "commits": [
+      "40f75aebe074d1ece39a4e976b595377ad5ffef4"
+    ],
+    "changed_paths": [
+      "ICRH/reference/test_sqlite_wal_retry.py"
+    ],
+    "changes": "Added fail-closed regression coverage for empty/malformed SQLite PRAGMA responses and case-insensitive WAL confirmation; no production source change was needed because current helper already enforced these behaviors.",
+    "test_blob": "35bc1fba66696ee89713df066e62b8a12e6754c4",
+    "pr5_comment": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/5#issuecomment-8134654795",
+    "continuity_pr": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
+    "continuity_head": "95c391970b312f44c4f9b3d46c45c1ae4e938f1e"
+  },
+  "verification": {
+    "exact_head_run": 52197008681,
+    "result": "SUCCESS; APK artifact and checksum inspected",
+    "tests": "47/47",
+    "job_id": 161409726001,
+    "job_log_inspected": true,
+    "observed": "Both new WAL response tests passed, along with concurrent thread/process first-open tests, SQLite persistence/integrity, and C++17 canonicalization.",
+    "local_tests": "NOT_RUN",
+    "pr7_android_run": 52139857189,
+    "worker_b_world_run": 52194021022,
+    "worker_b_android_run": 52194021004
+  },
+  "ranked_work": [
+    {
+      "rank": 1,
+      "task": "Resolve PR5 ownership and fix Android JSONObject.keys() compatibility",
+      "reason": "Source-backed compile blocker prevents all native ICRH instrumentation; do not edit until owner is confirmed."
+    },
+    {
+      "rank": 2,
+      "task": "Run exact-head Android instrumentation and APK verification after compile fix",
+      "reason": "KVM/emulator now work; instrumentation is still not executing."
+    },
+    {
+      "rank": 3,
+      "task": "Keep PR13 WAL fail-closed coverage and PR9 concurrency work under Founder review",
+      "reason": "Hosted tests pass but both are draft/unmerged and do not establish mainline integration."
+    },
+    {
+      "rank": 4,
+      "task": "Founder signed-decision route and trust enrollment",
+      "reason": "PR16 is superseded; current trust is NOT_ENROLLED and live route is fail-closed. Key custody/enrollment is Founder-only."
+    },
+    {
+      "rank": 5,
+      "task": "Physical-device acceptance",
+      "reason": "Worker B hosted APK build does not prove install, launch, touch, or persistence on the Founder phone."
+    }
+  ],
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "external_publication": false,
+    "credentials_or_permissions": false,
+    "key_or_trust_operation": false,
+    "scheduler_change": false,
+    "canonical_world_state_mutation": false
+  },
+  "additional_cash_cost_usd": 0
+}
