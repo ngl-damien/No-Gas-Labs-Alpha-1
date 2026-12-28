@@ -768,3 +768,12 @@ A second read of the complete Android job log for run [52312963497](https://gith
 - **Current exact head:** `d4eddb6bd14a8d8777cf907596a229a975b8cf93`, PR #847, based on PR #846 head `4484d001697d85deb6a0aebfd4c33e9c7a271d1a` (PR #846 itself targets main at `c90a28c1915a73ca2da14098ba3e4701cf3ca4ce`). PR #847 remains draft/open/unmerged.
 - **Hosted exact-head checks started:** Verify `52380841060`, Browser `52380841082`, Android `52380841055`, Synthesis Clerk `52380841062`, Quest Board `52380841034`, Council Chamber `52380841190`, Combat Yard `52380841124`, Academy `52380841008`, Genesis Evidence `52380841072`, Founder Protocol Gate `52380841017`, PWA `52380841015`. At checkpoint: Genesis Evidence, Founder Protocol Gate and PWA passed; remaining listed workflows were in progress/pending. Do not claim full acceptance until exact-head results complete.
 - **Next:** inspect exact-head Browser hit-testing, verify the new test fixture repairs, and retrieve Android instrumentation diagnostics if it fails. Keep PR #847 draft and unmerged.
+
+
+### Run 11 continuation — remove obsolete body-level append precondition — 2026-12-28
+
+- **Exact-head failure:** Synthesis Clerk acceptance [52380985324](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52380985324) failed only test 1231, `NPC controls are mounted inside the app stacking context above the world canvas`, with `Cannot read properties of undefined (reading 'parentNode')`. The test's document intentionally supplies `#app` and `createElement` but does not implement `document.body.appendChild`.
+- **Source-backed correction:** `createNpcControls()` now requires `document.body` (for modal-state checks) and `document.createElement`, but no longer requires `document.body.appendChild`, because the tray is mounted under `#app` via `app.appendChild(group)`. The old body-append precondition was left over from the earlier body-level overlay architecture and prevented the current app-mounted test harness from constructing the control group.
+- **Commit:** `6674620595542c4ee9e24b5f90019284c065828f`.
+- **Verification:** The failed run's other Node tests passed; this single precondition/mock-contract failure remains to be re-run on the new exact head. Browser, Android, and full Verify checks for the previous head were still in progress at last poll; their results must not be transferred to this new commit.
+- **Next:** inspect exact-head Verify, Browser and Android after this correction. Keep PR #847 draft/open/unmerged.
