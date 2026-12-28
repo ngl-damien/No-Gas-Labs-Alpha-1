@@ -1420,8 +1420,7 @@ export class PixelWorldView extends WorldView {
 
   createNpcControls() {
     if (typeof document === 'undefined' || !document.body ||
-        typeof document.createElement !== 'function' ||
-        typeof document.body.appendChild !== 'function') return;
+        typeof document.createElement !== 'function') return;
     try {
       const group = document.createElement('div');
       group.className = 'ngl-world-collaborator-controls';
