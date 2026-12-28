@@ -262,8 +262,13 @@ def talk_to_local_npc(page, role, institution, timeout=30000):
         timeout=timeout
     )
     expect(control).to_have_count(1)
-    expect(control).to_be_visible()
     expect(control).to_be_enabled()
+
+    # The control group is visually collapsed until it receives keyboard focus.
+    # Focus is the supported reveal interaction; only after the production focusin
+    # handler exposes the control do we exercise the real pointer/touch click.
+    control.focus()
+    expect(control).to_be_visible()
 
     # Fixed-local NPC controls share the guild-NPC control surface, but their
     # first activation is a real route request. Do not synthesize a DOM click
