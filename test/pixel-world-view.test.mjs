@@ -3180,3 +3180,27 @@ test('a server position epoch rotation clears the old route even when the presen
   assert.deepEqual(view.input,{x:0,y:0});
   assert.equal(view.moving,false);
 });
+
+test('Contradiction Clerk is a fixed-local advisory NPC at the Evidence Archive', () => {
+  const archive = PLACES.find(place => place.id === 'evidence_archive');
+  const clerk = LOCAL_NPCS.find(npc => npc.roleId === 'contradiction-clerk');
+  assert.ok(archive, 'Evidence Archive must remain a registered institution');
+  assert.ok(clerk, 'the Contradiction Clerk must remain registered');
+  assert.equal(clerk.routeLocation, 'evidence_archive');
+  assert.equal(clerk.npcKind, 'fixed-local');
+  assert.equal(clerk.protocol, 'fixed-local');
+  assert.equal(clerk.authority, 'advisory-only');
+  assert.equal(clerk.invokesModel, false);
+  assert.equal(clerk.mayWriteCanonicalState, false);
+  assert.equal(clerk.mayGrantAuthority, false);
+  assert.equal(clerk.mayAwardProgress, false);
+  assert.equal(clerk.mayCertifyTruthOrExecution, false);
+  assert.ok(
+    Math.hypot(clerk.x - archive.x, clerk.y - archive.y) <= clerk.interactionRadius,
+    'the registered Clerk must be within the owning institution interaction radius'
+  );
+  assert.ok(
+    WORLD_NPCS.some(npc => npc.id === clerk.id),
+    'the fixed-local Clerk must participate in the world NPC interaction registry'
+  );
+});
