@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1040Z-17",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "date": "2026-12-28",
+  "objective": "Add a post-assembly Android APK install-and-launch acceptance gate for the exact debug APK artifact, with fail-closed helper tests and bounded ADB operations.",
+  "repositories": {
+    "control_plane": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "target": "ngl-damien/Greenfield-Foundation-"
+  },
+  "baseline": {
+    "alpha1_founder_trust": {
+      "trust_anchor": "NOT_ENROLLED",
+      "live_decision_route": "SIGNED_DECISION_ROUTE_NOT_INTEGRATED",
+      "historical_pr16": "CLOSED_UNMERGED",
+      "pr18": "MERGED"
+    },
+    "greenfield": {
+      "worker_b_pr18_head": "6f1e4f6926e924a36a41a5d116656cfdbf8069aa",
+      "worker_a_pr20_base": "27b1b0038fe5ac6f511ad524f4709f389f2cd0f5",
+      "pr21_head": "71a6eb63c5a6282cae518eb6312a01d5f4012e4c"
+    }
+  },
+  "implementation": {
+    "pr": 21,
+    "branch": "test/android-apk-install-launch-20261228-run17",
+    "base_branch": "fix/android-diagnostics-empty-pc-guard-run11",
+    "commits": [
+      "c556f8406c5f91bfb808225934a7e94aa8e919e0",
+      "f7da152a48f8c39803ff14a28f386e1c7f91851c",
+      "c807b9e8523a9098d58a7cbe54ebfca012edb619",
+      "b655a5d3d3dc9bcb90ad509e5c088cc1b308a2b7",
+      "c119a6ccc37272308a3f7bb30fccd1fee1c37153",
+      "8e5b64961ccc638de1eb8ab150ac8dd3871d78a3",
+      "4d572cbdacb5bc68ebf12b6d7c07fac7bebe91e9",
+      "c0bdb0a1d263a745792fbad93001c636e45c9535",
+      "b6d62820455b16d193746230cb8ed821329aec01",
+      "83ed7507e585cd2583e5c64ffec68392844d8390",
+      "fec04bcb16eba48156a308731ed3e32298f7f8a6",
+      "71a6eb63c5a6282cae518eb6312a01d5f4012e4c"
+    ],
+    "changed_paths": [
+      ".github/workflows/android.yml",
+      "scripts/ci/android-apk-install-launch.sh",
+      "scripts/ci/test-android-apk-install-launch.sh"
+    ],
+    "behavior": [
+      "verify APK exists and is non-empty",
+      "install exact APK with ADB",
+      "force-stop prior package instance",
+      "launch declared NativeActivity component and require Status: ok",
+      "verify package process remains alive",
+      "reject fatal Java/native log signals",
+      "bound ADB operations with timeout"
+    ]
+  },
+  "verification": {
+    "local_shell_syntax": "PASS on both scripts",
+    "local_fake_adb": "9/9 PASS: happy path; missing/empty APK; install failure; install timeout; launch command failure; non-ok launch status; missing process; fatal signal",
+    "previous_head_run": {
+      "id": 52278463239,
+      "result": "FAIL",
+      "cause": "helper source malformed; hosted log showed unexpected EOF while looking for matching single quote at helper line 68; source rewritten in commit 71a6eb63c5a6282cae518eb6312a01d5"
+    },
+    "current_exact_head_run": {
+      "id": 52278582527,
+      "status": "IN_PROGRESS",
+      "observed": "new helper regression step PASS; Java/Gradle/Android SDK setup PASS; NDK/CMake/emulator install IN_PROGRESS"
+    },
+    "physical_device": "NOT_TESTED"
+  },
+  "process_deviations": [
+    "Nested scripts/AGENTS.md and scripts/ci/AGENTS.md were checked after initial implementation writes; both returned 404. Disclosed in PR #21.",
+    "An intermediate helper replacement produced malformed source; exact-head hosted CI exposed it, logs were inspected, and the helper was rewritten completely. The failed intermediate head is not represented as passing."
+  ],
+  "authority": "No merge, release, deployment, external publication, spending, credentials, permissions, key/trust enrollment, scheduler mutation, or canonical world-state change.",
+  "additional_cash_cost": 0,
+  "next_actions": [
+    "Poll workflow 52278582527 to terminal state and inspect logs/artifacts.",
+    "If it passes, verify the exact assembled APK install/launch, process liveness, crash log, checksum, and artifact upload.",
+    "If it fails, inspect exact job logs and repair only the demonstrated defect.",
+    "Keep PR #21 draft/open/unmerged and preserve Worker B ownership and Alpha-1 fail-closed Founder trust."
+  ]
+}
