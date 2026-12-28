@@ -439,6 +439,42 @@ def close_sheet(page):
     )
 
 
+def wait_for_local_npc_workbench(page, role, timeout=10000):
+    """Wait for the exact local NPC card and report the live sheet route on failure."""
+    try:
+        page.wait_for_function(
+            """role => {
+                const sheet = document.querySelector('#sheet');
+                const card = document.querySelector('[data-local-npc-role="' + role + '"]');
+                return !!sheet && !sheet.hidden && !!card &&
+                    sheet.contains(card) && document.body.classList.contains('modal-open');
+            }""",
+            arg=role,
+            timeout=timeout
+        )
+    except Exception as error:
+        diagnostics = page.evaluate("""role => {
+            const sheet = document.querySelector('#sheet');
+            const content = document.querySelector('#sheet-content');
+            const card = document.querySelector('[data-local-npc-role="' + role + '"]');
+            return {
+                sheetHidden: sheet?.hidden ?? null,
+                sheetTitle: document.querySelector('#sheet-title')?.textContent ?? null,
+                sheetKicker: document.querySelector('#sheet-kicker')?.textContent ?? null,
+                modalOpen: document.body.classList.contains('modal-open'),
+                requestedRole: role,
+                cardPresent: !!card,
+                localNpcRoles: Array.from(document.querySelectorAll('[data-local-npc-role]'))
+                    .map(element => element.getAttribute('data-local-npc-role')),
+                sheetContentPrefix: content?.textContent?.slice(0, 1600) ?? null,
+                activeElement: document.activeElement?.outerHTML?.slice(0, 400) ?? null
+            };
+        }""", role)
+        raise AssertionError(
+            f'Local NPC workbench card did not render for {role}: {diagnostics}'
+        ) from error
+
+
 def draft(page,kind,title):
     close_sheet(page)
     page.locator('#make-button').click()
@@ -583,6 +619,7 @@ def basic(page,url,out,label):
     walk_to_location(page, "Evidence Archive", enter=False)
     close_sheet(page)
     talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
+    wait_for_local_npc_workbench(page, 'contradiction-clerk')
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
     page.get_by_role('button',name='Challenge The real comic lives here · v1 →',exact=True).click()
@@ -760,7 +797,8 @@ def institutional_locations(browser,url,out):
         walk_to_location(page, "Evidence Archive", enter=False)
         close_sheet(page)
         talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
-        expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
+        wait_for_local_npc_workbench(page, 'contradiction-clerk')
+    expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
         expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No published artifact is available to challenge yet')
         expect(page.locator('#contradiction-clerk-npc button')).to_have_count(0)
         assert page.locator('#creation-count').text_content()=='0', 'The bounded adversary must not invent a published target'
