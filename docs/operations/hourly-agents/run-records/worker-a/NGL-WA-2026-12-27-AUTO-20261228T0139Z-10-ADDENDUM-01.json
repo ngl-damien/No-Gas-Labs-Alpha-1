@@ -1,0 +1,44 @@
+{
+  "run_id":"NGL-WA-2026-12-27-AUTO-20261228T0139Z-10",
+  "worker":"A",
+  "record_type":"APPEND_ONLY_CORRECTION_AND_RETRY_STATUS",
+  "observed_on":"2026-12-28",
+  "supersedes_claims_in":"docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T0139Z-10.json",
+  "correction":{
+    "workflow":52204233966,
+    "final_result":"FAILURE",
+    "job_id":161432899249,
+    "steps":{
+      "sdk_install":"PASS",
+      "avd_creation":"PASS",
+      "kvm_access":"PASS",
+      "emulator_startup":"PASS",
+      "main_app_java_compile":"PASS",
+      "android_test_java_compile":"FAIL",
+      "instrumentation_methods":"NOT_RUN",
+      "apk_assembly":"SKIPPED",
+      "checksum":"SKIPPED",
+      "artifact_upload":"SKIPPED"
+    },
+    "root_cause":"The Android app Java source no longer reports JSONObject.keySet errors. The inherited IcrhStoreInstrumentedTest.java contained five malformed over-escaped Java string literals at lines 94, 96-97, 105 and 107. The compiler failed at compileDebugAndroidTestJavaWithJavac before instrumentation.",
+    "evidence":"Retained job log for https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52204233966; compiler reported ')' expected and illegal character backslash at those exact lines."
+  },
+  "repair":{
+    "commit":"30e92b32d421b8099523041a2afad91cb334739b",
+    "test_blob":"615dc830cfe776fa5812709db7c8153643370257",
+    "summary":"Corrected five inherited Java string literals. JSON field names now use standard Java escaped quotes; malformed-surrogate test constructs a literal backslash followed by uD800. No canonicalization algorithm or expected golden bytes changed.",
+    "readback":"PASS; exact branch source fetched back and checked."
+  },
+  "retry":{
+    "head":"30e92b32d421b8099523041a2afad91cb334739b",
+    "workflow":52204735648,
+    "status_at_observation":"IN_PROGRESS",
+    "last_observed_step":"Install Android NDK, CMake, and emulator",
+    "sdk_setup":"PASS",
+    "avd_kvm_emulator":"PENDING_ON_RETRY",
+    "instrumentation":"NOT_YET_RUN",
+    "apk":"NOT_YET_RUN"
+  },
+  "authority":{"merged":false,"released":false,"deployed":false,"spending":0,"credential_or_permission_change":false,"founder_key_or_trust_change":false},
+  "next_action":"Next run must inspect workflow 52204735648 at exact head 30e92b32d421b8099523041a2afad91cb334739b. Require instrumentation methods to execute and pass, then inspect APK checksum and artifact; if failure, diagnose exact step."
+}
