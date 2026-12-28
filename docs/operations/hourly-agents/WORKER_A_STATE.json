@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 48,
+  "state_revision": 49,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "PR19_NATIVE_WORLD_LIFECYCLE_TEST_1_OF_1_PASS; PR20_DIAGNOSTICS_EMPTY_PC_FIX_AND_3_CASE_LOCAL_TESTS; HOSTED_VERIFICATION_PENDING",
   "phase": "HANDOFF",
@@ -32,43 +32,23 @@
     "recurrence": "HOURLY",
     "enabled": true,
     "status": "ACTIVE_CURRENT_SCHEDULED_RUN",
-    "current_run_id": "NGL-WA-2026-12-28-AUTO-20261228T0947Z-16",
+    "current_run_id": "NGL-WA-2026-12-28-AUTO-20261228T1040Z-17",
     "prompt_modified": false,
     "schedule_modified": false,
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T0947Z-16",
-    "claimed_at": "2026-12-28T09:47:00Z",
-    "expires_at": "2026-12-28T10:42:00Z",
-    "released_at": "2026-12-28T09:48:00Z",
-    "note": "Lease released after immutable run record and state update. Earlier PR20 implementation commits preceded the claim; deviation is recorded in the run record."
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1040Z-17",
+    "claimed_at": "2026-12-28T10:40:07Z",
+    "expires_at": "2026-12-28T11:35:07Z",
+    "note": "Worker A single-writer lease claimed before implementation."
   },
   "last_run": {
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T0947Z-16",
-    "status": "COMPLETED_WITH_PR20_DIAGNOSTICS_REPAIR_AND_LOCAL_REGRESSION_TESTS; HOSTED_VERIFICATION_PENDING",
-    "objective": "Make the native Android launch/lifecycle acceptance workflow report successful runs correctly and preserve useful diagnostics without false failure when no crash addresses exist.",
-    "result": "Inspected PR19 run 52259280322 and diagnostics artifact 18036065391. Android native lifecycle instrumentation passed 1/1; diagnostics step failed because grep returned 1 for an empty PC-address set under pipefail. Added a safe extraction helper, three-case regression test and CI step on PR20.",
-    "commits": [
-      "875f34985d762f159cfeb2cd998e707a6c00af6",
-      "baa0ecb2d3cab6f3ac0f6abac1e7db5504a009a0",
-      "685386f7440cf46d184014bf17a4311eba47713f",
-      "27b1b0038fe5ac6f511ad524f4709f389f2cd0f5"
-    ],
-    "verification": {
-      "parent_pr19_workflow": 52259280322,
-      "parent_pr19_instrumentation": "PASS 1/1; nativeWorldInitialRenderAndActivityRecreationRemainLive",
-      "parent_pr19_diagnostics": "FAIL; empty PC-address grep under bash -e -o pipefail",
-      "diagnostics_artifact": 18036065391,
-      "diagnostics_artifact_sha256": "2a9b61194840513c41677f9ab3ee6324fa9b58bb376151d2918cecd49269d22c",
-      "apk_sha256": "65d9eaeb23037dc73c2c6857a8d195c451bd743eef1334365d242174931e1cb2",
-      "local_bash_tests": "3/3 PASS: empty log, missing log, duplicate/populated PC addresses",
-      "local_bash_syntax": "PASS",
-      "pr20_hosted_ci": "SUCCESS; helper regression PASS; Android instrumentation 1/1 PASS; diagnostics capture/upload PASS; APK checksum/artifact PASS; APK SHA-256 33a25621a97c1b9f03514465031d1585c13c7101a2b96c775c70684be11c4076",
-      "physical_device": "NOT_TESTED"
-    },
-    "process_deviation": "The initial PR20 CI correction was pushed before the full sequential bootstrap. All required governing documents were subsequently read, the target bootstrap was restarted, and current source/PR/worker state was re-inspected. This deviation is disclosed."
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1040Z-17",
+    "status": "WORKING",
+    "objective": "Add a post-assembly Android APK install-and-launch acceptance gate so the exact packaged artifact is installed and observed running on the emulator, not merely assembled and checksummed.",
+    "started_at": "2026-12-28T10:40:07Z"
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
