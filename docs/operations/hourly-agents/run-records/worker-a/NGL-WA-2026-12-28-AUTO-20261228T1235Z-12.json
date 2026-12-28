@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1235Z-12",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "date": "2026-12-28",
+  "objective": "Repair PR21's Android process-death acceptance harness after exact-head evidence showed that force-stopping the target app from inside the active instrumentation invocation terminated the test run; move process termination to the host between two filtered instrumentation invocations.",
+  "repositories": {
+    "control_plane": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "target": "ngl-damien/Greenfield-Foundation-"
+  },
+  "bootstrap": {
+    "alpha1": [
+      "AGENTS.md",
+      "docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "docs/institution/INSTITUTIONAL-CHARTER.md",
+      "docs/institution/FEATHERSTONIAN-PARADOX.md",
+      "docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (read in consecutive ranges through final line)",
+      "docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md",
+      "docs/operations/hourly-agents/TRANSITION_MANIFEST.json",
+      "docs/operations/hourly-agents/WORKER_A_STATE.json",
+      "docs/operations/hourly-agents/WORKER_B_STATE.json"
+    ],
+    "greenfield": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "PROJECT_MANAGER.md (404)",
+      "docs/operations/LATEST_CHECKPOINT.md on main (404; PR #6 proposal read)",
+      "docs/operations/CONTINUITY_RELAY.md on main (404; PR #6 proposal read)"
+    ],
+    "nested_instructions_checked": [
+      "app/AGENTS.md (404)",
+      "app/src/AGENTS.md (404)",
+      "app/src/androidTest/AGENTS.md (404)",
+      "app/src/androidTest/java/AGENTS.md (404)",
+      "app/src/androidTest/java/com/AGENTS.md (404)",
+      "app/src/androidTest/java/com/nogaslabs/AGENTS.md (404)",
+      "app/src/androidTest/java/com/nogaslabs/greenfield/AGENTS.md (404)",
+      "app/src/main/cpp/AGENTS.md (404)"
+    ]
+  },
+  "baseline": {
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "pr6_head_before_run": "884358a4ddc271969ead3acd26cb0a41c1c4b5f7",
+    "pr21_previous_head": "c4b40fd513f11cb97c0bb13020180ebf92375164",
+    "pr18_worker_b_head": "6f1e4f6926e924a36a41a5d116656cfdbf8069aa",
+    "alpha1_pr16": "CLOSED_UNMERGED; EXPERIMENT_001_NOT_A_SELF_SIGNED_FOUNDER_AUTHORIZATION_PR",
+    "alpha1_pr18": "CLOSED_MERGED",
+    "founder_trust": "NOT_ENROLLED",
+    "live_signed_decision_route": "SIGNED_DECISION_ROUTE_NOT_INTEGRATED"
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "action": "Inspected exact-head PR21 workflow 52288650425 and downloaded/inspected its diagnostics artifact.",
+      "evidence": {
+        "workflow_status": "FAILURE",
+        "junit": "1 test, 1 failure, 0 errors; empty failure body",
+        "instrumentation": "INSTRUMENTATION_FAILED: Process crashed",
+        "artifact_id": 18047042707,
+        "artifact_zip_sha256": "8f3ccf3c90a4ff1f4840c323d78ac40a45bed392a7d278c94b1e2687e8b5d414",
+        "apk_artifact_id": 18046519704,
+        "apk_sha256": "85f02d73c24c031449301f7780537a8fcbf4a96da1a96b20469ec990932e052e",
+        "apk_install_launch": "PASS"
+      },
+      "finding": "The previous test invoked am force-stop from the active instrumentation process. Logcat places target-process force-stop immediately before instrumentation termination, but no causal Java/native stack exists. Treat the harness interaction as a hypothesis, not a proven platform cause."
+    },
+    {
+      "cycle": 2,
+      "action": "Replaced in-test force-stop with host-orchestrated two-stage process restart on existing PR21 branch.",
+      "commits": [
+        "f4a1c7ffbfcee135b0ad7e984bb753a1c5bae23a",
+        "64c7da13f1246cd7b054ef23c915430e73d5ef7c"
+      ],
+      "changed_paths": [
+        "app/src/androidTest/java/com/nogaslabs/greenfield/NativeWorldLaunchTest.java",
+        ".github/workflows/android.yml"
+      ],
+      "behavior": [
+        "First filtered instrumentation invocation clears stale expected marker, launches native world, validates NGLPOS2/guild_hall/FNV-1a record, stores exact bytes in app-private SharedPreferences, and checks activity/window recreation.",
+        "Workflow waits for the first instrumentation invocation to exit, force-stops the app from the host, and asserts pidof returns empty.",
+        "Second filtered instrumentation invocation launches the app and compares restored position bytes exactly with the stored baseline.",
+        "Initial and restart stage test outputs are copied to separate diagnostics directories."
+      ],
+      "readback": {
+        "test_blob": "745273637d48643bb708cb21674ed7c1dfbf091a",
+        "workflow_blob": "2bc7b5f788f65c19e2d2674c2c2d31c070166ca5",
+        "no_force_stop_in_test": true,
+        "host_force_stop_in_workflow": true
+      }
+    },
+    {
+      "cycle": 3,
+      "action": "Reinspected exact PR head, both modified files, Worker B ownership, and new hosted CI.",
+      "evidence": {
+        "pr21_head": "64c7da13f1246cd7b054ef23c915430e73d5ef7c",
+        "pr21_status": "OPEN_DRAFT_UNMERGED",
+        "workflow": 52296594835,
+        "workflow_status": "IN_PROGRESS",
+        "observed_steps": "Native symbolization helper and APK helper tests passed; Java, Gradle, Android SDK, NDK/CMake, AVD creation and KVM passed; emulator startup was still in progress.",
+        "local_android_tests": "NOT_RUN",
+        "physical_device": "NOT_TESTED"
+      }
+    }
+  ],
+  "verification": {
+    "prior_failed_head": {
+      "workflow": 52288650425,
+      "status": "FAILURE",
+      "junit": "1 failed; empty failure body; instrumentation process crashed",
+      "apk_install_launch": "PASS",
+      "apk_sha256": "85f02d73c24c031449301f7780537a8fcbf4a96da1a96b20469ec990932e052e",
+      "apk_artifact_id": 18046519704,
+      "diagnostics_artifact_id": 18047042707
+    },
+    "current_head": {
+      "commit": "64c7da13f1246cd7b054ef23c915430e73d5ef7c",
+      "workflow": 52296594835,
+      "status": "IN_PROGRESS",
+      "test_helper": "PASS",
+      "native_instrumentation": "NOT_YET_RUN",
+      "apk_install_launch": "PENDING",
+      "checksum": "PENDING",
+      "artifacts": "PENDING"
+    },
+    "local_tests": "NOT_RUN",
+    "physical_device": "NOT_TESTED"
+  },
+  "authority": "No merge, release, deployment, external publication, spending, credential/permission change, key/trust enrollment, scheduler mutation, or canonical world-state change.",
+  "additional_cash_cost": 0,
+  "process_deviations": [
+    "Initial repository/tool inventory occurred before the mandatory Alpha-1 root AGENTS read; all observations from that preliminary pass were discarded. The sequential bootstrap was then completed and baseline restarted.",
+    "The hosted Android workflow was still running at handoff; no new-head Android test result is claimed."
+  ],
+  "next_actions": [
+    "Poll workflow 52296594835 to terminal state.",
+    "Inspect the initial-stage and restart-stage JUnit XML independently.",
+    "Verify host force-stop and empty-pidof assertion, then exact restored position bytes.",
+    "If the workflow fails, inspect exact logs/artifacts and repair only the demonstrated cause.",
+    "Keep PR21 and PR6 open/draft/unmerged; physical-device acceptance remains untested.",
+    "Preserve Alpha-1 Founder trust fail-closed; no key enrollment or decision-route activation."
+  ]
+}
