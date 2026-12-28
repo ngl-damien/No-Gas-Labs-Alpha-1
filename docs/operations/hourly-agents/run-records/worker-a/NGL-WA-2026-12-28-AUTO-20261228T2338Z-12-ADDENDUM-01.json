@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_ADDENDUM",
+  "parent_run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
+  "created_at": "2026-12-28T23:56:12.849Z",
+  "reason": "Run 12 was extended after an initial closeout to execute the next independently prioritized user-capability acceptance cycle. The Worker A lease was re-claimed at state revision 79 before the additional PR #23 work.",
+  "work": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "pr": 23,
+    "title": "test(android): verify objective report inbox and Chronicle ack/restart replay",
+    "branch": "test/android-objective-report-acceptance-20261228-run12",
+    "base_branch": "test/android-nondefault-position-restart-20261228-run19",
+    "base_sha": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a",
+    "head_sha": "ff885247cc06bea4747797a6d8800ffe44e81d7f",
+    "commit": "ff885247cc06bea4747797a6d8800ffe44e81d7f",
+    "changed_paths": [
+      "app/src/androidTest/java/com/nogaslabs/greenfield/NativeWorldLaunchTest.java"
+    ],
+    "scope": "Test-only Android instrumentation. Navigates to Research Observatory, opens real objective report dialog, submits synthetic report through UI/JNI, validates NGLCHR2 inbox pending+ack and Chronicle proposal records, verifies CRC/event linkage/actor/provenance/content, then compares journal bytes before and after host force-stop/relaunch.",
+    "ownership_boundary": "No production Java, JNI, C++, workflow, Worker B-owned source/state, quest completion, XP, or canonical world-state change."
+  },
+  "verification": {
+    "workflow": 52411962393,
+    "status": "IN_PROGRESS at last observation",
+    "last_observed_steps": {
+      "Test Android native crash-address extraction": "SUCCESS",
+      "Test packaged APK install and launch helper": "SUCCESS",
+      "Test Android instrumentation APK install and runner discovery": "SUCCESS",
+      "Test NGL world-position record byte encoding": "SUCCESS",
+      "Set up Java/Gradle/Android SDK": "SUCCESS",
+      "Install Android NDK/CMake/emulator": "SUCCESS",
+      "Create Android test emulator": "SUCCESS",
+      "Enable KVM": "SUCCESS",
+      "Start Android test emulator": "SUCCESS",
+      "Run native world launch and host-orchestrated process-restart instrumentation": "IN_PROGRESS"
+    },
+    "test_result": "NOT YET OBSERVED; do not claim report submission or restart acceptance passed.",
+    "logs": "Job log endpoint returned 404 while run was in progress; inspect after terminal status.",
+    "local_tests": "NOT RUN",
+    "physical_device": "NOT TESTED"
+  },
+  "repository_reinspection": {
+    "pr22_head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a",
+    "pr22_workflow": 52402029259,
+    "pr22_workflow_result": "SUCCESS on parent head only; inherited evidence, not child PR #23 verification",
+    "branch_compare": "PR #23 branch is one commit ahead and zero behind PR #22 base",
+    "pr23_metadata_mergeable": false,
+    "merge_attempted": false
+  },
+  "durable_handoff": {
+    "greenfield_repository": "ngl-damien/Greenfield-Foundation-",
+    "continuity_pr": 6,
+    "continuity_branch": "docs/worker-a-continuity-relay-20261227-run004",
+    "checkpoint_commit": "86471fb416e4fa2609e21cc1a6ac278354cebef9",
+    "checkpoint_blob": "ce1d6b24f5094ca22be2d6196049f06299e6c85d",
+    "relay_commit": "e5419147636b106cd8aa53306a82cefbe9d92071",
+    "relay_blob": "12211fba8b10144342382bd6a22f2a510bb24d6d",
+    "pr6_status": "OPEN_DRAFT_UNMERGED; no mainline merge"
+  },
+  "next_action": "Next run must inspect workflow 52411962393 to terminal status. If failure, fetch job logs/artifacts, identify the exact instrumentation failure, correct only test code, and rerun exact head. If success, record the exact-head report/inbox/Chronicle/restart evidence. Do not touch Worker B C++ runtime. Continue Founder authorization work only with Worker B coordination; trust remains NOT_ENROLLED.",
+  "authority": "No merge, release, deployment, external publication, spending, credential or permission change, key/trust operation, Worker B source/state edit, or automation schedule change."
+}
