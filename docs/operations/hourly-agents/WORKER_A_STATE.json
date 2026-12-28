@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 56,
+  "state_revision": 57,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "PR21_PROCESS_RESTART_TEST_HARNESS_REPAIRED; EXACT_HEAD_CI_PENDING",
-  "phase": "WORKING",
+  "transition_status": "PR21_PROCESS_RESTART_HARNESS_REPAIRED; EXACT_HEAD_WORKFLOW_52306724735_IN_PROGRESS",
+  "phase": "VERIFYING",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -46,19 +46,39 @@
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1335Z-13",
-    "status": "WORKING; HOSTED_VERIFICATION_PENDING",
+    "status": "IMPLEMENTED; EXACT_HEAD_VERIFICATION_IN_PROGRESS",
     "objective": "Repair the process-restart acceptance harness after exact-head workflow 52296594835 showed the second instrumentation invocation could not retrieve its expected baseline from app-private SharedPreferences.",
-    "started_at": "2026-12-28T13:35:00Z"
+    "started_at": "2026-12-28T13:35:00Z",
+    "completed_at": "2026-12-28T13:39:30Z",
+    "result": "PR21 head 8ba333acabc3111c3b525ecc16669346f4adf68b contains host-captured baseline transfer and direct instrumentation invocation. Exact-head workflow 52306724735 is in progress; Android SDK/NDK/emulator setup has not yet reached instrumentation.",
+    "verification": {
+      "previous_head": {
+        "workflow": 52296594835,
+        "status": "FAILURE",
+        "failure": "Second-stage expectedPositionHex missing from target-app SharedPreferences; first-stage Gradle test passed; APK install/launch passed.",
+        "apk_sha256": "9c97710b9b6e62a153a07f95fa3e8ea0be6b0abc6ec8505f98a571268a28f84f",
+        "apk_artifact_id": 18051591201,
+        "diagnostics_artifact_id": 18050851774
+      },
+      "current_head": {
+        "commit": "8ba333acabc3111c3b525ecc16669346f4adf68b",
+        "workflow": 52306724735,
+        "status": "IN_PROGRESS",
+        "observed": "Native symbolization helper, APK helper, Java, Gradle, Android SDK setup passed; NDK/CMake/emulator installation in progress."
+      },
+      "local_android_tests": "NOT_RUN",
+      "physical_device": "NOT_TESTED"
+    }
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1235Z-12.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1335Z-13.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/21",
   "blockers": [
-    "PR21 new exact-head Android workflow has not yet appeared; host-orchestrated process-restart verification pending.",
+    "PR21 exact-head workflow 52306724735 is in progress; new direct instrumentation and process-restart evidence are pending.",
     "Physical-device installation and Founder acceptance remain NOT_TESTED.",
-    "Greenfield continuity checkpoint/relay remain proposed on PR #6, not mainline-integrated.",
-    "Founder trust remains NOT_ENROLLED; live signed decision route remains fail-closed.",
-    "Worker B retains native gameplay/renderer ownership; no Worker B runtime files changed."
+    "Greenfield continuity checkpoint/relay remain draft/open/unmerged on PR #6; mainline continuity is not established.",
+    "Founder trust remains NOT_ENROLLED; live signed-decision route remains fail-closed.",
+    "Worker B latest automation result surfaced Alpha-1 PR #845 despite transition routing; no Worker B state or source was modified."
   ],
-  "next_action": "Inspect the new exact-head workflow on PR #21. Require host-captured position bytes, host force-stop with empty PID, direct instrumentation invocation without a second Gradle install, exact byte restoration, and APK checksum/artifact verification."
+  "next_action": "Poll workflow 52306724735; verify host byte capture, force-stop/PID check, direct runner discovery, JUnit success summary, exact restored bytes, APK install/launch, checksum and artifacts."
 }
