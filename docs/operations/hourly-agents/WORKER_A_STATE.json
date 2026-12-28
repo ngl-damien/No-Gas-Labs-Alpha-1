@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 47,
+  "state_revision": 48,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "PR19_NATIVE_WORLD_LIFECYCLE_TEST_1_OF_1_PASS; PR20_DIAGNOSTICS_EMPTY_PC_FIX_AND_3_CASE_LOCAL_TESTS; HOSTED_VERIFICATION_PENDING",
   "phase": "HANDOFF",
@@ -65,7 +65,7 @@
       "apk_sha256": "65d9eaeb23037dc73c2c6857a8d195c451bd743eef1334365d242174931e1cb2",
       "local_bash_tests": "3/3 PASS: empty log, missing log, duplicate/populated PC addresses",
       "local_bash_syntax": "PASS",
-      "pr20_hosted_ci": "IN_PROGRESS; helper regression step PASS; emulator startup PASS; native instrumentation IN_PROGRESS; diagnostics/APK pending",
+      "pr20_hosted_ci": "SUCCESS; helper regression PASS; Android instrumentation 1/1 PASS; diagnostics capture/upload PASS; APK checksum/artifact PASS; APK SHA-256 33a25621a97c1b9f03514465031d1585c13c7101a2b96c775c70684be11c4076",
       "physical_device": "NOT_TESTED"
     },
     "process_deviation": "The initial PR20 CI correction was pushed before the full sequential bootstrap. All required governing documents were subsequently read, the target bootstrap was restarted, and current source/PR/worker state was re-inspected. This deviation is disclosed."
@@ -74,18 +74,18 @@
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/20",
   "blockers": [
-    "PR20 exact-head hosted CI has not been observed; local shell fixtures pass 3/3.",
-    "No physical Android device installation, force-stop/relaunch, or Founder acceptance.",
-    "PR19 and PR20 remain draft/open/unmerged; PR19 instrumentation passes 1/1 but its diagnostics step failed before the PR20 repair.",
-    "Greenfield checkpoint and continuity relay remain proposed on PR6; mainline continuity is not established.",
+    "No physical Android device installation, force-stop/relaunch, touch acceptance, or Founder acceptance.",
+    "PR #19 and PR #20 remain draft/open/unmerged; emulator CI is not mainline integration.",
+    "Greenfield checkpoint and continuity relay remain proposed on PR #6; mainline continuity is not established.",
     "Alpha-1 Founder trust remains NOT_ENROLLED; live signed-decision route remains fail-closed and not integrated.",
     "Worker B retains ownership of main.cpp/native renderer; no C++ change made by Worker A."
   ],
-  "next_action": "Poll for hosted verification on PR20 head 27b1b0038fe5ac6f511ad524f4709f389f2cd0f5. Confirm the helper test and diagnostics upload pass. If no run appears, investigate supported dispatch/trigger options without duplicating PRs. Then coordinate physical-device acceptance and preserve Worker B's renderer ownership.",
+  "next_action": "Coordinate physical-device installation, force-stop/relaunch, touch and persistence acceptance for the native world. Keep PR #19 and PR #20 unmerged pending Founder review. Continue only unowned cross-cutting reliability work; preserve Worker B's C++ renderer ownership and Alpha-1 fail-closed Founder trust boundary.",
   "last_run_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T024140Z-11-ADDENDUM-01.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16-ADDENDUM-01.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16-ADDENDUM-02.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16-ADDENDUM-03.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16-ADDENDUM-03.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16-ADDENDUM-04.json"
   ]
 }
