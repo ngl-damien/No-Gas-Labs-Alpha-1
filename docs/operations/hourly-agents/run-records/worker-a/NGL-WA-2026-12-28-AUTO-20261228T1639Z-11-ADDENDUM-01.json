@@ -1,0 +1,50 @@
+{
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1639Z-11",
+  "recorded_at": "2026-12-28T16:46:00Z",
+  "type": "VERIFICATION_AND_CORRECTION_ADDENDUM",
+  "correction": "The intermediate commit fe8e3f572b0f492f3949b4d5fdb030db729a9478 was created from a root tree rather than the original base tree. Workflow 52339405862 failed before test execution because existing repository files were absent. The issue was corrected by commit bb02581b11b3dbfc4912dc19736af8e718e6c479.",
+  "independent_verification": {
+    "compare": {
+      "base": "9a3dcd88fb7636d59055811d7881dfff445012a7",
+      "head": "bb02581b11b3dbfc4912dc19736af8e718e6c479",
+      "status": "ahead",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "files": [
+        {
+          "path": ".github/workflows/android.yml",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 2
+        },
+        {
+          "path": "scripts/ci/test-android-world-position-record.sh",
+          "status": "added",
+          "additions": 11
+        },
+        {
+          "path": "scripts/ci/validate-world-position-record.sh",
+          "status": "added",
+          "additions": 10
+        }
+      ]
+    },
+    "restored_readback": {
+      "readme_blob": "28853684d7b480f584ca233ce182c36200a1c436",
+      "agents_blob": "8498891871eb19a7d2c4de574ee8249cee750415"
+    },
+    "hosted_workflow": {
+      "id": 52339601400,
+      "status": "IN_PROGRESS",
+      "completed_helpers": {
+        "native_symbolization": "PASS",
+        "apk_install_launch_helper": "PASS",
+        "instrumentation_runner_helper": "PASS",
+        "world_position_record_helper": "PASS"
+      },
+      "android_emulator": "PENDING"
+    }
+  },
+  "next_action": "Poll workflow 52339601400 to terminal state; inspect exact movement and restart stages and APK evidence. Do not claim non-default persistence until both instrumentation invocations and host process-termination assertions pass.",
+  "limitations": "Local shell tests NOT RUN. Physical Android device NOT TESTED. No merge/deploy/authority action."
+}
