@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 74,
+  "state_revision": 75,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 11 ACTIVE; EXACT-HEAD RESEARCH_OBSERVATORY MOVEMENT/RESTART VERIFIED; EXPANDING ANDROID NAVIGATION ACCEPTANCE",
-  "phase": "IMPLEMENTATION",
+  "transition_status": "RUN 11 IMPLEMENTED; MULTI-LOCATION AND NO-TELEPORT ANDROID ACCEPTANCE ADDED; EXACT-HEAD CI IN PROGRESS",
+  "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -24,9 +24,9 @@
     "last_verified_main_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "work_branch": "test/android-nondefault-position-restart-20261228-run19",
     "work_pr": 22,
-    "work_head": "63ceab830a3ab362163c660fbdd58aeb2aaaad8e",
-    "work_pr_status": "OPEN_DRAFT; MOVEMENT/RESTART PASSED ON PRIOR HEAD bb02581; DUPLICATE JUNIT CHECK REMOVED; ZERO-TEST GUARD ADDED; EXACT-HEAD WORKFLOW 52350989608 QUEUED",
-    "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a"
+    "work_head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; MERGEABLE; 20 COMMITS AHEAD; MULTI-LOCATION/NO-TELEPORT/EVIDENCE-ARCHIVE RESTART ACCEPTANCE ADDED; EXACT-HEAD WORKFLOW 52402029259 IN PROGRESS",
+    "last_verified_head": "63ceab830a3ab362163c660fbdd58aeb2aaaad8e"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
@@ -37,53 +37,41 @@
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T223642Z-11",
     "claimed_at": "2026-12-28T22:36:42Z",
     "expires_at": "2026-12-28T23:31:42Z",
-    "note": "Worker A single-writer lease for bounded Greenfield PR #22 acceptance expansion; no Worker B state or C++ paths."
+    "released_at": "2026-12-28T22:50:00Z",
+    "note": "Run 11 implementation, exact-head CI pending, checkpoint/relay and immutable run record persisted; single-writer lease released for next hourly handoff."
   },
   "last_run": {
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1744Z-11",
-    "status": "IMPLEMENTED; TWO CI FALSE-POSITIVE/FALSE-NEGATIVE GUARDS REPAIRED; LATEST EXACT-HEAD CI QUEUED",
-    "objective": "Complete the non-default Android movement/restart acceptance loop by diagnosing exact-head CI, fixing the demonstrated workflow false negative, and preserving exact evidence.",
-    "started_at": "2026-12-28T17:44:24Z",
-    "completed_at": "2026-12-28T17:44:24Z",
-    "result": "Workflow 52339601400's actual movement and restart JUnit tests both returned OK (1 test), the non-default NGLPOS2 record was captured/validated, host force-stop removed the process, and APK smoke/checksum/artifacts passed. A duplicate over-escaped Stage 5 grep incorrectly failed the workflow. Removed that duplicate parser in commit 996b994caec87585bf7af8999e1fbf823c6cad65; read-back verified. New exact-head hosted CI pending. Second cycle: instrumentation runner now requires exactly OK (1 test), and fake-ADB test rejects OK (0 tests); read-back verified.",
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T223642Z-11",
+    "status": "IMPLEMENTED; MULTI-LOCATION/NO-TELEPORT ACCEPTANCE ADDED; EXACT-HEAD ANDROID CI IN PROGRESS",
+    "objective": "Expand Android acceptance to a route sequence, non-adjacent rejection, Evidence Archive persistence, and exact host-orchestrated restart; reconcile Alpha-1 Founder authority issue against current main.",
+    "started_at": "2026-12-28T22:36:42Z",
+    "completed_at": "2026-12-28T22:50:00Z",
+    "result": "Three implementation cycles completed on Greenfield PR #22. Added horizontal route out/back, non-adjacent Moonshot no-teleport byte-equality assertion, vertical move to Evidence Archive, and restart expectation at Evidence Archive. Updated workflow and added second valid NGLPOS2 record fixture. Alpha-1 Issue #17 source reconciliation comment 8166823142 added. Exact-head Android workflow 52402029259 remains in progress; new route/restart not yet verified.",
     "verification": {
-      "workflow_52339601400": {
-        "status": "FAILURE",
-        "head": "bb02581b11b3dbfc4912dc19736af8e718e6c479",
-        "cause": "duplicate workflow JUnit grep over-escaped; helper passed actual output"
-      },
-      "movement_instrumentation": "PASS JUnit OK (1 test); non-default position record captured (76 hex chars), validator accepted research_observatory/c09179eb",
-      "host_force_stop": "PASS; no application PID remained",
-      "restart_instrumentation": "PASS JUnit OK (1 test); source asserts exact bytes pre-launch and post-launch",
-      "apk_smoke": "PASS; package com.nogaslabs.greenfield.debug; component com.nogaslabs.greenfield.debug/com.nogaslabs.greenfield.ObjectiveEntryActivity; PID 4683",
-      "apk_sha256": "c44547ea4dc48979630c05518280910cb64e3580103e813a7b7a9a2e430a5d10",
-      "apk_artifact": 18068631955,
-      "diagnostics_artifact": 18067658392,
-      "helper_regressions": "native symbolization 3 cases; APK install/launch 9 cases; instrumentation runner 11 cases; position record 5 cases — all passed in workflow before emulator stages",
-      "local_tests": "NOT RUN in connector-only session",
-      "new_head_hosted_ci": "PENDING; no run returned at last lookup",
-      "physical_device": "NOT TESTED",
-      "new_head": "63ceab830a3ab362163c660fbdd58aeb2aaaad8e",
-      "latest_workflow": 52350989608,
-      "latest_workflow_status": "QUEUED"
+      "prior_workflow_52350989608": "SUCCESS; Research Observatory movement 1/1; host force-stop/PID absence; exact byte restart 1/1; APK smoke/checksum/artifact pass.",
+      "current_workflow_52402029259": "IN_PROGRESS; helper regressions 4/4 passed including NGLPOS2 validator 6 cases; Java/Gradle/SDK/NDK/CMake/emulator/KVM setup passed; native instrumentation running; log retrieval returned transient BlobNotFound while active.",
+      "local_tests": "NOT RUN",
+      "physical_device": "NOT TESTED"
     },
-    "founder_authority": "No key, trust, credential, permission, Founder authorization, merge, release, deployment, spending or canonical world-state change. PR #16 historical self-signing allegation remains superseded; current Founder authorization remains a separate unresolved gate.",
-    "next_action": "Poll workflow 52350989608; inspect helper regression, movement, non-default record capture, process stop/restart, APK smoke, checksum and artifacts."
+    "founder_authority": "PR #16 is closed/unmerged and its historical self-signing allegation is superseded by merged PR #18. Current authorizationEvent uses host-loaded trust and durable nonce consumption; live game/server.mjs does not invoke it and /api/decisions/choose remains fail-closed. Founder trust NOT_ENROLLED. PR #441 diverged 22 ahead/1370 behind current main. No key/trust/credential changes.",
+    "process_deviation": "Before sequential bootstrap completed in this automation turn, Alpha-1 PR #848 received Android helper, WebView readiness, Browser diagnostic, PR-body and relay edits. After transition directive was read, Alpha-1 product edits stopped. PR #848 remains draft/open/unmerged and requires Founder review; no merge.",
+    "next_action": "Poll workflow 52402029259; inspect route sequence, Moonshot no-teleport exact byte equality, Evidence Archive checksum f3a69bc9, force-stop PID absence, restart JUnit, APK checksum/artifact. If failure, diagnose only observed stage. Review Alpha-1 PR #848 with Founder; do not merge."
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1744Z-11.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T223642Z-11.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/22",
   "blockers": [
-    "Latest exact-head workflow 52350989608 is queued; new helper guard and Android acceptance remain hosted-unverified.",
+    "Greenfield exact-head Android workflow 52402029259 remains in progress; route sequence and Evidence Archive process-restart acceptance are not yet verified.",
     "Physical Android device acceptance NOT_TESTED.",
     "Greenfield checkpoint/relay PR #6 remains open/draft/unmerged; mainline continuity absent.",
-    "Founder trust NOT_ENROLLED; live signed decision route remains fail-closed."
+    "Founder trust NOT_ENROLLED; live signed Decision route remains fail-closed/not integrated.",
+    "Alpha-1 PR #848 contains pre-bootstrap Worker A product/test edits; keep draft/open/unmerged pending Founder review."
   ],
-  "next_action": "Poll workflow 52350989608; inspect helper regression, movement, non-default record capture, process stop/restart, APK smoke, checksum and artifacts.",
+  "next_action": "Poll workflow 52402029259; inspect route sequence, Moonshot no-teleport exact byte equality, Evidence Archive checksum f3a69bc9, force-stop PID absence, restart JUnit, APK checksum/artifact. If failure, diagnose only observed stage. Review Alpha-1 PR #848 with Founder; do not merge.",
   "last_run_addendum": null,
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-01.json",
