@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 38,
+  "state_revision": 39,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "PR15_JNI_BRIDGE_CLASSLOADER_REPAIR_AND_NATIVE_SYMBOLIZATION_COMMITTED; EXACT_HEAD_CI_PENDING",
-  "phase": "HANDOFF",
+  "transition_status": "RUNNING_PR15_ANDROID_DIAGNOSTIC_ABI_ACCURACY_HARDENING",
+  "phase": "WORKING",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -19,60 +19,52 @@
     "default_branch": "main",
     "root_agents_path": "AGENTS.md",
     "root_agents_status": "PRESENT_ON_MAIN; READ_IN_FULL",
-    "target_protocol_status": "GREENFIELD_AGENTS_READ; README_ARCHITECTURE_IMPLEMENTATION_PLAN_ICRH_PROTOCOL_AND_PR6_CHECKPOINT_RELAY_READ",
-    "source_inspection": "PR5_ANDROID_BRIDGE; PR7_KVM; PR8_MAVEN_RETRY; PR12_WORKER_B; PR13_ICRH_RETRY; PR6_CONTINUITY",
-    "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "target_protocol_status": "GREENFIELD_BOOTSTRAP_COMPLETE; ICRH_PROTOCOL_AND_PR6_CHECKPOINT_RELAY_READ",
+    "source_inspection": "PR15_ANDROID_JAVA_TEST_WORKFLOW; PR17_WORKER_B_NATIVE_EVENT_LOOP; PR18_WORKER_B_PENDING_REPORT_ACK; ALL_OPEN_PRS_AND_OPEN_ISSUES_RECHECKED",
+    "last_verified_main_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "work_branch": "fix/android-json-object-keys-compat-20261228-run10",
     "work_pr": 15,
-    "work_head": "338cd4eebfa91715d354f49c34ed72719e3b2861",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; JNI_CLASSLOADER_LOAD_AND_BRIDGE_REGRESSION_COMMITTED; NATIVE_CRASH_SYMBOLIZATION_DIAGNOSTICS_COMMITTED; EXACT_HEAD_ANDROID_CI_PENDING"
+    "work_head": "5d2ce8b38086bc644798388e483eac1c94dfa81c",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; ANDROID_COMPILATION_PASSED; INSTRUMENTATION_NATIVE_RENDERER_CRASH_REPRODUCED; DIAGNOSTICS_ARTIFACT_UPLOADED"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
     "enabled": true,
-    "status": "ACTIVE_HANDOFF",
-    "current_run_id": "NGL-WA-2026-12-27-AUTO-20261228T0338Z-12",
+    "status": "ACTIVE",
+    "current_run_id": "NGL-WA-2026-12-28-AUTO-20261228T0538Z-14",
     "prompt_modified": false,
     "schedule_modified": false
   },
   "lease": {
-    "status": "NONE",
-    "released_at": "2026-12-28T03:40:00Z",
-    "note": "No lease was claimed before implementation; deviation disclosed in run record."
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T0538Z-14",
+    "claimed_at": "2026-12-28T05:38:27Z",
+    "expires_at": "2026-12-28T06:33:27Z",
+    "note": "Claimed before this run's source and checkpoint writes; single-writer lease on Alpha-1 Worker A state branch."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-27-AUTO-20261228T0338Z-12",
-    "status": "COMPLETED_WITH_JNI_BRIDGE_REPAIR_AND_NATIVE_CRASH_SYMBOLIZATION_COMMITTED; EXACT_HEAD_CI_PENDING",
-    "objective": "Inspect the Android diagnostics artifact, address the observed Java JNI method-resolution error, and make the native SIGSEGV symbolizable without speculative renderer changes.",
-    "result": "Workflow 52212343156 failed with 16 tests (15 passed, 1 failed). Artifact 18017226843 proves SIGSEGV in libngl_native.so and a missing GreenfieldActivity.nativeSetStoreReady(boolean) JNI implementation. Added System.loadLibrary('ngl_native'), a bridge-resolution instrumentation regression, and unstripped native-symbol/llvm-addr2line capture. Exact-head verification is pending.",
+    "status": "COMPLETED_WITH_JNI_BRIDGE_REPAIR_AND_NATIVE_CRASH_SYMBOLIZATION_COMMITTED; FOLLOW-UP_RUN13_NOT_PRESENT_IN_CANONICAL_ALPHA1_STATE",
+    "objective": "Prior recorded work; the previous chat response claimed Run 13 continuity, but canonical Alpha-1 Worker A state remains at Run 12 and the claimed Run 13 record path is absent.",
     "verification": {
-      "prior_workflow": 52212343156,
-      "prior_result": "FAILURE; 16 tests, 15 passed, 1 failed; native SIGSEGV and JNI lookup error.",
-      "artifact_id": 18017226843,
-      "artifact_sha256": "c5cc3536ac1dbcee18b6e68349ed20a4262ee46494023eb014269106a3aefc5c",
-      "commits": [
-        "94a0d4d5be5b11c94c924ee758c5a96e3053dd57",
-        "b6fa2ccd572cc2d7e1445790e2894f03835cd60d",
-        "338cd4eebfa91715d354f49c34ed72719e3b2861"
-      ],
-      "current_workflow": 52218356088,
-      "current_workflow_status": "PENDING",
-      "local_gradle_ndk_tests": "NOT_RUN"
+      "current_workflow": 52226720762,
+      "current_workflow_status": "FAILURE; 17 TESTS, 16 PASS, 1 NATIVE PROCESS CRASH",
+      "diagnostics_artifact_id": 18022108835,
+      "diagnostics_artifact_sha256": "289bbe6fd780a754900997193fa419b2cd913e73cb70c28105155eee3f12d92d",
+      "diagnostics_downloaded_and_inspected": true
     }
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T0338Z-12.json",
-  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6 (Run 12 checkpoint and relay appended/read-back pending)",
-  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/15#issuecomment-8138132059",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/15",
   "blockers": [
-    "PR15 nativeWorkspaceCardTapPersistsThroughJniBridge previously SIGSEGV'd in libngl_native.so; JNI class-loader repair now committed but exact-head verification pending.",
-    "Native crash source line remains UNKNOWN until unstripped symbol/llvm-addr2line diagnostics are produced on workflow 52218356088.",
-    "APK assembly/checksum/upload not verified on current head.",
-    "PR15 remains OPEN/DRAFT/UNMERGED and stacked on PR8/PR7/PR5; no merge authorized.",
-    "PR6 continuity checkpoint/relay remain OPEN/DRAFT/UNMERGED; Greenfield mainline continuity absent.",
+    "PR15 nativeWorkspaceCardTapPersistsThroughJniBridge still terminates the native app with SIGSEGV at Surface::rect; C++ implementation is Worker B-owned through PR17.",
+    "PR15 diagnostics currently symbolicate every PC against every ABI library, creating misleading non-device-ABI symbol results; Worker A owns this workflow.",
+    "No Android instrumentation pass or APK artifact on PR15 exact head.",
     "No physical-device installation or Founder acceptance.",
-    "Founder trust anchor remains NOT_ENROLLED; live signed decision route remains fail-closed and Founder-controlled."
+    "Founder trust anchor remains NOT_ENROLLED; live signed-decision route remains fail-closed and Founder-controlled."
   ],
-  "next_action": "Inspect exact-head workflow 52218356088. Verify JNI bridge regression and inspect native symbolization output. If native tap still crashes, identify the exact C++ frame before any renderer/input edit. Do not merge proposals.",
+  "next_action": "Correct PR15 diagnostic symbolization to select only the emulator's reported ABI; test shell logic with synthetic ABI fixtures and exact-head CI. Preserve Worker B ownership of main.cpp. Then append run record and update checkpoint/relay and release lease.",
   "last_run_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T024140Z-11-ADDENDUM-01.json"
   ]
