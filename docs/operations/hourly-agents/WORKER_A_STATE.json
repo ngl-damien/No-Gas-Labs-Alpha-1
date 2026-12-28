@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 57,
+  "state_revision": 58,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "PR21_PROCESS_RESTART_HARNESS_REPAIRED; EXACT_HEAD_WORKFLOW_52306724735_IN_PROGRESS",
-  "phase": "VERIFYING",
+  "transition_status": "PR21_PROCESS_RESTART_HARNESS_REPAIRED; EXACT_HEAD_WORKFLOW_52307072496_IN_PROGRESS",
+  "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -38,21 +38,21 @@
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1335Z-13",
     "claimed_at": "2026-12-28T13:35:00Z",
     "expires_at": "2026-12-28T14:30:00Z",
-    "note": "Worker A claimed its own single-writer lease after verifying revision 55 was released."
+    "released_at": "2026-12-28T13:42:30Z",
+    "note": "Run 13 implementation and immutable record/addendum persisted; hosted exact-head verification remains in progress."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1335Z-13",
     "status": "IMPLEMENTED; EXACT_HEAD_VERIFICATION_IN_PROGRESS",
-    "objective": "Repair the process-restart acceptance harness after exact-head workflow 52296594835 showed the second instrumentation invocation could not retrieve its expected baseline from app-private SharedPreferences.",
-    "started_at": "2026-12-28T13:35:00Z",
-    "completed_at": "2026-12-28T13:39:30Z",
-    "result": "PR21 head 8ba333acabc3111c3b525ecc16669346f4adf68b contains host-captured baseline transfer and direct instrumentation invocation. Exact-head workflow 52306724735 is in progress; Android SDK/NDK/emulator setup has not yet reached instrumentation.",
+    "objective": "Repair the process-restart acceptance harness after exact-head workflow 52296594835 showed second-invocation baseline retrieval failure; strengthen the test to require state bytes exist before app relaunch.",
+    "completed_at": "2026-12-28T13:42:30Z",
+    "result": "PR21 head 2369a2b28fd8edab74e006c65e41786d129d4598. Host captures exact app-private position bytes, force-stops and verifies PID absence, then invokes installed instrumentation directly with expectedPositionHex. The second test verifies the exact file exists and matches before Activity launch and remains byte-identical after launch.",
     "verification": {
-      "previous_head": {
+      "prior_head": {
         "workflow": 52296594835,
         "status": "FAILURE",
         "failure": "Second-stage expectedPositionHex missing from target-app SharedPreferences; first-stage Gradle test passed; APK install/launch passed.",
@@ -61,10 +61,16 @@
         "diagnostics_artifact_id": 18050851774
       },
       "current_head": {
+        "commit": "2369a2b28fd8edab74e006c65e41786d129d4598",
+        "workflow": 52307072496,
+        "status": "IN_PROGRESS",
+        "observed": "Helper regression tests, Java, Gradle, Android SDK and emulator prerequisites 1-8 passed; NDK/CMake/emulator installation step 9 in progress; instrumentation not started."
+      },
+      "superseded_head_workflow": {
         "commit": "8ba333acabc3111c3b525ecc16669346f4adf68b",
         "workflow": 52306724735,
         "status": "IN_PROGRESS",
-        "observed": "Native symbolization helper, APK helper, Java, Gradle, Android SDK setup passed; NDK/CMake/emulator installation in progress."
+        "not_current_head": true
       },
       "local_android_tests": "NOT_RUN",
       "physical_device": "NOT_TESTED"
@@ -74,11 +80,12 @@
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/21",
   "blockers": [
-    "PR21 exact-head workflow 52306724735 is in progress; new direct instrumentation and process-restart evidence are pending.",
+    "PR21 exact-head workflow 52307072496 is in progress; Android process-restart instrumentation has not run yet.",
     "Physical-device installation and Founder acceptance remain NOT_TESTED.",
     "Greenfield continuity checkpoint/relay remain draft/open/unmerged on PR #6; mainline continuity is not established.",
-    "Founder trust remains NOT_ENROLLED; live signed-decision route remains fail-closed.",
+    "Founder trust remains NOT_ENROLLED; live signed decision route remains fail-closed.",
     "Worker B latest automation result surfaced Alpha-1 PR #845 despite transition routing; no Worker B state or source was modified."
   ],
-  "next_action": "Poll workflow 52306724735; verify host byte capture, force-stop/PID check, direct runner discovery, JUnit success summary, exact restored bytes, APK install/launch, checksum and artifacts."
+  "next_action": "Poll workflow 52307072496 to terminal status; inspect host byte capture, process absence, direct instrumentation runner, pre-launch record existence, exact post-launch bytes, APK install/launch, checksum and artifacts.",
+  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1335Z-13-ADDENDUM-01.json"
 }
