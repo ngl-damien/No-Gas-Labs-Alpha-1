@@ -5,9 +5,9 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 71,
+  "state_revision": 72,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN_11 IMPLEMENTED; PR22 OPEN DRAFT; NGLPOS2 VALIDATOR AND REGRESSION ADDED; HOSTED HELPER CHECKS PASS; ANDROID MOVEMENT/RESTART PENDING",
+  "transition_status": "RUN 11 IMPLEMENTED; PR22 JUNIT WRAPPER FALSE-NEGATIVE FIX COMMITTED; MOVEMENT/RESTART INSTRUMENTATION PASSED ON PRIOR HEAD; NEW EXACT-HEAD CI PENDING",
   "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
@@ -24,69 +24,71 @@
     "last_verified_main_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "work_branch": "test/android-nondefault-position-restart-20261228-run19",
     "work_pr": 22,
-    "work_head": "bb02581b11b3dbfc4912dc19736af8e718e6c479",
-    "work_pr_status": "OPEN_DRAFT; RESTORATION COMMIT READ BACK; EXACT-HEAD WORKFLOW 52339601400 IN_PROGRESS; HELPER REGRESSIONS PASS",
+    "work_head": "996b994caec87585bf7af8999e1fbf823c6cad65",
+    "work_pr_status": "OPEN_DRAFT; MOVEMENT 1/1 AND NON-DEFAULT PROCESS RESTART 1/1 PASSED ON PRIOR HEAD bb02581; WORKFLOW FALSE-NEGATIVE FIX COMMITTED; NEW EXACT-HEAD CI PENDING",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
     "enabled": true,
     "status": "ACTIVE_CURRENT_SCHEDULED_RUN",
-    "current_run_id": "NGL-WA-2026-12-28-AUTO-20261228T1605Z-19",
     "prompt_modified": false,
     "schedule_modified": false,
     "observed_on": "2026-12-28"
   },
   "lease": {
     "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1605Z-19",
-    "claimed_at": "2026-12-28T16:05:04Z",
-    "expires_at": "2026-12-28T17:00:04Z",
-    "released_at": "2026-12-28T16:17:19Z",
-    "note": "Run 19 test-only PR22 implementation, hosted helper preflight, checkpoint/relay append and immutable run record persisted; Android movement/restart workflow 52334480003 remains in progress."
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1744Z-11",
+    "claimed_at": "2026-12-28T17:44:24Z",
+    "expires_at": "2026-12-28T18:39:24Z",
+    "released_at": "2026-12-28T17:44:24Z",
+    "note": "Run 11 exact-head CI diagnosis, workflow correction, PR comment and immutable run record persisted; new hosted verification pending."
   },
   "last_run": {
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1639Z-11",
-    "status": "IN_PROGRESS",
-    "objective": "Reconcile the latest Greenfield Android movement acceptance failure, repair the host-side NGLPOS2 byte predicate with regression tests, and preserve exact evidence without touching Worker B gameplay or Founder authority.",
-    "started_at": "2026-12-28T16:39:12Z",
-    "completed_at": "2026-12-28T16:45:00Z",
-    "result": "Diagnosed false-negative host predicate after movement test itself passed; added canonical NGLPOS2 hex validator and five-case regression suite; restored original repository tree after an intermediate tree-construction error. Hosted exact-head helper tests pass; emulator movement/restart pending.",
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1744Z-11",
+    "status": "IMPLEMENTED; PRIOR HEAD MOVEMENT/RESTART TESTS PASS; WORKFLOW FALSE-NEGATIVE FIX COMMITTED; NEW EXACT-HEAD CI PENDING",
+    "objective": "Complete the non-default Android movement/restart acceptance loop by diagnosing exact-head CI, fixing the demonstrated workflow false negative, and preserving exact evidence.",
+    "started_at": "2026-12-28T17:44:24Z",
+    "completed_at": "2026-12-28T17:44:24Z",
+    "result": "Workflow 52339601400's actual movement and restart JUnit tests both returned OK (1 test), the non-default NGLPOS2 record was captured/validated, host force-stop removed the process, and APK smoke/checksum/artifacts passed. A duplicate over-escaped Stage 5 grep incorrectly failed the workflow. Removed that duplicate parser in commit 996b994caec87585bf7af8999e1fbf823c6cad65; read-back verified. New exact-head hosted CI pending.",
     "verification": {
-      "local_tests": "NOT_RUN_CONNECTOR_ONLY_SESSION",
-      "workflow": 52339601400,
-      "workflow_status": "IN_PROGRESS; all four shell helper suites PASS; Android emulator stages pending",
-      "helper_regression": "PASS",
-      "native_symbolization": "PASS",
-      "apk_helper": "PASS",
-      "instrumentation_runner_helper": "PASS",
-      "world_position_record_helper": "PASS",
-      "android_movement": "PENDING",
-      "process_restart": "PENDING",
-      "apk_checksum": "PENDING",
-      "physical_device": "NOT_TESTED",
-      "repository_tree_repair": "VERIFIED: compare 9a3d...bb025 shows only workflow modification plus two new helper files; no repository files deleted."
+      "workflow_52339601400": {
+        "status": "FAILURE",
+        "head": "bb02581b11b3dbfc4912dc19736af8e718e6c479",
+        "cause": "duplicate workflow JUnit grep over-escaped; helper passed actual output"
+      },
+      "movement_instrumentation": "PASS JUnit OK (1 test); non-default position record captured (76 hex chars), validator accepted research_observatory/c09179eb",
+      "host_force_stop": "PASS; no application PID remained",
+      "restart_instrumentation": "PASS JUnit OK (1 test); source asserts exact bytes pre-launch and post-launch",
+      "apk_smoke": "PASS; package com.nogaslabs.greenfield.debug; component com.nogaslabs.greenfield.debug/com.nogaslabs.greenfield.ObjectiveEntryActivity; PID 4683",
+      "apk_sha256": "c44547ea4dc48979630c05518280910cb64e3580103e813a7b7a9a2e430a5d10",
+      "apk_artifact": 18068631955,
+      "diagnostics_artifact": 18067658392,
+      "helper_regressions": "native symbolization 3 cases; APK install/launch 9 cases; instrumentation runner 11 cases; position record 5 cases — all passed in workflow before emulator stages",
+      "local_tests": "NOT RUN in connector-only session",
+      "new_head_hosted_ci": "PENDING; no run returned at last lookup",
+      "physical_device": "NOT TESTED"
     },
-    "founder_authorization": "No merges, deployments, releases, credentials, trust anchors, permissions, Founder decisions, or canonical world state changes. Alpha-1 PR16 remains superseded; live decision route remains fail-closed and Founder trust NOT_ENROLLED.",
-    "next_action": "Poll workflow 52339601400. Inspect the full emulator movement and restart stages, exact position bytes, APK checksum and artifacts. If workflow failure occurs, inspect exact job logs before further edits. Physical-device acceptance remains separate."
+    "founder_authority": "No key, trust, credential, permission, Founder authorization, merge, release, deployment, spending or canonical world-state change. PR #16 historical self-signing allegation remains superseded; current Founder authorization remains a separate unresolved gate.",
+    "next_action": "Poll exact-head workflow for 996b994caec87585bf7af8999e1fbf823c6cad65; require Stage 5 to pass, inspect artifacts/checksum, then update checkpoint. Do not merge. Physical device acceptance remains separate."
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1639Z-11.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1744Z-11.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/22",
   "blockers": [
-    "PR22 exact-head workflow 52339601400 still running; non-default movement and process-restart persistence not verified.",
+    "New exact-head workflow for PR22 head 996b994caec87585bf7af8999e1fbf823c6cad65 has not yet appeared/completed; repair remains hosted-unverified.",
     "Physical Android device acceptance NOT_TESTED.",
-    "Greenfield checkpoint/relay proposal PR #6 remains open/draft/unmerged; mainline continuity absent.",
+    "Greenfield checkpoint/relay PR #6 remains open/draft/unmerged; mainline continuity absent.",
     "Founder trust NOT_ENROLLED; live signed decision route remains fail-closed."
   ],
-  "next_action": "Poll workflow 52339601400. Inspect the full emulator movement and restart stages, exact position bytes, APK checksum and artifacts. If workflow failure occurs, inspect exact job logs before further edits. Physical-device acceptance remains separate.",
+  "next_action": "Poll exact-head workflow for 996b994caec87585bf7af8999e1fbf823c6cad65; require Stage 5 to pass, inspect artifacts/checksum, then update checkpoint. Do not merge. Physical device acceptance remains separate.",
   "last_run_addendum": null,
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-01.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-02.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-03.json"
   ],
-  "last_verified_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+  "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
   "last_run_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1639Z-11-ADDENDUM-01.json"
   ]
