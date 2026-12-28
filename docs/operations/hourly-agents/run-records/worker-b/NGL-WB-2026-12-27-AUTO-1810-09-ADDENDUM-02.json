@@ -1,0 +1,33 @@
+{
+  "run_id": "NGL-WB-2026-12-27-AUTO-1810-09",
+  "record_type": "IMMUTABLE_VERIFICATION_ADDENDUM_02",
+  "observed_on": "2026-12-27",
+  "purpose": "Clarify exact commit-to-workflow association and record completion of the final checkpoint-head Android rerun.",
+  "exact_head_mapping": {
+    "world_runtime": {
+      "commit": "4ec3bb1a6d8b511ff862ccd6f30ef9c963c305f9",
+      "workflow": 52193718825,
+      "result": "SUCCESS; CTEST_5_OF_5_PASS; includes separate-process location write/exit/restore read test."
+    },
+    "android_on_checkpoint_head_fbdc": {
+      "commit": "fbdc00a8716fefaaff89032cf5953cafe51ab211",
+      "workflow": 52193821141,
+      "result": "SUCCESS",
+      "apk_sha256": "e6f0db6499bcb391f5d3a390603dcdb7ed20816aab1ad05a76918853dfe2288f",
+      "artifact_id": 18009476703,
+      "artifact_zip_sha256": "2bbb45b2290fe86e5d8700d4f023e518c27da9921658729ffc48b65c689dfc6b"
+    },
+    "android_on_latest_pr_head": {
+      "commit": "23871a17cc1fbfa357a821675ff4bdbbf2a862d0",
+      "workflow": 52194015326,
+      "result": "SUCCESS",
+      "apk_sha256": "9dc4251d882dc7a8589e622a7732f8197800ef036c27f7b5980dce77ca8f89d9",
+      "artifact_id": 18008922819,
+      "artifact_zip_sha256": "14ebfaecac7d5ca357e430e8291b0bd21ef2ce4cf90de9f7eab1b2e9814d919c"
+    }
+  },
+  "clarification": "The earlier addendum's Android workflow 52193821141 belongs to commit fbdc00a..., not commit 23871a.... Commit 23871a... is the current PR head and its own Android workflow 52194015326 also completed successfully. The intervening change was checkpoint documentation only; gameplay/application code and host tests were unchanged.",
+  "physical_device": "NOT_TESTED",
+  "local_tests": "NOT_RUN",
+  "disposition": "PR12 remains open/draft/unmerged; no merge, release, deployment, spending, credential/permission change, or canonical game-state mutation."
+}
