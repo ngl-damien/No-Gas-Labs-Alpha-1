@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 44,
+  "state_revision": 45,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "PR19_NATIVE_WORLD_LIFECYCLE_TEST_1_OF_1_PASS; PR20_DIAGNOSTICS_EMPTY_PC_FIX_AND_3_CASE_LOCAL_TESTS; HOSTED_VERIFICATION_PENDING",
   "phase": "HANDOFF",
@@ -83,6 +83,7 @@
   ],
   "next_action": "Poll for hosted verification on PR20 head 27b1b0038fe5ac6f511ad524f4709f389f2cd0f5. Confirm the helper test and diagnostics upload pass. If no run appears, investigate supported dispatch/trigger options without duplicating PRs. Then coordinate physical-device acceptance and preserve Worker B's renderer ownership.",
   "last_run_addenda": [
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T024140Z-11-ADDENDUM-01.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T024140Z-11-ADDENDUM-01.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16-ADDENDUM-01.json"
   ]
 }
