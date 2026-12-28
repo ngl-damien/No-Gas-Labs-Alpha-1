@@ -254,6 +254,31 @@ def walk_to_location(page, name, timeout=30000, enter=True, _position_resync_ret
         raise AssertionError(f'Player did not reach the explicit entry prompt for {name}: {diagnostics}') from error
 
 
+def talk_to_local_npc(page, role, institution, timeout=30000):
+    control = page.locator(f'[data-guild-npc-control="{role}"]')
+    page.wait_for_function(
+        "(role) => Array.from(document.querySelectorAll('[data-guild-npc-control]')).some(button => button.dataset.guildNpcControl === role)",
+        arg=role,
+        timeout=timeout
+    )
+    expect(control).to_have_count(1)
+    expect(control).to_be_enabled()
+    if control.get_attribute('data-guild-npc-action') != 'talk':
+        control.evaluate("(button) => button.click()")
+        page.wait_for_function(
+            "(role) => Array.from(document.querySelectorAll('[data-guild-npc-control]')).some(button => button.dataset.guildNpcControl === role && button.dataset.guildNpcAction === 'talk')",
+            arg=role,
+            timeout=timeout
+        )
+    expect(control).to_have_attribute('data-guild-npc-action', 'talk')
+    control.evaluate("(button) => button.click()")
+    page.wait_for_function(
+        "(expected) => document.querySelector('#sheet-title')?.textContent === expected && !document.querySelector('#sheet')?.hidden",
+        arg=institution,
+        timeout=timeout
+    )
+
+
 def install_gate_fixture(page, *, offline_initial=False, advance_head=False):
     state={
         'offline':offline_initial,'advance_head':advance_head,
@@ -472,8 +497,8 @@ def basic(page,url,out,label):
     expect(page.locator('#contradiction-clerk-npc')).to_have_count(0)
     close_sheet(page)
     page.locator('#places-button').click()
-    walk_to_location(page, "Evidence Archive")
-    page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
+    walk_to_location(page, "Evidence Archive", enter=False)
+    talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
     page.get_by_role('button',name='Challenge The real comic lives here · v1 →',exact=True).click()
@@ -648,8 +673,8 @@ def institutional_locations(browser,url,out):
         expect(page.locator('#contradiction-clerk-npc')).to_have_count(0)
         close_sheet(page)
         page.locator('#places-button').click()
-        walk_to_location(page, "Evidence Archive")
-        page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
+        walk_to_location(page, "Evidence Archive", enter=False)
+        talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
         expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
         expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No published artifact is available to challenge yet')
         expect(page.locator('#contradiction-clerk-npc button')).to_have_count(0)
