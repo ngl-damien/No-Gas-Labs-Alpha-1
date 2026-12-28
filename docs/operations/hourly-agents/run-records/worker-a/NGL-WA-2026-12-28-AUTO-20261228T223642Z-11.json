@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T223642Z-11",
+  "observed_on": "2026-12-28",
+  "objective": "Expand Greenfield Android acceptance from one non-default location to a multi-step route, reject a non-adjacent teleport, and verify the second destination survives host-orchestrated process death; reconcile the stale Alpha-1 Founder authorization record against current main.",
+  "bootstrap": {
+    "alpha1_sequential_documents": [
+      "AGENTS.md",
+      "docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "docs/institution/INSTITUTIONAL-CHARTER.md",
+      "docs/institution/FEATHERSTONIAN-PARADOX.md",
+      "docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (read completely in bounded line ranges)",
+      "docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md",
+      "docs/operations/hourly-agents/TRANSITION_MANIFEST.json",
+      "WORKER_A_STATE.json",
+      "WORKER_B_STATE.json"
+    ],
+    "greenfield": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "PR #6 LATEST_CHECKPOINT.md (complete)",
+      "PR #6 CONTINUITY_RELAY.md (complete)",
+      "ICRH/PROTOCOL.md",
+      "ICRH/reference/README.md"
+    ],
+    "nested_instructions": "Greenfield nested AGENTS.md checks under app, scripts, .github, and docs/operations returned 404."
+  },
+  "ownership": {
+    "source_repository": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "source_role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "target_repository": "ngl-damien/Greenfield-Foundation-",
+    "worker_b_pr": 18,
+    "worker_b_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+    "worker_b_state_revision": 46,
+    "worker_b_lease": "RELEASED; no Worker B state/source modified",
+    "worker_a_pr": 22,
+    "worker_a_branch": "test/android-nondefault-position-restart-20261228-run19",
+    "worker_a_base": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+    "worker_a_head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a",
+    "worker_a_pr_status": "OPEN_DRAFT_UNMERGED; MERGEABLE; 20 commits ahead; 0 behind; 11 changed files",
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a"
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "inspect": "Fresh PR #22 exact head 63ceab... and workflow 52350989608. Hosted logs prove prior Research Observatory movement 1/1, host force-stop with no PID, restart 1/1, APK smoke/checksum/artifact. Read Worker B navigation graph and Android touch hit-testing; current UI acceptance covers only one leftward destination.",
+      "challenge": "WorldNavigation source maps Guild Hall (1,0), Research Observatory (0,0), Evidence Archive (1,1), Moonshot Field (2,2). Guild Hall adjacency allows Observatory and Evidence Archive; Moonshot is non-adjacent. Native handler persists only when move_to succeeds. Existing C++ tests already cover graph constraints; Worker A can add Android acceptance without touching Worker B source."
+    },
+    {
+      "cycle": 2,
+      "implementation": "Changed NativeWorldLaunchTest to drive Guild Hall -> Research Observatory -> Guild Hall -> non-adjacent Moonshot tap (position bytes unchanged) -> Evidence Archive. Added reusable screen-coordinate helper using actual content-view origin/size and native 3x3 grid geometry. Updated restart assertion to Evidence Archive.",
+      "commit": "7a2b018b6a574b2d705038389d07fbcdf7a39c50",
+      "blob": "a1ad0e812a171298af8da3fa81972db2df7646d9"
+    },
+    {
+      "cycle": 3,
+      "implementation": "Updated android.yml to invoke the route sequence and capture/validate the final Evidence Archive NGLPOS2 record before force-stop; restart runner requires Evidence Archive. FNV-1a checksum independently cross-checked in JS and Python: f3a69bc9.",
+      "commit": "b1350cdb68fd820dfe351bf75181a165d9dc8108",
+      "blob": "9ae78d89e5c0fd6a42515290d4b1cf9323ec2e6d"
+    },
+    {
+      "cycle": 4,
+      "implementation": "Added valid Evidence Archive record fixture; position-record shell regression now covers 6 cases.",
+      "commit": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a",
+      "blob": "0908af4dc15e4c1f8ae5196fb25ce4271a6f3cf6"
+    },
+    {
+      "cycle": 5,
+      "control_plane": "Reconciled Alpha-1 Issue #17 against current main and added append-only comment 8166823142. Current authorizationEvent internally loads host trust and consumes durable nonce; live game/server.mjs does not invoke it and /api/decisions/choose remains fail-closed. Founder trust NOT_ENROLLED. PR #16 allegation superseded by merged PR #18. PR #441 base stale; current main vs head diverged 22 ahead/1370 behind."
+    }
+  ],
+  "verification": {
+    "prior_workflow_52350989608": {
+      "status": "SUCCESS",
+      "head": "63ceab830a3ab362163c660fbdd58aeb2aaaad8e",
+      "movement": "PASS 1/1; Research Observatory; NGLPOS2 checksum c09179eb",
+      "host_force_stop": "PASS; no app PID remained",
+      "restart": "PASS 1/1; exact bytes before launch and after NativeActivity startup",
+      "apk_smoke": "PASS",
+      "apk_sha256": "c44547ea4dc48979630c05518280910cb64e3580103e813a7b7a9a2e430a5d10",
+      "apk_artifact": 18068631955
+    },
+    "current_workflow_52402029259": {
+      "status": "IN_PROGRESS",
+      "head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a",
+      "helper_regressions": "PASS: native symbolization, APK helper, instrumentation runner, NGLPOS2 record suite 6 cases",
+      "environment": "Java/Gradle/SDK/NDK/CMake/emulator/KVM setup PASS",
+      "instrumentation": "RUNNING at last poll; route movement and restart results not yet observed",
+      "logs": "fetch_workflow_job_logs returned transient BlobNotFound while job active; retry after completion",
+      "apk": "pending"
+    },
+    "local_tests": "NOT RUN in connector-only session",
+    "physical_device": "NOT TESTED"
+  },
+  "checkpoint": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "pr6": 6,
+    "branch": "docs/worker-a-continuity-relay-20261227-run004",
+    "head": "1dbf94c516f38a83cd099fc11ef9afcf07d8b5e9",
+    "checkpoint_commit": "386d046c2b632be9adefbfde568cc3bbec3ce4f6",
+    "checkpoint_blob": "6ea0d5c6468be9f4db8e6bcee074ccc36f16a7a5",
+    "relay_commit": "1dbf94c516f38a83cd099fc11ef9afcf07d8b5e9",
+    "relay_blob": "be1607c9a68e206c9c1821ae1529109cdec76e0f",
+    "status": "PR #6 OPEN/DRAFT/UNMERGED; proposed continuity only, not Greenfield mainline"
+  },
+  "alpha1_security": {
+    "main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "decision_blob": "136a20739e9a619096443d89d3d8ff3b4053297b",
+    "server_blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+    "trust_anchor_blob": "b3e805c2e7233ff866db1aabe004c0859fe7cde1",
+    "issue17_comment": 8166823142,
+    "status": "PR #16 closed/unmerged and superseded; PR #18 merged; authorizationEvent uses host trust + durable nonce; server not integrated and fails closed; Founder trust NOT_ENROLLED; no key/trust change.",
+    "pr441_compare": "DIVERGED: 22 ahead, 1370 behind current main."
+  },
+  "process_deviation": {
+    "description": "Before completing the required sequential bootstrap in this automation turn, changes were made to Alpha-1 PR #848 (Android test helper labels, WebView readiness, Browser diagnostics, PR body and relay). After reading the transition directive, Alpha-1 product edits stopped. PR #848 remains draft/open/unmerged and must not be merged or treated as authoritative without Founder review.",
+    "commits": [
+      "876a0ba6e192ebd93980aca67af4a3cbb84bbebf",
+      "3c7850ac1bb37c674eefacb28e6c72c882e1f0d",
+      "f60e8c09432e7e9c47f16e1250c47509116813bc",
+      "dd9c3450499695e6272c0efeeec66e65f7fa7a30"
+    ],
+    "disposition": "QUARANTINE_PENDING_FOUNDER_REVIEW; no merge or further Alpha-1 product edits."
+  },
+  "authority": "No merge, release, deployment, external publication, spending, credential/permission change, key generation/enrollment, trust change, canonical world-state mutation, XP/evidence write, Worker B source/state edit, or schedule mutation. Additional cash cost $0.",
+  "limitations": [
+    "Current exact-head Android workflow still in progress; new route/restart acceptance unverified.",
+    "Local tests unavailable in connector-only session.",
+    "Physical-device acceptance not tested.",
+    "Greenfield checkpoint/relay are draft PR #6, not mainline.",
+    "Alpha-1 PR #848 process deviation requires Founder review."
+  ],
+  "next_action": "Poll Greenfield workflow 52402029259. Inspect route movement, non-adjacent no-teleport byte equality, Evidence Archive baseline f3a69bc9, host force-stop/PID absence, restart JUnit exact-byte result, APK checksum/artifacts. If it fails, fix only the observed defect. Review/quarantine Alpha-1 PR #848 with Founder oversight; do not merge."
+}
