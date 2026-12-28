@@ -1,0 +1,132 @@
+{
+  "run_id": "NGL-WB-2026-12-28-AUTO-20261228T071705Z-14",
+  "task_title": "Build NGL MMORPG",
+  "worker": "B",
+  "started_at": "2026-12-28T07:17:05Z",
+  "recorded_at": "2026-12-28T07:29:05Z",
+  "repository_routing": {
+    "alpha1_main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "disposition": "Alpha-1 remains steering/control plane; Greenfield Foundation remains substantive native MMORPG implementation target."
+  },
+  "governance_bootstrap": {
+    "read_in_order": [
+      "Alpha-1 AGENTS.md",
+      "RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "INSTITUTIONAL-CHARTER.md",
+      "FEATHERSTONIAN-PARADOX.md",
+      "UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (read in bounded line ranges)",
+      "NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "FOUNDER_REPOSITORY_TRANSITION.md",
+      "TRANSITION_MANIFEST.json",
+      "Worker A and Worker B state records",
+      "Greenfield AGENTS.md and README.md",
+      "Greenfield ARCHITECTURE.md and IMPLEMENTATION-PLAN.md",
+      "Greenfield latest checkpoint and continuity relay from PR #6",
+      "Greenfield ICRH/PROTOCOL.md"
+    ],
+    "project_manager_file": "PROJECT_MANAGER.md not present on Greenfield main",
+    "latest_checkpoint_mainline": "LATEST_CHECKPOINT.md and CONTINUITY_RELAY.md are not present on Greenfield main; read latest available checkpoint/relay from open PR #6 branch."
+  },
+  "inspected_current_work": {
+    "greenfield_prs": [
+      "#6 continuity checkpoint/relay",
+      "#15 Worker A Android bridge",
+      "#16 objective submission",
+      "#17 main-thread queue",
+      "#18 durable inbox child"
+    ],
+    "alpha1_pr": "#842 open/unmerged; exact head 42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+    "donors": [
+      {
+        "pr": 195,
+        "mechanism": "Guild Hall bounded, source-bound AI collaborator packets and strict response validation; no model writes canonical state."
+      },
+      {
+        "pr": 349,
+        "mechanism": "TownSquare Commons, attributed social objects and retained moderation history; proposal remains divergent/unmerged."
+      },
+      {
+        "pr": 830,
+        "mechanism": "Armor Bearer hostile-input-safe projection and fail-closed handling; proposal remains unmerged."
+      }
+    ]
+  },
+  "implementation": {
+    "pr": 18,
+    "branch": "fix/world-report-queue-retain-on-storage-failure-20261228-run13",
+    "head": "6f1e4f6926e924a36a41a5d116656cfdbf8069aa",
+    "changes": [
+      "Added DurableObjectiveReportInbox backed by a separate FileWorldHistoryStore journal ngl-objective-inbox.dat.",
+      "Pending reports are durably appended before JNI enqueue reports success.",
+      "On startup, pending reports are reconstructed in journal order and replayed with original event IDs and payloads.",
+      "Inbox acknowledgement is appended only after Chronicle accepted/replayed; crash between Chronicle commit and inbox acknowledgement is handled by idempotent replay.",
+      "Added pending/ack operational event kinds in the separate inbox journal, 64 pending-item bound, event-ID conflict handling, corruption fail-closed behavior, whitespace/NUL validation.",
+      "Added a separate-process writer/exit/recovery regression, exact retry, conflict, capacity, acknowledgement and corruption tests.",
+      "Updated Android event loop to process the durable inbox and kept Chronicle mutation on the NativeActivity event loop.",
+      "Documented unauthenticated actor/device time and no progression/authority effects."
+    ],
+    "authority_boundary": "Inbox state is operational delivery state only. It does not create public Chronicle evidence, authenticate actors, complete quests, award XP, inventory or skills, approve decisions, or grant authority."
+  },
+  "verification": {
+    "world_runtime": {
+      "status": "PASS",
+      "run_id": 52248070721,
+      "result": "CMake configure/build passed; 9/9 CTest suites passed, including world_submission_inbox_tests."
+    },
+    "android": {
+      "status": "IN_PROGRESS",
+      "run_id": 52248070697,
+      "observed_step": "NDK/CMake installation in progress; APK assembly/checksum/upload not yet observed."
+    },
+    "earlier_failures_and_repairs": [
+      {
+        "run_id": 52247446570,
+        "issue": "New inbox process-restart test exposed moved-from payload reconstruction.",
+        "repair_commit": "b43f16246f3e958f25b7416f22f98afb1f00f5ee"
+      },
+      {
+        "run_id": 52247820452,
+        "issue": "Android native compile caught collision between JNI jstring report parameter and PendingObjectiveReport local.",
+        "repair_commit": "6f1e4f6926e924a36a41a5d116656cfdbf8069aa"
+      }
+    ],
+    "physical_device": "NOT TESTED",
+    "android_instrumentation": "NOT RUN for this PR #18 candidate"
+  },
+  "alpha1_status": {
+    "main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "pr842": "open/unmerged",
+    "latest_exact_head_checks": {
+      "founder_protocol_gate": "PASS (latest run 52144038216; earlier gate run 52144003121 failed)",
+      "browser": "FAIL (52144003114)",
+      "quest_board": "FAIL (52144003143)",
+      "android": "FAIL (52144003125)",
+      "genesis": "PASS (52144003128)",
+      "verify": "PASS (52144003108)",
+      "academy": "PASS (52144003103)",
+      "combat_yard": "PASS (52144003117)",
+      "council": "PASS (52144003134)",
+      "synthesis_clerk": "PASS (52144003133)"
+    },
+    "product_code_modified": false
+  },
+  "protected_actions": {
+    "merged": false,
+    "released": false,
+    "deployed": false,
+    "external_publication": false,
+    "spending": false,
+    "credentials_or_permissions_changed": false,
+    "protected_authority_transition": false
+  },
+  "next_action": "Inspect PR #18 exact-head Android build 52248070697 to terminal state. If it passes, record APK SHA-256/artifact ID. If it fails, inspect exact logs and repair only candidate-attributable failures. Then coordinate physical-device acceptance with Worker A without editing Worker A-owned instrumentation paths. Follow with inbox compaction and latency measurement before actor authentication/evidence/progression.",
+  "six_standard_self_audit": {
+    "relevance": "PASS",
+    "initiative": "PASS",
+    "execution": "PASS",
+    "verification": "PARTIAL until exact-head Android build terminal state",
+    "leverage": "PASS",
+    "continuity": "PASS"
+  }
+}
