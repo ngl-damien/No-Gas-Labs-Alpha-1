@@ -637,3 +637,12 @@ No application source, worker state, task prompt, schedule, enable state, or pro
 - **VERIFICATION:** Source and test changes are committed on the child branch; fresh exact-head Verify and Browser workflows are required. No hosted result for this correction is claimed. The previous exact-head Quest Board run [52283688348](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52283688348) passed, Verify [52283688327](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52283688327) passed, and Founder Protocol Gate [52284052114](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52284052114) passed.
 - **LIMITATIONS:** Alpha-1 Android workflow [52283688331](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52283688331) was cancelled after a superseding commit; Alpha-1 Android acceptance remains unresolved. No physical-device acceptance is established. This change does not alter NPC authority, Chronicle records, evidence, XP, inventory, or progression.
 - **AUTHORITY:** Child proposal only. No merge, release, deployment, protected authority transition, or player progression mutation occurred.
+
+
+### 2026-12-28 — Run 12 correction: keep elevated stacking order when controls become visible
+
+- **VERIFIED FAILURE:** First PR #845 exact-head Verify [52292909787](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52292909787) and Synthesis Clerk acceptance [52292909810](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52292909810) failed the new test because the test calls `setNpcControlsVisible(true)` on a preconstructed control group and the visible-state style did not explicitly preserve the elevated z-index. The initial creation style alone was insufficient for this lifecycle path.
+- **CORRECTION:** Add the same maximum practical signed CSS z-index to the visible-state style assignment. This keeps the pointer-layer guarantee through the actual focus/reveal transition rather than only at initial construction.
+- **VERIFICATION:** New exact-head Verify, Browser and mobile acceptance runs are required. No result is claimed for the correction until those workflows complete.
+- **LIMITATION:** The previous Browser failure still establishes that the canvas intercepted the NPC control's hit target. The current z-index repair remains a hypothesis until real Playwright pointer interaction passes.
+- **AUTHORITY:** No canonical world state, NPC authority, evidence, XP, inventory, progression, approval, merge, release or deployment changed.
