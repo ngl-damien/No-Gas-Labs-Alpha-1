@@ -1,0 +1,26 @@
+{
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T0947Z-16",
+  "addendum": "01",
+  "recorded_at": "2026-12-28T09:48:00Z",
+  "purpose": "Record final continuity artifacts created after the immutable Run 16 record was written.",
+  "greenfield_pr6": {
+    "state": "OPEN_DRAFT_UNMERGED",
+    "checkpoint_commit": "359c5ac89f3610cd050e7bc6f0150d19112cef03",
+    "checkpoint_blob": "b0634f6357278f674cbb1735f67600dcafc54bed",
+    "relay_commit": "e66b195eb49570e61566fb94d0a86cc82ba125d2",
+    "relay_blob": "aa736fe780bac9be4335b8a217772c2aa96766e5",
+    "readback": "PASS; checkpoint contains Worker A Run 16 and relay contains Relay v2.11",
+    "pr_body": "Updated with exact checkpoint/relay commits and Run 16 evidence."
+  },
+  "greenfield_pr20": {
+    "head": "27b1b0038fe5ac6f511ad524f4709f389f2cd0f5",
+    "state": "OPEN_DRAFT_UNMERGED",
+    "hosted_ci": "NOT_OBSERVED"
+  },
+  "alpha1_worker_a_state": {
+    "revision": 44,
+    "lease": "RELEASED",
+    "state_commit": "deb315b2003ad84f276c6239e909f3443eb3d292"
+  },
+  "correction": "No application source/test claims changed. The immutable Run 16 record remains unchanged; this addendum supplies the final continuity commit IDs and read-back result."
+}
