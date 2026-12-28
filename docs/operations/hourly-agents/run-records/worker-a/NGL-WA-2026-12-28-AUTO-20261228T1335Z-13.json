@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1335Z-13",
+  "started_at": "2026-12-28T13:35:00Z",
+  "recorded_at": "2026-12-28T13:39:00Z",
+  "status": "IMPLEMENTED; EXACT_HEAD_ANDROID_VERIFICATION_IN_PROGRESS",
+  "routing": {
+    "control_plane": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "target": "ngl-damien/Greenfield-Foundation-",
+    "alpha1_main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a"
+  },
+  "bootstrap": {
+    "alpha1_sequential_governance_reads": "COMPLETED",
+    "greenfield_reads": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "ICRH/PROTOCOL.md"
+    ],
+    "project_manager": "NOT_PRESENT_HTTP_404",
+    "mainline_checkpoint": "NOT_PRESENT",
+    "mainline_relay": "NOT_PRESENT",
+    "proposal_checkpoint_relay": "PR6_READ"
+  },
+  "ownership": {
+    "worker_a_state_revision_before": 55,
+    "worker_a_state_revision_claimed": 56,
+    "worker_a_lease": "ACTIVE",
+    "worker_b_state_read_only": true,
+    "worker_b_greenfield_active_pr": 18,
+    "worker_b_latest_automation_result_conflict": "Task B automation result surfaced Alpha-1 PR #845 contrary to transition routing; no Worker B state/source changed."
+  },
+  "objective": "Repair the exact-head PR #21 host-orchestrated process-restart acceptance failure without changing Worker B runtime/gameplay ownership.",
+  "cycles": [
+    {
+      "cycle": 1,
+      "action": "Inspect exact-head workflow 52296594835 and job logs",
+      "finding": "First instrumentation stage succeeded; second stage failed because expectedPositionHex was missing from target-app SharedPreferences. APK install/launch, checksum and upload succeeded. This is a test handoff failure; it does not prove the persisted world-position file was lost."
+    },
+    {
+      "cycle": 2,
+      "action": "Repair baseline transfer and avoid second Gradle install",
+      "commits": [
+        "5c1b2966d1fc84ebd25ad0d2a9014bc71315f84d",
+        "0ddfa34e4d116e05a1b55ac5b8e18eb367307e22",
+        "8ba333acabc3111c3b525ecc16669346f4adf68b"
+      ],
+      "files": [
+        "app/src/androidTest/java/com/nogaslabs/greenfield/NativeWorldLaunchTest.java",
+        ".github/workflows/android.yml"
+      ],
+      "result": "Host captures exact app-private position bytes, force-stops and verifies PID absence, then invokes already-installed instrumentation directly with expectedPositionHex. Second test no longer depends on app-private SharedPreferences."
+    },
+    {
+      "cycle": 3,
+      "action": "Fetch changed files back and start exact-head verification",
+      "finding": "Test blob ef7beed0a6fc479a61be46d829249b259c0a7411; workflow blob 32fb3aee4fc0fbde36bbafa50f88fef5e6bc7afd. PR #21 head 8ba333acabc3111c3b525ecc16669346f4adf68b; workflow 52306724735 IN_PROGRESS."
+    }
+  ],
+  "verification": {
+    "prior_workflow": 52296594835,
+    "prior_status": "FAILURE",
+    "failure": "First instrumentation stage must persist expected position bytes",
+    "apk_sha256": "9c97710b9b6e62a153a07f95fa3e8ea0be6b0abc6ec8505f98a571268a28f84f",
+    "apk_artifact_id": 18051591201,
+    "diagnostics_artifact_id": 18050851774,
+    "new_workflow": 52306724735,
+    "new_status": "IN_PROGRESS",
+    "local_android_tests": "NOT_RUN",
+    "physical_device": "NOT_TESTED"
+  },
+  "continuity": {
+    "greenfield_pr6": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
+    "checkpoint_commit": "527e2ff39cbb2085a6839c9bcf9b35a47f54f0fb",
+    "relay_commit": "623b0f7418b5029feab3a85529a66c82eed4a88b"
+  },
+  "authority": {
+    "founder_trust": "NOT_ENROLLED",
+    "signed_decision_route": "SIGNED_DECISION_ROUTE_NOT_INTEGRATED",
+    "keys_or_credentials_changed": false,
+    "merge_release_deployment_publication": false,
+    "additional_cost_usd": 0
+  },
+  "next_action": "Inspect workflow 52306724735 to terminal state; verify host byte capture, no PID after force-stop, direct instrumentation runner discovery, clean JUnit summary, exact restored bytes, APK install/launch, checksum and artifacts. Repair only a demonstrated failure."
+}
