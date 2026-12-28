@@ -1,0 +1,139 @@
+{
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T0947Z-16",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "worker": "A",
+  "started_at": "2026-12-28T09:40:57Z",
+  "recorded_at": "2026-12-28T09:47:00Z",
+  "repository_routing": {
+    "alpha1_role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "greenfield_role": "SUBSTANTIVE_WORK_TARGET",
+    "alpha1_main_observed": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a"
+  },
+  "governance_bootstrap": {
+    "status": "MANUAL_SEQUENTIAL_READ_COMPLETE",
+    "alpha1_documents": [
+      "AGENTS.md",
+      "docs/operations/RALPH_SHARED_HOURLY_SCHEDULER_PROTOCOL.md",
+      "docs/institution/INSTITUTIONAL-CHARTER.md",
+      "docs/institution/FEATHERSTONIAN-PARADOX.md",
+      "docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md (547 lines, read in three bounded ranges)",
+      "docs/operations/NEOPHYTE_FOUNDER_ABOVE_AND_BEYOND_PROTOCOL.md",
+      "docs/operations/hourly-agents/FOUNDER_REPOSITORY_TRANSITION.md",
+      "docs/operations/hourly-agents/TRANSITION_MANIFEST.json",
+      "docs/operations/hourly-agents/WORKER_A_STATE.json",
+      "docs/operations/hourly-agents/WORKER_B_STATE.json",
+      "docs/operations/LATEST_CHECKPOINT.md (latest current-state sections)"
+    ],
+    "greenfield_documents": [
+      "AGENTS.md",
+      "README.md",
+      "ARCHITECTURE.md",
+      "IMPLEMENTATION-PLAN.md",
+      "ICRH/PROTOCOL.md",
+      "PR #6 checkpoint and relay latest sections"
+    ],
+    "absent": [
+      "PROJECT_MANAGER.md",
+      "mainline LATEST_CHECKPOINT.md",
+      "mainline CONTINUITY_RELAY.md"
+    ],
+    "local_preflight": "NOT_RUN; no local repository checkout/portable preflight command available",
+    "procedural_deviation": "Initial PR20 diagnostics fix was pushed before the full sequential bootstrap was completed. After discovering root instructions, the complete required documents were read, the target bootstrap was restarted, current PR/state/checkpoint evidence was re-inspected, and the deviation was recorded. Perfect procedural compliance is not claimed."
+  },
+  "prior_state_and_ownership": {
+    "alpha1_worker_a_state_revision": 42,
+    "alpha1_worker_a_lease_before_run": "RELEASED",
+    "greenfield_worker_a_duplicate_state_revision": 9,
+    "greenfield_worker_b_state_revision": 5,
+    "worker_b_latest_relevant_pr": 18,
+    "worker_b_pr18_head": "6f1e4f6926e924a36a41a5d116656cfdbf8069aa",
+    "worker_b_ownership": "Native C++ renderer/gameplay remains Worker B-owned; no main.cpp edit."
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "observation": "PR #19 exact head 8971802ec3ad6da891ca21a293696b9c511412e0; workflow 52259280322 terminal failure. Instrumentation task succeeded; diagnostics capture failed.",
+      "evidence": "Job 161608904499 step 11 success, step 12 failure, steps 13-16 artifact/APK upload success.",
+      "diagnosis": "Under bash -e -o pipefail, grep returned 1 on a valid no-PC-address log, causing a false diagnostics failure."
+    },
+    {
+      "cycle": 2,
+      "action": "Added empty-address handling and explicit missing-ABI-symbol reporting.",
+      "commit": "875f34985d762f159cfeb2cd998e707a6c00af6",
+      "verification": "Local shell fixture tested empty and populated address extraction; later refactored into reusable helper."
+    },
+    {
+      "cycle": 3,
+      "action": "Extracted crash-PC parsing into a reusable helper, added three edge-case tests, and wired the test into Android CI.",
+      "commits": [
+        "baa0ecb2d3cab6f3ac0f6abac1e7db5504a009a0",
+        "685386f7440cf46d184014bf17a4311eba47713f",
+        "27b1b0038fe5ac6f511ad524f4709f389f2cd0f5"
+      ],
+      "verification": "Local bash -n passed for helper and test scripts; local fixture suite passed 3/3: empty log, missing log, populated log with duplicate addresses. Exact source files fetched back from GitHub."
+    }
+  ],
+  "implementation": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "pr": 20,
+    "url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/20",
+    "branch": "fix/android-diagnostics-empty-pc-guard-run11",
+    "base_branch": "test/android-native-world-launch-20261228-run15",
+    "base_sha": "8971802ec3ad6da891ca21a293696b9c511412e0",
+    "head_sha": "27b1b0038fe5ac6f511ad524f4709f389f2cd0f5",
+    "commits": [
+      "875f34985d762f159cfeb2cd998e707a6c00af6",
+      "baa0ecb2d3cab6f3ac0f6abac1e7db5504a009a0",
+      "685386f7440cf46d184014bf17a4311eba47713f",
+      "27b1b0038fe5ac6f511ad524f4709f389f2cd0f5"
+    ],
+    "changed_paths": [
+      ".github/workflows/android.yml",
+      "scripts/ci/android-native-symbolization.sh",
+      "scripts/ci/test-android-native-symbolization.sh"
+    ],
+    "pr_state": "OPEN_DRAFT_UNMERGED"
+  },
+  "verification": {
+    "parent_pr19_run": 52259280322,
+    "parent_pr19_status": "COMPLETED_FAILURE",
+    "instrumentation": "PASS; JUnit 1 test, 0 failures, 0 errors, 0 skipped",
+    "test_name": "nativeWorldInitialRenderAndActivityRecreationRemainLive",
+    "diagnostics_step": "FAIL; false nonzero from empty PC-address grep pipeline",
+    "diagnostics_artifact": 18036065391,
+    "diagnostics_artifact_sha256": "2a9b61194840513c41677f9ab3ee6324fa9b58bb376151d2918cecd49269d22c",
+    "apk_artifact": 18035766228,
+    "apk_sha256": "65d9eaeb23037dc73c2c6857a8d195c451bd743eef1334365d242174931e1cb2",
+    "local_tests": "PASS 3/3",
+    "local_shell_syntax": "PASS",
+    "pr20_hosted_ci": "NOT_OBSERVED; fetch_commit_workflow_runs returned no pull_request runs for current head",
+    "physical_device": "NOT_TESTED"
+  },
+  "alpha1_authorization": {
+    "pr16": "CLOSED",
+    "pr18": "CLOSED; merged state not inferred from issue status alone",
+    "issue17": "OPEN; historical body stale",
+    "trust_anchor": "NOT_ENROLLED",
+    "live_route": "SIGNED_DECISION_ROUTE_NOT_INTEGRATED; fail-closed",
+    "action": "No key generation, custody, enrollment, or route activation."
+  },
+  "protected_actions": {
+    "merged": false,
+    "released": false,
+    "deployed": false,
+    "external_publication": false,
+    "spending": false,
+    "credentials_or_permissions_changed": false,
+    "founder_trust_changed": false,
+    "canonical_world_state_mutated": false
+  },
+  "continuity": {
+    "greenfield_checkpoint_pr": 6,
+    "greenfield_checkpoint_branch": "docs/worker-a-continuity-relay-20261227-run004",
+    "greenfield_checkpoint_blob_before_append": "b18a0733fb6abfcccd091790f07b909a683d025e",
+    "greenfield_relay_blob_before_append": "1bb0bd0f2cc70f233eaf29402e23351d197bb750",
+    "alpha1_worker_state_revision_claimed": 43
+  },
+  "next_action": "Observe hosted verification for PR #20 exact head 27b1b0038fe5ac6f511ad524f4709f389f2cd0f5. If no run appears, investigate available GitHub Actions dispatch/trigger support without creating a duplicate PR. Confirm helper step passes and diagnostics artifact uploads. Preserve PR #19's 1/1 Android lifecycle test as separate evidence. Keep both PRs unmerged and preserve Worker B C++ ownership; physical-device acceptance remains outstanding."
+}
