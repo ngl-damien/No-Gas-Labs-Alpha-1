@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 42,
+  "state_revision": 43,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "RUN15_DRAFT_PR19_CREATED; EXACT_HEAD_ANDROID_INSTRUMENTATION_PENDING",
-  "phase": "HANDOFF",
+  "phase": "VERIFYING",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -36,12 +36,11 @@
     "schedule_modified": false
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T083822Z-15",
-    "claimed_at": "2026-12-28T08:38:22Z",
-    "expires_at": "2026-12-28T09:00:00Z",
-    "released_at": "2026-12-28T08:46:00.386Z",
-    "note": "Worker A Run 15 handoff persisted; next run must poll exact-head PR #19 workflow before further implementation."
+    "status": "CLAIMED",
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T0947Z-16",
+    "claimed_at": "2026-12-28T09:47:00Z",
+    "expires_at": "2026-12-28T10:42:00Z",
+    "note": "Claimed before final run-record and continuity writes. Earlier PR20 implementation commits preceded this claim; that process deviation is explicitly recorded."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T083822Z-15",
