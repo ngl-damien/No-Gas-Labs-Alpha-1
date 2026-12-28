@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 36,
+  "state_revision": 37,
   "state_branch": "state/greenfield-transition-worker-b",
   "transition_status": "TARGET_READY; OBJECTIVE_REPORT_SUBMISSION_CONCURRENCY_HARDENING_HOST_VERIFIED",
-  "phase": "HANDOFF",
+  "phase": "VERIFYING",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -40,11 +40,11 @@
     "invocation": "EXACT_TASK_TITLE_MATCHED_TO_WORKER_B"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WB-2026-12-28-AUTO-20261228T041825Z-12",
-    "claimed_at": null,
-    "released_at": "2026-12-28T04:29:21Z",
-    "note": "Lease was not claimed before implementation; deviation preserved in immutable run record. No competing Worker B state write was observed."
+    "status": "ACTIVE",
+    "run_id": "NGL-WB-2026-12-28-AUTO-20261228T062057Z-13",
+    "claimed_at": "2026-12-28T06:20:57Z",
+    "expires_at": "2026-12-28T07:15:57Z",
+    "note": "Lease claimed after initial source action; procedural deviation recorded. No competing Worker B lease was present at re-read."
   },
   "last_run": {
     "run_id": "NGL-WB-2026-12-28-AUTO-20261228T041825Z-12",
