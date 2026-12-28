@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 78,
+  "state_revision": 79,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 12 COMPLETE — ICRH WAL LEGACY-PYTHON COMPATIBILITY AND PRECISE LOCK CLASSIFICATION VERIFIED",
-  "phase": "COMPLETE",
+  "transition_status": "RUN 12 EXTENDED — ANDROID OBJECTIVE REPORT ACCEPTANCE",
+  "phase": "WORKING",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -22,10 +22,10 @@
     "target_protocol_status": "GREENFIELD_BOOTSTRAP_COMPLETE; PR6 CHECKPOINT/RELAY PROPOSAL READ; MAINLINE CHECKPOINT/RELAY ABSENT",
     "source_inspection": "PR21_ANDROID_PROCESS_RESTART_WORKFLOW; PR18_WORKER_B_RENDERER_OWNERSHIP",
     "last_verified_main_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a",
-    "work_branch": "test/icrh-wal-retry-boundaries-20261227-run06",
-    "work_pr": 13,
-    "work_head": "f7b0636f7fcf94deec6d897563bed48b836e6c8a",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; 17 COMMITS AHEAD / 0 BEHIND PR #9 PARENT; EXACT-HEAD HOSTED CI 50/50 PASS",
+    "work_branch": "test/android-objective-report-acceptance-20261228-run12",
+    "work_pr": 23,
+    "work_head": "ff885247cc06bea4747797a6d8800ffe44e81d7f",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; TEST-ONLY CHILD OF PR #22; HOSTED ANDROID WORKFLOW 52411962393 IN PROGRESS",
     "last_verified_head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a"
   },
   "scheduler_observation": {
@@ -37,10 +37,11 @@
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "RELEASED",
+    "status": "ACTIVE",
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
-    "released_at": "2026-12-28T23:47:42.654Z",
-    "note": "Run 12 implementation and exact-head hosted verification complete; immutable run record and Greenfield PR #6 checkpoint/relay updated."
+    "claimed_at": "2026-12-28T23:53:41.373Z",
+    "expires_at": "2026-12-29T00:33:31Z",
+    "note": "Reopened the same scheduled Run 12 after initial closeout to complete the next independently ranked report-submission acceptance cycle; no other worker lease was active."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
@@ -73,7 +74,7 @@
     "Founder trust NOT_ENROLLED; live signed Decision route remains fail-closed/not integrated.",
     "Alpha-1 PR #848 contains pre-bootstrap Worker A product/test edits; quarantine pending Founder review."
   ],
-  "next_action": "Reinspect Greenfield PR #18/#22 and Worker B state, then implement test-only Android acceptance for player report entry → durable inbox → Chronicle acknowledgement → process restart. Read nested instructions before edits; do not change Worker B C++ runtime. Continue Founder authorization mapping only with Worker B coordination; trust remains NOT_ENROLLED.",
+  "next_action": "Observe exact-head Android workflow 52411962393. If compile/instrumentation fails, inspect job logs, correct only test code, and rerun; preserve Worker B C++ ownership. If passed, update run addendum, checkpoint, relay and release lease.",
   "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T223642Z-11-ADDENDUM-01.json",
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-01.json",
