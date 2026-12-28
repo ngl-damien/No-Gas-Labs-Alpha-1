@@ -646,3 +646,12 @@ No application source, worker state, task prompt, schedule, enable state, or pro
 - **VERIFICATION:** New exact-head Verify, Browser and mobile acceptance runs are required. No result is claimed for the correction until those workflows complete.
 - **LIMITATION:** The previous Browser failure still establishes that the canvas intercepted the NPC control's hit target. The current z-index repair remains a hypothesis until real Playwright pointer interaction passes.
 - **AUTHORITY:** No canonical world state, NPC authority, evidence, XP, inventory, progression, approval, merge, release or deployment changed.
+
+
+### 2026-12-28 — Run 13: exact-head Browser diagnosis and accessible reveal correction
+
+- **VERIFIED OBSERVATION:** PR #845 Browser workflow [52293099521](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52293099521) failed in the fixed-local NPC journey. The locator was found, but Playwright reported the control was not visible; the clipped NPC-control group is intentionally revealed by its production `focusin` handler. The prior helper asserted visibility before invoking that reveal interaction, so it never exercised the intended path.
+- **CORRECTION:** Updated `talk_to_local_npc()` to focus the existing accessible control first, assert that the production focus handler makes it visible, and then use the real Playwright pointer click and observed route/proximity transition. No DOM-evaluated click or state mutation was added.
+- **SEPARATE QUEST BOARD FAILURE:** Exact workflow [52293101814](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52293101814) still fails at `run_guild_dissent_circuit()`: the retained refusal card is present but its exact inspection control is absent for event `event-b1c31294-9a31-4d3f-92c2-0bcc7ffc7b4c`. The renderer's identity/stream-position gate remains fail-closed. This issue is not addressed by the Browser helper correction.
+- **LIMITATION:** The focus-reveal plus pointer journey requires a fresh exact-head Browser run. This does not yet establish touch-only mobile discovery or physical-device acceptance. Alpha-1 Android run [52293099468](https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/actions/runs/52293099468) was cancelled after superseding commits.
+- **AUTHORITY:** Test-path correction only. No NPC authority, Chronicle evidence, XP, inventory, player progression, merge, release or deployment changed.
