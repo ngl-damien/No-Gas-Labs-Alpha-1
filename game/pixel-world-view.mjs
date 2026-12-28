@@ -1429,7 +1429,7 @@ export class PixelWorldView extends WorldView {
       group.setAttribute('aria-label', 'World NPCs and collaborators');
       group.dataset.worldNpcControls = 'true';
       Object.assign(group.style, {
-        position: 'fixed', left: '8px', right: 'auto', top: 'auto', bottom: '8px',
+        position: 'fixed', left: '8px', right: 'auto', top: 'auto', bottom: '8px', zIndex: '2147483647',
         width: '1px', height: '1px', margin: '-1px', padding: '0',
         overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap',
         border: '0', zIndex: '1000', pointerEvents: 'none'
