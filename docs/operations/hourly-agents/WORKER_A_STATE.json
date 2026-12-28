@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 79,
+  "state_revision": 80,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 12 EXTENDED — ANDROID OBJECTIVE REPORT ACCEPTANCE",
-  "phase": "WORKING",
+  "transition_status": "RUN 12 IMPLEMENTATION COMPLETE; PR #23 EXACT-HEAD ANDROID ACCEPTANCE CI PENDING",
+  "phase": "COMPLETE_WITH_PENDING_VERIFICATION",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -25,7 +25,7 @@
     "work_branch": "test/android-objective-report-acceptance-20261228-run12",
     "work_pr": 23,
     "work_head": "ff885247cc06bea4747797a6d8800ffe44e81d7f",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; TEST-ONLY CHILD OF PR #22; HOSTED ANDROID WORKFLOW 52411962393 IN PROGRESS",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; TEST-ONLY CHILD OF PR #22; ANDROID WORKFLOW 52411962393 IN PROGRESS AT CLOSEOUT; NO PASS CLAIM",
     "last_verified_head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a"
   },
   "scheduler_observation": {
@@ -37,15 +37,14 @@
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
-    "claimed_at": "2026-12-28T23:53:41.373Z",
-    "expires_at": "2026-12-29T00:33:31Z",
-    "note": "Reopened the same scheduled Run 12 after initial closeout to complete the next independently ranked report-submission acceptance cycle; no other worker lease was active."
+    "released_at": "2026-12-28T23:56:28.518Z",
+    "note": "Run 12 extension checkpointed; PR #23 exact-head Android workflow 52411962393 remains in progress. Next hourly run must inspect terminal CI status before claiming report-submission acceptance."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
-    "status": "IMPLEMENTED; EXACT-HEAD HOSTED CI SUCCESS 50/50; PR #13 OPEN/DRAFT/UNMERGED",
+    "status": "IMPLEMENTED; PR #13 EXACT-HEAD CI 50/50 PASS; PR #23 ANDROID CI IN PROGRESS",
     "objective": "Repair legacy Python sqlite3 WAL retry compatibility and narrow message-only lock classification; revalidate Alpha-1 Founder authorization and preserve Worker B ownership.",
     "started_at": "2026-12-28T23:38:31Z",
     "completed_at": "2026-12-28T23:47:42.654Z",
@@ -63,7 +62,17 @@
     },
     "founder_authority": "PR #16 closed/unmerged, allegation superseded by merged #18. authorizationEvent uses host trust and durable nonce. Live server does not invoke it; route remains fail-closed; trust NOT_ENROLLED. No key/custody/enrollment changes.",
     "process_deviation": "ICRH/PROTOCOL.md and complete Greenfield PR #6 checkpoint/relay were read after initial PR #13 source writes rather than before. Subsequently read fully; no conflict found. Disclosed in immutable run record.",
-    "next_action": "Add test-only Android acceptance for Research Observatory report entry → durable inbox → Chronicle acknowledgement → restart, without editing Worker B C++ ownership; preserve fail-closed Founder authority."
+    "next_action": "Add test-only Android acceptance for Research Observatory report entry → durable inbox → Chronicle acknowledgement → restart, without editing Worker B C++ ownership; preserve fail-closed Founder authority.",
+    "extension": {
+      "pr": 23,
+      "branch": "test/android-objective-report-acceptance-20261228-run12",
+      "head": "ff885247cc06bea4747797a6d8800ffe44e81d7f",
+      "workflow": 52411962393,
+      "status": "IN_PROGRESS_AT_CLOSEOUT",
+      "result": "NOT YET OBSERVED",
+      "addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-01.json",
+      "next_action": "Inspect workflow 52411962393 to terminal status; if failed, inspect logs/artifacts and correct only test code; if passed, record exact-head evidence."
+    }
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
@@ -74,7 +83,7 @@
     "Founder trust NOT_ENROLLED; live signed Decision route remains fail-closed/not integrated.",
     "Alpha-1 PR #848 contains pre-bootstrap Worker A product/test edits; quarantine pending Founder review."
   ],
-  "next_action": "Observe exact-head Android workflow 52411962393. If compile/instrumentation fails, inspect job logs, correct only test code, and rerun; preserve Worker B C++ ownership. If passed, update run addendum, checkpoint, relay and release lease.",
+  "next_action": "First inspect PR #23 Android workflow 52411962393 to terminal status. It was in progress at Run 12 closeout; no report-submission acceptance result is yet claimed. If failed, fetch logs/artifacts and repair only test code, preserving Worker B C++ ownership. If passed, record exact-head evidence. Then prioritize physical-device acceptance and server-side Founder authorization coordination; trust remains NOT_ENROLLED.",
   "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T223642Z-11-ADDENDUM-01.json",
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-01.json",
@@ -85,10 +94,6 @@
   ],
   "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
   "last_run_addenda": [
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-01.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-02.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-03.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1744Z-11-ADDENDUM-01.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T223642Z-11-ADDENDUM-01.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-01.json"
   ]
 }
