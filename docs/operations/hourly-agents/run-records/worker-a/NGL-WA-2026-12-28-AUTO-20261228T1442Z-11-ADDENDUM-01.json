@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1442Z-11",
+  "addendum": "01",
+  "created_at": "2026-12-28T14:52:30Z",
+  "status": "HOSTED_ANDROID_INSTRUMENTATION_IN_PROGRESS; CONTINUITY_READBACK_VERIFIED",
+  "hosted_progress": {
+    "workflow": 52318714431,
+    "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52318714431",
+    "job_id": 161807618837,
+    "current_head": "082c8169b08e51c134a32264dbf6a8e9cb59e67d",
+    "passed_steps": [
+      "Test Android native crash-address extraction",
+      "Test packaged APK install and launch helper",
+      "Test Android instrumentation APK install and runner discovery",
+      "Java setup",
+      "Gradle setup",
+      "Android SDK setup",
+      "Android NDK/CMake/emulator installation",
+      "AVD creation",
+      "KVM access",
+      "Emulator startup"
+    ],
+    "in_progress": "Run native world launch and host-orchestrated process-restart instrumentation",
+    "direct_runner_result": "PENDING; workflow job logs not yet available while the step is running",
+    "overall_result": "IN_PROGRESS; no process-restart pass claimed"
+  },
+  "continuity_readback": {
+    "pr6": "OPEN_DRAFT_UNMERGED",
+    "checkpoint_commit": "61349e2fd16280c8a346ce186d343edb5a4b2d6d",
+    "checkpoint_blob": "1a810db6b9644a999306be4ac483f5b61cb65af1",
+    "relay_commit": "e00354e5519d91658d1b1afbc74f6671dcd1148a",
+    "relay_blob": "d02610decfc22dbbc46b7a4fc6ca3d2aa5e2e544",
+    "readback": "Both files fetched from branch; exact Run 11 identifier and handoff content present."
+  },
+  "worker_a_state": {
+    "revision": 61,
+    "commit": "dbbc1ec2227badc4399217913cdc5510f820aa4c",
+    "lease": "RELEASED"
+  },
+  "next_action": "Poll workflow 52318714431. Inspect runner APK install, unique target instrumentation component, direct JUnit output, persisted bytes before and after relaunch, packaged APK smoke, checksum and artifacts. If the test passes, plan a touch-driven non-default location persistence test with Worker B ownership preserved."
+}
