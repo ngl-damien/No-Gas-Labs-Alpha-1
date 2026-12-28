@@ -1678,19 +1678,30 @@ public final class MainActivityTest {
     }
 
     private void awaitPageLoaded(MainActivity activity) throws Exception {
-        // Hosted Android emulators can expose a usable WebView before Chromium reaches 100%.
-        // Keep the initial-load wait bounded, but align it with the JavaScript readiness ceiling.
+        // WebView progress is a visual loading estimate, not the product's readiness
+        // contract. Hosted emulators can remain at 80% while the appassets document is
+        // already complete and its controls are usable. Wait for the exact game document
+        // and required entry points instead of requiring a progress value of 100.
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(45);
-        AtomicReference<Boolean> ready = new AtomicReference<>(false);
         while (System.nanoTime() < deadline) {
-            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
-                WebView current = activity.getGameWebViewForTests();
-                ready.set(current != null && current.getUrl() != null && current.getProgress() == 100);
-            });
-            if (Boolean.TRUE.equals(ready.get())) return;
+            WebView current = activity.getGameWebViewForTests();
+            if (current != null && current.getUrl() != null &&
+                    current.getUrl().startsWith("https://appassets.androidplatform.net/")) {
+                try {
+                    if ("true".equals(evaluate(activity,
+                            "document.readyState === 'complete' && " +
+                            "location.origin === 'https://appassets.androidplatform.net' && " +
+                            "!!document.getElementById('doorway') && " +
+                            "!!document.getElementById('start-private')"))) return;
+                } catch (AssertionError transientEvaluationFailure) {
+                    // Keep polling until the bounded deadline; final diagnostics below
+                    // retain URL, progress, attachment and Activity lifecycle state.
+                }
+            }
             Thread.sleep(100);
         }
-        throw new AssertionError("WebView page did not finish loading: " + describeWebView(activity));
+        throw new AssertionError("Game document did not become JavaScript-ready: " + describeWebView(activity)
+                + "; gameState=" + describeGameState(activity));
     }
 
     private String describeWebView(MainActivity activity) throws Exception {
