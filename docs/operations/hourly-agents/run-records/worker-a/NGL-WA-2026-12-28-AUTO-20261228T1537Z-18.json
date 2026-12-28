@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1537Z-18",
+  "started_at": "2026-12-28T15:37:25Z",
+  "completed_at": "2026-12-28T15:43:00Z",
+  "repository_routing": {
+    "alpha1": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "alpha1_role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "greenfield": "ngl-damien/Greenfield-Foundation-",
+    "greenfield_role": "SUBSTANTIVE_WORK_TARGET",
+    "greenfield_main_last_verified": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "pr6_checkpoint_branch": "docs/worker-a-continuity-relay-20261227-run004"
+  },
+  "bootstrap": {
+    "alpha1": "Root AGENTS, shared scheduler protocol, Institutional Charter, Featherstonian Paradox, complete relay in bounded ranges, Above-and-Beyond Protocol, transition directive, manifest, Worker A and Worker B state read in sequence.",
+    "greenfield": "Root AGENTS, README, ARCHITECTURE, IMPLEMENTATION-PLAN and current PR6 checkpoint/relay read before source implementation inspection; nested scripts and .github AGENTS paths checked and returned 404.",
+    "portable_preflight": "Not executed; no repository checkout/preflight runtime exposed by connected GitHub app. Manual sequential bootstrap and source read-back used."
+  },
+  "baseline": {
+    "worker_a_state_revision": 62,
+    "worker_a_lease": "RELEASED before this run; run 18 lease claimed and released at closeout",
+    "worker_b_state_revision": 46,
+    "worker_b_lease": "RELEASED",
+    "greenfield_prs": {
+      "pr6": {
+        "status": "OPEN_DRAFT_UNMERGED",
+        "head": "e00354e5519d91658d1b1afbc74f6671dcd1148a",
+        "role": "Worker A continuity proposal"
+      },
+      "pr18": {
+        "status": "OPEN_DRAFT_UNMERGED",
+        "head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+        "role": "Worker B durable objective inbox"
+      },
+      "pr19": {
+        "status": "OPEN_DRAFT_UNMERGED",
+        "head": "8971802ec3ad6da891ca21a293696b9c511412e0",
+        "role": "Android lifecycle acceptance parent"
+      },
+      "pr20": {
+        "status": "OPEN_DRAFT_UNMERGED",
+        "head": "27b1b0038fe5ac6f511ad524f4709f389f2cd0f5",
+        "role": "Android diagnostics repair parent"
+      },
+      "pr21": {
+        "status": "OPEN_DRAFT_UNMERGED",
+        "head": "082c8169b08e51c134a32264dbf6a8e9cb59e67d",
+        "role": "Worker A Android acceptance branch before this run's repair"
+      }
+    },
+    "worker_b_latest_run": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
+    "worker_b_next_action": "Crash-safe operational inbox journal compaction; Worker A did not modify Worker B files or state."
+  },
+  "objective": {
+    "selected": "Repair the process-restart instrumentation harness after the exact-head runner error showed the target APK was unavailable when only the instrumentation APK was reinstalled.",
+    "user_visible_outcome": "Make the Android process-death persistence acceptance test install the app-under-test and instrumentation runner before invoking the second test."
+  },
+  "cycle_1": {
+    "workflow": 52318714431,
+    "exact_head": "082c8169b08e51c134a32264dbf6a8e9cb59e67d",
+    "status": "FAILURE",
+    "job_id": 161807618837,
+    "observed": "Initial Gradle instrumentation completed; host captured 112 hex chars and confirmed force-stop removed the app PID. Second stage installed the androidTest APK but am instrument reported 'Unable to find instrumentation target package: com.nogaslabs.greenfield.debug'. Subsequent APK assembly, packaged install/launch, checksum recording and artifact uploads succeeded.",
+    "artifacts": [
+      18060217874,
+      18058419643
+    ],
+    "adjudication": "The second restart instrumentation did not execute. This is a target-package test setup failure, not evidence of lost world-position data."
+  },
+  "implementation": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "pr": 21,
+    "branch": "test/android-apk-install-launch-20261228-run17",
+    "base_pr": 20,
+    "base_head": "27b1b0038fe5ac6f511ad524f4709f389f2cd0f5",
+    "commits": [
+      "a1d427b2d5c4123d9941103ef044f3c909b28d67",
+      "213a0a572c8007e56e3a7b86d74690abd3fabc42",
+      "8ed7ce0742d6d9998b0b743b6da48d800c0e47d9"
+    ],
+    "changes": [
+      "Runner helper requires and validates both target APK and androidTest APK, installs target first and instrumentation APK second, then requires exactly one instrumentation runner targeting the expected package.",
+      "Fake-ADB regression suite expanded to 10 cases including missing target APK, target-install failure, test-install failure and target-before-test order.",
+      "Android workflow supplies app/build/outputs/apk/debug/app-debug.apk plus the unique generated androidTest APK; prior exact log confirms :app:packageDebug and :app:packageDebugAndroidTest ran before Stage 4."
+    ],
+    "readback_blobs": {
+      "scripts/ci/android-instrumentation-runner.sh": "4fb2919a172a30c225a93073dbfa304140d8ba20",
+      "scripts/ci/test-android-instrumentation-runner.sh": "b64e0d5e29636c99660167b28b9ca2d332fe1602",
+      ".github/workflows/android.yml": "c952c38894605027daad74ad9c36973201947631"
+    },
+    "pr_body": "Updated with exact failure diagnosis, commits, local test evidence, current hosted workflow and next steps."
+  },
+  "verification": {
+    "local_shell_syntax": "PASS for both modified shell scripts",
+    "local_fake_adb": "10/10 PASS in current execution container",
+    "exact_head_hosted": {
+      "commit": "8ed7ce0742d6d9998b0b743b6da48d800c0e47d9",
+      "workflow": 52328322812,
+      "status": "IN_PROGRESS",
+      "observed": "Regression steps 3–5, Java, Gradle, Android SDK, NDK/CMake, AVD creation, KVM and emulator startup passed. Native world launch/process-restart instrumentation step 14 is IN_PROGRESS; later diagnostics/APK steps pending."
+    },
+    "physical_device": "NOT_TESTED",
+    "preflight": "NOT RUN; no repo checkout/runtime available."
+  },
+  "founder_authorization": {
+    "alpha1_pr16": "CLOSED_UNMERGED Experiment 001; historical self-signing allegation superseded.",
+    "alpha1_pr18": "CLOSED_MERGED.",
+    "current_authority_helper_blob": "136a20739e9a619096443d89d3d8ff3b4053297b",
+    "current_server_blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+    "current_server": "/api/decisions/choose fails closed with HTTP 503 SIGNED_DECISION_ROUTE_NOT_INTEGRATED before mutation.",
+    "trust_anchor": "NOT_ENROLLED",
+    "issue17": "OPEN; latest body stale (2026-12-13); candidate PR #441/#444 based on older main 6f1a4aefb87334ddad359af12f754505965e29a5 and not integrated.",
+    "action": "No key, trust, credential or authority changes."
+  },
+  "continuity": {
+    "pr6": "OPEN_DRAFT_UNMERGED",
+    "checkpoint_commit": "317463ef0aaa086e3a96a7d41b72586ca9d8029a",
+    "checkpoint_blob": "67d2ffad36acbf0468f5ea9dafc3f25235b9e0a0",
+    "relay_commit": "887ff3264be4242aa50e277f7ae33e1d1be0e7d7",
+    "relay_blob": "dc94e0a4ee34be558bf772b3adcb7d32e8859e7b",
+    "readback": "Both files fetched back; Run 18 entry and exact workflow/commit present."
+  },
+  "blockers": [
+    "Exact-head Android workflow 52328322812 remains in progress at native instrumentation; no process-restart pass yet.",
+    "Physical-device installation/launch/persistence acceptance not tested.",
+    "Greenfield checkpoint/relay remain proposed on draft PR #6, not mainline.",
+    "Founder trust remains NOT_ENROLLED and live signed decision route remains fail-closed."
+  ],
+  "next_action": "Poll workflow 52328322812 to terminal status. If pass, inspect both JUnit stages, direct runner output, exact pre/post-relaunch position bytes, APK smoke, SHA-256 and artifact IDs. If failure, inspect exact logs and repair only the demonstrated cause. Then coordinate a non-default player-position acceptance test with Worker B without editing its C++ gameplay ownership.",
+  "authority": {
+    "merges": 0,
+    "releases": 0,
+    "deployments": 0,
+    "external_publications": 0,
+    "spending": 0,
+    "credential_permission_changes": 0,
+    "key_trust_changes": 0,
+    "protected_authority_transitions": 0,
+    "canonical_game_state_mutations": 0
+  },
+  "additional_cash_cost_usd": 0
+}
