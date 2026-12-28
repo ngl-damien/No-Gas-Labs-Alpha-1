@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 44,
+  "state_revision": 45,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "RUN 15 COMPLETE WITH FOLLOW-UP CI PENDING; PR18 CURRENT HEAD WORLD RUNTIME 9/9 PASS; ANDROID BUILD IN PROGRESS",
-  "phase": "HANDOFF",
+  "transition_status": "RUN 15 FINAL ADDENDUM ACTIVE; EXACT-HEAD WORLD RUNTIME 9/9 AND ANDROID APK BUILD PASS",
+  "phase": "WORKING",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -40,16 +40,15 @@
     "invocation": "EXACT_TASK_TITLE_MATCHED_TO_WORKER_B"
   },
   "lease": {
-    "status": "RELEASED",
+    "status": "ACTIVE",
     "run_id": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
-    "claimed_at": "2026-12-28T15:24:00Z",
-    "expires_at": "2026-12-28T16:19:00Z",
-    "released_at": "2026-12-28T15:27:00Z",
-    "note": "Run 15 follow-up move-without-copy source commit verified by exact-head World Runtime 9/9; Android build remains in progress for next-run polling."
+    "claimed_at": "2026-12-28T15:28:00Z",
+    "expires_at": "2026-12-28T16:23:00Z",
+    "note": "Reopened briefly to record terminal Android build result for the exact final head."
   },
   "last_run": {
     "run_id": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
-    "status": "IMPLEMENTED; EXACT-HEAD WORLD RUNTIME 9/9 PASS; ANDROID BUILD IN PROGRESS; PR18 OPEN_DRAFT_UNMERGED",
+    "status": "IMPLEMENTED; EXACT-HEAD WORLD RUNTIME 9/9 PASS; EXACT-HEAD ANDROID APK BUILD PASS; PR18 OPEN_DRAFT_UNMERGED",
     "objective": "Reduce redundant journal reads and avoid copying the validated journal snapshot.",
     "work_pr": 18,
     "pr_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
@@ -76,15 +75,15 @@
       },
       "android": {
         "workflow": 52325335736,
-        "status": "IN_PROGRESS",
-        "observed_step": "assembleDebug",
-        "apk_sha256": null,
-        "artifact_id": null
+        "status": "SUCCESS",
+        "apk_sha256": "4f9b1a7bf2647261ad7d4e620e489cccef8c547be8b0f378728508079a6581d1",
+        "artifact_id": 18063310492,
+        "apk_size_bytes": 1822241
       },
       "android_instrumentation": "NOT RUN"
     },
     "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15.json",
-    "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-02.json",
+    "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-03.json",
     "performance_scope": "One redundant full-journal read removed from enqueue and acknowledgement; validated snapshot transferred by move rather than copy. Append-time locked scan remains; no wall-clock latency measurement."
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15.json",
@@ -97,7 +96,7 @@
     "Physical Moto G Play acceptance not tested.",
     "No inbox compaction or measured on-device JNI fsync latency."
   ],
-  "next_action": "Poll Android workflow 52325335736 to terminal status and inspect APK checksum/artifact. Do not transfer prior-head APK pass. After exact-head build closes, resume with crash-safe inbox compaction design and on-device latency measurement.",
+  "next_action": "Next run: continue with crash-safe operational inbox compaction design and tests, then measure synchronous enqueue/fsync latency on an Android device. Preserve the distinction between durable report delivery and evidence, adjudication, or progression.",
   "current_repository": "ngl-damien/Greenfield-Foundation-",
   "current_branch": "fix/world-report-queue-retain-on-storage-failure-20261228-run13",
   "current_pr": 18,
@@ -112,7 +111,8 @@
   },
   "last_run_addenda": [
     "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-01.json",
-    "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-02.json"
+    "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-02.json",
+    "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T151245Z-15-ADDENDUM-03.json"
   ],
   "last_run_record_blob": "a024144aa958b45e5404994fd3435e165cc273ca",
   "last_run_addendum_blob": ""
