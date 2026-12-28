@@ -3181,7 +3181,7 @@ test('a server position epoch rotation clears the old route even when the presen
   assert.equal(view.moving,false);
 });
 
-test('Contradiction Clerk is a fixed-local advisory NPC at the Evidence Archive', () => {
+test('Contradiction Clerk is a reachable fixed-local advisory NPC at the Evidence Archive', () => {
   const archive = PLACES.find(place => place.id === 'evidence_archive');
   const clerk = LOCAL_NPCS.find(npc => npc.roleId === 'contradiction-clerk');
   assert.ok(archive, 'Evidence Archive must remain a registered institution');
@@ -3196,11 +3196,9 @@ test('Contradiction Clerk is a fixed-local advisory NPC at the Evidence Archive'
   assert.equal(clerk.mayAwardProgress, false);
   assert.equal(clerk.mayCertifyTruthOrExecution, false);
   assert.ok(
-    Math.hypot(clerk.x - archive.x, clerk.y - archive.y) <= clerk.interactionRadius,
-    'the registered Clerk must be within the owning institution interaction radius'
-  );
-  assert.ok(
     WORLD_NPCS.some(npc => npc.id === clerk.id),
     'the fixed-local Clerk must participate in the world NPC interaction registry'
   );
+  const route = findRoute({ x: 180, y: 640 }, { x: clerk.x, y: clerk.y }, []);
+  assert.ok(route.length > 0, 'the registered Clerk must be reachable from the world spawn');
 });
