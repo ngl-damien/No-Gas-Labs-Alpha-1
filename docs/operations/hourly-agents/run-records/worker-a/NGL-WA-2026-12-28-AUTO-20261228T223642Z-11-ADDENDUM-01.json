@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T223642Z-11",
+  "addendum": 1,
+  "observed_on": "2026-12-28",
+  "cycle": "Final exact-head hosted verification after Run 11 implementation and continuity handoff.",
+  "exact_head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a",
+  "workflow": {
+    "id": 52402029259,
+    "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52402029259",
+    "status": "SUCCESS",
+    "helper_regressions": {
+      "native_symbolization": "PASS 3 cases",
+      "apk_install_launch": "PASS 9 cases",
+      "instrumentation_runner": "PASS 11 cases",
+      "world_position_record": "PASS 6 cases"
+    },
+    "initial_launch_activity_recreation": "PASS",
+    "route_instrumentation": {
+      "method": "nativeWorldNavigationMovesAlongReachablePathsAndRejectsTeleport",
+      "junit": "OK (1 test)",
+      "sequence": "Guild Hall -> Research Observatory -> Guild Hall -> non-adjacent Moonshot Field tap (position bytes unchanged) -> Evidence Archive",
+      "result": "PASS"
+    },
+    "position_record": {
+      "location": "evidence_archive",
+      "checksum": "f3a69bc9",
+      "hex": "4e474c504f53320a65766964656e63655f617263686976650a66336136396263390a",
+      "hex_characters": 68,
+      "baseline_file_sha256": "36b9cac018f325d075ab4965b9e320fd8a1d8f94411de9695fae3ab40371d1a3"
+    },
+    "process_restart": {
+      "host_force_stop": "PASS; no target PID remained",
+      "junit": "OK (1 test)",
+      "pre_launch_bytes": "PASS; exact Evidence Archive record present before Activity launch",
+      "post_launch_bytes": "PASS; exact byte equality after NativeActivity startup"
+    },
+    "instrumentation_output_sha256": {
+      "movement": "aa1d655471b5391a291924d89ab90abf56fa95d2ddc684951971b0490533c2d4",
+      "restart": "9c283d2b952faba8e3b8b0baae2a8e47f293e5463ec0bb2569d390554b44f0f3"
+    },
+    "apk": {
+      "smoke": "PASS",
+      "package": "com.nogaslabs.greenfield.debug",
+      "component": "com.nogaslabs.greenfield.debug/com.nogaslabs.greenfield.ObjectiveEntryActivity",
+      "sha256": "63103a5c164b4b9d69b5e3bec750e377a505c5e9a92222196cef1d5d98f83e7b",
+      "artifact_id": 18095156957
+    },
+    "diagnostics_artifact": {
+      "id": 18093119687,
+      "zip_sha256": "8d29453722e76f1f417fda36d2a75bc5fc038f9050efa4e0833e57b30fe23a40"
+    }
+  },
+  "continuity": {
+    "pr22": "OPEN_DRAFT_UNMERGED",
+    "pr6": "OPEN_DRAFT_UNMERGED; checkpoint/relay are proposed, not mainline",
+    "checkpoint_commit": "d1f08c8d4728e30170b7013ee29e1abecc550979",
+    "checkpoint_blob": "0d0c95a7933991f723b62b775fa83f8ff42ffd0e",
+    "relay_commit": "e3545a6cc65914312781bf914ec83732eedde880",
+    "relay_blob": "d8b0108edaffef242e631cb61c971f435244a11d"
+  },
+  "alpha1_control_plane": {
+    "issue17_source_reconciliation_comment": 8166823142,
+    "pr848_quarantine_comment": 8166878939,
+    "pr848": "OPEN_DRAFT_UNMERGED; pre-bootstrap process deviation; Founder review required",
+    "founder_trust": "NOT_ENROLLED",
+    "live_signed_decision_route": "NOT_INTEGRATED; FAIL_CLOSED",
+    "no_key_or_trust_changes": true
+  },
+  "limitations": {
+    "physical_device": "NOT TESTED",
+    "local_tests": "NOT RUN in connector-only session",
+    "production_deployment": "NOT CLAIMED",
+    "mainline_integration": "NOT CLAIMED"
+  },
+  "authority": "No merge, release, deployment, external publication, spending, credential/permission change, key generation/enrollment, trust change, canonical world-state, XP/evidence, Worker B source/state, or schedule mutation. Additional cash cost $0.",
+  "next_action": "Seek physical Moto G Play acceptance when available; next product acceptance should cover genuine objective/report submission and durable inbox behavior without conflating submission with adjudication, evidence, quest completion or XP. Preserve Worker B ownership and Founder authority."
+}
