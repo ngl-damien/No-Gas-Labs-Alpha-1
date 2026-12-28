@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1442Z-11",
+  "started_at": "2026-12-28T14:42:00Z",
+  "completed_at": "2026-12-28T14:54:00Z",
+  "objective": "Repair the exact-head Android process-restart acceptance failure caused by the instrumentation runner being absent after Gradle connectedDebugAndroidTest teardown.",
+  "repositories": {
+    "steering": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "implementation": "ngl-damien/Greenfield-Foundation-",
+    "alpha1_main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a"
+  },
+  "baseline": {
+    "greenfield_pr21": {
+      "state": "OPEN_DRAFT_UNMERGED",
+      "branch": "test/android-apk-install-launch-20261228-run17",
+      "head": "2369a2b28fd8edab74e006c65e41786d129d4598"
+    },
+    "worker_b_pr18": {
+      "state": "OPEN_DRAFT_UNMERGED",
+      "branch": "fix/world-report-queue-retain-on-storage-failure-20261228-run13",
+      "head": "1ad0e6b67e870f4bf5bfb87ee56b4492002314c9",
+      "ownership": "Native gameplay and renderer; read-only"
+    },
+    "continuity_pr6": {
+      "state": "OPEN_DRAFT_UNMERGED",
+      "branch": "docs/worker-a-continuity-relay-20261227-run004"
+    }
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "finding": "Workflow 52307072496 first instrumentation test passed; host captured 112 hex chars; force-stop left no app PID; pm list instrumentation found zero matching runners; restart instrumentation did not execute.",
+      "evidence": {
+        "workflow": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52307072496",
+        "job_id": 161768031045,
+        "apk_sha256": "cd98edbcdad11a1bf1f54851c24b1b9615ac60c4efa925cfc6d54e794afbce79",
+        "apk_artifact_id": 18055321660,
+        "apk_archive_sha256": "5abd0c702f4bc282b946a3320e3db1dd7bc20b9cb010300562b901631e2eac41"
+      },
+      "adjudication": "Runner availability failure in test orchestration; not evidence of product persistence loss."
+    },
+    {
+      "cycle": 2,
+      "implementation": "Added android-instrumentation-runner.sh to install the already-built androidTest APK, enumerate exactly one runner for the target package, invoke the restart test with the captured byte baseline, and require clean JUnit success.",
+      "commits": [
+        "2e358a130753c916fa022ed1a869ead78ca76064"
+      ]
+    },
+    {
+      "cycle": 3,
+      "implementation": "Added fake-ADB regression coverage for install, runner selection, invocation, and fail-closed cases; corrected fixture assertions; integrated test and runner helper into Android workflow.",
+      "commits": [
+        "3faedc72ffce399dafa39994bdeb4d4641c285c3",
+        "09b2cced34cc8e0cd89c1b7a76c3ba3b60786f1e",
+        "082c8169b08e51c134a32264dbf6a8e9cb59e67d"
+      ]
+    }
+  ],
+  "source_readback": {
+    "helper_blob": "149ae2ddf41924ac3313bc112d9a418efa506ea1",
+    "regression_test_blob": "97d3a15e65981a6768dda6fbe111518f94b60627",
+    "workflow_blob": "8843b8e6965b8034f4652a8b5bf2b0907141c7bd"
+  },
+  "verification": {
+    "shell_syntax": "PASS for both new shell scripts",
+    "fake_adb_regression": "8/8 PASS: success, missing APK, malformed hex, no runner, ambiguous runners, install failure, instrumentation failure, missing JUnit success summary",
+    "hosted_workflow": {
+      "id": 52318714431,
+      "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52318714431",
+      "head": "082c8169b08e51c134a32264dbf6a8e9cb59e67d",
+      "status": "IN_PROGRESS",
+      "observed": "Regression helper steps, Java, Gradle, SDK, NDK/CMake, AVD creation, KVM passed; emulator startup was in progress at closeout.",
+      "process_restart_test": "NOT YET EXECUTED",
+      "physical_device": "NOT TESTED"
+    }
+  },
+  "founder_authorization": {
+    "pr16": "CLOSED_UNMERGED; Experiment 001, not the current self-signing defect",
+    "pr18": "MERGED; content-preserving replacement",
+    "current_main_authority_helper_blob": "136a20739e9a619096443d89d3d8ff3b4053297b",
+    "authorization_event": "Uses host-configured trust and durable nonce consumption; no caller-selected trust path/clock API observed.",
+    "current_server_blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+    "live_decision_route": "FAIL_CLOSED_HTTP_503_SIGNED_DECISION_ROUTE_NOT_INTEGRATED",
+    "trust_anchor_blob": "b3e805c2e7233ff866db1aabe004c0859fe7cde1",
+    "trust_status": "NOT_ENROLLED",
+    "proposal_stack": {
+      "pr441": "OPEN_UNMERGED; 22 commits ahead and 1370 behind current main; diverged",
+      "pr164": "OPEN_UNMERGED; 27 commits ahead and 1588 behind current main; diverged",
+      "pr444_449_451_453_454": "OPEN_UNMERGED descendants of PR441; stale ancestry"
+    },
+    "decision": "Do not revive PR16 allegation, do not merge stale proposal stack, and do not enroll or provision Founder key. Founder-controlled non-extractable custody, proof of possession, and explicit enrollment remain required."
+  },
+  "continuity": {
+    "pr6_url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
+    "checkpoint_commit": "61349e2fd16280c8a346ce186d343edb5a4b2d6d",
+    "checkpoint_blob": "1a810db6b9644a999306be4ac483f5b61cb65af1",
+    "relay_commit": "e00354e5519d91658d1b1afbc74f6671dcd1148a",
+    "relay_blob": "d02610decfc22dbbc46b7a4fc6ca3d2aa5e2e544",
+    "status": "APPENDED; READ-BACK PENDING"
+  },
+  "next_action": "Poll workflow 52318714431. Require test APK install, exactly one runner, direct instrumentation JUnit pass, pre-launch record existence, exact byte equality after relaunch, APK smoke, checksum and artifact upload. If it passes, design a touch-driven non-default location persistence test while preserving Worker B C++ ownership.",
+  "authority_and_cost": {
+    "merges": 0,
+    "releases": 0,
+    "deployments": 0,
+    "external_publications": 0,
+    "credential_or_permission_changes": 0,
+    "key_or_trust_changes": 0,
+    "additional_cash_cost_usd": 0
+  }
+}
