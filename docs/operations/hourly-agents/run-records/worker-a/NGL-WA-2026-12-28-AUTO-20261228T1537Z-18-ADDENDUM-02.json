@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "parent_run_id": "NGL-WA-2026-12-28-AUTO-20261228T1537Z-18",
+  "worker": "A",
+  "observed_at": "2026-12-28T15:54:00Z",
+  "update_type": "HOSTED_PROCESS_RESTART_TEST_PASS_AND_FALSE_NEGATIVE_PARSER_REPAIR",
+  "workflow_52329451474": {
+    "exact_head": "5f381839163d6fc63c2a3998d3e11f5c675d9e6a",
+    "overall": "FAILURE",
+    "instrumentation_test": "PASS 1/1; restart-stage output OK (1 test).",
+    "evidence": {
+      "baseline_hex": "4e474c504f53320a6775696c645f68616c6c0a66343566336434610a",
+      "decoded_record": "NGLPOS2\\nguild_hall\\nf45f3d4a\\n",
+      "baseline_sha256": "f8c32f9948793ced3ee37a295d6e8aff73db416721eefe99222c28a3f922573b",
+      "restart_output_sha256": "35aae5dd4235c0a5633ba12ffa1c63fc7657cefb99c2f55186dce64af1dfbb56",
+      "apk_sha256": "553bbdc0a12fe75c22f9b21926348571fc6f5820ae9787047ae07263778605bf",
+      "apk_artifact_id": 18063463794,
+      "diagnostics_artifact_id": 18065790029
+    },
+    "failure": "Wrapper rejected a clean adb exit and JUnit OK (1 test) because actual Android output omitted optional INSTRUMENTATION_CODE: -1."
+  },
+  "workflow_52330422469": {
+    "exact_head": "6c17cb7b3ff940e06fb029654a8134a4dc826a4f",
+    "overall": "FAILURE",
+    "finding": "Hosted fake-ADB regression step failed because helper JUnit ERE was over-escaped (two backslashes before parentheses)."
+  },
+  "repair": {
+    "helper_commit": "5b1005614dc272563f46752541e23f1fb4c66b02",
+    "test_fixture_commit": "f96bb3ab2e44196f119487a9939f41ef0955a58c",
+    "workflow_commit": "22e9ee9cd817fdd3431242b1b6d265865375db19",
+    "latest_pr21_head": "22e9ee9cd817fdd3431242b1b6d265865375db19",
+    "local_shell_syntax": "PASS",
+    "local_fake_adb": "10/10 PASS",
+    "local_baseline_regex_fixture": "PASS; 56 hex chars"
+  },
+  "latest_hosted_workflow": {
+    "id": 52330830139,
+    "status": "QUEUED",
+    "exact_head": "22e9ee9cd817fdd3431242b1b6d265865375db19"
+  },
+  "continuity": {
+    "pr6": "OPEN_DRAFT_UNMERGED",
+    "checkpoint_commit": "a2d17681350a245eebcfe76ad8dc1fa9db05b99f",
+    "checkpoint_blob": "be940422507c23745398598d4c356bdb89fcf292",
+    "relay_commit": "957b40549a6b8150d2298dd4cb473f8dfc19f4e8",
+    "relay_blob": "9c59c5f4e088065a9d09a2b5198c0f7c347922fa",
+    "readback": "Pending final fetch."
+  },
+  "next_action": "Poll workflow 52330830139. Require hosted helper regression pass, then exact-head Android emulator launch and process-restart JUnit pass, byte equality, APK smoke, checksum and artifacts. Physical-device acceptance remains NOT_TESTED.",
+  "authority": {
+    "merges": 0,
+    "releases": 0,
+    "deployments": 0,
+    "spending": 0,
+    "credential_permission_changes": 0,
+    "key_trust_changes": 0,
+    "protected_authority_transitions": 0
+  }
+}
