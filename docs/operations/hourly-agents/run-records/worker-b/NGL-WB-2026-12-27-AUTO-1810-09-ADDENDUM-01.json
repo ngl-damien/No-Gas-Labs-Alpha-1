@@ -1,0 +1,21 @@
+{
+  "run_id": "NGL-WB-2026-12-27-AUTO-1810-09",
+  "record_type": "IMMUTABLE_VERIFICATION_ADDENDUM",
+  "observed_at": "2026-12-27T18:10:04-06:00 execution; latest verification observed before closeout",
+  "supersedes": "The initial run record's statement that latest-head Android verification was pending.",
+  "latest_pr_head": "23871a17cc1fbfa357a821675ff4bdbbf2a862d0",
+  "code_and_test_head": "4ec3bb1a6d8b511ff862ccd6f30ef9c963c305f9",
+  "application_code_head": "ef07b5a1925b38b4340216c30b6300a79d9588ac",
+  "verification": {
+    "world_runtime_run": 52193718825,
+    "world_runtime": "SUCCESS; CTEST_5_OF_5_PASS; LOG_INSPECTED; INCLUDES_SEPARATE_PROCESS_WRITE_EXIT_AND_RESTORE_READ",
+    "android_latest_pr_head_run": 52193821141,
+    "android_latest_pr_head": "SUCCESS; NDK_NATIVE_BUILD; GRADLE_DEBUG_APK; SHA256; ARTIFACT_UPLOAD",
+    "apk_sha256": "e6f0db6499bcb391f5d3a390603dcdb7ed20816aab1ad05a76918853dfe2288f",
+    "artifact_id": 18009476703,
+    "artifact_zip_sha256": "2bbb45b2290fe86e5d8700d4f023e518c27da9921658729ffc48b65c689dfc6b",
+    "local_build": "NOT_RUN",
+    "physical_device_install_force_stop_relaunch": "NOT_TESTED"
+  },
+  "disposition": "PR12 remains open/draft/unmerged. No merge, release, deployment, credential/permission changes, protected action, or canonical game-state mutation."
+}
