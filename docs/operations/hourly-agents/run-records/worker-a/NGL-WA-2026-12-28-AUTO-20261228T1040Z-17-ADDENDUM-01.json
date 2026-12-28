@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1040Z-17",
+  "addendum": 1,
+  "observed_at": "2026-12-28T10:48:00Z",
+  "reason": "Update hosted exact-head progress after Run 17 initial checkpoint.",
+  "repository": "ngl-damien/Greenfield-Foundation-",
+  "pr": 21,
+  "head": "71a6eb63c5a6282cae518eb6312a01d5f4012e4c",
+  "workflow_run": 52278582527,
+  "status": "IN_PROGRESS",
+  "observed_steps": {
+    "passed": [
+      "Test Android native crash-address extraction",
+      "Test packaged APK install and launch helper (local fake-ADB fixture suite)",
+      "Set up Java",
+      "Set up Gradle",
+      "Set up Android SDK",
+      "Configure Android virtual-device directories",
+      "Install Android NDK, CMake, and emulator",
+      "Create Android test emulator",
+      "Enable KVM access for the ephemeral runner",
+      "Start Android test emulator"
+    ],
+    "in_progress": [
+      "Run native world launch and lifecycle instrumentation"
+    ],
+    "pending": [
+      "Capture Android instrumentation diagnostics",
+      "Upload Android instrumentation diagnostics",
+      "Assemble debug APK",
+      "Verify packaged APK installs and launches on emulator",
+      "Record APK checksum",
+      "Upload APK"
+    ]
+  },
+  "prior_superseded_run": {
+    "id": 52278463239,
+    "status": "FAILURE",
+    "cause": "The exact-head log showed unexpected EOF while looking for matching single quote in helper line 68; this was the malformed intermediate source. Fixed by full-file rewrite in commit 71a6eb63c5a6282cae518eb6312a01d5f4012e4c."
+  },
+  "local_verification": "bash -n PASS; fake-ADB suite 9/9 PASS",
+  "physical_device": "NOT_TESTED",
+  "next_action": "Poll 52278582527 to terminal state and inspect exact test and post-build APK smoke results."
+}
