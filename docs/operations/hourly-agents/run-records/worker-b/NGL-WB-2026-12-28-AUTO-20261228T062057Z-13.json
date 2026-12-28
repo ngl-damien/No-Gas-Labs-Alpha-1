@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "run_id": "NGL-WB-2026-12-28-AUTO-20261228T062057Z-13",
+  "started_at": "2026-12-28T06:14:44Z",
+  "lease_claimed_at": "2026-12-28T06:20:57Z",
+  "completed_at": "2026-12-28T06:22:44Z",
+  "status": "COMPLETE_WITH_EXACT_HEAD_HOST_VERIFICATION; EMULATOR_INSTRUMENTATION_AND_PHYSICAL_DEVICE_ACCEPTANCE_PENDING",
+  "objective": "Diagnose and harden the native Android renderer's first full-screen buffer write after Worker A's symbolicated SIGSEGV at Surface::rect/std::fill; add independently testable RGBA surface bounds handling while preserving Worker A ownership of the Android instrumentation harness.",
+  "source_repository": {
+    "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "main_sha": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "product_changes": false,
+    "pr842": {
+      "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+      "state": "OPEN_DRAFT_UNMERGED",
+      "founder_protocol_gate": "PASS in run 52144038216; another run failed",
+      "browser": "FAIL",
+      "quest_board": "FAIL",
+      "android": "FAIL"
+    }
+  },
+  "target_repository": {
+    "full_name": "ngl-damien/Greenfield-Foundation-",
+    "role": "SUBSTANTIVE_DEVELOPMENT",
+    "main_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "parent_pr": 17,
+    "parent_head": "f041a93d499ebf8351d50ab2c87650c5dabd5bfc",
+    "work_pr": 18,
+    "branch": "fix/world-report-queue-retain-on-storage-failure-20261228-run13",
+    "pr_head": "1ad0e6b67e870f4bf5bfb87ee56b4492002314c9",
+    "status": "OPEN_DRAFT_UNMERGED; MERGEABLE_OBSERVED"
+  },
+  "selected_work": {
+    "prior_failure": {
+      "worker_a_pr": 15,
+      "worker_a_head": "c4dee6d4573fd9ea32272abcf7039ebcd4c0afa6",
+      "workflow": 52233613598,
+      "result": "FAILURE; 16/17 instrumentation tests passed; nativeWorkspaceCardTapPersistsThroughJniBridge process crashed",
+      "diagnostics_artifact": 18025037230,
+      "diagnostics_sha256": "0f397672d86a8622d8b02f2a0849b51710dcc8f796f9d7c3b6f233ac8a4578f3",
+      "symbolicated_path": "Surface::rect()/std::fill during first full-screen draw",
+      "exact_invalid_buffer_cause": "UNKNOWN; artifact did not contain buffer bits/width/height/stride/format metadata"
+    },
+    "commits": [
+      {
+        "sha": "882a54933b5c8f6bc068d20d8bfa1cd9e5686489",
+        "summary": "Request RGBA_8888 native window buffers; validate format, bits, dimensions and pixel stride before drawing; add bounded diagnostic; use overflow-safe rectangle clipping and row offsets; add RGBA surface host tests."
+      },
+      {
+        "sha": "1ad0e6b67e870f4bf5bfb87ee56b4492002314c9",
+        "summary": "Fix CMake include propagation for the new header-only surface test by linking the test target to ngl_world_runtime."
+      }
+    ],
+    "changed_paths": [
+      "app/src/main/cpp/main.cpp",
+      "world/CMakeLists.txt",
+      "world/include/ngl/rgba_surface.hpp",
+      "world/tests/rgba_surface_test.cpp"
+    ],
+    "first_verification_failure": {
+      "workflow": 52238421546,
+      "result": "BUILD FAILURE before CTest; ngl_rgba_surface_tests could not find ngl/rgba_surface.hpp because its target did not inherit world/include",
+      "repair": "Commit 1ad0e6b links ngl_rgba_surface_tests to ngl_world_runtime"
+    }
+  },
+  "verification": {
+    "exact_head": "1ad0e6b67e870f4bf5bfb87ee56b4492002314c9",
+    "world_runtime": {
+      "workflow": 52238600513,
+      "result": "SUCCESS",
+      "ctest": "8/8 PASS"
+    },
+    "android": {
+      "workflow": 52238600532,
+      "result": "SUCCESS",
+      "apk_sha256": "10e91417c5b433ba246caad5e3b6d98d9fe74818fb71139762f90b88af3c3938",
+      "artifact_id": 18026743649,
+      "artifact_zip_sha256": "f65a540f501773179b4b764e86f6052d50e40fd441b0520d78f9d8771b31b068"
+    },
+    "source_readback": "All four changed files fetched from the exact final PR head; CMake correction confirmed.",
+    "local_tests": "NOT_RUN",
+    "emulator_instrumentation": "NOT_RUN_ON_PR18_HEAD; existing PR15 failure is on a different branch",
+    "physical_device": "NOT_TESTED"
+  },
+  "cross_worker_handoff": {
+    "worker_a_pr": 15,
+    "worker_a_state_revision": 40,
+    "worker_a_lease": "RELEASED at last read",
+    "worker_a_paths_untouched": true,
+    "handoff_comment_id": 8141402901,
+    "note": "Renderer hardening and exact-head CTest/APK evidence handed to Worker A. PR15 remains owner of Java/test/workflow harness; no PR15 source paths changed."
+  },
+  "donor_review": [
+    {
+      "pr": 195,
+      "mechanism": "Bounded multi-agent workbench packets, strict schemas and human review only"
+    },
+    {
+      "pr": 349,
+      "mechanism": "TownSquare Commons posts/reports with retained moderation history and no XP/authority"
+    },
+    {
+      "pr": 830,
+      "mechanism": "Fail-closed hostile projection handling and own-data-descriptor snapshots"
+    }
+  ],
+  "donor_disposition": "Read-only review only; no donor transplant this run. Selected the reproducible renderer crash as higher-leverage blocker.",
+  "authority_and_progression": {
+    "model_assertion_as_evidence": false,
+    "quest_completion": false,
+    "xp_change": false,
+    "inventory_change": false,
+    "skill_change": false,
+    "founder_approval": false,
+    "canonical_world_state_change": false
+  },
+  "limitations": [
+    "The crash fix is a defensive mitigation candidate; no emulator instrumentation run on PR18 exact head proves the SIGSEGV is resolved.",
+    "The original crash artifact lacked ANativeWindow_Buffer metadata; exact cause remains unknown.",
+    "No physical Android installation or Moto G Play acceptance.",
+    "The objective report queue remains in-memory; process death before Chronicle acknowledgement can still lose pending work.",
+    "No authenticated player identity, independent artifact verifier, deterministic progression, multiplayer or offline multi-device synchronization."
+  ],
+  "process_deviations": [
+    "Source commits were created before claiming the Worker B lease; the state branch was re-read and showed no competing Worker B lease, then the lease was claimed at 06:20:57Z. This was recorded, not retroactively treated as compliant.",
+    "Initial repository metadata/PR inspection preceded the required sequential governance bootstrap; pre-read information was discarded and the prescribed Alpha-1 and Greenfield bootstrap documents were subsequently read.",
+    "Nested AGENTS.md files under app/ and world/ were checked after the source edit; all queried paths returned 404, so no additional nested instructions were present."
+  ],
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "external_publication": false,
+    "spending": false,
+    "credential_or_permission_change": false,
+    "key_or_trust_operation": false,
+    "scheduler_prompt_or_schedule_change": false,
+    "canonical_world_state_mutation": false
+  },
+  "additional_cash_cost_usd": 0,
+  "next_action": "Have Worker A integrate PR18 renderer changes into the crash-reproducing instrumentation source without crossing ownership; run the native launch/tap test on the exact renderer head and inspect emitted buffer metadata if rejected. Then proceed with durable on-disk pending inbox before actor authentication/evidence/progression."
+}
