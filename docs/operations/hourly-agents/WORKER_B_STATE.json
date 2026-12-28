@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 39,
+  "state_revision": 40,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "WORKING; DURABLE OBJECTIVE-REPORT INBOX CANDIDATE",
-  "phase": "WORKING",
+  "transition_status": "RUN 14 RECORDED; DURABLE OBJECTIVE INBOX IMPLEMENTED; EXACT-HEAD RUNTIME PASS; ANDROID BUILD IN PROGRESS",
+  "phase": "PAUSED",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -40,11 +40,10 @@
     "invocation": "EXACT_TASK_TITLE_MATCHED_TO_WORKER_B"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WB-2026-12-28-AUTO-20261228T071705Z-14",
-    "claimed_at": "2026-12-28T07:17:05Z",
-    "expires_at": "2026-12-28T08:12:05Z",
-    "note": "Worker B run 14; exclusive lease for MMORPG runtime work."
+    "released_at": "2026-12-28T07:29:05Z",
+    "note": "Worker B run 14 recorded; exact-head Android build remains in progress."
   },
   "last_run": {
     "run_id": "NGL-WB-2026-12-28-AUTO-20261228T062057Z-13",
@@ -92,7 +91,7 @@
     },
     "donor_review": "PR195 Guild bounded multi-agent packets; PR349 TownSquare Commons; PR830 fail-closed Armor Bearer projections. Read-only; no transplant this run."
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T062057Z-13.json",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T071705Z-14.json",
   "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-28-AUTO-20261228T041825Z-12-ADDENDUM-01.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/18",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/15#issuecomment-8141402901",
@@ -104,5 +103,16 @@
     "No deterministic quest progression, multiplayer or offline multi-device synchronization.",
     "Alpha-1 PR842 Browser, Quest Board and Android acceptance lanes remain failing."
   ],
-  "next_action": "Keep PR #17 draft/open/unmerged for Founder review. Next gameplay work: authenticated actor/session provenance and independently verifiable artifact references before deterministic progression; separately obtain physical Android acceptance. Worker A retains PR #15."
+  "next_action": "Inspect PR #18 Android build 52248070697 to terminal state. If successful, record APK checksum/artifact; if failed, inspect exact log and repair only attributable failures. Coordinate physical-device acceptance without editing Worker A-owned instrumentation paths. Then design inbox compaction and measure synchronous JNI file-write latency before actor authentication, evidence verification, or progression.",
+  "current_repository": "ngl-damien/Greenfield-Foundation-",
+  "current_branch": "fix/world-report-queue-retain-on-storage-failure-20261228-run13",
+  "current_pr": 18,
+  "current_head": "6f1e4f6926e924a36a41a5d116656cfdbf8069aa",
+  "last_run_id": "NGL-WB-2026-12-28-AUTO-20261228T071705Z-14",
+  "last_verified_head": "6f1e4f6926e924a36a41a5d116656cfdbf8069aa",
+  "last_verification": {
+    "world_runtime": "PASS 9/9 CTest; run 52248070721",
+    "android": "IN_PROGRESS; run 52248070697; NDK/CMake setup completed, APK assembly pending",
+    "physical_device": "NOT TESTED"
+  }
 }
