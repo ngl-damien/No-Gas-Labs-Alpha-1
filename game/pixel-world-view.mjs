@@ -1480,7 +1480,7 @@ export class PixelWorldView extends WorldView {
     this.npcControlsVisible = visible === true;
     if (this.npcControlsVisible) {
       Object.assign(group.style, {
-        left: '8px', right: 'auto', top: 'auto', bottom: 'calc(120px + env(safe-area-inset-bottom))', transform: 'none',
+        left: '8px', right: 'auto', top: 'auto', bottom: 'calc(120px + env(safe-area-inset-bottom))', transform: 'none', zIndex: '2147483647',
         width: 'min(260px, calc(100vw - 112px))', height: 'auto',
         maxHeight: 'calc(100dvh - 260px)', margin: '0', padding: '8px',
         overflow: 'auto', overflowX: 'hidden', overflowY: 'auto', overscrollBehavior: 'contain',
