@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 73,
+  "state_revision": 74,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 11 IMPLEMENTED; PR22 WORKFLOW FALSE-NEGATIVE REMOVED; ZERO-TEST FALSE-POSITIVE GUARD ADDED; EXACT-HEAD CI QUEUED",
-  "phase": "HANDOFF",
+  "transition_status": "RUN 11 ACTIVE; EXACT-HEAD RESEARCH_OBSERVATORY MOVEMENT/RESTART VERIFIED; EXPANDING ANDROID NAVIGATION ACCEPTANCE",
+  "phase": "IMPLEMENTATION",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -37,12 +37,11 @@
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1744Z-11",
-    "claimed_at": "2026-12-28T17:44:24Z",
-    "expires_at": "2026-12-28T18:39:24Z",
-    "released_at": "2026-12-28T17:44:24Z",
-    "note": "Run 11 exact-head CI diagnosis, workflow correction, PR comment and immutable run record persisted; new hosted verification pending."
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T223642Z-11",
+    "claimed_at": "2026-12-28T22:36:42Z",
+    "expires_at": "2026-12-28T23:31:42Z",
+    "note": "Worker A single-writer lease for bounded Greenfield PR #22 acceptance expansion; no Worker B state or C++ paths."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1744Z-11",
