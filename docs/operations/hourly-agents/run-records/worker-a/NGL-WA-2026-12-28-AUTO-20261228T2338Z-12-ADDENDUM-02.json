@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "record_type": "IMMUTABLE_RUN_ADDENDUM",
+  "parent_run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
+  "created_at": "2026-12-28T23:58:49.076Z",
+  "objective": "Record the first PR #23 Android acceptance failure from exact logs/artifacts, the test-only correction, and the second exact-head verification currently pending.",
+  "first_attempt": {
+    "workflow": 52411962393,
+    "head": "ff885247cc06bea4747797a6d8800ffe44e81d7f",
+    "status": "FAILURE",
+    "failure": "nativeWorldNavigationMovesAlongReachablePathsAndRejectsTeleport failed in enterAndSubmitReport at line 215: the test found the objective dialog EditText and set report text, but could not locate the positive 'Retain report' action in the accessibility tree.",
+    "evidence": {
+      "job_id": 162125945526,
+      "artifact_id": 18098423696,
+      "artifact_url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52411962393/artifacts/18098423696",
+      "inspected_log": "movement-stage-instrumentation.txt",
+      "observed": "Tests run: 1, Failures: 1. The failure is a test accessibility/IME focus issue; no C++ crash or production source defect was established. Build, APK assembly, APK install/launch smoke tests and diagnostics upload completed."
+    },
+    "disposition": "Do not claim report submission, inbox, Chronicle, acknowledgement, or restart acceptance. The first run did not reach a successful submit."
+  },
+  "correction": {
+    "commit": "e4fe3dbfc79d4b05e227c87868c48fa38d592e9a",
+    "changed_path": "app/src/androidTest/java/com/nogaslabs/greenfield/NativeWorldLaunchTest.java",
+    "changes": [
+      "Detect a visible input-method window and dismiss the soft keyboard before looking for the dialog's positive action.",
+      "Allow accessibility matching by text, content description, or view resource ID.",
+      "Fall back to AlertDialog's android:id/button1 if the button text node remains unavailable."
+    ],
+    "scope": "Instrumentation test only; no production Java, JNI, C++, workflow, Worker B source/state, or world-state changes."
+  },
+  "second_attempt": {
+    "workflow": 52412738142,
+    "head": "e4fe3dbfc79d4b05e227c87868c48fa38d592e9a",
+    "status": "IN_PROGRESS_AT_LAST_OBSERVATION",
+    "last_observed": "Set up Java and Gradle completed; Android SDK setup completed; NDK/CMake/emulator installation in progress; emulator and instrumentation steps not yet reached.",
+    "test_result": "NOT YET OBSERVED",
+    "logs": "Not available while job is running."
+  },
+  "pr": {
+    "number": 23,
+    "url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/23",
+    "status": "OPEN_DRAFT_UNMERGED",
+    "branch": "test/android-objective-report-acceptance-20261228-run12",
+    "base": "test/android-nondefault-position-restart-20261228-run19"
+  },
+  "next_action": "Inspect workflow 52412738142 to terminal status. If the test still fails, inspect the new diagnostics and accessibility tree; correct only test code. If it passes, record exact-head report submission/inbox/Chronicle/ack/restart evidence. Keep Worker B C++ ownership untouched.",
+  "authority": "No merge, release, deployment, external publication, spending, credentials, permissions, key/trust changes, or Worker B source/state edits."
+}
