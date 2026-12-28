@@ -1,0 +1,60 @@
+{
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1639Z-11",
+  "started_at": "2026-12-28T16:39:12Z",
+  "completed_at": "2026-12-28T16:45:00Z",
+  "objective": "Reconcile the latest Greenfield Android movement acceptance failure, repair the host-side NGLPOS2 byte predicate with regression tests, and preserve exact evidence without touching Worker B gameplay or Founder authority.",
+  "baseline": {
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "worker_b_pr18": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+    "worker_a_pr22_prior_head": "9a3dcd88fb7636d59055811d7881dfff445012a7"
+  },
+  "findings": [
+    {
+      "status": "VERIFIED",
+      "detail": "PR22 workflow 52334480003: touch-driven movement instrumentation returned JUnit OK (1 test); host captured NGLPOS2 record hex 4e474c504f53320a72657365617263685f6f627365727661746f72790a63303931373965620a."
+    },
+    {
+      "status": "VERIFIED",
+      "detail": "Workflow expected predicate incorrectly represented checksum text as raw checksum bytes; correct encoded checksum text is 6330393137396562. This caused host validation to stop before force-stop/restart."
+    },
+    {
+      "status": "VERIFIED",
+      "detail": "PR22 head fe8e3f572b0f492f3949b4d5fdb030db729a9478 briefly used a tree without the base tree. Exact-head workflow 52339405862 failed because pre-existing CI files were absent. Corrective commit bb02581b11b3dbfc4912dc19736af8e718e6c479 restored base-tree contents; root README and AGENTS fetched back with expected blob SHAs."
+    }
+  ],
+  "changes": [
+    {
+      "path": "scripts/ci/validate-world-position-record.sh",
+      "blob": "9018f0cd1d5bbfe234442d2e2b0ad4378a93537a"
+    },
+    {
+      "path": "scripts/ci/test-android-world-position-record.sh",
+      "blob": "58b32f4b849b12cfd36859ae99a60a027e7e32db"
+    },
+    {
+      "path": ".github/workflows/android.yml",
+      "blob": "cf4c1a1f4775386fc6fe64bfcf6c07efad7bf8ce"
+    }
+  ],
+  "head": "bb02581b11b3dbfc4912dc19736af8e718e6c479",
+  "pr": 22,
+  "verification": {
+    "local_tests": "NOT_RUN_CONNECTOR_ONLY_SESSION",
+    "workflow": 52339601400,
+    "workflow_status": "IN_PROGRESS",
+    "helper_regression": "PASS",
+    "native_symbolization": "PASS",
+    "apk_helper": "PASS",
+    "instrumentation_runner_helper": "PASS",
+    "world_position_record_helper": "PASS",
+    "android_movement": "PENDING",
+    "process_restart": "PENDING",
+    "apk_checksum": "PENDING",
+    "physical_device": "NOT_TESTED"
+  },
+  "authority": "No merges, deployments, releases, credentials, trust anchors, permissions, Founder decisions, or canonical world state changes. Alpha-1 PR16 remains superseded; live decision route remains fail-closed and Founder trust NOT_ENROLLED.",
+  "next_action": "Poll workflow 52339601400. Inspect the full emulator movement and restart stages, exact position bytes, APK checksum and artifacts. If workflow failure occurs, inspect exact job logs before further edits. Physical-device acceptance remains separate.",
+  "cost_usd": 0
+}
