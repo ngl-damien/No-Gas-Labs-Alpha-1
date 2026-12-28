@@ -7,9 +7,9 @@
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
   "state_revision": 34,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "PR15_ANDROID_SOURCE_COMPAT_FIXED; INHERITED_TEST_FIXTURE_REPAIRED; RETRY_CI_IN_PROGRESS; HANDOFF",
-  "phase": "HANDOFF",
-  "observed_on": "2026-12-27",
+  "transition_status": "WORKING; PR15_ANDROID_INPUT_INJECTION_DIAGNOSIS",
+  "phase": "WORKING",
+  "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
     "role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY"
@@ -36,11 +36,10 @@
     "schedule_modified": false
   },
   "lease": {
-    "status": "NONE",
-    "run_id": null,
-    "claimed_at": null,
-    "expires_at": null,
-    "released_at": "2026-12-28T01:50:00Z"
+    "status": "CLAIMED",
+    "run_id": "NGL-WA-2026-12-27-AUTO-20261228T024140Z-11",
+    "claimed_at": "2026-12-28T02:41:40Z",
+    "expires_at": "2026-12-28T03:36:40Z"
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-27-AUTO-20261228T0139Z-10",
