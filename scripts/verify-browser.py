@@ -423,12 +423,20 @@ def install_gate_fixture(page, *, offline_initial=False, advance_head=False):
 
 
 def close_sheet(page):
+    # An NPC Talk action intentionally dismisses its tray. The sheet must not
+    # restore focus to that dismissed trigger on close, or focusin would reopen
+    # the tray over unrelated world/quest controls.
+    restore_from_npc = page.evaluate(
+        "() => !!document.activeElement?.closest('[data-world-npc-controls]')"
+    )
     if page.locator('#sheet').is_visible():
         page.locator('#sheet-close').click()
     # The sheet can be hidden before its backdrop stops intercepting pointer
     # events. Wait for both layers before starting the next world interaction.
     expect(page.locator('#sheet')).to_be_hidden()
     expect(page.locator('#sheet-backdrop')).to_be_hidden()
+    if restore_from_npc:
+        expect(page.locator('#world')).to_be_focused()
 
 
 def draft(page,kind,title):
