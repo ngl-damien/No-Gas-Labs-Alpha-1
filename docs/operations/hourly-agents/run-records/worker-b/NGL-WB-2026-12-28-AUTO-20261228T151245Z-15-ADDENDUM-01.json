@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
+  "addendum": 1,
+  "recorded_at": "2026-12-28T15:24:30Z",
+  "purpose": "Record a post-closeout source refinement and reopen the same Worker B lease solely for exact-head verification.",
+  "prior_exact_head": "e9641b1647a03a1bf7c87b9c5482cf3a28a53239",
+  "prior_verification": {
+    "world_runtime": {
+      "workflow": 52324653976,
+      "status": "SUCCESS",
+      "ctest": "9/9 PASS"
+    },
+    "android": {
+      "workflow": 52324653821,
+      "status": "SUCCESS",
+      "apk_sha256": "92a14fed902b433fd39533626cde72b49dfea543259c45e530bdbd1854a11265",
+      "artifact_id": 18063400180
+    }
+  },
+  "change": {
+    "commit": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+    "path": "world/src/world_submission_inbox.cpp",
+    "blob": "47153db4946f3e799cb431528ab2f745e708f25f",
+    "detail": "Changed the validated WorldHistoryReadResult local from const to movable and transfers its records into the optional journal snapshot only after all inbox validation/reconstruction succeeds. This avoids an additional full-vector copy while preserving fail-closed early returns.",
+    "no_semantic_change": "No event ordering, retry, capacity, acknowledgement, corruption, or authority behavior intentionally changed."
+  },
+  "verification": {
+    "exact_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+    "world_runtime": {
+      "workflow": 52325335666,
+      "status": "QUEUED"
+    },
+    "android": {
+      "workflow": 52325335736,
+      "status": "QUEUED"
+    },
+    "source_readback": "PASS; exact source blob fetched back and confirmed std::move(loaded.records) with no copy assignment.",
+    "physical_device": "NOT_TESTED"
+  },
+  "next_action": "Poll both exact-head workflows to terminal status. Preserve previous e9641b CI as prior-head evidence only; do not transfer it to 5fd7aa4.",
+  "authority": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "credentials_or_permissions_changed": false,
+    "key_or_trust_changed": false,
+    "canonical_world_state_mutation": false,
+    "additional_cash_cost_usd": 0
+  }
+}
