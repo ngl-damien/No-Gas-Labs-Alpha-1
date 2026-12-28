@@ -5,9 +5,9 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 30,
+  "state_revision": 31,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "LOCAL_WORLD_POSITION_CHECKPOINT_IMPLEMENTED; EXACT_HEAD_CTEST_5_OF_5_AND_ANDROID_APK_PASS; PR12_OPEN_DRAFT_UNMERGED",
+  "transition_status": "LOCAL_WORLD_POSITION_CHECKPOINT_IMPLEMENTED; CTEST_5_OF_5_PASS; ANDROID_APK_BUILD_PASS_ON_LATEST_PR_HEAD; PR12_OPEN_DRAFT_UNMERGED",
   "phase": "HANDOFF",
   "observed_on": "2026-12-27",
   "source_repository": {
@@ -31,10 +31,10 @@
     "selected_objective": "Persist the player's last entered institutional location across native Android process restarts without creating visit evidence or progression.",
     "last_test_head": "4ec3bb1a6d8b511ff862ccd6f30ef9c963c305f9",
     "latest_pr_head": "23871a17cc1fbfa357a821675ff4bdbbf2a862d0",
-    "latest_android_run": 52193821141,
+    "latest_android_run": 52194015326,
     "latest_world_runtime_run": 52193718825,
-    "latest_apk_sha256": "e6f0db6499bcb391f5d3a390603dcdb7ed20816aab1ad05a76918853dfe2288f",
-    "latest_apk_artifact_id": 18009476703
+    "latest_apk_sha256": "9dc4251d882dc7a8589e622a7732f8197800ef036c27f7b5980dce77ca8f89d9",
+    "latest_apk_artifact_id": 18008922819
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
@@ -49,22 +49,17 @@
   },
   "last_run": {
     "run_id": "NGL-WB-2026-12-27-AUTO-1810-09",
-    "status": "LOCAL_WORLD_POSITION_CHECKPOINT_IMPLEMENTED; WORLD_RUNTIME_CTEST_5_OF_5_PASS; ANDROID_APK_BUILD_PASS_ON_LATEST_PR_HEAD; PHYSICAL_DEVICE_NOT_TESTED",
-    "started_at": "2026-12-27T18:10:04-06:00",
-    "completed_at": "2026-12-27T18:10:04-06:00",
-    "automation_task_title": "Build NGL MMORPG",
+    "status": "LOCAL_WORLD_POSITION_CHECKPOINT_IMPLEMENTED; CTEST_5_OF_5_PASS; ANDROID_APK_BUILD_PASS_ON_LATEST_PR_HEAD; PHYSICAL_DEVICE_NOT_TESTED",
     "latest_pr_head": "23871a17cc1fbfa357a821675ff4bdbbf2a862d0",
     "code_and_test_head": "4ec3bb1a6d8b511ff862ccd6f30ef9c963c305f9",
-    "application_code_head": "ef07b5a1925b38b4340216c30b6300a79d9588ac",
-    "greenfield_pr": 12,
-    "greenfield_branch": "work/native-institutional-world-chronicle-20261227-run06",
+    "app_code_head": "ef07b5a1925b38b4340216c30b6300a79d9588ac",
     "world_runtime_workflow": 52193718825,
     "world_runtime_result": "SUCCESS; CTEST_5_OF_5_PASS; LOG_INSPECTED",
-    "android_workflow": 52193821141,
+    "android_workflow": 52194015326,
     "android_result": "SUCCESS; NDK_BUILD; GRADLE_APK_ASSEMBLY; CHECKSUM; ARTIFACT_UPLOAD",
-    "apk_sha256": "e6f0db6499bcb391f5d3a390603dcdb7ed20816aab1ad05a76918853dfe2288f",
-    "artifact_id": 18009476703,
-    "physical_device_acceptance": "NOT_TESTED"
+    "apk_sha256": "9dc4251d882dc7a8589e622a7732f8197800ef036c27f7b5980dce77ca8f89d9",
+    "artifact_id": 18008922819,
+    "physical_device": "NOT_TESTED"
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-AUTO-1810-09.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/12",
@@ -79,6 +74,6 @@
     "ALPHA1_PR842_BROWSER_QUEST_BOARD_AND_ANDROID_FAILURES_REMAIN",
     "WORKER_A_PR5_ANDROID_JSONOBJECT_KEYSET_COMPILATION_BLOCKER"
   ],
-  "next_action": "Obtain physical-device install, adjacent-location navigation, force-stop/relaunch and restore acceptance for the native world. Then prioritize Chronicle-backed, authenticated actor interactions only after independent evidence verification is integrated; do not award progression from local position.",
-  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-AUTO-1810-09-ADDENDUM-01.json"
+  "next_action": "Obtain physical-device install, adjacent-location navigation, force-stop/relaunch and restoration acceptance. Then prioritize authenticated, independently evidence-verified Chronicle interactions before any progression; local saved position must never count as a visit or accomplishment.",
+  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-b/NGL-WB-2026-12-27-AUTO-1810-09-ADDENDUM-02.json"
 }
