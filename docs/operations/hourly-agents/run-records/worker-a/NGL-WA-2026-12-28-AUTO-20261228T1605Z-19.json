@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1605Z-19",
+  "started_at": "2026-12-28T16:05:04Z",
+  "completed_at": "2026-12-28T16:17:19Z",
+  "status": "IMPLEMENTED; PR22 OPEN_DRAFT; HOSTED_HELPER_REGRESSIONS_PASS; ANDROID_INSTRUMENTATION_IN_PROGRESS; NONDEFAULT_PERSISTENCE_NOT_YET_VERIFIED",
+  "repository_routing": {
+    "alpha1": {
+      "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
+      "role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+      "main_sha": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce"
+    },
+    "greenfield": {
+      "full_name": "ngl-damien/Greenfield-Foundation-",
+      "role": "SUBSTANTIVE_NATIVE_ANDROID_AND_MMORPG_IMPLEMENTATION_TARGET",
+      "main_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a"
+    }
+  },
+  "bootstrap": {
+    "alpha1": "Sequential AGENTS, scheduler protocol, Charter, Featherstonian Paradox, full continuity relay, Above-and-Beyond Protocol, transition directive, manifest, Worker A and Worker B state reads completed.",
+    "greenfield": "Root AGENTS, README, ARCHITECTURE, IMPLEMENTATION-PLAN, PR #6 checkpoint and complete continuity relay read; nested app/androidTest/java and scripts/ci AGENTS paths checked and absent.",
+    "continuity": "PR #6 checkpoint/relay remain draft/unmerged proposals; Greenfield mainline checkpoint/relay absent."
+  },
+  "baseline": {
+    "worker_a_state_revision_at_start": 67,
+    "worker_a_state_commit_at_claim": "8c2dfabe4d4ec94664eb17339853e704cc7377f1",
+    "worker_b_state_revision": 46,
+    "worker_b_lease": "RELEASED; read-only",
+    "previous_acceptance": {
+      "pr": 21,
+      "head": "22e9ee9cd817fdd3431242b1b6d265865375db19",
+      "workflow": 52330830139,
+      "status": "SUCCESS",
+      "result": "Default Guild Hall position survived host force-stop/relaunch 1/1; packaged APK smoke, SHA-256 and artifacts verified.",
+      "limitation": "Did not test a player-selected non-default location."
+    },
+    "worker_b_current_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+    "worker_b_runtime_workflow": {
+      "id": 52325335666,
+      "status": "SUCCESS",
+      "ctest": "9/9"
+    },
+    "worker_b_android_workflow": {
+      "id": 52325335736,
+      "status": "SUCCESS",
+      "apk_build": "PASS"
+    }
+  },
+  "implementation": {
+    "pr": 22,
+    "url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/22",
+    "branch": "test/android-nondefault-position-restart-20261228-run19",
+    "base_branch": "fix/world-report-queue-retain-on-storage-failure-20261228-run13",
+    "base_sha": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+    "head_sha": "9a3dcd88fb7636d59055811d7881dfff445012a7",
+    "status": "OPEN_DRAFT_MERGEABLE; 12 COMMITS AHEAD; 0 BEHIND; 9 TEST/CI FILES ONLY",
+    "commits": [
+      "04f2bc255f7e29d7bab0742a2784136d1dd38974",
+      "1f6e794f917ca3d2ea19261f898ea45869746714",
+      "bf6768c3cf0b099e15650302769b4197ddfc4488",
+      "0b0d091c46a6417f0aa853dc79813a64672056e9",
+      "f3ff37caf64ccb903b72e8b4910f327a2eb77e4c",
+      "827ddcd80b4a014216724017d9000bdef32363a0",
+      "1ed0d93e8448272831c4ba02f7a286dcf273267e",
+      "26fe9163a3f9e4553a076bc0e8eabdaf1aa44a21",
+      "16edc1b0b1705647ff79f7955c493ee0adfd3810",
+      "91feae7ea9db7549c320c0ac2f3d66ef218f8144",
+      "9186db0640224197cb6149d9ba6d6324db8c7533",
+      "9a3dcd88fb7636d59055811d7881dfff445012a7"
+    ],
+    "changed_paths": [
+      ".github/workflows/android.yml",
+      "app/build.gradle",
+      "app/src/androidTest/java/com/nogaslabs/greenfield/NativeWorldLaunchTest.java",
+      "scripts/ci/android-apk-install-launch.sh",
+      "scripts/ci/android-instrumentation-runner.sh",
+      "scripts/ci/android-native-symbolization.sh",
+      "scripts/ci/test-android-apk-install-launch.sh",
+      "scripts/ci/test-android-instrumentation-runner.sh",
+      "scripts/ci/test-android-native-symbolization.sh"
+    ],
+    "functional_change": "Instrumented touch-driven movement from Guild Hall to adjacent Research Observatory; host captures exact non-default NGLPOS2 record; host force-stop verifies PID disappearance; second instrumentation invocation verifies exact record before and after relaunch.",
+    "expected_record": {
+      "location": "research_observatory",
+      "fnv1a_checksum": "c09179eb"
+    },
+    "worker_b_source_changes": 0
+  },
+  "verification": {
+    "local_tests": "NOT_RUN",
+    "exact_head_workflow": {
+      "id": 52334480003,
+      "url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52334480003",
+      "head": "9a3dcd88fb7636d59055811d7881dfff445012a7",
+      "status": "IN_PROGRESS"
+    },
+    "hosted_steps": {
+      "native_symbolization_helper": "PASS",
+      "packaged_apk_install_launch_helper": "PASS",
+      "instrumentation_runner_helper": "PASS",
+      "java_gradle_android_sdk": "PASS",
+      "ndk_cmake_avd_kvm": "PASS",
+      "emulator_startup": "PASS",
+      "movement_and_process_restart_instrumentation": "IN_PROGRESS",
+      "packaged_apk_smoke": "PENDING",
+      "checksum_and_artifacts": "PENDING"
+    },
+    "movement_test": "NOT_YET_RUN_TO_COMPLETION",
+    "process_restart_test": "NOT_YET_RUN",
+    "physical_device": "NOT_TESTED"
+  },
+  "founder_authorization": {
+    "alpha1_pr16": "CLOSED_UNMERGED_EXPERIMENT_001; historical self-signing allegation superseded",
+    "alpha1_pr18": "MERGED",
+    "issue17": "OPEN; last updated 2026-12-13; stale proposal details",
+    "current_helper_blob": "136a20739e9a619096443d89d3d8ff3b4053297b",
+    "current_server_blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+    "trust_anchor_blob": "b3e805c2e7233ff866db1aabe004c0859fe7cde1",
+    "trust_status": "NOT_ENROLLED",
+    "live_route": "SIGNED_DECISION_ROUTE_NOT_INTEGRATED; fail-closed before mutation",
+    "pr441": "OPEN; base 6f1a4aefb87334ddad359af12f754505965e29a5; 1370 commits behind current Alpha-1 main; mergeable=false",
+    "key_trust_changes": 0
+  },
+  "durable_handoff": {
+    "checkpoint_pr": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
+    "checkpoint_commit": "1f88635a9c902b38243bd8803aaac60a017e266c",
+    "checkpoint_blob": "7d997b8cbb59089fef80b65a3904936dd9ff35c7",
+    "relay_commit": "b0b538f4e46f17383d91b3e17d371e8099b952e1",
+    "relay_blob": "6d67354ca8d39022e51a23a27a9e7eec2406a402",
+    "readback": "PASS"
+  },
+  "next_action": "Poll workflow 52334480003 to terminal state; inspect the actual tap, movement JUnit, research_observatory record/checksum, host force-stop/PID absence, restart JUnit and exact byte equality, then APK smoke/checksum/artifacts. If successful, coordinate physical-device acceptance. Do not modify Worker B gameplay source.",
+  "authority": {
+    "merges": 0,
+    "releases": 0,
+    "deployments": 0,
+    "external_publications": 0,
+    "spending": 0,
+    "credential_permission_changes": 0,
+    "key_trust_changes": 0,
+    "protected_authority_transitions": 0,
+    "canonical_game_state_mutations": 0
+  },
+  "additional_cash_cost_usd": 0
+}
