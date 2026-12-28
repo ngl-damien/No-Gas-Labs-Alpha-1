@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 46,
+  "state_revision": 47,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "PR19_NATIVE_WORLD_LIFECYCLE_TEST_1_OF_1_PASS; PR20_DIAGNOSTICS_EMPTY_PC_FIX_AND_3_CASE_LOCAL_TESTS; HOSTED_VERIFICATION_PENDING",
   "phase": "HANDOFF",
@@ -65,7 +65,7 @@
       "apk_sha256": "65d9eaeb23037dc73c2c6857a8d195c451bd743eef1334365d242174931e1cb2",
       "local_bash_tests": "3/3 PASS: empty log, missing log, duplicate/populated PC addresses",
       "local_bash_syntax": "PASS",
-      "pr20_hosted_ci": "IN_PROGRESS; helper test passed; emulator startup in progress; instrumentation/diagnostics/APK pending",
+      "pr20_hosted_ci": "IN_PROGRESS; helper regression step PASS; emulator startup PASS; native instrumentation IN_PROGRESS; diagnostics/APK pending",
       "physical_device": "NOT_TESTED"
     },
     "process_deviation": "The initial PR20 CI correction was pushed before the full sequential bootstrap. All required governing documents were subsequently read, the target bootstrap was restarted, and current source/PR/worker state was re-inspected. This deviation is disclosed."
@@ -85,6 +85,7 @@
   "last_run_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T024140Z-11-ADDENDUM-01.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16-ADDENDUM-01.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16-ADDENDUM-02.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16-ADDENDUM-02.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T0947Z-16-ADDENDUM-03.json"
   ]
 }
