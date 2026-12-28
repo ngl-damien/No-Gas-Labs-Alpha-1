@@ -788,3 +788,12 @@ A second read of the complete Android job log for run [52312963497](https://gith
 - **Verification:** Both changed files were fetched back from the new branch and the exact replacements were confirmed. Local Node/Playwright execution was unavailable in the connector-only environment and is NOT claimed. New hosted exact-head checks are pending after opening the child draft PR.
 - **Next:** inspect the child PR's exact-head Browser result; require the focus-restoration assertion and the full Browser journey to pass. Then inspect Android separately; do not treat the cancelled job as a failure or a pass. Keep PR #847 and its child draft PR open and unmerged.
 - **Authority:** UI focus restoration and acceptance only. No canonical event, evidence, XP, inventory, approval, trust enrollment, key or credential change, merge, release, deployment, publication, or spending occurred.
+
+
+### Run 11 follow-through — correct Browser focus assertion timing — 2026-12-28
+
+- **Challenge to first test change:** In the custom sheet implementation, `showSheet()` immediately focuses `#sheet-close`. Therefore, checking `document.activeElement` inside `close_sheet()` before clicking Close cannot identify whether the sheet was originally opened from an NPC control. The first proposed conditional assertion would not run in the relevant path. This was caught by re-reading the full helper and production modal lifecycle before accepting the test.
+- **Correction:** The Browser helper now waits after every sheet close until `document.activeElement` is no longer inside `[data-world-npc-controls]`. This directly detects the failure mode (focus restoration reopens the tray) without relying on an invalid pre-close focus assumption. Production `showSheet()` now records `#world` as the return-focus target when its trigger is inside the NPC control group.
+- **Additional commit:** `17cff84053d9170745faa9c88875efc4ed2719f5`.
+- **Verification:** Script source was fetched back from the branch; hosted workflow must validate the assertion. No local Playwright execution is claimed.
+- **Next:** Poll exact-head PR #848 Browser, Verify, Android and Founder Protocol Gate. Treat prior in-progress workflow results from parent PR #847 as non-verification of this new head.
