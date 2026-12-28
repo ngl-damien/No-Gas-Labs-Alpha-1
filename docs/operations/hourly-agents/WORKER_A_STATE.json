@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 62,
+  "state_revision": 63,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN_11_IMPLEMENTED; LOCAL_8_OF_8_PASS; HOSTED_WORKFLOW_52318714431_INSTRUMENTATION_IN_PROGRESS; CHECKPOINT_READBACK_VERIFIED",
-  "phase": "HANDOFF",
+  "transition_status": "RUN_18_ACTIVE; REPAIRING_TARGET_APK_REINSTALL_AFTER_EXACT_HEAD_FAILURE",
+  "phase": "WORKING",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -32,18 +32,17 @@
     "recurrence": "HOURLY",
     "enabled": true,
     "status": "ACTIVE_CURRENT_SCHEDULED_RUN",
-    "current_run_id": "NGL-WA-2026-12-28-AUTO-20261228T1442Z-11",
+    "current_run_id": "NGL-WA-2026-12-28-AUTO-20261228T1537Z-18",
     "prompt_modified": false,
     "schedule_modified": false,
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1442Z-11",
-    "claimed_at": "2026-12-28T14:42:00Z",
-    "expires_at": "2026-12-28T15:37:00Z",
-    "released_at": "2026-12-28T14:54:00Z",
-    "note": "Run 11 implementation and immutable record persisted. Exact-head hosted Android workflow 52318714431 remains in progress; next run must poll it."
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1537Z-18",
+    "claimed_at": "2026-12-28T15:37:25Z",
+    "expires_at": "2026-12-28T16:32:25Z",
+    "note": "Worker A single-writer lease for exact-head Android process-restart harness repair."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1442Z-11",
