@@ -107,6 +107,8 @@ test('service-worker installation rotates the offline shell and precaches Charac
   assert.ok(precachedUrls.includes('https://ngl.test/quests.mjs'));
   assert.ok(precachedUrls.includes('https://ngl.test/field-items.mjs'),
     'the event-derived field-item projection must remain available in the offline core shell');
+  assert.ok(precachedUrls.includes('https://ngl.test/guild-npc-workbench.mjs'),
+    'the fixed-local Armor Bearer guide and validated NPC workbench routing must remain available in the offline core shell');
   assert.ok(precachedUrls.includes('https://ngl.test/institution-view.mjs'));
   assert.ok(precachedUrls.includes('https://ngl.test/chronicle.mjs'));
   assert.ok(precachedUrls.includes('https://ngl.test/timestamps.mjs'),

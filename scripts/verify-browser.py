@@ -1844,7 +1844,7 @@ def shared(browser,url,data,out):
             count_phrase(map_notes,'linked Source Observation note','linked Source Observation notes')+', '+
             count_phrase(map_dissent,'linked dissent challenge','linked dissent challenges')+', '+
             count_phrase(map_responses,'linked author response','linked author responses')+', '+
-            '0 pending author responses and 0 retained records requiring review'
+            '0 pending author responses, and 0 retained records requiring review'
         )
         expect(a.locator('#world')).to_have_attribute(
             'aria-label',
@@ -1983,10 +1983,10 @@ def shared(browser,url,data,out):
         assert auto_recovered['world']['xp']==auto_xp
         assert auto_recovered['viewer']['id']==auto_actor_id and auto_recovered['viewer']['role']=='witness', 'shared re-entry must preserve the original Witness identity'
         b.unroute('**/api/action',lose_report_response)
-        # Safe retry closes the Journal; reach the bounded adversary through the world Guild Hall.
+        # Safe retry closes the Journal; reach the bounded adversary at its registered Evidence Archive location.
         close_sheet(b);b.locator('#places-button').click()
-        walk_to_location(b, "Guild Hall")
-        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'")
+        walk_to_location(b, "Evidence Archive")
+        b.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
         expect(b.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
         expect(b.get_by_role('button',name='Enter Council Chamber →',exact=True)).to_have_count(1)
@@ -2693,7 +2693,7 @@ def shared(browser,url,data,out):
                 page.locator('#places-button').click()
                 walk_to_location(page, "Guild Hall")
                 page.wait_for_function(
-                    "()=>document.querySelector('#sheet-title')?.textContent==='Guild Hall'&&!document.querySelector('#sheet').hidden",
+                    "()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'&&!document.querySelector('#sheet').hidden",
                     timeout=30000
                 )
             page.locator('[data-enter-council-chamber]').click()
@@ -3091,7 +3091,7 @@ def shared(browser,url,data,out):
                     };
                 }""")
                 raise AssertionError(
-                    'The explicit Contradiction Clerk approach/talk path did not open Guild Hall: ' +
+                    'The explicit Contradiction Clerk approach/talk path did not open Evidence Archive: ' +
                     json.dumps(diagnostics)
                 ) from error
             expect(page.locator('#player-guild-board')).to_be_visible()
@@ -3120,7 +3120,7 @@ def shared(browser,url,data,out):
         clerk_travel_events=assert_navigation_only_discovers(
             clerk_before_owner,clerk_after_approach_owner,'Contradiction Clerk approach'
         )
-        allowed_clerk_discoveries={'relay','river','overlook','ruins'}
+        allowed_clerk_discoveries={'relay','river','overlook','ruins','evidence_archive'}
         assert all(
             event.get('locationId') in allowed_clerk_discoveries and
             event.get('actor',{}).get('id')==clerk_before_owner['viewer']['id']
