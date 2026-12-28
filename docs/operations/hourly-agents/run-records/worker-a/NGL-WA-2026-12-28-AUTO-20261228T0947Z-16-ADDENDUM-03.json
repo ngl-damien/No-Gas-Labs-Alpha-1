@@ -1,0 +1,35 @@
+{
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T0947Z-16",
+  "addendum": "03",
+  "recorded_at": "2026-12-28T09:50:00Z",
+  "workflow": {
+    "id": 52269108327,
+    "head": "27b1b0038fe5ac6f511ad524f4709f389f2cd0f5",
+    "status": "IN_PROGRESS",
+    "completed": [
+      "Crash-address helper regression test PASS",
+      "Java setup PASS",
+      "Gradle setup PASS",
+      "Android SDK setup PASS",
+      "NDK/CMake/emulator install PASS",
+      "Emulator creation PASS",
+      "KVM access PASS",
+      "Emulator startup PASS"
+    ],
+    "current": "Native world launch/lifecycle instrumentation IN_PROGRESS",
+    "pending": [
+      "Diagnostics capture",
+      "Diagnostics artifact upload",
+      "APK assembly/checksum/upload"
+    ],
+    "overall_conclusion": "NOT_AVAILABLE"
+  },
+  "continuity": {
+    "checkpoint_commit": "b46504ed2856e4144079e5bc6826e5c6970203a7",
+    "checkpoint_progress_commit": "(checkpoint append committed; see PR #6 current branch)",
+    "relay_commit": "80e20fea555710915313a0ea09b0778dabcbce54",
+    "relay_blob": "06cd2e9305f0ee64e580714ac8276c8dde29b5ff",
+    "pr6": "OPEN_DRAFT_UNMERGED"
+  },
+  "note": "A transient log-fetch request returned BlobNotFound while the job was still running; no failure is inferred. Current job state was obtained from the jobs endpoint."
+}
