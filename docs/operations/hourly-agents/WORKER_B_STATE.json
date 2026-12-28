@@ -5,10 +5,10 @@
   "task_id": "6ac307e1e9bc8191ae21d22f94743802",
   "task_title": "Build NGL MMORPG",
   "role": "Primary MMORPG gameplay, world/runtime, player capability and completion ledger",
-  "state_revision": 38,
+  "state_revision": 39,
   "state_branch": "state/greenfield-transition-worker-b",
-  "transition_status": "TARGET_READY; NATIVE_RGBA_SURFACE_BOUNDS_HARDENING_HOST_VERIFIED; EMULATOR_INSTRUMENTATION_PENDING",
-  "phase": "HANDOFF",
+  "transition_status": "WORKING; DURABLE OBJECTIVE-REPORT INBOX CANDIDATE",
+  "phase": "WORKING",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -40,11 +40,11 @@
     "invocation": "EXACT_TASK_TITLE_MATCHED_TO_WORKER_B"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WB-2026-12-28-AUTO-20261228T062057Z-13",
-    "claimed_at": "2026-12-28T06:20:57Z",
-    "released_at": "2026-12-28T06:22:44Z",
-    "note": "Lease released after exact-head CTest 8/8, Android APK build pass, immutable run record and PR handoff comments were recorded."
+    "status": "ACTIVE",
+    "run_id": "NGL-WB-2026-12-28-AUTO-20261228T071705Z-14",
+    "claimed_at": "2026-12-28T07:17:05Z",
+    "expires_at": "2026-12-28T08:12:05Z",
+    "note": "Worker B run 14; exclusive lease for MMORPG runtime work."
   },
   "last_run": {
     "run_id": "NGL-WB-2026-12-28-AUTO-20261228T062057Z-13",
