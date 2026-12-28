@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "worker": "A",
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1335Z-13",
+  "recorded_at": "2026-12-28T13:44:30Z",
+  "status": "RUN_CLOSEOUT; EXACT_HEAD_CI_IN_PROGRESS",
+  "authorization_priority_correction": {
+    "pr16": {
+      "url": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/pull/16",
+      "title": "Experiment 001: competing proposals → durable capability → restart and reuse",
+      "state": "CLOSED",
+      "merged": false,
+      "classification": "Not the current live self-signing authorization defect."
+    },
+    "issue17": {
+      "url": "https://github.com/ngl-damien/No-Gas-Labs-Alpha-1/issues/17",
+      "state": "OPEN",
+      "updated_at": "2026-12-13T01:46:08Z",
+      "classification": "Founder key custody/concurrency/stale-lock follow-up; its historical re-observation marks PR16 allegation superseded; current proposal lineage and checks require revalidation."
+    },
+    "current_server_source_blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+    "current_route_observation": "/api/decisions/choose calls dispositionAuthorizationStatus(founderTrustAnchorPath) and fails closed with returned code/HTTP 503; not production signed-Founder authorization.",
+    "authority_actions": "NONE"
+  },
+  "latest_pr21_head": "2369a2b28fd8edab74e006c65e41786d129d4598",
+  "current_workflow": {
+    "id": 52307072496,
+    "status": "IN_PROGRESS",
+    "observed": "Android SDK/NDK/CMake/AVD/KVM/emulator startup passed; native instrumentation step in progress; diagnostics/APK steps pending."
+  },
+  "continuity": {
+    "checkpoint_commit": "c52ebdc915db8d787182bd8d4d9952665df7d528",
+    "relay_commit": "a49a6361bf71f1d2ca2b2d01a6029ec778d032d8"
+  },
+  "next_action": "Poll exact-head workflow 52307072496. Inspect host capture, process stop/PID, direct instrumentation, pre-launch file existence, post-launch exact byte comparison, APK install/launch, checksum and artifacts. Revalidate Issue #17 current proposal lineage before any later security work."
+}
