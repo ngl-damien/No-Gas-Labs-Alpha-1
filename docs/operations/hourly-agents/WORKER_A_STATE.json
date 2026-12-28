@@ -5,9 +5,9 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 66,
+  "state_revision": 67,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN_18_IMPLEMENTED; EMULATOR_PROCESS_RESTART_TEST_PASSED_1_OF_1_ON_PRIOR_HEAD; WRAPPER_FALSE_NEGATIVE_FIXED; LATEST_HEAD_22E9_WORKFLOW_52330830139_QUEUED",
+  "transition_status": "RUN_18_COMPLETE; EXACT_HEAD_WORKFLOW_52330830139_SUCCESS; ANDROID_EMULATOR_PROCESS_RESTART_1_OF_1_PASS; APK_SMOKE_AND_SHA256_VERIFIED; PHYSICAL_DEVICE_AND_NONDEFAULT_MOVEMENT_PENDING",
   "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
@@ -25,7 +25,7 @@
     "work_branch": "test/android-apk-install-launch-20261228-run17",
     "work_pr": 21,
     "work_head": "22e9ee9cd817fdd3431242b1b6d265865375db19",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; HELPER_AND_WORKFLOW_REGEX_FIXED; PRIOR_HEAD_PROCESS_RESTART_TEST_1_OF_1_PASS; CURRENT_HEAD_WORKFLOW_52330830139_QUEUED",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; EXACT_HEAD_WORKFLOW_52330830139_SUCCESS; EMULATOR_PROCESS_RESTART_1_OF_1_PASS; APK_SMOKE_SHA256_ARTIFACTS_VERIFIED",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a"
   },
   "scheduler_observation": {
@@ -47,10 +47,10 @@
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T1537Z-18",
-    "status": "IMPLEMENTED; LOCAL_10_OF_10_PASS; PRIOR_HEAD_ANDROID_PROCESS_RESTART_TEST_1_OF_1_PASS; WRAPPER_FALSE_NEGATIVE_FIXED; LATEST_HEAD_WORKFLOW_52330830139_QUEUED",
+    "status": "COMPLETE; EXACT_HEAD_HOSTED_WORKFLOW_SUCCESS; EMULATOR_PROCESS_RESTART_1_OF_1_PASS; APK_SMOKE_AND_CHECKSUM_VERIFIED; PHYSICAL_DEVICE_NOT_TESTED",
     "objective": "Repair PR21 process-restart harness after exact-head workflow 52318714431 showed the target APK package was missing when only the instrumentation APK was reinstalled.",
     "completed_at": "2026-12-28T15:43:00Z",
-    "result": "Workflow 52329451474 produced a valid NGLPOS2 Guild Hall baseline (56 hex chars, checksum f45f3d4a) and restart instrumentation output OK (1 test), meaning pre/post byte equality and NativeActivity liveness assertions passed. Overall step failed only because helper required optional INSTRUMENTATION_CODE marker absent in actual output. Workflow 52330422469 then exposed an over-escaped grep regex in the fake-ADB test. Corrected helper and workflow regex; local 10/10 passed. Latest PR21 head 22e9ee9cd817fdd3431242b1b6d265865375db19; workflow 52330830139 queued.",
+    "result": "Workflow 52330830139 on PR21 head 22e9ee9cd817fdd3431242b1b6d265865375db19 completed SUCCESS. Emulator process-restart test passed 1/1; valid NGLPOS2 baseline and exact pre/post-relaunch byte equality asserted; host force-stop verified no PID; APK smoke passed; downloaded APK SHA-256 matched embedded checksum; diagnostics/APK artifacts downloaded and inspected.",
     "verification": {
       "local_shell_syntax": "PASS for both scripts",
       "local_fake_adb": "10/10 PASS",
@@ -62,28 +62,33 @@
       "current_exact_head": {
         "commit": "22e9ee9cd817fdd3431242b1b6d265865375db19",
         "workflow": 52330830139,
-        "status": "QUEUED",
-        "observed": "Hosted fake-ADB regression and Android emulator checks not yet run."
+        "status": "SUCCESS",
+        "instrumentation": "1/1 PASS",
+        "apk_smoke": "PASS",
+        "apk_sha256": "29aa19110183e2d60f1ff806bf68cdfa2cc37d127df0221bb4256c2d7960b91d",
+        "diagnostics_artifact": 18063029619,
+        "apk_artifact": 18063873511,
+        "physical_device": "NOT_TESTED"
       },
       "physical_device": "NOT_TESTED"
     },
     "founder_authorization": "PR16 is closed/unmerged Experiment 001; historical self-signing allegation superseded. Current server route remains fail-closed HTTP 503 SIGNED_DECISION_ROUTE_NOT_INTEGRATED; trust NOT_ENROLLED. No key/trust action.",
-    "next_action": "Poll workflow 52330830139. Require helper regression pass, then exact-head Android process-restart test 1/1, exact byte equality, APK smoke, checksum and artifacts."
+    "next_action": "Coordinate a non-default adjacent-location movement acceptance test with Worker B. Verify touch-driven movement changes the position record and that exact new position survives process death/relaunch. Then plan physical-device acceptance."
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/21",
   "blockers": [
-    "Latest PR21 exact-head workflow 52330830139 is queued; hosted verification of corrected helper regex and process-restart path is pending.",
-    "Physical-device installation and Founder acceptance remain NOT_TESTED.",
+    "Physical-device installation, launch and persistence acceptance remain NOT_TESTED.",
+    "Touch-driven movement to a non-default location and persistence of the moved position remain NOT_TESTED; requires coordination with Worker B.",
     "Greenfield checkpoint/relay remain draft/open/unmerged on PR #6; mainline continuity is not established.",
-    "Founder trust remains NOT_ENROLLED; live signed decision route remains fail-closed with SIGNED_DECISION_ROUTE_NOT_INTEGRATED.",
-    "Worker B owns PR18 renderer/gameplay source; next non-default movement persistence test requires coordination."
+    "Founder trust remains NOT_ENROLLED; live signed decision route remains fail-closed with SIGNED_DECISION_ROUTE_NOT_INTEGRATED."
   ],
-  "next_action": "Poll workflow 52330830139. Require hosted helper regression pass, then exact-head Android launch, baseline capture, force-stop/no PID, second JUnit 1/1, exact pre/post-relaunch byte equality, APK smoke, checksum and artifacts. If passed, coordinate non-default player-position acceptance with Worker B.",
-  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-02.json",
+  "next_action": "Coordinate a non-default adjacent-location movement acceptance test with Worker B, then verify that exact changed position survives process death/relaunch. Preserve Worker B gameplay/C++ ownership. Follow with physical-device acceptance. Keep PR #21 open/draft/unmerged pending Founder review.",
+  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-03.json",
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-01.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-02.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-02.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-03.json"
   ]
 }
