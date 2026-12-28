@@ -5,9 +5,9 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 37,
+  "state_revision": 38,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "PR15_NATIVE_TAP_FAILURE_UNRESOLVED; CI_DIAGNOSTICS_COMMITTED; EXACT_HEAD_CI_IN_PROGRESS",
+  "transition_status": "PR15_JNI_BRIDGE_CLASSLOADER_REPAIR_AND_NATIVE_SYMBOLIZATION_COMMITTED; EXACT_HEAD_CI_PENDING",
   "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
@@ -24,59 +24,55 @@
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
     "work_branch": "fix/android-json-object-keys-compat-20261228-run10",
     "work_pr": 15,
-    "work_head": "c451391bdba84fa8524a3356afcaeaa10ac6f9e4",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; ANDROID_INPUT_INJECTION_TEST_PATCH_UNVERIFIED; DIAGNOSTICS_WORKFLOW_ADDED; EXACT_HEAD_CI_IN_PROGRESS"
+    "work_head": "338cd4eebfa91715d354f49c34ed72719e3b2861",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; JNI_CLASSLOADER_LOAD_AND_BRIDGE_REGRESSION_COMMITTED; NATIVE_CRASH_SYMBOLIZATION_DIAGNOSTICS_COMMITTED; EXACT_HEAD_ANDROID_CI_PENDING"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
     "enabled": true,
     "status": "ACTIVE_HANDOFF",
-    "current_run_id": "NGL-WA-2026-12-27-AUTO-20261228T024140Z-11",
+    "current_run_id": "NGL-WA-2026-12-27-AUTO-20261228T0338Z-12",
     "prompt_modified": false,
     "schedule_modified": false
   },
   "lease": {
     "status": "NONE",
-    "released_at": "2026-12-28T02:53:00Z"
+    "released_at": "2026-12-28T03:40:00Z",
+    "note": "No lease was claimed before implementation; deviation disclosed in run record."
   },
   "last_run": {
-    "run_id": "NGL-WA-2026-12-27-AUTO-20261228T024140Z-11",
-    "status": "COMPLETED_WITH_ANDROID_TEST_FAILURE_REPRODUCED_AND_DIAGNOSTIC_CI_IMPROVEMENT; NEW_EXACT_HEAD_CI_IN_PROGRESS",
-    "started_at": "2026-12-28T02:41:40Z",
-    "completed_at": "2026-12-28T02:53:00Z",
-    "objective": "Repair the Android native workspace tap instrumentation failure and improve CI evidence capture so subsequent failures can be diagnosed.",
-    "result": "The UiAutomation input-injection test change was committed, but exact-head workflow 52211699464 still failed the same nativeWorkspaceCardTapPersistsThroughJniBridge test: 16/16 executed, 15 passed, 1 failed. The log omitted stack/crash details and the failed run produced no artifacts. Added an always-run diagnostics capture/upload step to PR15's Android workflow, including filtered logcat, emulator log, instrumentation HTML/XML reports. Corrected the package regex. New exact-head workflow 52212343156 is in progress at NDK/CMake/emulator install; no result or artifact is claimed yet.",
+    "run_id": "NGL-WA-2026-12-27-AUTO-20261228T0338Z-12",
+    "status": "COMPLETED_WITH_JNI_BRIDGE_REPAIR_AND_NATIVE_CRASH_SYMBOLIZATION_COMMITTED; EXACT_HEAD_CI_PENDING",
+    "objective": "Inspect the Android diagnostics artifact, address the observed Java JNI method-resolution error, and make the native SIGSEGV symbolizable without speculative renderer changes.",
+    "result": "Workflow 52212343156 failed with 16 tests (15 passed, 1 failed). Artifact 18017226843 proves SIGSEGV in libngl_native.so and a missing GreenfieldActivity.nativeSetStoreReady(boolean) JNI implementation. Added System.loadLibrary('ngl_native'), a bridge-resolution instrumentation regression, and unstripped native-symbol/llvm-addr2line capture. Exact-head verification is pending.",
     "verification": {
-      "previous_workflow": 52204735648,
-      "previous_result": "16 tests executed; 15 passed; native workspace tap failed due cross-UID injection exception.",
-      "repair_commit": "f0a63459366ff3f067a81d971936af6482c6766c",
-      "repair_result": "NOT VERIFIED; same test still fails on workflow 52211699464.",
-      "failure_workflow": 52211699464,
-      "failure_result": "16/16 tests executed; 15 passed; same native workspace tap failed; no diagnostic artifact.",
-      "diagnostics_commits": [
-        "98d0f78bce6e2154e65b4f23405e343d7618143c",
-        "c451391bdba84fa8524a3356afcaeaa10ac6f9e4"
+      "prior_workflow": 52212343156,
+      "prior_result": "FAILURE; 16 tests, 15 passed, 1 failed; native SIGSEGV and JNI lookup error.",
+      "artifact_id": 18017226843,
+      "artifact_sha256": "c5cc3536ac1dbcee18b6e68349ed20a4262ee46494023eb014269106a3aefc5c",
+      "commits": [
+        "94a0d4d5be5b11c94c924ee758c5a96e3053dd57",
+        "b6fa2ccd572cc2d7e1445790e2894f03835cd60d",
+        "338cd4eebfa91715d354f49c34ed72719e3b2861"
       ],
-      "workflow_blob": "e2b83df2e563ae0e049dcf414e6b9bfe4aea8d8c",
-      "current_workflow": 52212343156,
-      "current_workflow_status": "IN_PROGRESS_AT_NDK_CMAKE_EMULATOR_INSTALL",
-      "local_gradle_tests": "NOT_RUN"
-    },
-    "next_action": "Inspect exact-head workflow 52212343156. If instrumentation fails, download and inspect greenfield-android-test-diagnostics before any further source change. If all tests pass, inspect APK checksum and uploaded artifact."
+      "current_workflow": 52218356088,
+      "current_workflow_status": "PENDING",
+      "local_gradle_ndk_tests": "NOT_RUN"
+    }
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T024140Z-11.json",
-  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6 (checkpoint and relay updated/read back on proposal branch)",
-  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/15#issuecomment-8137168047",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T0338Z-12.json",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6 (Run 12 checkpoint and relay appended/read-back pending)",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/15#issuecomment-8138132059",
   "blockers": [
-    "PR15 nativeWorkspaceCardTapPersistsThroughJniBridge still fails after UiAutomation change; exact exception/root cause unknown.",
-    "Workflow 52212343156 is in progress; diagnostics artifact has not yet been produced.",
-    "APK assembly/checksum/upload have not passed on this repaired head.",
+    "PR15 nativeWorkspaceCardTapPersistsThroughJniBridge previously SIGSEGV'd in libngl_native.so; JNI class-loader repair now committed but exact-head verification pending.",
+    "Native crash source line remains UNKNOWN until unstripped symbol/llvm-addr2line diagnostics are produced on workflow 52218356088.",
+    "APK assembly/checksum/upload not verified on current head.",
     "PR15 remains OPEN/DRAFT/UNMERGED and stacked on PR8/PR7/PR5; no merge authorized.",
     "PR6 continuity checkpoint/relay remain OPEN/DRAFT/UNMERGED; Greenfield mainline continuity absent.",
     "No physical-device installation or Founder acceptance.",
     "Founder trust anchor remains NOT_ENROLLED; live signed decision route remains fail-closed and Founder-controlled."
   ],
-  "next_action": "Next run: inspect exact-head workflow 52212343156. If it fails, inspect the uploaded diagnostics artifact and identify the native tap failure from the JUnit/logcat evidence before another source change. If it passes, verify all 16 tests and APK SHA-256/artifact. Do not merge proposals.",
+  "next_action": "Inspect exact-head workflow 52218356088. Verify JNI bridge regression and inspect native symbolization output. If native tap still crashes, identify the exact C++ frame before any renderer/input edit. Do not merge proposals.",
   "last_run_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-27-AUTO-20261228T024140Z-11-ADDENDUM-01.json"
   ]
