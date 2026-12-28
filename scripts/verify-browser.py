@@ -262,16 +262,28 @@ def talk_to_local_npc(page, role, institution, timeout=30000):
         timeout=timeout
     )
     expect(control).to_have_count(1)
+    expect(control).to_be_visible()
     expect(control).to_be_enabled()
+
+    # Fixed-local NPC controls share the guild-NPC control surface, but their
+    # first activation is a real route request. Do not synthesize a DOM click
+    # or assume arrival: use Playwright's user-facing click and observe the
+    # world navigation/proximity projection before the second Talk action.
     if control.get_attribute('data-guild-npc-action') != 'talk':
-        control.evaluate("(button) => button.click()")
+        control.click()
         page.wait_for_function(
-            "(role) => Array.from(document.querySelectorAll('[data-guild-npc-control]')).some(button => button.dataset.guildNpcControl === role && button.dataset.guildNpcAction === 'talk')",
+            """role => {
+                const world = document.querySelector('#world');
+                const button = Array.from(document.querySelectorAll('[data-guild-npc-control]'))
+                    .find(candidate => candidate.dataset.guildNpcControl === role);
+                return world?.dataset.nearbyNpcRole === role &&
+                    button?.dataset.guildNpcAction === 'talk';
+            }""",
             arg=role,
             timeout=timeout
         )
     expect(control).to_have_attribute('data-guild-npc-action', 'talk')
-    control.evaluate("(button) => button.click()")
+    control.click()
     page.wait_for_function(
         "(expected) => document.querySelector('#sheet-title')?.textContent === expected && !document.querySelector('#sheet')?.hidden",
         arg=institution,
