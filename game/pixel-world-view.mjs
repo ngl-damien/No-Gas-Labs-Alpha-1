@@ -1432,7 +1432,7 @@ export class PixelWorldView extends WorldView {
         position: 'fixed', left: '8px', right: 'auto', top: 'auto', bottom: '8px', zIndex: '2147483647',
         width: '1px', height: '1px', margin: '-1px', padding: '0',
         overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap',
-        border: '0', zIndex: '1000', pointerEvents: 'none'
+        border: '0', pointerEvents: 'none'
       });
       group.addEventListener('focusin', () => this.setNpcControlsVisible(true));
       group.addEventListener('focusout', event => {
