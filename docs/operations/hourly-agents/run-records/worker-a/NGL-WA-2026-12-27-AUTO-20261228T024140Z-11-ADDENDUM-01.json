@@ -1,0 +1,52 @@
+{
+  "run_id": "NGL-WA-2026-12-27-AUTO-20261228T024140Z-11",
+  "addendum": "ADDENDUM-01",
+  "observed_on": "2026-12-28",
+  "status": "EXACT_HEAD_TEST_FAILURE_RECONFIRMED; DIAGNOSTIC_ARTIFACT_WORKFLOW_ADDED; NEW_CI_IN_PROGRESS",
+  "correction_to_run_record": "The initial run record recorded workflow 52211699464 as in progress. It subsequently completed with failure; this addendum preserves the correction without rewriting the original record.",
+  "verification": {
+    "failed_workflow": 52211699464,
+    "failed_job": 161456893709,
+    "result": "All setup stages passed; 16/16 instrumentation tests completed, 15 passed and nativeWorkspaceCardTapPersistsThroughJniBridge failed. APK assembly, checksum and upload skipped.",
+    "logs": "The retained job log contains only the test name and failure summary; it does not include the exception stack, AndroidRuntime/FATAL EXCEPTION lines, or JUnit/XML/HTML test reports.",
+    "artifacts": [],
+    "exact_test_head": "f0a63459366ff3f067a81d971936af6482c6766c",
+    "diagnosis": "UiAutomation test-harness change did not clear the failing native tap test. Root cause remains UNKNOWN; do not assume the input-injection exception is resolved."
+  },
+  "implementation": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "pr": 15,
+    "branch": "fix/android-json-object-keys-compat-20261228-run10",
+    "workflow_path": ".github/workflows/android.yml",
+    "commits": [
+      "98d0f78bce6e2154e65b4f23405e343d7618143c",
+      "c451391bdba84fa8524a3356afcaeaa10ac6f9e4"
+    ],
+    "workflow_blob": "e2b83df2e563ae0e049dcf414e6b9bfe4aea8d8c",
+    "summary": "Added an always-run diagnostics capture and upload after instrumentation. It collects filtered emulator logcat, emulator startup log, Android instrumentation HTML reports and XML results into greenfield-android-test-diagnostics. Corrected the escaped package-name regex in a follow-up commit. No production app or gameplay source changed."
+  },
+  "current_verification": {
+    "workflow": 52212343156,
+    "status": "IN_PROGRESS",
+    "last_observed_steps": {
+      "checkout": "PASS",
+      "java": "PASS",
+      "gradle": "PASS",
+      "android_sdk": "IN_PROGRESS",
+      "instrumentation": "PENDING",
+      "diagnostics_capture": "PENDING",
+      "diagnostics_artifact_upload": "PENDING"
+    },
+    "local_tests": "NOT_RUN"
+  },
+  "next_action": "Poll workflow 52212343156. If instrumentation fails, download/inspect the greenfield-android-test-diagnostics artifact and use the captured test report/logcat to locate the actual NativeActivity/JNI/input failure before changing source again. If tests pass, verify all 16 tests and APK checksum/artifact.",
+  "authority": {
+    "merged": false,
+    "released": false,
+    "deployed": false,
+    "spending": 0,
+    "credentials_or_permissions_changed": false,
+    "key_or_trust_changed": false,
+    "canonical_world_state_changed": false
+  }
+}
