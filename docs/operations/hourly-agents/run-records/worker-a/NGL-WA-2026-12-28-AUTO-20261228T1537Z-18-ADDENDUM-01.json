@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "parent_run_id": "NGL-WA-2026-12-28-AUTO-20261228T1537Z-18",
+  "worker": "A",
+  "observed_at": "2026-12-28T15:47:00Z",
+  "update_type": "POST_CLOSEOUT_HOSTED_VERIFICATION_AND_FOLLOWUP_IMPLEMENTATION",
+  "exact_head_workflow_52328322812": {
+    "commit": "8ed7ce0742d6d9998b0b743b6da48d800c0e47d9",
+    "status": "FAILURE",
+    "finding": "Target APK and instrumentation APK both installed; exactly one runner targeting com.nogaslabs.greenfield.debug was found; the process-restart instrumentation executed. It failed at NativeWorldLaunchTest.java:61 while validating the host baseline: expected three NGLPOS2 lines but got one. Host capture length was 112 hex characters. The post-relaunch comparison was not reached.",
+    "apk_smoke": "PASS; component com.nogaslabs.greenfield.debug/com.nogaslabs.greenfield.ObjectiveEntryActivity; PID 4369.",
+    "apk_sha256": "553bbdc0a12fe75c22f9b21926348571fc6f5820ae9787047ae07263778605bf",
+    "apk_artifact_id": 18063463794,
+    "diagnostics_artifact_id": 18064022064
+  },
+  "followup_implementation": {
+    "pr": 21,
+    "branch": "test/android-apk-install-launch-20261228-run17",
+    "commits": [
+      "d3319bd4c912a627443adfaf6aa97d6b282947e8",
+      "5f381839163d6fc63c2a3998d3e11f5c675d9e6a"
+    ],
+    "changes": [
+      "After the initial connected-test task, reinstall and launch the target APK before reading the position file, so the host baseline is captured from a running target package rather than from pre-install run-as output.",
+      "Poll up to 10 seconds for an exact structurally valid NGLPOS2 Guild Hall record with an eight-hex-digit checksum and newline; reject malformed capture before instrumentation.",
+      "Save baseline hex to android-test-diagnostics/world-position-baseline.hex.",
+      "Correct shell newline escaping in od/tr and printf commands."
+    ],
+    "latest_head": "5f381839163d6fc63c2a3998d3e11f5c675d9e6a",
+    "readback_blob": "619326c69fad5b1e3d85e6752572884c32c835d0"
+  },
+  "latest_hosted_workflow": {
+    "id": 52329451474,
+    "status": "IN_PROGRESS",
+    "observed": "Helper regression steps 3–5, Java and Gradle setup passed; Android SDK installation in progress. NDK/CMake, emulator, instrumentation, APK smoke, checksum and artifacts pending."
+  },
+  "continuity": {
+    "pr6": "OPEN_DRAFT_UNMERGED",
+    "checkpoint_commit": "a41ebc4343d781f6561b530e12523129d27088f6",
+    "checkpoint_blob": "9f519da24857727e75b55040b70d3919ad6ef29a",
+    "relay_commit": "3bac5d2f528bd50934e350a5906e2d0a079731e0",
+    "relay_blob": "816e7f82b03fe01cab70f3b4e32b54f6dc30f37f",
+    "readback": "Run 18 follow-up diagnosis appended; final readback pending."
+  },
+  "next_action": "Poll workflow 52329451474. Inspect baseline hex artifact and JUnit output. If baseline validation passes, require second-stage JUnit success and exact byte equality after relaunch. If not, use the raw baseline diagnostics and error output to correct the capture path. Physical-device acceptance remains NOT_TESTED.",
+  "authority": {
+    "merges": 0,
+    "releases": 0,
+    "deployments": 0,
+    "spending": 0,
+    "credential_permission_changes": 0,
+    "key_trust_changes": 0,
+    "protected_authority_transitions": 0
+  }
+}
