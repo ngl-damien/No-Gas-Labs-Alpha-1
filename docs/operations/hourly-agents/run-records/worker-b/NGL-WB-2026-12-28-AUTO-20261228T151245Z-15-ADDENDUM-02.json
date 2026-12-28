@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WB-2026-12-28-AUTO-20261228T151245Z-15",
+  "addendum": 2,
+  "recorded_at": "2026-12-28T15:27:00Z",
+  "exact_head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+  "follow_up_change": {
+    "commit": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+    "path": "world/src/world_submission_inbox.cpp",
+    "blob": "47153db4946f3e799cb431528ab2f745e708f25f",
+    "detail": "Moves the validated WorldHistoryReadResult.records vector into the optional caller snapshot after all journal validation and pending reconstruction complete, avoiding an additional full-vector copy.",
+    "semantics": "No intended change to append order, pending reconstruction, exact replay, conflict handling, or missing-journal status."
+  },
+  "verification": {
+    "world_runtime": {
+      "workflow": 52325335666,
+      "status": "SUCCESS",
+      "ctest": "9/9 PASS",
+      "log": "All nine suites ran; world_submission_inbox_tests passed."
+    },
+    "android": {
+      "workflow": 52325335736,
+      "status": "IN_PROGRESS",
+      "observed_step": "assembleDebug",
+      "apk_checksum": "PENDING",
+      "artifact": "PENDING"
+    },
+    "prior_head_android_pass": "e9641b1647a03a1bf7c87b9c5482cf3a28a53239 only; not transferable to current head.",
+    "physical_device": "NOT_TESTED"
+  },
+  "pr18": {
+    "state": "OPEN_DRAFT_UNMERGED",
+    "mergeable": true,
+    "head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f"
+  },
+  "next_action": "Next run must poll Android workflow 52325335736 to terminal state and inspect APK checksum/artifact. Preserve 9/9 world runtime result as exact-head evidence.",
+  "authority": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "credentials_or_permissions_changed": false,
+    "key_or_trust_changed": false,
+    "canonical_world_state_mutation": false,
+    "additional_cash_cost_usd": 0
+  }
+}
