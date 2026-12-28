@@ -286,6 +286,45 @@ def talk_to_local_npc(page, role, institution, timeout=30000):
     # focusin handler reveals the group. This is not a synthetic DOM click and
     # keeps the subsequent Approach/Talk actions as real pointer interactions.
     control.focus()
+    try:
+        page.wait_for_function(
+            """role => {
+                const group = document.querySelector('[data-world-npc-controls]');
+                const button = Array.from(document.querySelectorAll('[data-guild-npc-control]'))
+                    .find(candidate => candidate.dataset.guildNpcControl === role);
+                const playUi = document.querySelector('#play-ui');
+                const world = document.querySelector('#world');
+                return !!group && group.hidden === false && !!button && !button.disabled &&
+                    !!playUi && playUi.hidden === false &&
+                    !document.body.classList.contains('modal-open') &&
+                    world?.dataset.navigationState !== 'walking';
+            }""",
+            arg=role,
+            timeout=timeout
+        )
+    except Exception as error:
+        diagnostics = page.evaluate("""role => {
+            const group = document.querySelector('[data-world-npc-controls]');
+            const button = Array.from(document.querySelectorAll('[data-guild-npc-control]'))
+                .find(candidate => candidate.dataset.guildNpcControl === role);
+            const playUi = document.querySelector('#play-ui');
+            const world = document.querySelector('#world');
+            const sheet = document.querySelector('#sheet');
+            return {
+                groupPresent: !!group,
+                groupHidden: group?.hidden ?? null,
+                groupDisplay: group ? getComputedStyle(group).display : null,
+                groupPointerEvents: group ? getComputedStyle(group).pointerEvents : null,
+                buttonPresent: !!button,
+                buttonDisabled: button?.disabled ?? null,
+                playUiHidden: playUi?.hidden ?? null,
+                modalOpen: document.body.classList.contains('modal-open'),
+                sheetHidden: sheet?.hidden ?? null,
+                navigationState: world?.dataset.navigationState ?? null,
+                activeElement: document.activeElement?.outerHTML?.slice(0, 500) ?? null
+            };
+        }""", role)
+        raise AssertionError(f'NPC control did not become available after focus for {role}: {diagnostics}') from error
     expect(control).to_be_visible()
     expect(control).to_be_enabled()
 
