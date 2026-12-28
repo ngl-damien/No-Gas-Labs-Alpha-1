@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "worker": "B",
+  "task_id": "6ac307e1e9bc8191ae21d22f94743802",
+  "task_title": "Build NGL MMORPG",
+  "run_id": "NGL-WB-2026-12-28-AUTO-20261228T041825Z-12",
+  "started_at": "2026-12-28T04:18:25Z",
+  "completed_at": "2026-12-28T04:26:29Z",
+  "status": "COMPLETE_WITH_HOSTED_VERIFICATION; LATEST_ANDROID_DOC_HEAD_BUILD_PENDING",
+  "objective": "Harden the native Android objective-report submission path so JNI callbacks cannot concurrently mutate the Chronicle or non-atomic UI state, and stale Activity callbacks cannot dereference a destroyed AppState.",
+  "source_repository": {
+    "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY",
+    "mainline_product_changes": false
+  },
+  "target_repository": {
+    "full_name": "ngl-damien/Greenfield-Foundation-",
+    "default_branch": "main",
+    "observed_main_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a"
+  },
+  "selected_work": {
+    "parent_pr": 16,
+    "parent_head": "b0db62f74ebe168a3f51bec4dbb4f9d145a8c49c",
+    "branch": "fix/world-report-main-thread-queue-20261228-run12",
+    "pr": 17,
+    "pr_head": "8adae6e5fcea6d7d2a67b3b9cfa2dbfb1ca6dcf9",
+    "application_code_head": "e71c6c3875ef766bb83249c31210e8493fba03f3",
+    "changed_paths": [
+      "app/src/main/cpp/main.cpp",
+      "world/include/ngl/world_submission_queue.hpp",
+      "world/tests/world_submission_queue_test.cpp",
+      "world/CMakeLists.txt",
+      "LATEST_CHECKPOINT.md"
+    ],
+    "implementation": "A 64-entry thread-safe FIFO queue accepts JNI report payloads. The NativeActivity event loop alone drains the queue and mutates WorldChronicle/UI notice state. A monotonically allocated activity token is validated under a registry mutex; stale callbacks are rejected. Queue-full state crosses threads via an atomic flag."
+  },
+  "verification": {
+    "source_readback": "All changed paths fetched back and inspected.",
+    "exact_code_head": {
+      "sha": "e71c6c3875ef766bb83249c31210e8493fba03f3",
+      "world_runtime_workflow": 52223781246,
+      "world_runtime_result": "SUCCESS",
+      "ctest": "7/7 PASS",
+      "android_build_workflow": 52223781247,
+      "android_build_result": "SUCCESS",
+      "apk_sha256": "ae71462535c199baa87a4801da11e8ea53e975e945d81578ba9777eec745834f",
+      "artifact_id": 18020923587,
+      "artifact_zip_sha256": "1e107b9e3dd533199337d105457f2a401f9c8a06f35e1774693ae5c0023918e2"
+    },
+    "latest_pr_head": {
+      "sha": "8adae6e5fcea6d7d2a67b3b9cfa2dbfb1ca6dcf9",
+      "world_runtime_workflow": 52224016399,
+      "world_runtime_result": "SUCCESS",
+      "ctest": "7/7 PASS",
+      "android_build_workflow": 52224016396,
+      "android_build_status": "IN_PROGRESS at 2026-12-28T04:26:29Z; NDK/CMake install step active",
+      "physical_device": "NOT_TESTED",
+      "instrumentation": "NOT_RUN_BY_THIS_ANDROID_BUILD_WORKFLOW"
+    },
+    "local_execution": "NOT_RUN"
+  },
+  "cross_worker_handoff": {
+    "worker_a_state_revision": 38,
+    "worker_a_pr": 15,
+    "worker_a_head": "338cd4eebfa91715d354f49c34ed72719e3b2861",
+    "android_workflow": 52218356088,
+    "result": "FAILURE; 17 instrumentation tests completed, 16 passed and nativeWorkspaceCardTapPersistsThroughJniBridge failed; instrumentation process crashed; APK steps skipped.",
+    "diagnostics_artifact_id": 18017779687,
+    "handoff_comment_id": 8139039843,
+    "ownership": "Worker A; no Worker A source paths changed."
+  },
+  "alpha1_reconciliation": {
+    "pr": 842,
+    "head": "42fd87bbcb317eadadbae2c1e05c99f47b99ad85",
+    "state": "OPEN_DRAFT_UNMERGED",
+    "browser": "FAILURE",
+    "quest_board": "FAILURE",
+    "android": "FAILURE",
+    "founder_protocol_gate": "latest returned run 52144038216 PASS; another returned run 52144003121 FAIL",
+    "routing": "Alpha-1 steering/control plane only; no product code changed."
+  },
+  "authority_and_progression": {
+    "report_status": "unauthenticated local-device-session report only",
+    "evidence_verification": "not invoked",
+    "quest_completion": false,
+    "xp_change": false,
+    "inventory_change": false,
+    "skill_change": false,
+    "founder_approval": false,
+    "authority_change": false
+  },
+  "limitations": [
+    "No physical Android device installation or lifecycle acceptance.",
+    "No authenticated player identity or independent artifact verifier.",
+    "No offline multi-device synchronization or multiplayer.",
+    "No live LLM NPC transport.",
+    "PR #17 remains draft/open/unmerged.",
+    "Latest PR-head Android build was still running at handoff."
+  ],
+  "authority": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "external_publication": false,
+    "spending": false,
+    "credential_or_permission_change": false,
+    "schedule_or_prompt_change": false
+  },
+  "next_action": "Poll workflow 52224016396 to terminal state. If it passes, update PR #17 checkpoint/body with exact-head Android evidence; retain PR #17 unmerged for Founder review. Next gameplay gate is authenticated actor/session provenance and independently verifiable artifact references before any progression path."
+}
