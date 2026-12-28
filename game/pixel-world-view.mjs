@@ -1429,7 +1429,7 @@ export class PixelWorldView extends WorldView {
       group.setAttribute('aria-label', 'World NPCs and collaborators');
       group.dataset.worldNpcControls = 'true';
       Object.assign(group.style, {
-        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: '8px', zIndex: '5',
+        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: '8px', zIndex: '2147483647',
         width: '1px', height: '1px', margin: '-1px', padding: '0',
         overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap',
         border: '0', pointerEvents: 'none'
@@ -1484,7 +1484,7 @@ export class PixelWorldView extends WorldView {
     this.npcControlsVisible = visible === true;
     if (this.npcControlsVisible) {
       Object.assign(group.style, {
-        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: 'calc(120px + env(safe-area-inset-bottom))', transform: 'none', zIndex: '5',
+        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: 'calc(120px + env(safe-area-inset-bottom))', transform: 'none', zIndex: '2147483647',
         width: 'min(260px, calc(100vw - 112px))', height: 'auto',
         maxHeight: 'calc(100dvh - 260px)', margin: '0', padding: '8px',
         overflow: 'auto', overflowX: 'hidden', overflowY: 'auto', overscrollBehavior: 'contain',
@@ -1495,7 +1495,7 @@ export class PixelWorldView extends WorldView {
       });
     } else {
       Object.assign(group.style, {
-        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: '8px', transform: 'none', zIndex: '5',
+        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: '8px', transform: 'none', zIndex: '2147483647',
         width: '1px', height: '1px', maxHeight: 'none', margin: '-1px', padding: '0',
         overflow: 'hidden', overflowX: 'hidden', overflowY: 'hidden', pointerEvents: 'none',
         clipPath: 'inset(50%)', whiteSpace: 'nowrap',
