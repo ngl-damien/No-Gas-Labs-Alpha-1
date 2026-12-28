@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "parent_run_id": "NGL-WA-2026-12-28-AUTO-20261228T1537Z-18",
+  "worker": "A",
+  "observed_at": "2026-12-28T16:00:00Z",
+  "update_type": "FINAL_EXACT_HEAD_ANDROID_EMULATOR_ACCEPTANCE",
+  "workflow": {
+    "id": 52330830139,
+    "exact_head": "22e9ee9cd817fdd3431242b1b6d265865375db19",
+    "status": "SUCCESS",
+    "all_steps": "PASS, including helper regression, Android emulator startup, process-restart instrumentation, diagnostics upload, APK assembly, packaged APK smoke, checksum and APK upload."
+  },
+  "android_process_restart": {
+    "result": "PASS 1/1",
+    "restart_output": "OK (1 test)",
+    "assertions": "Valid NGLPOS2 baseline; exact pre-launch byte equality; exact post-relaunch byte equality; NativeActivity remains live.",
+    "host_force_stop": "Verified no target app PID remained.",
+    "baseline_hex": "4e474c504f53320a6775696c645f68616c6c0a66343566336434610a",
+    "decoded_record": "NGLPOS2\\nguild_hall\\nf45f3d4a\\n",
+    "fnv1a_checksum": "f45f3d4a",
+    "baseline_sha256": "f8c32f9948793ced3ee37a295d6e8aff73db416721eefe99222c28a3f922573b",
+    "restart_output_sha256": "ba9f8785f60721ceb44d4c52d64d31846403621d4262e4c85c220f519f414da1"
+  },
+  "apk": {
+    "smoke": "PASS; package com.nogaslabs.greenfield.debug; component com.nogaslabs.greenfield.debug/com.nogaslabs.greenfield.ObjectiveEntryActivity; PID 4623.",
+    "sha256": "29aa19110183e2d60f1ff806bf68cdfa2cc37d127df0221bb4256c2d7960b91d",
+    "downloaded_apk_bytes": "SHA-256 independently matched embedded app-debug.apk.sha256.",
+    "artifact_id": 18063873511,
+    "artifact_archive_digest": "sha256:0d7f940231389df81115935a4781d7f9771567628f333c9d4751a5c06adcb4a1"
+  },
+  "diagnostics": {
+    "artifact_id": 18063029619,
+    "artifact_archive_digest": "sha256:caf148d8c5bb1d074c4df520e882da392b90352181a41e874696ef2be159b354",
+    "downloaded_and_inspected": true
+  },
+  "latest_pr21": {
+    "status": "OPEN_DRAFT_UNMERGED",
+    "head": "22e9ee9cd817fdd3431242b1b6d265865375db19",
+    "changes": "Target + instrumentation APK install, valid baseline capture, corrected optional status marker handling, corrected JUnit regex, and evidence digests."
+  },
+  "remaining": {
+    "physical_device": "NOT_TESTED",
+    "non_default_player_movement": "NOT_TESTED",
+    "moved_position_persistence": "NOT_TESTED",
+    "worker_b_cpp": "UNCHANGED; Worker B owns gameplay/renderer."
+  },
+  "next_action": "Coordinate a non-default adjacent-location movement acceptance test with Worker B. Verify touch-driven move updates the position record, then force-stop/relaunch and verify exact new position bytes. Follow with physical-device acceptance. Do not merge PR #21 without Founder authorization.",
+  "authority": {
+    "merges": 0,
+    "releases": 0,
+    "deployments": 0,
+    "spending": 0,
+    "credential_permission_changes": 0,
+    "key_trust_changes": 0,
+    "protected_authority_transitions": 0
+  }
+}
