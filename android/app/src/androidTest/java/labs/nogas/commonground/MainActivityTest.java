@@ -1024,7 +1024,7 @@ public final class MainActivityTest {
                 "button.getAttribute('aria-label') === 'Walk to Founder Gate').click(); 'walk'");
 
         // The map route only approaches the institution; entering the Founder Gate is explicit.
-        enterNearbyInstitution(activity, "decision_chamber", "Founder Gate");
+        enterNearbyInstitution(activity, "decision_chamber", "Founder Gate", "Decision Chamber");
         awaitJavaScript(activity,
                 "document.getElementById('sheet').getAttribute('role') === 'dialog' && " +
                 "document.getElementById('sheet').getAttribute('aria-modal') === 'true' && " +
@@ -1727,12 +1727,12 @@ public final class MainActivityTest {
                 + "; " + describeWebView(activity));
     }
 
-    private void enterNearbyInstitution(MainActivity activity, String placeId, String title) throws Exception {
+    private void enterNearbyInstitution(MainActivity activity, String placeId, String entryLabel, String sheetTitle) throws Exception {
         // Activity recreation may restore the exact workbench. Reuse that visible state rather
         // than requiring a second arrival/entry gesture or treating it as a fresh interaction.
         String alreadyOpen = evaluate(activity,
                 "!document.getElementById('sheet').hidden && " +
-                "document.getElementById('sheet-title').textContent === '" + title + "' ? 'true' : 'false'");
+                "document.getElementById('sheet-title').textContent === '" + sheetTitle + "' ? 'true' : 'false'");
         if ("true".equals(alreadyOpen)) return;
         // aria-labels can be updated before a control is actually rendered or tappable.
         // Wait for the same visibility boundary used by the browser acceptance helper.
@@ -1743,7 +1743,7 @@ public final class MainActivityTest {
                 "getComputedStyle(element).pointerEvents !== 'none'); " +
                 "const separate = document.getElementById('enter-institution-button'); " +
                 "const primary = document.getElementById('interact-button'); " +
-                "const expected = 'Enter " + title + "'; " +
+                "const expected = 'Enter " + entryLabel + "'; " +
                 "return document.getElementById('sheet').hidden === true && " +
                 "document.getElementById('world')?.dataset.nearbyInstitutionId === '" + placeId + "' && " +
                 "((visible(separate) && separate.getAttribute('aria-label') === expected) || " +
@@ -1760,7 +1760,7 @@ public final class MainActivityTest {
         }
         awaitJavaScript(activity,
                 "!document.getElementById('sheet').hidden && " +
-                "document.getElementById('sheet-title').textContent === '" + title + "'");
+                "document.getElementById('sheet-title').textContent === '" + sheetTitle + "'");
     }
 
     private String describeGameState(MainActivity activity) {
