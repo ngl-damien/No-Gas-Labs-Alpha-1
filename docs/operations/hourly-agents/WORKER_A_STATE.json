@@ -5,9 +5,9 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 75,
+  "state_revision": 76,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 11 IMPLEMENTED; MULTI-LOCATION AND NO-TELEPORT ANDROID ACCEPTANCE ADDED; EXACT-HEAD CI IN PROGRESS",
+  "transition_status": "RUN 11 EXACT-HEAD ANDROID ROUTE/NO-TELEPORT/EVIDENCE-ARCHIVE PROCESS-RESTART ACCEPTANCE PASS; PR22 OPEN_DRAFT_UNMERGED",
   "phase": "HANDOFF",
   "observed_on": "2026-12-28",
   "source_repository": {
@@ -25,8 +25,8 @@
     "work_branch": "test/android-nondefault-position-restart-20261228-run19",
     "work_pr": 22,
     "work_head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; MERGEABLE; 20 COMMITS AHEAD; MULTI-LOCATION/NO-TELEPORT/EVIDENCE-ARCHIVE RESTART ACCEPTANCE ADDED; EXACT-HEAD WORKFLOW 52402029259 IN PROGRESS",
-    "last_verified_head": "63ceab830a3ab362163c660fbdd58aeb2aaaad8e"
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; MERGEABLE; 20 COMMITS AHEAD; EXACT-HEAD ANDROID WORKFLOW 52402029259 SUCCESS; MULTI-LOCATION MOVEMENT, NON-ADJACENT REJECTION, EVIDENCE_ARCHIVE RESTART PASS",
+    "last_verified_head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
@@ -46,14 +46,29 @@
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T223642Z-11",
-    "status": "IMPLEMENTED; MULTI-LOCATION/NO-TELEPORT ACCEPTANCE ADDED; EXACT-HEAD ANDROID CI IN PROGRESS",
+    "status": "IMPLEMENTED; EXACT-HEAD ANDROID MULTI-LOCATION/NO-TELEPORT/PROCESS-RESTART ACCEPTANCE PASS",
     "objective": "Expand Android acceptance to a route sequence, non-adjacent rejection, Evidence Archive persistence, and exact host-orchestrated restart; reconcile Alpha-1 Founder authority issue against current main.",
     "started_at": "2026-12-28T22:36:42Z",
     "completed_at": "2026-12-28T22:50:00Z",
-    "result": "Three implementation cycles completed on Greenfield PR #22. Added horizontal route out/back, non-adjacent Moonshot no-teleport byte-equality assertion, vertical move to Evidence Archive, and restart expectation at Evidence Archive. Updated workflow and added second valid NGLPOS2 record fixture. Alpha-1 Issue #17 source reconciliation comment 8166823142 added. Exact-head Android workflow 52402029259 remains in progress; new route/restart not yet verified.",
+    "result": "Workflow 52402029259 SUCCESS on exact PR22 head eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a. Route instrumentation JUnit 1/1 passed: Guild Hall -> Research Observatory -> Guild Hall -> non-adjacent Moonshot tap rejected with exact bytes unchanged -> Evidence Archive. Captured/validated 68-character NGLPOS2 evidence_archive record with checksum f3a69bc9; host force-stop removed PID; restart JUnit 1/1 verified exact bytes before launch and after NativeActivity startup. APK smoke/checksum/artifact passed. Helper regressions 3/9/11/6 all passed. Physical device not tested.",
     "verification": {
       "prior_workflow_52350989608": "SUCCESS; Research Observatory movement 1/1; host force-stop/PID absence; exact byte restart 1/1; APK smoke/checksum/artifact pass.",
-      "current_workflow_52402029259": "IN_PROGRESS; helper regressions 4/4 passed including NGLPOS2 validator 6 cases; Java/Gradle/SDK/NDK/CMake/emulator/KVM setup passed; native instrumentation running; log retrieval returned transient BlobNotFound while active.",
+      "current_workflow_52402029259": {
+        "status": "SUCCESS",
+        "head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a",
+        "helper_regressions": "PASS: native symbolization 3; APK install/launch 9; instrumentation runner 11; NGLPOS2 record 6",
+        "route_instrumentation": "PASS JUnit 1/1; horizontal route out/back, non-adjacent Moonshot tap rejected without byte change, vertical move to Evidence Archive",
+        "position_record": "PASS exact 68-character NGLPOS2 Evidence Archive record; checksum f3a69bc9; baseline SHA-256 36b9cac018f325d075ab4965b9e320fd8a1d8f94411de9695fae3ab40371d1a3",
+        "host_force_stop": "PASS; no target PID remained",
+        "restart_instrumentation": "PASS JUnit 1/1; exact pre-launch/post-launch byte equality",
+        "apk_smoke": "PASS",
+        "apk_sha256": "63103a5c164b4b9d69b5e3bec750e377a505c5e9a92222196cef1d5d98f83e7b",
+        "apk_artifact": 18095156957,
+        "diagnostics_artifact": 18093119687,
+        "diagnostics_zip_sha256": "8d29453722e76f1f417fda36d2a75bc5fc038f9050efa4e0833e57b30fe23a40",
+        "local_tests": "NOT RUN",
+        "physical_device": "NOT TESTED"
+      },
       "local_tests": "NOT RUN",
       "physical_device": "NOT TESTED"
     },
@@ -65,22 +80,26 @@
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/22",
   "blockers": [
-    "Greenfield exact-head Android workflow 52402029259 remains in progress; route sequence and Evidence Archive process-restart acceptance are not yet verified.",
-    "Physical Android device acceptance NOT_TESTED.",
+    "Physical Moto G Play acceptance NOT_TESTED.",
     "Greenfield checkpoint/relay PR #6 remains open/draft/unmerged; mainline continuity absent.",
     "Founder trust NOT_ENROLLED; live signed Decision route remains fail-closed/not integrated.",
-    "Alpha-1 PR #848 contains pre-bootstrap Worker A product/test edits; keep draft/open/unmerged pending Founder review."
+    "Alpha-1 PR #848 contains pre-bootstrap Worker A product/test edits; quarantine pending Founder review."
   ],
-  "next_action": "Poll workflow 52402029259; inspect route sequence, Moonshot no-teleport exact byte equality, Evidence Archive checksum f3a69bc9, force-stop PID absence, restart JUnit, APK checksum/artifact. If failure, diagnose only observed stage. Review Alpha-1 PR #848 with Founder; do not merge.",
-  "last_run_addendum": null,
+  "next_action": "Seek physical-device acceptance when available; next acceptance should cover objective/report submission and durable inbox behavior without conflating submission with adjudication, evidence, quest completion or XP. Preserve Worker B ownership; keep PR22 and PR6 open/draft/unmerged; Founder review required for Alpha-1 PR848.",
+  "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T223642Z-11-ADDENDUM-01.json",
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-01.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-02.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-03.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1744Z-11-ADDENDUM-01.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1744Z-11-ADDENDUM-01.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T223642Z-11-ADDENDUM-01.json"
   ],
   "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
   "last_run_addenda": [
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1639Z-11-ADDENDUM-01.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-01.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-02.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-03.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1744Z-11-ADDENDUM-01.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T223642Z-11-ADDENDUM-01.json"
   ]
 }
