@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-27-AUTO-20261228T0338Z-12",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "observed_on": "2026-12-28",
+  "status": "COMPLETED_WITH_JNI_BRIDGE_REPAIR_AND_NATIVE_CRASH_SYMBOLIZATION_COMMITTED; EXACT_HEAD_CI_PENDING",
+  "routing": {
+    "control_plane": "ngl-damien/No-Gas-Labs-Alpha-1",
+    "substantive_target": "ngl-damien/Greenfield-Foundation-",
+    "alpha1_role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY"
+  },
+  "baseline": {
+    "greenfield_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "worker_a_state_revision": 37,
+    "worker_b_state_revision": 34,
+    "worker_a_lease_at_rehydration": "NONE",
+    "worker_b_lease": "RELEASED"
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "action": "Inspected PR15 exact-head Android diagnostics artifact from workflow 52212343156.",
+      "evidence": {
+        "workflow": 52212343156,
+        "result": "FAILURE",
+        "tests": 16,
+        "passed": 15,
+        "failed": 1,
+        "artifact_id": 18017226843,
+        "artifact_sha256": "c5cc3536ac1dbcee18b6e68349ed20a4262ee46494023eb014269106a3aefc5c",
+        "native_signal": "SIGSEGV / SEGV_MAPERR",
+        "native_build_id": "c8a213c5a8e3b27ea47486e16023bd96834af439",
+        "missing_jni": "GreenfieldActivity.nativeSetStoreReady(boolean)"
+      },
+      "result": "Native crash is observed; exact C++ source line remains unsymbolicated. JUnit XML contains one failure with an empty failure element."
+    },
+    {
+      "cycle": 2,
+      "action": "Added application-class-loader JNI library loading and a direct bridge-resolution instrumentation regression.",
+      "commits": [
+        "94a0d4d5be5b11c94c924ee758c5a96e3053dd57",
+        "b6fa2ccd572cc2d7e1445790e2894f03835cd60d"
+      ],
+      "files": [
+        "app/src/main/java/com/nogaslabs/greenfield/GreenfieldActivity.java",
+        "app/src/androidTest/java/com/nogaslabs/greenfield/IcrhStoreInstrumentedTest.java"
+      ],
+      "verification": "Read-back verified; exact-head CI pending."
+    },
+    {
+      "cycle": 3,
+      "action": "Extended always-run Android diagnostics to retain unstripped native library, ELF build ID and exported symbols, then symbolize tombstone offsets with llvm-addr2line.",
+      "commit": "338cd4eebfa91715d354f49c34ed72719e3b2861",
+      "file": ".github/workflows/android.yml",
+      "verification": "Workflow read-back verified; exact-head CI pending."
+    }
+  ],
+  "current_candidate": {
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "pr": 15,
+    "branch": "fix/android-json-object-keys-compat-20261228-run10",
+    "head": "338cd4eebfa91715d354f49c34ed72719e3b2861",
+    "status": "OPEN_DRAFT_UNMERGED"
+  },
+  "verification": {
+    "workflow": 52218356088,
+    "status": "PENDING",
+    "local_gradle_ndk_tests": "NOT_RUN",
+    "physical_device": "NOT_TESTED",
+    "apk_checksum": "NOT_AVAILABLE"
+  },
+  "authority": {
+    "alpha1_pr16": "CLOSED_UNMERGED",
+    "alpha1_pr18": "MERGED",
+    "trust_anchor": "NOT_ENROLLED",
+    "live_signed_decision_route": "FAIL_CLOSED_NOT_INTEGRATED",
+    "key_or_trust_operation": "NONE"
+  },
+  "cross_worker": {
+    "greenfield_pr16": "Worker B objective-report submission proposal; separate from historical Alpha-1 PR16",
+    "worker_b_changes": "NONE",
+    "worker_b_state_changes": "NONE",
+    "physical_device_acceptance": "NOT_TESTED"
+  },
+  "continuity": {
+    "greenfield_pr6": "OPEN_DRAFT_UNMERGED",
+    "checkpoint_commit": "355c4daa0eaf0f3e400f97e47c0e741268cbdd5b",
+    "relay_commit": "3a5fda2def32fd725a6119c13633f27fe1543ed1",
+    "pr15_handoff_comment": 8138132059
+  },
+  "process_deviation": "Worker A state lease was not claimed before implementation commits. Rehydrated state showed no active lease and no competing write was observed. Recorded explicitly; no retroactive lease claim.",
+  "protected_actions": {
+    "merge": false,
+    "release": false,
+    "deployment": false,
+    "spending": false,
+    "external_publication": false,
+    "credentials_or_permissions": false,
+    "key_or_trust_enrollment": false,
+    "canonical_world_state": false
+  },
+  "additional_cash_cost_usd": 0,
+  "next_action": "Inspect exact-head workflow 52218356088. Confirm JNI bridge regression and native logs. If native tap still crashes, use unstripped symbols and llvm-addr2line to identify exact C++ frame before changing renderer/input code."
+}
