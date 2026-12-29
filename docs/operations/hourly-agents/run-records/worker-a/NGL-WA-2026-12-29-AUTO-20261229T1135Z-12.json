@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "task_title": "NGL Repository Stutter-Step Loop",
+  "observed_at": "2026-12-29T11:35:11Z",
+  "updated_at": "2026-12-29T11:48:00Z",
+  "status": "IMPLEMENTED; REPORT ACCEPTANCE ISOLATED; EXACT-HEAD ANDROID CI IN PROGRESS",
+  "source_repository": "ngl-damien/No-Gas-Labs-Alpha-1",
+  "source_main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+  "target_repository": "ngl-damien/Greenfield-Foundation-",
+  "target_main": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+  "work_pr": 27,
+  "work_branch": "test/android-report-editor-focus-20261229-run11",
+  "base_branch": "test/android-report-accessibility-reread-20261229-run11",
+  "base_sha": "807a9724ff5e8caa6228163c4a0e434d4a43d748",
+  "final_head": "2e181b9b1b2af81248240c2afff44ee7fe62ad76",
+  "commits": [
+    "2d8b8620e9ee2b9e94d19b6211a369f7e1a7ba5a",
+    "ee91780ca2477302f139fe32c1a38970c86cf3d7",
+    "5038641f486bca6b38dbf739f2ed4a641302238b",
+    "326d5918dd5bf683edd70286af40fd49f42f7694",
+    "1021ea656a6e0e5f1de33f09ca0c08c19e5bf9f3",
+    "2e181b9b1b2af81248240c2afff44ee7fe62ad76"
+  ],
+  "changed_files": [
+    "app/src/androidTest/java/com/nogaslabs/greenfield/NativeWorldLaunchTest.java",
+    ".github/workflows/android.yml",
+    "scripts/ci/android-instrumentation-runner.sh",
+    "scripts/ci/test-android-instrumentation-runner.sh"
+  ],
+  "source_blobs": {
+    "android_test": "778212af4a88dd58173b9cb073aaf74b8ea31877",
+    "workflow": "88c5396bb21f8bc5116346ced36cce23b8651a76",
+    "runner": "74c81d4d84bc7a4aa282da2b179ccb94da04195b",
+    "runner_test": "75a89c25f5de7a6f3aca2a01e259cf31edc7c098"
+  },
+  "diagnosis": {
+    "prior_workflow": 52474637908,
+    "prior_result": "SUCCESS; report journey executed inside movement method, not as separate JUnit test; movement and restart outputs each OK (1 test); journal byte equality and exact position assertions present.",
+    "first_split_workflow": 52512962898,
+    "first_split_result": "FAILED in helper regression before emulator setup. Job-log retrieval returned BlobNotFound; source inspection found the test searched the adb instrumentation output file for helper stdout.",
+    "interim_workflow": 52513232026,
+    "interim_status": "IN_PROGRESS at instrumentation on prior head 1021ea656a6e0e5f1de33f09ca0c08c19e5bf9f3; Gradle report stage would uninstall packages and erase journals before later stages, so this head is superseded by the direct-helper stage correction.",
+    "current_workflow": 52513584839,
+    "current_status": "IN_PROGRESS; helper suites 3/9/11/6 passed; Java/Gradle/SDK passed; NDK/CMake/emulator installation in progress; report/navigation/restart/APK pending."
+  },
+  "previous_apk": {
+    "artifact_id": 18125037821,
+    "sha256": "09572eb8fe42ffc82c0476270e390ed3a69a89143479ca132ef1ba725315a",
+    "independently_recomputed": true
+  },
+  "diagnostics_artifact": {
+    "artifact_id": 18126250468,
+    "sha256": "ed675c2debbff2f23ce8b1504b1009ad1186c8d7c111ddd2a4bde91d6cfbb7e3"
+  },
+  "authority": {
+    "alpha1_pr16": "CLOSED_UNMERGED; old self-signing allegation superseded by merged PR18",
+    "alpha1_pr18": "CLOSED_MERGED",
+    "alpha1_main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "authority_blob": "136a20739e9a619096443d89d3d8ff3b4053297b",
+    "server_blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+    "trust_blob": "b3e805c2e7233ff866db1aabe004c0859fe7cde1",
+    "trust_status": "NOT_ENROLLED",
+    "live_mutation_boundary": "authorizationEvent not invoked; route remains fail-closed",
+    "pr441_head": "3bd6db92f69044e3d54932eaf261313d1e94d79b",
+    "pr441_vs_main": {
+      "ahead_by": 22,
+      "behind_by": 1370,
+      "merge_base": "6f1a4aefb87334ddad359af12f754505965e29a5"
+    },
+    "no_key_or_trust_changes": true
+  },
+  "continuity": {
+    "pr": 6,
+    "branch": "docs/worker-a-continuity-relay-20261227-run004",
+    "head": "1ee0ac7f9e951016dcfcb642fb1adbd4cbe6ef04",
+    "checkpoint_commit": "259e227af86ea54926b252cb8bc8954a738e7f32",
+    "relay_commit": "1ee0ac7f9e951016dcfcb642fb1adbd4cbe6ef04",
+    "readback_verified": true
+  },
+  "worker_b": {
+    "state_revision": 46,
+    "lease": "RELEASED",
+    "source_or_state_changed": false
+  },
+  "boundaries": {
+    "merges": 0,
+    "deployments": 0,
+    "releases": 0,
+    "spending_usd": 0,
+    "external_publication": false,
+    "founder_key_operations": 0,
+    "worker_b_files_changed": 0,
+    "physical_device": "NOT TESTED",
+    "local_gradle": "NOT RUN"
+  },
+  "next_action": "Poll workflow 52513584839 to terminal status. Require dedicated report method JUnit OK (1 test), navigation journal immutability, host process termination, restart byte equality, APK smoke/checksum/artifacts. Diagnose only exact-head failures; update state and immutable record after terminal evidence."
+}
