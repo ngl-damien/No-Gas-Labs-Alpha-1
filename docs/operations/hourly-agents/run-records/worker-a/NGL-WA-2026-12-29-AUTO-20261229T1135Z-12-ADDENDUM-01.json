@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
+  "addendum": 1,
+  "worker": "A",
+  "observed_at": "2026-12-29T11:50:00Z",
+  "status": "RUN CLOSED WITH EXACT-HEAD CI STILL IN PROGRESS; DURABLE HANDOFF PERSISTED",
+  "superseded_workflow": {
+    "id": 52513232026,
+    "head": "1021ea656a6e0e5f1de33f09ca0c08c19e5bf9f3",
+    "status": "FAILURE",
+    "report_stage": {
+      "method": "nativeWorldObjectiveReportSubmissionRejectsBlankAndPersistsUnverifiedHistory",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "runtime_seconds": 44.26,
+      "artifact_id": 18140019306,
+      "artifact_sha256": "29066ef5d214e55af1c0fe1686e71cb69794b52a8db0d96defb952100b95de8e"
+    },
+    "movement_stage": {
+      "status": "FAILURE",
+      "location": "NativeWorldLaunchTest.java:111",
+      "message": "The isolated report-acceptance stage must have retained the inbox journal",
+      "diagnosis": "Gradle connectedDebugAndroidTest uninstalls target/test packages after run, deleting app data before movement helper reinstalls the app."
+    }
+  },
+  "current_workflow": {
+    "id": 52513584839,
+    "head": "2e181b9b1b2af81248240c2afff44ee7fe62ad76",
+    "status": "IN_PROGRESS",
+    "last_observed_step": "Run native world launch and host-orchestrated process-restart instrumentation",
+    "passed": [
+      "helper 3/3 native symbolization",
+      "helper 9/9 APK install/launch",
+      "helper 11/11 instrumentation runner",
+      "helper 6/6 NGLPOS2 validation",
+      "Java",
+      "Gradle",
+      "Android SDK",
+      "NDK/CMake",
+      "emulator creation",
+      "KVM",
+      "emulator startup"
+    ],
+    "pending": [
+      "direct report JUnit",
+      "movement",
+      "exact position capture",
+      "host force-stop",
+      "restart journal byte equality",
+      "APK smoke/checksum/artifacts"
+    ]
+  },
+  "correction_commit": "2e181b9b1b2af81248240c2afff44ee7fe62ad76",
+  "continuity": {
+    "pr": 6,
+    "head": "13641567bbd07376d9586a1a22aef8ee0e990fc5",
+    "checkpoint_commit": "74cb77d080f8547556c2b54c07f89e9aa57bd4ad",
+    "relay_commit": "13641567bbd07376d9586a1a22aef8ee0e990fc5",
+    "readback_verified": true
+  },
+  "next_action": "Next run must poll exact-head workflow 52513584839. Do not transfer the report-stage pass from superseded head 1021ea...; require direct-helper report method, journal preservation across movement, host process termination, restart byte equality, APK smoke/checksum/artifacts."
+}
