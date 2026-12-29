@@ -5,9 +5,9 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 94,
+  "state_revision": 95,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 12 IMPLEMENTED; EXACT-HEAD CI PENDING; LEASE RELEASED",
+  "transition_status": "RUN 12 CONTINUED; EXACT-HEAD CI FAILURE DIAGNOSED; REGEX FIX PENDING",
   "phase": "COMPLETE_WITH_PENDING_VERIFICATION",
   "observed_on": "2026-12-29",
   "source_repository": {
@@ -38,11 +38,11 @@
     "task_id": "6ac6c77de7ac81918e446a49ea330eb6"
   },
   "lease": {
-    "status": "RELEASED",
+    "status": "ACTIVE",
     "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
-    "claimed_at": "2026-12-29T11:35:11Z",
-    "released_at": "2026-12-29T11:50:00Z",
-    "note": "Run 12 source changes, CI correction, PR/checkpoint/relay updates, run record/addendum read-back complete. Exact-head workflow 52513584839 remains in progress; next hourly run must poll it."
+    "claimed_at": "2026-12-29T11:52:00Z",
+    "expires_at": "2026-12-29T12:25:00Z",
+    "note": "Reacquired in same bounded run after exact-head CI exposed a movement-output regex defect; correcting and verifying the observed failure."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
