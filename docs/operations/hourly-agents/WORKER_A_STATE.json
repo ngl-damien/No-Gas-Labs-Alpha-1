@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 87,
+  "state_revision": 88,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 11 COMPLETE — PR25 UNICODE/EMPTY REPORT VALIDATION IMPLEMENTED; EXACT-HEAD CI IN PROGRESS",
-  "phase": "COMPLETE_WITH_PENDING_VERIFICATION",
+  "transition_status": "RUN 11 ACTIVE — PR27 REPORT-EDITOR INPUT DIAGNOSTIC; EXACT-HEAD ANDROID CI RUNNING",
+  "phase": "ACTIVE",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -37,10 +37,11 @@
     "observed_on": "2026-12-29"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T213840Z-11",
-    "released_at": "2026-12-29T03:43:30Z",
-    "note": "Run 11 implementation, source read-back, PR25 and continuity checkpoint persisted. Exact-head Android workflow 52442896705 remains in progress; next run must poll it."
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-29-AUTO-20261229T063904Z-11",
+    "claimed_at": "2026-12-29T06:39:04Z",
+    "expires_at": "2026-12-29T07:34:04Z",
+    "note": "Claimed after an initial implementation write; process deviation is disclosed in the run record. PR27 exact-head Android workflow 52466551611 is running."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T213840Z-11",
