@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 82,
+  "state_revision": 83,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 12 EXTENSION — PR23 ACCESSIBILITY CORRECTION COMMITTED; SECOND ANDROID CI IN PROGRESS",
-  "phase": "WORKING",
+  "transition_status": "RUN 12 COMPLETE — PR13 VERIFIED; PR23 SECOND ANDROID WORKFLOW PENDING",
+  "phase": "COMPLETE_WITH_PENDING_VERIFICATION",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -25,7 +25,7 @@
     "work_branch": "test/android-objective-report-acceptance-20261228-run12",
     "work_pr": 23,
     "work_head": "e4fe3dbfc79d4b05e227c87868c48fa38d592e9a",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; FIRST ANDROID WORKFLOW 52411962393 FAILED IN ACCESSIBILITY TEST HELPER; CORRECTION COMMITTED; SECOND WORKFLOW 52412738142 IN PROGRESS; NO REPORT ACCEPTANCE CLAIM",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; FIRST WORKFLOW 52411962393 FAILED IN ACCESSIBILITY TEST HELPER; TEST-ONLY FIX COMMITTED; SECOND WORKFLOW 52412738142 IN PROGRESS AT CLOSEOUT; NO REPORT ACCEPTANCE CLAIM",
     "last_verified_head": "eed6e8d2e3b53b9f9a51d5609340bdb3ae901a6a"
   },
   "scheduler_observation": {
@@ -37,15 +37,14 @@
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
-    "claimed_at": "2026-12-28T23:56:49.197Z",
-    "expires_at": "2026-12-29T00:33:31Z",
-    "note": "Reopened the same scheduled Run 12 after PR #23 exact-head Android workflow reported an instrumentation failure; only test code is in scope, Worker B runtime ownership remains protected."
+    "released_at": "2026-12-29T00:01:28.148Z",
+    "note": "Run 12 code/test corrections and durable handoff recorded. PR #23 second exact-head Android workflow 52412738142 remains in progress at closeout; next run must inspect it to terminal status."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
-    "status": "IMPLEMENTED; PR #13 EXACT-HEAD CI 50/50 PASS; PR #23 ANDROID CI IN PROGRESS",
+    "status": "IMPLEMENTED; PR #13 EXACT-HEAD CI 50/50 PASS; PR #23 FIRST ANDROID ATTEMPT FAILED IN TEST HELPER; CORRECTION COMMITTED; SECOND WORKFLOW IN PROGRESS",
     "objective": "Repair legacy Python sqlite3 WAL retry compatibility and narrow message-only lock classification; revalidate Alpha-1 Founder authorization and preserve Worker B ownership.",
     "started_at": "2026-12-28T23:38:31Z",
     "completed_at": "2026-12-28T23:47:42.654Z",
@@ -84,8 +83,8 @@
       "second_attempt": {
         "workflow": 52412738142,
         "head": "e4fe3dbfc79d4b05e227c87868c48fa38d592e9a",
-        "status": "IN_PROGRESS",
-        "last_observed": "SDK setup completed; NDK/CMake/emulator provisioning in progress",
+        "status": "IN_PROGRESS_AT_FINAL_OBSERVATION",
+        "last_observed": "Android emulator started; instrumentation/process-restart step 15 still in progress; no second-attempt result.",
         "result": "NOT YET OBSERVED"
       }
     }
@@ -99,7 +98,7 @@
     "Founder trust NOT_ENROLLED; live signed Decision route remains fail-closed/not integrated.",
     "Alpha-1 PR #848 contains pre-bootstrap Worker A product/test edits; quarantine pending Founder review."
   ],
-  "next_action": "Inspect workflow 52412738142 to terminal status. If it fails, inspect diagnostics and repair only test code; if it passes, record exact-head report/inbox/Chronicle/ack/restart evidence. No C++ or Worker B ownership changes.",
+  "next_action": "First inspect Android workflow 52412738142 to terminal status. If failed, fetch logs/artifacts and diagnose whether the IME dismissal/view-ID fallback found the Retain report button or whether report inbox/Chronicle processing stalled; correct only test code unless source-backed runtime failure is established and Worker B coordinates. If passed, record exact-head report submission, inbox pending/ack, Chronicle proposal, and byte-identical restart evidence. Then progress physical-device acceptance. Founder authorization remains fail-closed and NOT_ENROLLED.",
   "last_run_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T223642Z-11-ADDENDUM-01.json",
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T1537Z-18-ADDENDUM-01.json",
