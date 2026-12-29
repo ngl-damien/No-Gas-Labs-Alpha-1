@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "run_id": "NGL-WA-2026-12-29-AUTO-20261229T063904Z-11",
+  "started_at": "2026-12-29T06:39:04Z",
+  "completed_at": null,
+  "status": "IMPLEMENTED; PR27 EXACT-HEAD ANDROID CI IN PROGRESS; NO PASS CLAIMED",
+  "target_repository": "ngl-damien/Greenfield-Foundation-",
+  "work_pr": 27,
+  "branch": "test/android-report-editor-focus-20261229-run11",
+  "base_pr": 26,
+  "base_head": "807a9724ff5e8caa6228163c4a0e434d4a43d748",
+  "head": "7cacb178f525f46af09bf28b8560d6943a71e400",
+  "commits": [
+    "7cacb178f525f46af09bf28b8560d6943a71e400"
+  ],
+  "source_readback": {
+    "native_world_launch_test": "7bab48aa7e0a2255f2cdca29acb3203ff5bee72b"
+  },
+  "prior_failure": {
+    "workflow": 52458191036,
+    "job": 162280449307,
+    "failure": "NativeWorldLaunchTest.assertBlankReportRejected; exact observed EditText code points were the hint 'Describe the work you actually performed.' rather than the requested whitespace fixture.",
+    "interpretation": "Fixture did not reach the field at assertion time. This does not establish a production Unicode validator defect.",
+    "other_results": "Helper suites 3/9/11/6 cases passed; Java/Gradle/SDK/NDK/CMake, emulator/KVM/startup, APK assembly, packaged APK install/launch, checksum and artifact upload passed."
+  },
+  "implementation": {
+    "scope": "Android instrumentation test only; no production Java/JNI/C++/workflow changes.",
+    "changes": [
+      "Identify the report EditText by exact hint rather than generic class match.",
+      "Require editable state and click/focus before ACTION_SET_TEXT.",
+      "Reacquire the same hinted editor and wait for exact expected fixture.",
+      "Interpret empty editor's exposed hint separately from actual content.",
+      "Preserve code-point diagnostics without logging report content."
+    ],
+    "commit": "7cacb178f525f46af09bf28b8560d6943a71e400"
+  },
+  "verification": {
+    "workflow": 52466551611,
+    "status": "IN_PROGRESS",
+    "last_observed_steps": {
+      "helper_tests": "PASS: native symbolization 3; APK smoke 9; instrumentation runner 11; NGL position record 6",
+      "java": "PASS",
+      "gradle": "PASS",
+      "android_sdk": "PASS",
+      "ndk_cmake_emulator": "PASS",
+      "emulator_startup": "IN_PROGRESS",
+      "instrumentation": "PENDING",
+      "apk_smoke_checksum_artifact": "PENDING"
+    },
+    "local_tests": "NOT RUN",
+    "physical_device": "NOT TESTED"
+  },
+  "alpha1_authority": {
+    "pr16": "CLOSED/UNMERGED Experiment 001; not the current self-signing Founder-authorization PR",
+    "pr18": "CLOSED/MERGED content-preserving replacement",
+    "server_blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+    "decision_helper_blob": "136a20739e9a619096443d89d3d8ff3b4053297b",
+    "trust_anchor_blob": "b3e805c2e7233ff866db1aabe004c0859fe7cde1",
+    "trust_status": "NOT_ENROLLED",
+    "server_integration": "authorizationEvent not invoked at live decision mutation boundary; route remains fail-closed"
+  },
+  "continuity": {
+    "greenfield_pr6": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
+    "checkpoint_commit": "af41202fe63968bd55c37396207eb47cc2bba75f",
+    "checkpoint_blob": "3a95d64971082debab65955f448599ae9d59ec08",
+    "relay_commit": "2634dca09f48b6c7b6c34a01c5da451b9a8f701e",
+    "relay_blob": "a8768f42ce257e45b1a32c8437d646e4e7552cfb"
+  },
+  "process_deviation": "Initial PR27 implementation write preceded Worker A state lease claim. Lease was subsequently claimed at state revision 88; no competing lease observed. Disclosed, not represented as compliant.",
+  "boundaries": [
+    "No Worker B source/state changes",
+    "No merge/release/deployment",
+    "No spending/external publication",
+    "No credential/permission/key/trust change",
+    "No XP/adjudication/quest completion/canonical world-state mutation",
+    "No automation prompt or schedule change"
+  ],
+  "next_action": "Poll workflow 52466551611. If failed, inspect exact editor hint/focus/text/view diagnostics and repair only observed cause. If passed, verify ASCII whitespace, Unicode EM SPACE/NBSP, empty string, exact correction message, no inbox/Chronicle side effects, positive report/inbox/ack/Chronicle, byte-identical restart replay, APK smoke/checksum/artifacts."
+}
