@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 96,
+  "state_revision": 97,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 12 CONTINUED; MOVEMENT GUARD FIXED; EXACT-HEAD CI IN PROGRESS",
-  "phase": "IMPLEMENTED_WITH_PENDING_VERIFICATION",
+  "transition_status": "RUN 12 IMPLEMENTED; EXACT-HEAD CI 52514494758 IN PROGRESS; HANDOFF PERSISTED",
+  "phase": "COMPLETE_WITH_PENDING_VERIFICATION",
   "observed_on": "2026-12-29",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -25,7 +25,7 @@
     "work_branch": "test/android-report-editor-focus-20261229-run11",
     "work_pr": 27,
     "work_head": "c12b637aca350937edb13d19dc625d266ad83742",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; prior head 2e181 report+movement tests passed but workflow regex guard failed; current exact-head workflow 52514494758 IN_PROGRESS",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; exact-head workflow 52514494758 IN_PROGRESS at emulator startup; report/movement/position/restart/APK pending",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a"
   },
   "scheduler_observation": {
@@ -38,18 +38,18 @@
     "task_id": "6ac6c77de7ac81918e446a49ea330eb6"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
     "claimed_at": "2026-12-29T11:52:00Z",
-    "expires_at": "2026-12-29T12:25:00Z",
-    "note": "Run 12 continues after fixing exact-head CI movement output regex. Current workflow 52514494758 is running; poll to terminal and then release."
+    "released_at": "2026-12-29T11:53:00Z",
+    "note": "Run 12 source/CI corrections and durable checkpoint complete. Exact-head workflow 52514494758 remains in progress; next hourly run must poll it."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
-    "status": "IMPLEMENTED; MOVEMENT GUARD CORRECTED; EXACT-HEAD CI IN PROGRESS",
+    "status": "IMPLEMENTED; EXACT-HEAD CI IN PROGRESS; DURABLE HANDOFF COMPLETE",
     "objective": "Correctly isolate report acceptance from movement, make CI prove the exact report method, preserve report journals across movement/restart stages, and reconcile current Alpha-1 Founder authorization state.",
     "started_at": "2026-12-29T11:35:11Z",
-    "completed_at": "2026-12-29T11:50:00Z",
+    "completed_at": "2026-12-29T11:53:00Z",
     "work_pr": 27,
     "pr_head": "c12b637aca350937edb13d19dc625d266ad83742",
     "commits": [
@@ -67,7 +67,7 @@
       "failed_split_attempt_reason": "Helper regression searched wrong output stream; exact log unavailable, cause derived from source.",
       "superseded_interim_workflow": 52513232026,
       "current_workflow": 52514494758,
-      "current_status": "IN_PROGRESS at NDK/CMake/emulator installation",
+      "current_status": "IN_PROGRESS at emulator startup",
       "passed_helpers": [
         "native symbolization 3/3",
         "APK install/launch 9/9",
@@ -78,10 +78,10 @@
         "Android SDK"
       ],
       "pending": [
-        "direct report method",
+        "direct report JUnit",
         "movement fixed-string guard",
-        "position capture",
-        "host force-stop",
+        "exact Evidence Archive position capture",
+        "host process termination",
         "restart byte equality",
         "APK smoke/checksum/artifacts"
       ],
@@ -97,25 +97,27 @@
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/27",
   "blockers": [
-    "Corrected exact-head workflow 52514494758 remains IN_PROGRESS at NDK/CMake/emulator installation; report/movement/position/restart/APK pending.",
-    "Prior head 2e181 report and movement tests passed 1/1, but workflow's movement grep rejected literal JUnit parentheses; fix is committed as c12b637.",
+    "Corrected exact-head workflow 52514494758 remains IN_PROGRESS at emulator startup; report, movement, position, restart, APK smoke/checksum/artifacts pending.",
+    "Prior head 2e181 report and movement tests passed 1/1 but workflow guard failed on literal parentheses; fix committed as c12b637.",
     "Local Gradle/Android execution NOT RUN; physical Moto G Play acceptance NOT TESTED.",
     "Founder trust remains NOT_ENROLLED; live signed Decision route remains fail-closed/not integrated.",
     "Alpha-1 PR #441 remains 1,370 commits behind current main and is not merge-ready.",
     "Greenfield PR #27 and continuity PR #6 remain draft/open/unmerged."
   ],
-  "next_action": "Poll exact-head workflow 52514494758. Require report JUnit 1/1, movement JUnit 1/1 accepted by fixed-string guard, exact Evidence Archive position capture, host force-stop PID absence, restart byte equality, APK smoke/checksum/artifacts. Diagnose only exact-head failures.",
+  "next_action": "Next run must poll workflow 52514494758 to terminal. Require report JUnit OK (1 test), movement JUnit accepted by fixed-string guard, Stage 4 exact Evidence Archive NGLPOS2 capture, Stage 5 host force-stop confirms no PID, Stage 6 restart confirms byte-identical journals/position, APK smoke/checksum and artifacts. No merges.",
   "last_run_addendum": null,
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-01.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-02.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-02.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-03.json"
   ],
   "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
   "last_run_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-01.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-02.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-01.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-02.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-02.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-03.json"
   ],
   "last_run_record_blob": "4accc31aee1d50dbbaf11b3eb172a13ad226b91a"
 }
