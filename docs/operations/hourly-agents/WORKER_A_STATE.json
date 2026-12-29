@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 83,
+  "state_revision": 84,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 12 COMPLETE — PR13 VERIFIED; PR23 SECOND ANDROID WORKFLOW PENDING",
-  "phase": "COMPLETE_WITH_PENDING_VERIFICATION",
+  "transition_status": "RUN 14 IN PROGRESS — REPORT SUBMISSION VERIFIED; BLANK-INPUT AND DISCLOSURE REGRESSION ADDED",
+  "phase": "WORKING",
   "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -37,10 +37,10 @@
     "observed_on": "2026-12-28"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
-    "released_at": "2026-12-29T00:01:28.148Z",
-    "note": "Run 12 code/test corrections and durable handoff recorded. PR #23 second exact-head Android workflow 52412738142 remains in progress at closeout; next run must inspect it to terminal status."
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-29-AUTO-20261229T0136Z-11",
+    "claimed_at": "2026-12-29T01:39:27.947Z",
+    "expires_at": "2026-12-29T02:34:27.947Z"
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-28-AUTO-20261228T2338Z-12",
