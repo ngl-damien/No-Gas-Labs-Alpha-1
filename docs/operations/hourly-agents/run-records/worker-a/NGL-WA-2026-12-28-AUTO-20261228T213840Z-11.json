@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "directive_id": "NGL-FOUNDER-REPOSITORY-TRANSITION-2026-12-24",
+  "worker": "A",
+  "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
+  "run_id": "NGL-WA-2026-12-28-AUTO-20261228T213840Z-11",
+  "started_at": "2026-12-29T03:38:40Z",
+  "completed_at": "2026-12-29T03:43:30Z",
+  "status": "IMPLEMENTED; EXACT-HEAD ANDROID CI IN PROGRESS; NO PASS CLAIMED",
+  "target_repository": "ngl-damien/Greenfield-Foundation-",
+  "work_pr": 25,
+  "branch": "fix/report-blank-validation-20261229-run11",
+  "base_pr": 24,
+  "base_head": "29c28bd0e3ab4c81cafa272865050f721239c0ca",
+  "head": "04e9095a92432ff14b05a9b78e03cfd11e680983",
+  "commits": [
+    "eef8bb0729ad4efe59e88c34698a41ed589fdcb7",
+    "2efb6cf6eaf803ceebcb54bc0e375aee2b55a623",
+    "1394a6b85287bf093cbfc72c68c2b7f1e69c978c",
+    "04e9095a92432ff14b05a9b78e03cfd11e680983"
+  ],
+  "source_readback": {
+    "objective_entry_activity": "f5b5dfe6d526c65ddd8091b87e1ebb2c81f41d36",
+    "native_world_launch_test": "0694514b78ddeff61b6f8a2a9f438c7bd88b1994"
+  },
+  "prior_failure": {
+    "workflow": 52434912073,
+    "job": 162203444034,
+    "failure": "NativeWorldLaunchTest.assertBlankReportRejected assertion: The injected fixture must contain whitespace only.",
+    "other_results": "APK assembly, install/launch, checksum and artifact upload passed.",
+    "actual_injected_text": "NOT CAPTURED",
+    "stale_accessibility_node_hypothesis": "NOT CONFIRMED"
+  },
+  "implementation": {
+    "harness": "Call AccessibilityNodeInfo.refresh() after ACTION_SET_TEXT before reading the fixture.",
+    "production": "Replace String.trim().isEmpty() with code-point validation using Character.isWhitespace or Character.isSpaceChar.",
+    "regression_fixtures": [
+      "ASCII spaces/newline/tab",
+      "Unicode EM SPACE + NO-BREAK SPACE",
+      "empty string"
+    ],
+    "side_effect_assertions": [
+      "dialog remains open",
+      "exact validation message",
+      "no inbox file",
+      "no Chronicle file"
+    ]
+  },
+  "verification": {
+    "workflow": 52442896705,
+    "status": "IN_PROGRESS",
+    "passed": [
+      "native symbolization helper",
+      "APK install/launch helper",
+      "instrumentation APK/runner helper",
+      "NGL position record helper",
+      "Java",
+      "Gradle",
+      "Android SDK"
+    ],
+    "pending": [
+      "NDK/CMake/emulator",
+      "instrumentation",
+      "negative report cases",
+      "positive report/inbox/Chronicle",
+      "restart replay",
+      "APK smoke/checksum/artifact"
+    ],
+    "local_tests": "NOT RUN",
+    "physical_device": "NOT TESTED"
+  },
+  "alpha1_authority": {
+    "server_blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+    "decision_helper_blob": "136a20739e9a619096443d89d3d8ff3b4053297b",
+    "trust_anchor_blob": "b3e805c2e7233ff866db1aabe004c0859fe7cde1",
+    "trust_status": "NOT_ENROLLED",
+    "server_integration": "authorizationEvent not invoked; live route remains fail-closed",
+    "pr16": "historical allegation superseded; no key/trust changes"
+  },
+  "boundaries": [
+    "No Worker B source/state change",
+    "No merge/release/deployment",
+    "No spending/external publication",
+    "No credential/permission/key/trust change",
+    "No XP/adjudication/quest completion/canonical world-state mutation"
+  ],
+  "next_action": "Poll workflow 52442896705 on exact head 04e9095a92432ff14b05a9b78e03cfd11e680983; inspect JUnit and actual accessibility text; require all negative cases, positive report path, restart replay, and APK checksum. Keep PR #25 unmerged."
+}
