@@ -5,9 +5,9 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 91,
+  "state_revision": 92,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 11B IMPLEMENTED; PR27 COMPILE CORRECTION COMMITTED; EXACT-HEAD ANDROID CI IN PROGRESS",
+  "transition_status": "RUN 12 ACTIVE; EXACT-HEAD PR27 ANDROID REPORT JOURNEY VERIFICATION",
   "phase": "COMPLETE_WITH_PENDING_VERIFICATION",
   "observed_on": "2026-12-29",
   "source_repository": {
@@ -38,11 +38,11 @@
     "task_id": "6ac6c77de7ac81918e446a49ea330eb6"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-29-AUTO-20261229T0737Z-11B",
-    "claimed_at": "2026-12-29T07:37:42Z",
-    "released_at": "2026-12-29T07:42:00Z",
-    "note": "Run 11B compile correction, exact-source read-back, PR27 body update, checkpoint/relay update, immutable run record persisted and read back. Exact-head workflow 52474637908 remains in progress; next run must poll it."
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
+    "claimed_at": "2026-12-29T11:35:11Z",
+    "expires_at": "2026-12-29T12:30:11Z",
+    "note": "Claimed for exact-head Android report acceptance verification, current-state reconciliation, and durable closeout."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-29-AUTO-20261229T0737Z-11B",
