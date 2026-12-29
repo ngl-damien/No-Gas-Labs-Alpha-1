@@ -5,11 +5,11 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 85,
+  "state_revision": 86,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 14 COMPLETE — REPORT/JNI/RESTART ACCEPTANCE PASSED ON 0273; BLANK-INPUT/DISCLOSURE CI PENDING ON 7DE7",
-  "phase": "COMPLETE_WITH_PENDING_VERIFICATION",
-  "observed_on": "2026-12-29",
+  "transition_status": "RUN 11 ACTIVE — GREENFIELD PR24 BLANK-REPORT ACCEPTANCE REPAIR",
+  "phase": "WORKING",
+  "observed_on": "2026-12-28",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
     "role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY"
@@ -37,35 +37,17 @@
     "observed_on": "2026-12-29"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-29-AUTO-20261229T0136Z-11",
-    "released_at": "2026-12-29T01:40:32.466Z",
-    "note": "Run 14 exact-head report acceptance and two additional UI regression commits persisted; current exact-head Android workflow 52426771253 remains in progress. Next run must inspect it before making any claim about blank-input/disclosure tests."
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T213840Z-11",
+    "claimed_at": "2026-12-29T03:38:40Z",
+    "expires_at": "2026-12-29T04:33:40Z",
+    "note": "Worker A lease claimed before Greenfield implementation; exact-head Android PR24 failure is under diagnosis."
   },
   "last_run": {
-    "run_id": "NGL-WA-2026-12-29-AUTO-20261229T0136Z-11",
-    "status": "JNI REPORT SUBMISSION, INBOX/CHRONICLE, RESTART REPLAY PASS ON 0273; NEGATIVE INPUT/DISCLOSURE REGRESSIONS ADDED; EXACT-HEAD CI PENDING ON 7DE7",
-    "objective": "Verify the actual Android report submission after JNI library loading correction; add negative-path blank-report and no-XP disclosure acceptance; revalidate Alpha-1 Founder authorization boundaries and preserve Worker B ownership.",
-    "started_at": "2026-12-29T01:39:27.947Z",
-    "completed_at": "2026-12-29T01:40:32.466Z",
-    "result": "PR #23 head 0273cabb2cfa476f224958d04c26b29c2c4e66a5 exact-head Android workflow 52418781035 SUCCESS. Movement/report and restart instrumentation each OK (1 test); APK install/launch passed; journal assertions verified inbox pending+ack, one Chronicle proposal, unknown provenance/local-device attribution, and byte-identical journals after restart. Added blank-input rejection (a7f67eda) and accessible no-XP disclosure (7de7d5b). Current exact-head workflow 52426771253 still in progress; no pass claimed for new regressions.",
-    "verification": {
-      "previous_exact_head": "0273cabb2cfa476f224958d04c26b29c2c4e66a5",
-      "workflow": 52418781035,
-      "status": "SUCCESS",
-      "movement_test": "OK (1 test)",
-      "restart_test": "OK (1 test)",
-      "apk_sha256": "07aaff6462a28c59ea0dcf73308bb31c6bdbceb23b92aa85bb89882220c2ef05",
-      "apk_artifact": 18103090231,
-      "diagnostics_artifact": 18102172174,
-      "current_head": "7de7d5b41924594bdfa0e004563b0820831972ed",
-      "current_workflow": 52426771253,
-      "current_workflow_status": "IN_PROGRESS",
-      "local_tests": "NOT RUN",
-      "physical_device": "NOT TESTED"
-    },
-    "founder_authority": "PR #16 closed/unmerged and superseded by merged #18. Live server does not call authorizationEvent; decision route fail-closed; trust NOT_ENROLLED. No keys/trust/custody/enrollment/credentials/permissions changed.",
-    "next_action": "Inspect exact-head workflow 52426771253; repair only demonstrated failures. If passed, record whitespace-only rejection and disclosure assertions. Next prioritize physical-device acceptance; keep Founder authorization fail-closed."
+    "run_id": "NGL-WA-2026-12-28-AUTO-20261228T213840Z-11",
+    "status": "WORKING",
+    "objective": "Repair the Android blank-report regression harness based on exact-head CI evidence; preserve Founder authority and worker ownership.",
+    "started_at": "2026-12-29T03:38:40Z"
   },
   "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T0136Z-11.json",
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
@@ -77,7 +59,7 @@
     "Founder trust NOT_ENROLLED; live signed Decision route remains fail-closed/not integrated.",
     "Alpha-1 PR #848 contains pre-bootstrap Worker A product/test edits; quarantine pending Founder review."
   ],
-  "next_action": "First inspect PR #23 workflow 52426771253 to terminal status on exact head 7de7d5b41924594bdfa0e004563b0820831972ed. If failed, inspect instrumentation logs and diagnose the blank-report or disclosure assertion; correct only demonstrated issue. If passed, record both negative-path assertions. Then progress physical-device acceptance and continue Founder authorization integration mapping without bypassing NOT_ENROLLED or Worker B ownership.",
+  "next_action": "Repair the stale/invalid AccessibilityNodeInfo text assertion on a child branch of PR24, run exact-head Android CI, then inspect results and append durable checkpoint.",
   "last_run_addendum": null,
   "last_run_record_addenda": [],
   "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
