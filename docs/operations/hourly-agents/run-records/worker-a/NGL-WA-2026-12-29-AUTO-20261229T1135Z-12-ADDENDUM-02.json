@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
+  "addendum": 2,
+  "worker": "A",
+  "observed_at": "2026-12-29T11:52:00Z",
+  "superseded_workflow": {
+    "id": 52513584839,
+    "head": "2e181b9b1b2af81248240c2afff44ee7fe62ad76",
+    "status": "FAILURE",
+    "report_stage": {
+      "status": "PASS",
+      "method": "nativeWorldObjectiveReportSubmissionRejectsBlankAndPersistsUnverifiedHistory",
+      "junit": "OK (1 test)",
+      "runtime_seconds": 44.748
+    },
+    "movement_stage": {
+      "status": "PASS",
+      "method": "nativeWorldNavigationMovesAlongReachablePathsAndRejectsTeleport",
+      "junit": "OK (1 test)",
+      "runtime_seconds": 2.856
+    },
+    "workflow_guard": {
+      "status": "FAIL",
+      "reason": "Workflow grep regex OK ([0-9]+ tests?) did not match literal output OK (1 test); no Stage 4 position capture or Stage 6 restart ran."
+    },
+    "artifact_id": 18139654704,
+    "artifact_sha256": "40ac6763cf38f0968cc542b4a5f1b68d39dd6c25b7e93754bde8fd169b7d48aa"
+  },
+  "correction_commit": "c12b637aca350937edb13d19dc625d266ad83742",
+  "correction_blob": "580ac85a9d711247c8f80f69c5af6844fdebab47",
+  "changes": [
+    "movement guard now fixed-string matches OK (1 test)",
+    "duplicate Stage 3 label removed",
+    "position capture label renumbered Stage 4"
+  ],
+  "current_workflow": {
+    "id": 52514494758,
+    "head": "c12b637aca350937edb13d19dc625d266ad83742",
+    "status": "IN_PROGRESS",
+    "last_observed_step": "Install Android NDK, CMake, and emulator",
+    "passed": [
+      "native symbolization 3/3",
+      "APK install/launch 9/9",
+      "instrumentation runner 11/11",
+      "NGLPOS2 validation 6/6",
+      "Java",
+      "Gradle",
+      "Android SDK"
+    ],
+    "pending": [
+      "NDK/CMake/emulator",
+      "direct report JUnit",
+      "movement fixed-string guard",
+      "position capture",
+      "host force-stop",
+      "restart byte equality",
+      "APK smoke/checksum/artifacts"
+    ]
+  },
+  "continuity": {
+    "pr": 6,
+    "head": "21e308a632bb512deccc68a33491ea2a41eb1ab0",
+    "checkpoint_commit": "0647962555867601f1223aa5170cafe1465bea70",
+    "relay_commit": "21e308a632bb512deccc68a33491ea2a41eb1ab0",
+    "readback_verified": true
+  },
+  "next_action": "Poll exact-head workflow 52514494758. Require report JUnit 1/1, movement JUnit 1/1 accepted by fixed-string guard, exact Evidence Archive position capture, host force-stop PID absence, restart byte equality, APK smoke/checksum/artifacts. Diagnose only exact-head failures."
+}
