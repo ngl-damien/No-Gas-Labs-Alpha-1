@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
+  "addendum": 3,
+  "worker": "A",
+  "observed_at": "2026-12-29T11:53:00Z",
+  "current_workflow": {
+    "id": 52514494758,
+    "head": "c12b637aca350937edb13d19dc625d266ad83742",
+    "status": "in_progress",
+    "conclusion": null,
+    "active_steps": [
+      "Start Android test emulator"
+    ],
+    "completed": [
+      {
+        "name": "Set up job",
+        "conclusion": "success"
+      },
+      {
+        "name": "Check out source",
+        "conclusion": "success"
+      },
+      {
+        "name": "Test Android native crash-address extraction",
+        "conclusion": "success"
+      },
+      {
+        "name": "Test packaged APK install and launch helper",
+        "conclusion": "success"
+      },
+      {
+        "name": "Test Android instrumentation APK install and runner discovery",
+        "conclusion": "success"
+      },
+      {
+        "name": "Test NGL world-position record byte encoding",
+        "conclusion": "success"
+      },
+      {
+        "name": "Set up Java",
+        "conclusion": "success"
+      },
+      {
+        "name": "Set up Gradle",
+        "conclusion": "success"
+      },
+      {
+        "name": "Set up Android SDK",
+        "conclusion": "success"
+      },
+      {
+        "name": "Configure Android virtual-device directories",
+        "conclusion": "success"
+      },
+      {
+        "name": "Install Android NDK, CMake, and emulator",
+        "conclusion": "success"
+      },
+      {
+        "name": "Create Android test emulator",
+        "conclusion": "success"
+      },
+      {
+        "name": "Enable KVM access for the ephemeral runner",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "previous_workflow": {
+    "id": 52513584839,
+    "status": "FAILURE",
+    "head": "2e181b9b1b2af81248240c2afff44ee7fe62ad76",
+    "report_junit": "OK (1 test)",
+    "movement_junit": "OK (1 test)",
+    "failure": "workflow regex rejected literal parentheses in JUnit summary; restart/position capture not reached",
+    "artifact_id": 18139654704,
+    "artifact_sha256": "40ac6763cf38f0968cc542b4a5f1b68d39dd6c25b7e93754bde8fd169b7d48aa"
+  },
+  "correction_commit": "c12b637aca350937edb13d19dc625d266ad83742",
+  "correction": "fixed-string movement JUnit guard; duplicate Stage 3 label removed; position capture Stage 4.",
+  "continuity": {
+    "pr": 6,
+    "head": "fb6fcfa44695c07c66a6cd4c0276a54536a02fb8",
+    "checkpoint_commit": "18c844566d7d72731afc7cc24f94d9955a5b6a28",
+    "relay_commit": "fb6fcfa44695c07c66a6cd4c0276a54536a02fb8",
+    "readback_verified": true
+  },
+  "next_action": "Next run must poll workflow 52514494758 to terminal. Require report JUnit OK (1 test), movement JUnit accepted by fixed-string guard, Stage 4 exact Evidence Archive NGLPOS2 capture, Stage 5 host force-stop confirms no PID, Stage 6 restart confirms byte-identical journals/position, APK smoke/checksum and artifacts. No merges."
+}
