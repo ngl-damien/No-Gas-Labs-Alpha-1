@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 93,
+  "state_revision": 94,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 12 IMPLEMENTED; REPORT ACCEPTANCE ISOLATED; EXACT-HEAD ANDROID CI IN PROGRESS",
-  "phase": "IMPLEMENTED_WITH_PENDING_VERIFICATION",
+  "transition_status": "RUN 12 IMPLEMENTED; EXACT-HEAD CI PENDING; LEASE RELEASED",
+  "phase": "COMPLETE_WITH_PENDING_VERIFICATION",
   "observed_on": "2026-12-29",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -25,7 +25,7 @@
     "work_branch": "test/android-report-editor-focus-20261229-run11",
     "work_pr": 27,
     "work_head": "2e181b9b1b2af81248240c2afff44ee7fe62ad76",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; report acceptance isolated; exact-head workflow 52513584839 IN_PROGRESS; helper suites 3/9/11/6 passed; Android report/navigation/restart/APK pending",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; exact-head workflow 52513584839 IN_PROGRESS at instrumentation; helper suites/toolchain/emulator passed; report/movement/restart/APK pending",
     "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a"
   },
   "scheduler_observation": {
@@ -38,18 +38,18 @@
     "task_id": "6ac6c77de7ac81918e446a49ea330eb6"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
     "claimed_at": "2026-12-29T11:35:11Z",
-    "expires_at": "2026-12-29T12:30:11Z",
-    "note": "Run 12 implementation and checkpoint persisted; exact-head workflow 52513584839 is running. Lease remains active until terminal verification and closeout."
+    "released_at": "2026-12-29T11:50:00Z",
+    "note": "Run 12 source changes, CI correction, PR/checkpoint/relay updates, run record/addendum read-back complete. Exact-head workflow 52513584839 remains in progress; next hourly run must poll it."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
-    "status": "IMPLEMENTED; REPORT ACCEPTANCE ISOLATED; EXACT-HEAD ANDROID CI IN PROGRESS",
+    "status": "IMPLEMENTED; EXACT-HEAD CI IN PROGRESS; RUN CLOSED WITH DURABLE HANDOFF",
     "objective": "Correctly isolate report acceptance from movement, make CI prove the exact report method, preserve report journals across movement/restart stages, and reconcile current Alpha-1 Founder authorization state.",
     "started_at": "2026-12-29T11:35:11Z",
-    "completed_at": null,
+    "completed_at": "2026-12-29T11:50:00Z",
     "work_pr": 27,
     "pr_head": "2e181b9b1b2af81248240c2afff44ee7fe62ad76",
     "commits": [
@@ -67,7 +67,7 @@
       "failed_split_attempt_reason": "Helper regression searched wrong output stream; exact log unavailable, cause derived from source.",
       "superseded_interim_workflow": 52513232026,
       "current_workflow": 52513584839,
-      "current_status": "IN_PROGRESS",
+      "current_status": "IN_PROGRESS at combined instrumentation",
       "passed_helpers": [
         "native symbolization 3/3",
         "APK install/launch 9/9",
@@ -78,15 +78,16 @@
         "Android SDK"
       ],
       "pending": [
-        "NDK/CMake/emulator",
-        "separate report method",
-        "movement",
-        "host process termination",
+        "direct report method",
+        "movement with retained journals",
+        "exact position capture",
+        "host force-stop",
         "restart byte equality",
         "APK smoke/checksum/artifacts"
       ],
       "local_tests": "NOT RUN",
-      "physical_device": "NOT TESTED"
+      "physical_device": "NOT TESTED",
+      "superseded_interim_status": "FAILURE; report-specific JUnit 1/1 pass, movement failed because Gradle package uninstall removed inbox journal (artifact 18140019306)."
     },
     "alpha1_authority": "PR16 closed/unmerged; PR18 merged. Current authorizationEvent internally loads host trust, verifies, consumes nonce; live server does not invoke it. Trust NOT_ENROLLED; route fail-closed. PR441 22 ahead/1370 behind current main. No key/trust changes."
   },
@@ -94,19 +95,23 @@
   "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/27",
   "blockers": [
-    "Exact-head Android workflow 52513584839 is IN_PROGRESS; report-specific instrumentation, navigation, restart, APK smoke/checksum/artifact pending.",
+    "Corrected exact-head Android workflow 52513584839 remains IN_PROGRESS at combined instrumentation; report, movement, restart, APK smoke/checksum/artifacts not yet verified on head 2e181b9b1b2af81248240c2afff44ee7fe62ad76.",
+    "Previous head 1021ea656... report stage passed 1/1 but movement failed due package uninstall erasing app data; corrected direct-runner stage awaits verification.",
     "Local Gradle/Android execution NOT RUN; physical Moto G Play acceptance NOT TESTED.",
     "Founder trust remains NOT_ENROLLED; live signed Decision route remains fail-closed/not integrated.",
     "Alpha-1 PR #441 remains 1,370 commits behind current main and is not merge-ready.",
     "Greenfield PR #27 and continuity PR #6 remain draft/open/unmerged."
   ],
-  "next_action": "Poll workflow 52513584839 to terminal status. Require dedicated report method JUnit OK (1 test), navigation journal immutability, host process termination, restart byte equality, APK smoke/checksum/artifacts. Diagnose only exact-head failures; update state and immutable record after terminal evidence.",
+  "next_action": "Next run must poll exact-head workflow 52513584839. Do not transfer the report-stage pass from superseded head 1021ea...; require direct-helper report method, journal preservation across movement, host process termination, restart byte equality, APK smoke/checksum/artifacts.",
   "last_run_addendum": null,
-  "last_run_record_addenda": [],
+  "last_run_record_addenda": [
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-01.json"
+  ],
   "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
   "last_run_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-01.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-02.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-02.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-01.json"
   ],
   "last_run_record_blob": "4accc31aee1d50dbbaf11b3eb172a13ad226b91a"
 }
