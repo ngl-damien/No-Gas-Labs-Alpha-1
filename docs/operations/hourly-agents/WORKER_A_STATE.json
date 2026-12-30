@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 103,
+  "state_revision": 104,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 12 COMPLETE; PR29 EXACT-HEAD 54/54 PASS; WORKER_B_PR_IDENTITY_DISCREPANCY RECORDED",
-  "phase": "COMPLETE_WITH_VERIFIED_PROCESS_PACKAGE_REPLAY_AND_CROSS_WORKER_CORRECTION",
+  "transition_status": "RUN 13 ACTIVE; ANDROID NATIVE SURFACE READINESS + REPORT EDITOR ACCEPTANCE",
+  "phase": "ACTIVE",
   "observed_on": "2026-12-30",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -40,11 +40,12 @@
     "task_id": "6ac6c77de7ac81918e446a49ea330eb6"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1443Z-12",
-    "claimed_at": null,
-    "released_at": "2026-12-30T14:48:00Z",
-    "note": "Run 12 complete. No Worker A lease was claimed before the first source commit; this procedural deviation is recorded. Prior lease was released and no competing lease was observed. PR #29 exact-head workflow 52773409180 passed 54/54."
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1710Z-13",
+    "claimed_at": "2026-12-30T17:10:00Z",
+    "expires_at": "2026-12-30T17:55:00Z",
+    "released_at": null,
+    "note": "Run 13 lease claimed after complete Alpha-1 and Greenfield bootstrap, full PR #6 checkpoint/relay read, and fresh ownership/CI inspection. Worker B source/state remain read-only."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1443Z-12",
