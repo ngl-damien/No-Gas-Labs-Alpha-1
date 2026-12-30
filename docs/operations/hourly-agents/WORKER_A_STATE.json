@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 104,
+  "state_revision": 105,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "RUN 13 ACTIVE; ANDROID NATIVE SURFACE READINESS + REPORT EDITOR ACCEPTANCE",
   "phase": "ACTIVE",
@@ -43,9 +43,9 @@
     "status": "ACTIVE",
     "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1710Z-13",
     "claimed_at": "2026-12-30T17:10:00Z",
-    "expires_at": "2026-12-30T17:55:00Z",
+    "expires_at": "2026-12-30T18:30:00Z",
     "released_at": null,
-    "note": "Run 13 lease claimed after complete Alpha-1 and Greenfield bootstrap, full PR #6 checkpoint/relay read, and fresh ownership/CI inspection. Worker B source/state remain read-only."
+    "note": "Lease extended to finish the corrected exact-head Android acceptance run; PR #30 commit b05f4b9 is queued for workflow 52804110567 after the first SurfaceView assumption was rejected by workflow 52803164029. Worker B source/state remain read-only."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1443Z-12",
