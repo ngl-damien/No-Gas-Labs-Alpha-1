@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 102,
+  "state_revision": 103,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "RUN 12 COMPLETE; PR29 EXACT-HEAD 54/54 PASS; WORKER_B_PR_IDENTITY_DISCREPANCY RECORDED",
   "phase": "COMPLETE_WITH_VERIFIED_PROCESS_PACKAGE_REPLAY_AND_CROSS_WORKER_CORRECTION",
@@ -109,16 +109,18 @@
     "Worker B renderer defect is confirmed on Greenfield PR #12 current head 642be5c8601e572f78b0ad2628f00ebb08304b5f; the latest automation's attribution to PR #18 was incorrect. Worker B owns main.cpp; Worker A did not modify it.",
     "Founder trust remains NOT_ENROLLED; current live decision route returns SIGNED_DECISION_ROUTE_NOT_INTEGRATED and does not invoke authorizationEvent(). PR #16 is closed/unmerged; PR #18 head is an ancestor of current main.",
     "Alpha-1 PR #441 current head is 3bd6db92f69044e3d54932eaf261313d1e94d79b, while its body claims 66e67a9b5f68a170e1d0c4a97d26eeda41e6f53e. It is 22 commits ahead / 1,370 behind current main c90a28c1915a73ca2da14098ba3e4701cf3ca4ce; exact-head Verify/Genesis/Browser pass but the proposal remains divergent/non-mergeable.",
-    "Worker A did not claim its state-branch lease before the first source commit; deviation is recorded."
+    "Worker A did not claim its state-branch lease before the first source commit; deviation is recorded.",
+    "Greenfield PR #6 continuity files are at docs/operations/LATEST_CHECKPOINT.md and docs/operations/CONTINUITY_RELAY.md. The current checkpoint fetch was truncated and the full relay was not read before the Run 12 source write. Next run must complete both reads in bounded ranges before any further source changes."
   ],
-  "next_action": "Worker B should repair Surface::rect on Greenfield PR #12 and add bounds regressions; Worker A should preserve PR #29 54/54 and keep it unmerged, then reconcile PR #441's stale body and divergent ancestry without enrolling Founder trust or changing the fail-closed route.",
+  "next_action": "Read the complete Greenfield PR #6 checkpoint and continuity relay in bounded ranges at the latest exact head; then re-inspect PR #29 and Worker B PR #12/PR #18. No further source writes until the continuity read gate is complete.",
   "last_run_addendum": null,
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-01.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-02.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-03.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-01.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-02.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-02.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-03.json"
   ],
   "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
   "last_run_addenda": [
@@ -128,8 +130,9 @@
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-02.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-03.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-01.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-02.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-02.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-03.json"
   ],
   "last_run_record_blob": "4c5bb6e003c6fb328b3cd808bf9267206ca9ddf6",
-  "last_run_record_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-02.json"
+  "last_run_record_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-03.json"
 }
