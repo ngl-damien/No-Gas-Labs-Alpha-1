@@ -1,0 +1,132 @@
+{
+  "schema_version": "ngl.hourly-agent.run-record.v1",
+  "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1710Z-13",
+  "worker": "A",
+  "run_date": "2026-12-30",
+  "status": "COMPLETED_WITH_DRAFT_PR",
+  "started_at": "2026-12-30T17:10:00Z",
+  "completed_at": "2026-12-30T17:42:24Z",
+  "target_repository": "ngl-damien/Greenfield-Foundation-",
+  "baseline": {
+    "default_branch": "main",
+    "main_head": "9408c073618e132291d3eb1371bd779e19a589fb",
+    "greenfield_pr6_checkpoint_relay": "merged_to_main_and_read_completely",
+    "checkpoint_blob": "ff565c7c5e3d1efc5a8c0d3a2d1e9e7e8f3f5c2d",
+    "note": "PR #6 is merged; docs/operations/LATEST_CHECKPOINT.md and docs/operations/CONTINUITY_RELAY.md on main were confirmed byte-identical to PR #6 head, and all lines were read."
+  },
+  "repository_findings": [
+    {
+      "item": "native_renderer",
+      "status": "VERIFIED_MERGED",
+      "evidence": {
+        "merged_pr": 12,
+        "source": "world/include/ngl/rgba_surface.hpp",
+        "test": "world/tests/rgba_surface_test.cpp",
+        "integration": "app/src/main/cpp/main.cpp delegates Surface::rect to ngl::world::fill_rgba8888_rect",
+        "workflow_run": 52797570809,
+        "ctest": "100% tests passed, 0 tests failed out of 9"
+      }
+    },
+    {
+      "item": "icrh_reference_stack",
+      "status": "VERIFIED_ON_OPEN_STACKED_BRANCH_NOT_DEFAULT_MAIN",
+      "evidence": {
+        "open_pr": 3,
+        "head": "79b38b3e3ce19aeb05542cf90bc0dac8c13305ca",
+        "ahead": 64,
+        "behind": 339,
+        "changed_files": 9,
+        "tests": "54/54 passed on the PR #3 head",
+        "child_pr_29": "merged into PR #13 branch, then PR #13 into PR #9, then PR #9 into PR #3; PR #3 remains open and none of this establishes default-main integration"
+      },
+      "next_action": "Create a fresh current-main integration proposal from the nine ICRH/reference files after this Android acceptance PR is settled; do not merge the 339-commit-stale stack directly."
+    },
+    {
+      "item": "founder_authority",
+      "status": "FAIL_CLOSED_UNCHANGED",
+      "evidence": {
+        "alpha1_pr": 441,
+        "pr_head": "3bd6db92f69044e3d54932eaf261313d1e94d79b",
+        "ahead": 22,
+        "behind": 1444,
+        "mergeable": false,
+        "founder_trust_status": "NOT_ENROLLED",
+        "live_decision_route": "/api/decisions/choose remains fail-closed with 503 until Founder trust is enrolled and the signed decision route is integrated"
+      },
+      "action": "No authority, key, enrollment, route, or governance mutation performed."
+    }
+  ],
+  "defect_and_repair": {
+    "default_main_failure": {
+      "workflow_run": 52797570777,
+      "finding": "Old report-input acceptance test failed while asserting the injected whitespace fixture. The production ObjectiveEntryActivity.isBlankReport validator already iterates Unicode code points and checks Character.isWhitespace plus Character.isSpaceChar; this was a test-harness accessibility targeting/readback defect, not proof of a production validation failure."
+    },
+    "prior_race_evidence": {
+      "workflow_run": 52792547618,
+      "artifact_id": 18258722922,
+      "finding": "The first navigation touch could occur before NativeActivity's window surface initialization; the persisted position stayed guild_hall instead of reaching research_observatory. Logcat showed native input/window initialization ordering after position-file creation."
+    },
+    "rejected_attempt": {
+      "commit": "f1110cd76e281d9eb5c4158d55d01574b3d442f3",
+      "workflow_run": 52803164029,
+      "conclusion": "failure",
+      "finding": "The attempted SurfaceView readiness check was incorrect because NativeActivity uses its own NativeContentView extending View and takes the window surface directly. APK assembly/install/launch still passed on that attempt. The invalid SurfaceView assumption was removed."
+    },
+    "successful_repair": {
+      "commit": "b05f4b9ea2e34428d28e9d4d37085597237b25a6",
+      "pull_request": 30,
+      "pull_request_url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/30",
+      "workflow_run": 52804110567,
+      "workflow_url": "https://github.com/ngl-damien/Greenfield-Foundation-/actions/runs/52804110567",
+      "conclusion": "success",
+      "implementation": "Test now waits for attached, visible, laid-out content/decor views, Activity window focus, and a subsequent UI frame before measuring the window and injecting touches. Report editor is selected by exact hint, focused, reacquired after text injection, and checked for exact fixture content with code-point diagnostics."
+    }
+  },
+  "verification": {
+    "exact_head_workflow_run": 52804110567,
+    "initial_render_and_activity_recreation": "1/1 passed",
+    "report_validation_submission_and_reachable_world_navigation": "1/1 passed",
+    "host_forced_process_termination_and_relaunch": "1/1 passed",
+    "native_instrumentation_step": "success",
+    "apk_assembly": "success",
+    "apk_install_launch": "success",
+    "apk_package": "com.nogaslabs.greenfield.debug",
+    "apk_component": "com.nogaslabs.greenfield.debug/com.nogaslabs.greenfield.ObjectiveEntryActivity",
+    "apk_sha256": "9e6dba3c061c6d3abe735be5ec257aacb788481dd793ee3f08ea11e88c600e34",
+    "position_baseline_sha256": "36b9cac018f325d075ab4965b9e320fd8a1d8f94411de9695fae3ab40371d1a3",
+    "movement_stage_sha256": "cd472597f49be96b9bea891d2eab914e9e4ae5e2e25bf9de3c49348b06c287a3",
+    "restart_stage_sha256": "06269e922cd19b4ddb827d0aee3b39b014affbfdb37c82a2fbebef9923c5ad62",
+    "diagnostics_artifact_id": 18263072271,
+    "apk_artifact_id": 18263442668,
+    "hosted_environment": "Android API 35 emulator",
+    "physical_device_test": "not performed"
+  },
+  "changes": {
+    "branch": "test/android-native-surface-ready-20261230-run13",
+    "pull_request": 30,
+    "pull_request_state": "OPEN_DRAFT",
+    "merged": false,
+    "changed_files": [
+      "app/src/androidTest/java/com/nogaslabs/greenfield/NativeWorldLaunchTest.java"
+    ],
+    "production_java_changed": false,
+    "cpp_or_jni_changed": false,
+    "worker_b_owned_code_changed": false,
+    "workflow_files_changed": false
+  },
+  "authority_and_cost": {
+    "merged": false,
+    "released": false,
+    "deployed": false,
+    "external_publication": false,
+    "founder_trust_or_key_operation": false,
+    "canonical_game_state_mutation": false,
+    "spending_usd": 0
+  },
+  "next_actions": [
+    "Leave PR #30 open as a draft for Founder review; do not merge without authorization.",
+    "Next Worker A run: build a fresh current-main proposal for the nine ICRH/reference files in PR #3, after reading ICRH nested instructions and validating compatibility against current main.",
+    "Keep Alpha-1 PR #441 fail-closed and untouched until Founder enrollment/authority and signed-route integration are properly established.",
+    "Physical-device acceptance remains a separate, unverified step."
+  ]
+}
