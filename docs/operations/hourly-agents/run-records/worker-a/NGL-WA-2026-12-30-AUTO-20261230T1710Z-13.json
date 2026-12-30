@@ -11,8 +11,9 @@
     "default_branch": "main",
     "main_head": "9408c073618e132291d3eb1371bd779e19a589fb",
     "greenfield_pr6_checkpoint_relay": "merged_to_main_and_read_completely",
-    "checkpoint_blob": "ff565c7c5e3d1efc5a8c0d3a2d1e9e7e8f3f5c2d",
-    "note": "PR #6 is merged; docs/operations/LATEST_CHECKPOINT.md and docs/operations/CONTINUITY_RELAY.md on main were confirmed byte-identical to PR #6 head, and all lines were read."
+    "checkpoint_blob": "ff5655218a6d7242d4b316f5fb84f439e8c679d4",
+    "note": "PR #6 is merged; docs/operations/LATEST_CHECKPOINT.md and docs/operations/CONTINUITY_RELAY.md on main were confirmed byte-identical to PR #6 head, and all lines were read.",
+    "relay_blob": "4116bd0ca1e56e54fff9960ac19dd1b666549187"
   },
   "repository_findings": [
     {
