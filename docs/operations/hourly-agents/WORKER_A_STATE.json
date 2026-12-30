@@ -5,7 +5,7 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 100,
+  "state_revision": 101,
   "state_branch": "state/greenfield-transition-worker-a",
   "transition_status": "RUN 12 COMPLETE; PR29 EXACT-HEAD 54/54 PASS; WORKER_B_PR_IDENTITY_DISCREPANCY RECORDED",
   "phase": "COMPLETE_WITH_VERIFIED_PROCESS_PACKAGE_REPLAY_AND_CROSS_WORKER_CORRECTION",
@@ -106,17 +106,18 @@
   "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/29",
   "blockers": [
     "Greenfield PR #29 remains draft/open/unmerged and is stacked on PR #13; 54/54 exact-head reference tests pass but no mainline integration is claimed.",
-    "The latest Worker B automation result misidentified Greenfield PR #18 as the renderer repair; current GitHub metadata and Worker B state identify #18 as the durable objective report inbox. Actual renderer PR/branch remains to be located.",
+    "Worker B renderer defect is confirmed on Greenfield PR #12 current head 642be5c8601e572f78b0ad2628f00ebb08304b5f; the latest automation's attribution to PR #18 was incorrect. Worker B owns main.cpp; Worker A did not modify it.",
     "Alpha-1 Founder trust remains NOT_ENROLLED; current live decision route returns SIGNED_DECISION_ROUTE_NOT_INTEGRATED and does not invoke authorizationEvent().",
     "PR #441 exact API head/base and exact-head checks require fresh reconciliation before reliance.",
     "Worker A did not claim its state-branch lease before the first source commit; deviation is recorded."
   ],
-  "next_action": "Locate the actual Worker B Surface::rect renderer branch/PR and verify its exact head; reconcile Alpha-1 PR #441 current metadata and security checks; preserve PR #29 as open/draft/unmerged at 54/54; do not enroll Founder trust or alter the fail-closed live route.",
+  "next_action": "Worker B should repair Surface::rect on PR #12 and add bounds regressions; Worker A should reconcile Alpha-1 PR #441 exact head/base and preserve PR #29 54/54 without merging.",
   "last_run_addendum": null,
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-01.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-02.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-03.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-03.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-01.json"
   ],
   "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
   "last_run_addenda": [
@@ -124,7 +125,9 @@
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-28-AUTO-20261228T2338Z-12-ADDENDUM-02.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-01.json",
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-02.json",
-    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-03.json"
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-03.json",
+    "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-01.json"
   ],
-  "last_run_record_blob": "4c5bb6e003c6fb328b3cd808bf9267206ca9ddf6"
+  "last_run_record_blob": "4c5bb6e003c6fb328b3cd808bf9267206ca9ddf6",
+  "last_run_record_addendum": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1443Z-12-ADDENDUM-01.json"
 }
