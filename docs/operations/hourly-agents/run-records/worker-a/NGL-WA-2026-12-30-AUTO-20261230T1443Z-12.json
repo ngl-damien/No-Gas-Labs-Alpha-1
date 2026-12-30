@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1443Z-12",
+  "observed_at": "2026-12-30T14:48:00Z",
+  "worker": "A",
+  "status": "COMPLETE_WITH_VERIFIED_PROCESS_PACKAGE_REPLAY; WORKER_B_PR_IDENTITY_DISCREPANCY; NO_MERGES",
+  "target_repository": "ngl-damien/Greenfield-Foundation-",
+  "implementation": {
+    "pr": 29,
+    "branch": "test/icrh-multiprocess-writers-20261230-run11",
+    "base_pr": 13,
+    "base_sha": "f7b0636f7fcf94deec6d897563bed48b836e6c8a",
+    "commits": [
+      "cc8e7b94dbaff1d0d0ca298dce4840ce7190b018",
+      "8861e2b4675d7a4873cfc5fd7506b7b7cdb8c839"
+    ],
+    "latest_head": "8861e2b4675d7a4873cfc5fd7506b7b7cdb8c839",
+    "changed_path": "ICRH/reference/test_icrh.py",
+    "new_test": "test_sqlite_concurrent_processes_deduplicate_same_package_ingestion",
+    "behavior": "Four spawned processes ingest the same two-event package; exactly one adds both events and three report two duplicates; reopened ledger contains exactly the original two events and exports a valid package.",
+    "readback_blob": "f8780801ffc15d84bcb3f6b5e0dd6ba72a470fff",
+    "pr_url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/29"
+  },
+  "verification": {
+    "previous_head": {
+      "commit": "f71db34ff5661815e1982d45e82b7db21152607f",
+      "workflow": 52762144363,
+      "result": "SUCCESS",
+      "tests": 53
+    },
+    "first_attempt": {
+      "commit": "cc8e7b94dbaff1d0d0ca298dce4840ce7190b018",
+      "workflow": 52773279994,
+      "result": "FAILURE",
+      "cause": "IndentationError at test_icrh.py:431 from omitted line breaks in file-range reconstruction; no product/SQLite defect."
+    },
+    "exact_head": {
+      "commit": "8861e2b4675d7a4873cfc5fd7506b7b7cdb8c839",
+      "workflow": 52773409180,
+      "result": "SUCCESS",
+      "tests": 54,
+      "elapsed_seconds": 6.512,
+      "inspected_log": true,
+      "new_test": "PASS"
+    },
+    "local_python": "NOT_RUN",
+    "physical_android": "NOT_TESTED"
+  },
+  "alpha1_authority": {
+    "current_main_server_blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+    "current_route": "/api/decisions/choose calls dispositionAuthorizationStatus and returns HTTP 503 SIGNED_DECISION_ROUTE_NOT_INTEGRATED; server does not call authorizationEvent().",
+    "decision_module_blob": "136a20739e9a619096443d89d3d8ff3b4053297b",
+    "historical_pr16": "CLOSED_UNMERGED_SUPERSEDED",
+    "pr18": "MERGED_REPLACEMENT",
+    "founder_trust": "NOT_ENROLLED",
+    "disposition": "Preserve fail-closed route; no key/trust/credential change."
+  },
+  "worker_b_reconciliation": {
+    "automation_claim": "Latest Worker B automation result described a Greenfield PR #18 renderer clipping repair.",
+    "verified_github_state": "Greenfield PR #18 is titled 'feat(android): durable objective report inbox with restart recovery', head 5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f. The last commit diff moves the validated journal snapshot in DurableObjectiveReportInbox::load_pending_unlocked. Worker B's own state branch also labels #18 as durable inbox.",
+    "correction": "Do not attribute the renderer repair to Greenfield PR #18. The actual renderer PR/branch remains to be located.",
+    "worker_b_paths_modified": 0,
+    "worker_b_state_modified": false
+  },
+  "process_deviation": "The first source commit preceded reading/claiming the Worker A state-branch lease. The previous lease was RELEASED and no competing lease was observed when the branch was read. This deviation is disclosed; no retrospective claim of timely lease acquisition.",
+  "next_priorities": [
+    "Locate the actual Worker B Surface::rect renderer branch/PR and inspect its exact head, tests, and current state; do not rely on the misidentified PR #18 automation claim.",
+    "Reconcile Alpha-1 PR #441 current API head/base against its body and exact-head checks; keep Founder trust NOT_ENROLLED and live route fail-closed.",
+    "Keep Greenfield PR #29 open/draft/unmerged; exact-head ICRH reference tests pass 54/54. Do not merge.",
+    "Reassess whether the PR #29 stacked base PR #13 can be integrated only after parent lineage is reconciled."
+  ],
+  "authority": {
+    "merges": 0,
+    "deployments": 0,
+    "production_mutations": 0,
+    "keys_or_trust_changed": false,
+    "spending_usd": 0,
+    "worker_b_paths_modified": 0
+  }
+}
