@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1336Z-11",
+  "observed_at": "2026-12-30T13:43:30Z",
+  "worker": "A",
+  "status": "COMPLETE_WITH_VERIFIED_ICRH_PROCESS_CONCURRENCY; WORKER_B_RENDERER_DEFECT_IDENTIFIED; NO_MERGES",
+  "target_repository": "ngl-damien/Greenfield-Foundation-",
+  "implementation": {
+    "pr": 29,
+    "branch": "test/icrh-multiprocess-writers-20261230-run11",
+    "base_pr": 13,
+    "base_sha": "f7b0636f7fcf94deec6d897563bed48b836e6c8a",
+    "commits": [
+      "5d1abd9e58989b8731f1ce2504b3eeedb6500e04",
+      "f71db34ff5661815e1982d45e82b7db21152607f"
+    ],
+    "latest_head": "f71db34ff5661815e1982d45e82b7db21152607f",
+    "changed_path": "ICRH/reference/test_icrh.py",
+    "tests": [
+      "test_sqlite_concurrent_processes_append_distinct_events_without_loss",
+      "test_sqlite_concurrent_processes_deduplicate_same_event_id",
+      "test_sqlite_concurrent_processes_reject_conflicting_package_imports_atomically"
+    ],
+    "readback_blob": "f9ac0d95bd7a0dd99fdf9ba7b3935987d56c7958",
+    "pr_url": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/29"
+  },
+  "verification": {
+    "run_52_tests": {
+      "workflow_run": 52762031395,
+      "commit": "5d1abd9e58989b8731f1ce2504b3eeedb6500e04",
+      "result": "SUCCESS",
+      "tests": 52
+    },
+    "exact_head": {
+      "workflow_run": 52762144363,
+      "commit": "f71db34ff5661815e1982d45e82b7db21152607f",
+      "result": "SUCCESS",
+      "tests": 53,
+      "elapsed_seconds": 6.117,
+      "inspected_log": true
+    },
+    "local_python": "NOT_RUN",
+    "physical_android": "NOT_TESTED"
+  },
+  "separate_worker_b_finding": {
+    "pr": 15,
+    "workflow_run": 52233613598,
+    "result": "FAILED",
+    "artifact_id": 18025037230,
+    "failing_test": "nativeWorkspaceCardTapPersistsThroughJniBridge",
+    "diagnosis": "SIGSEGV in Surface::rect/std::fill. Emulator skin 1080x1920; unit=6; 30-character header text begins at x=72 and extends beyond width. Surface::rect does not clamp x0/y0 to width/height and can pass reversed iterators to std::fill.",
+    "source_blobs": {
+      "pr15_main_cpp": "bd6cb38c650ea61c44f8bd0ea5ecc82f5f02f5bb",
+      "pr12_main_cpp": "2b54ba6df7813565fd2bd98805aeaffc01611ca6"
+    },
+    "ownership": "Worker B owns PR12 native world/runtime main.cpp; Worker A did not edit this path.",
+    "next": "Worker B should clamp all rect bounds with overflow-safe arithmetic and return for empty rectangles; add host regression tests; rerun native JNI tap acceptance."
+  },
+  "alpha1_authority": {
+    "historical_pr16": "CLOSED_UNMERGED_SUPERSEDED",
+    "pr18": "MERGED",
+    "main_server_blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+    "server_uses_openDecisions": true,
+    "server_invokes_authorizationEvent": false,
+    "decision_blob": "136a20739e9a619096443d89d3d8ff3b4053297b",
+    "trust_anchor_blob": "b3e805c2e7233ff866db1aabe004c0859fe7cde1",
+    "trust_status": "NOT_ENROLLED",
+    "pr441": {
+      "api_head": "3bd6db92f69044e3d54932eaf261313d1e94d79b",
+      "api_base": "6f1a4aefb87334ddad359af12f754505965e29a5",
+      "mergeable": false,
+      "body_claimed_head": "66e67a9b5f68a170e1d0c4a97d26eeda41e6f53e",
+      "disposition": "RECONCILE_HEAD_BASE_BEFORE_RELYING_ON_PROPOSAL_CHECKS"
+    }
+  },
+  "next_priorities": [
+    "Worker B: repair Surface::rect clipping on PR12 lineage and rerun nativeWorkspaceCardTapPersistsThroughJniBridge.",
+    "Worker A: retain PR29 draft/unmerged; process-level concurrency exact-head evidence is 53/53.",
+    "Reconcile PR15 parentage and Android bridge with PR12 renderer.",
+    "Reconcile PR441 exact head/base and inspect exact-head security checks.",
+    "Keep Founder trust NOT_ENROLLED until Founder-controlled platform-backed key custody, proof of possession and explicit enrollment."
+  ],
+  "authority": {
+    "merges": 0,
+    "deployments": 0,
+    "production_mutations": 0,
+    "keys_or_trust_changed": false,
+    "spending_usd": 0,
+    "worker_b_paths_modified": 0
+  }
+}
