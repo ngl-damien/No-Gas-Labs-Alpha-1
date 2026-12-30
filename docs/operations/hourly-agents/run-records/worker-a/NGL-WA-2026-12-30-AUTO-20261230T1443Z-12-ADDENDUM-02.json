@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1443Z-12",
+  "addendum": 2,
+  "observed_at": "2026-12-30T14:50:41Z",
+  "worker": "A",
+  "correction_type": "FOUNDER_AUTHORITY_CURRENT_MAIN_RECONCILIATION",
+  "alpha1": {
+    "current_main": "c90a28c1915a73ca2da14098ba3e4701cf3ca4ce",
+    "historical_pr16": {
+      "exact_head": "a82eff969608caa15775408a8e71a864e2bca3c5",
+      "state": "CLOSED_UNMERGED",
+      "compare_to_current_main": {
+        "status": "diverged",
+        "ahead_by": 16,
+        "behind_by": 1789,
+        "merge_base": "7b5085b5f1686290569d564ff20774e313a69aea"
+      },
+      "disposition": "Not a current-main implementation candidate."
+    },
+    "pr18": {
+      "exact_head": "1516ccedc50f34a1742a1ef6e90ae0323a3876e4",
+      "compare_to_current_main": {
+        "status": "behind",
+        "ahead_by": 0,
+        "behind_by": 1764,
+        "merge_base": "1516ccedc50f34a1742a1ef6e90ae0323a3876e4"
+      },
+      "disposition": "PR #18 head is an ancestor of current main; replacement work is integrated."
+    },
+    "pr441": {
+      "exact_head": "3bd6db92f69044e3d54932eaf261313d1e94d79b",
+      "body_claimed_head": "66e67a9b5f68a170e1d0c4a97d26eeda41e6f53e",
+      "body_base": "6f1a4aefb87334ddad359af12f754505965e29a5",
+      "compare_to_current_main": {
+        "status": "diverged",
+        "ahead_by": 22,
+        "behind_by": 1370,
+        "merge_base": "6f1a4aefb87334ddad359af12f754505965e29a5"
+      },
+      "exact_head_checks": {
+        "verify": 43347101400,
+        "genesis": 43347101342,
+        "browser": 43347101432,
+        "result": "ALL_SUCCESS"
+      },
+      "disposition": "PR description head is stale; current exact head passes those three checks but is 1,370 commits behind main and remains non-mergeable. Reconcile proposal before reliance."
+    },
+    "trust_anchor": {
+      "path": "docs/authority/founder.pub.json",
+      "blob": "b3e805c2e7233ff866db1aabe004c0859fe7cde1",
+      "status": "NOT_ENROLLED",
+      "founder_requirements": "Founder-controlled platform-backed non-extractable keystore, challenge-signing proof of possession, independent custody verification, and a separate explicit Founder decision."
+    },
+    "live_route": {
+      "path": "game/server.mjs",
+      "blob": "f7cb11031331a8fafe6ab5a6cb3d93992d880cc6",
+      "route": "/api/decisions/choose",
+      "behavior": "dispositionAuthorizationStatus() returns 503 SIGNED_DECISION_ROUTE_NOT_INTEGRATED for an enrolled PRODUCTION trust anchor; server does not call authorizationEvent().",
+      "disposition": "Keep fail-closed; no route integration or key/trust change by Worker A."
+    }
+  },
+  "conclusion": "PR #16 historical self-signing proposal is closed/unmerged and not the current-main defect. The remaining live gap is signed-decision route integration, but Founder trust is intentionally NOT_ENROLLED and enrollment is Founder-controlled.",
+  "authority": {
+    "source_changes": 0,
+    "keys_or_trust_changed": false,
+    "merges": 0,
+    "deployments": 0,
+    "spending_usd": 0
+  }
+}
