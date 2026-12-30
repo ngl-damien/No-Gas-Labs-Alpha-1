@@ -5,11 +5,11 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 97,
+  "state_revision": 98,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 12 IMPLEMENTED; EXACT-HEAD CI 52514494758 IN PROGRESS; HANDOFF PERSISTED",
-  "phase": "COMPLETE_WITH_PENDING_VERIFICATION",
-  "observed_on": "2026-12-29",
+  "transition_status": "RUN 11 ACTIVE; ICRH MULTI-PROCESS WRITER ACCEPTANCE UNDER INVESTIGATION",
+  "phase": "ACTIVE",
+  "observed_on": "2026-12-30",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
     "role": "BOOTSTRAP_AND_TRANSITION_CONTROL_PLANE_ONLY"
@@ -38,11 +38,11 @@
     "task_id": "6ac6c77de7ac81918e446a49ea330eb6"
   },
   "lease": {
-    "status": "RELEASED",
-    "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
-    "claimed_at": "2026-12-29T11:52:00Z",
-    "released_at": "2026-12-29T11:53:00Z",
-    "note": "Run 12 source/CI corrections and durable checkpoint complete. Exact-head workflow 52514494758 remains in progress; next hourly run must poll it."
+    "status": "ACTIVE",
+    "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1336Z-11",
+    "claimed_at": "2026-12-30T13:37:00Z",
+    "expires_at": "2026-12-30T14:07:00Z",
+    "note": "Single-writer lease for bounded Run 11; source changes limited to Worker A-owned ICRH reference tests. Worker B-owned renderer paths are excluded."
   },
   "last_run": {
     "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
