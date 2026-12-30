@@ -3181,6 +3181,19 @@ test('a server position epoch rotation clears the old route even when the presen
   assert.equal(view.moving,false);
 });
 
+test('visible NPC interaction controls stack above the world canvas hit surface', () => {
+  const view = Object.create(PixelWorldView.prototype);
+  const group = { style: {} };
+  view.npcControlGroup = group;
+
+  view.setNpcControlsVisible(true);
+
+  assert.equal(group.style.zIndex, '2147483647',
+    'the player-facing NPC control must not be covered by the world canvas');
+  assert.equal(group.style.pointerEvents, 'auto',
+    'visible NPC controls must accept pointer interaction');
+});
+
 test('Contradiction Clerk is a reachable fixed-local advisory NPC at the Evidence Archive', () => {
   const archive = PLACES.find(place => place.id === 'evidence_archive');
   const clerk = LOCAL_NPCS.find(npc => npc.roleId === 'contradiction-clerk');
