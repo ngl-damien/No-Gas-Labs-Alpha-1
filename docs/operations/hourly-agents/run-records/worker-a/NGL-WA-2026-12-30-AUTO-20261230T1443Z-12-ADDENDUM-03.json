@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1443Z-12",
+  "addendum": 3,
+  "observed_at": "2026-12-30T14:51:00Z",
+  "worker": "A",
+  "correction_type": "GREENFIELD_CONTINUITY_READ_SEQUENCE_DEVIATION",
+  "finding": {
+    "correct_checkpoint_path": "docs/operations/LATEST_CHECKPOINT.md",
+    "correct_relay_path": "docs/operations/CONTINUITY_RELAY.md",
+    "branch": "PR #6 current proposed head fb6fcfa44695c07c66a6cd4c0276a54536a02fb8",
+    "checkpoint_blob": "ff5655218a6d7242d4b316f5fb84f439e8c679d4",
+    "checkpoint_read": "Full fetch response was truncated by the tool output (47,684-token source); full file has not been read in bounded ranges.",
+    "relay_read": "Correct path was identified from PR #6 body but the full relay has not yet been fetched/read in this run.",
+    "earlier_mistake": "Earlier attempts queried root LATEST_CHECKPOINT.md and docs/operations/UNIVERSAL_INSTITUTIONAL_CONTINUITY_RELAY.md, which are not the actual Greenfield paths."
+  },
+  "process_deviation": "Greenfield AGENTS requires reading the latest checkpoint and continuity handoff before implementation. PR #29's prior run handoff was read, but the full current PR #6 checkpoint and relay were not completely read before the new test commit. This is an additional process deviation. The exact-head 54/54 result remains valid evidence for the test commit, but the run does not claim full governance-sequence compliance.",
+  "next_gate": "Before any further source edits, the next Worker A run must read docs/operations/LATEST_CHECKPOINT.md and docs/operations/CONTINUITY_RELAY.md at the latest exact PR #6 head in bounded ranges, verify complete line coverage, re-read PR #29 current body/head, and re-inspect ownership/CI. Do not make additional source changes until this is complete.",
+  "authority": {
+    "source_commit_already_created": "8861e2b4675d7a4873cfc5fd7506b7b7cdb8c839",
+    "no_further_source_changes_after_deviation": true,
+    "merges": 0,
+    "deployments": 0,
+    "spending_usd": 0
+  }
+}
