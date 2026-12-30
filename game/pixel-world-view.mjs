@@ -188,17 +188,24 @@ const LOCAL_NPC_ROLE_CATALOGUE = Object.freeze([
     id: 'source-analyst',
     name: 'The Source Analyst',
     objective: 'Route the player to a same-version, same-literal, opposite-operator contrast against server-rechecked Source Archive bytes; the guide does not fetch, evaluate, adjudicate, or award progress.'
+  }),
+  Object.freeze({
+    id: 'armor-bearer',
+    name: 'The Armor Bearer',
+    objective: 'Guide the four-step handoff: forge a source-bound field item, equip it as bearer, obtain the named recipient’s acceptance of that exact offer, then have the recipient equip it. Refusals and failed attempts remain in Chronicle; this guide cannot forge, transfer, accept, equip, award XP, or certify ownership.'
   })
 ]);
 const LOCAL_NPC_POSITIONS = Object.freeze([
   { roleId: 'contradiction-clerk', x: 1000, y: 300, accent: '#8f4d3b', sigil: '?', routeLocation: 'evidence_archive', interactionRadius: 72 },
   { roleId: 'combat-marshal', x: 620, y: 870, accent: '#8f4d3b', sigil: 'M', routeLocation: 'combat_yard', interactionRadius: 72 },
-  { roleId: 'source-analyst', x: 1510, y: 560, accent: '#536b68', sigil: 'S', routeLocation: 'moonshot_field', interactionRadius: 72 }
+  { roleId: 'source-analyst', x: 1510, y: 560, accent: '#536b68', sigil: 'S', routeLocation: 'moonshot_field', interactionRadius: 72 },
+  { roleId: 'armor-bearer', x: 450, y: 600, accent: '#9aa39a', sigil: 'B', routeLocation: 'forge', interactionRadius: 72 }
 ]);
 const LOCAL_NPC_SHORT_NAMES = Object.freeze({
   'contradiction-clerk': 'CLERK',
   'combat-marshal': 'MARSHAL',
-  'source-analyst': 'SOURCE'
+  'source-analyst': 'SOURCE',
+  'armor-bearer': 'BEARER'
 });
 export const LOCAL_NPCS = Object.freeze(LOCAL_NPC_POSITIONS.flatMap(position => {
   const role = LOCAL_NPC_ROLE_CATALOGUE.find(candidate => candidate.id === position.roleId);
@@ -231,7 +238,8 @@ const GUILD_NPC_COLORS = Object.freeze({
   tutor: Object.freeze({ H: '#7c876a', F: '#e0bd96', V: '#9a8b5b', L: '#e8e6dc', T: '#765d40', B: '#343e39' }),
   'contradiction-clerk': Object.freeze({ R: '#8f4d3b', W: '#e8e6dc', S: '#9aa39a', B: '#343e39' }),
   'combat-marshal': Object.freeze({ R: '#8f4d3b', W: '#e8e6dc', S: '#c6b78d', B: '#343e39' }),
-  'source-analyst': Object.freeze({ S: '#536b68', F: '#e0bd96', W: '#e8e6dc', L: '#c4d1a0', T: '#765d40', B: '#343e39' })
+  'source-analyst': Object.freeze({ S: '#536b68', F: '#e0bd96', W: '#e8e6dc', L: '#c4d1a0', T: '#765d40', B: '#343e39' }),
+  'armor-bearer': Object.freeze({ T: '#765d40', F: '#e0bd96', W: '#e8e6dc', L: '#c4d1a0', B: '#343e39' })
 });
 
 function guildNpcStatusLabel(status) {
@@ -1037,6 +1045,18 @@ export const PIXEL_SPRITES = Object.freeze({
     '...SSSSSS...',
     '...BBBBBB...',
     '..BB....BB..'
+  ]),
+  'armor-bearer': Object.freeze([
+    '...TTTTTT...',
+    '..TTTTTTTT..',
+    '.TTFFFFFFTT.',
+    '.TFFFFFFFFT.',
+    'TTFFWWLLFFTT',
+    '.TTWWLLLLTT.',
+    '..TTLLLLTT..',
+    '...TTLLTT...',
+    '..TTBBBBTT..',
+    '.TT......TT.'
   ])
 });
 
@@ -1400,8 +1420,7 @@ export class PixelWorldView extends WorldView {
 
   createNpcControls() {
     if (typeof document === 'undefined' || !document.body ||
-        typeof document.createElement !== 'function' ||
-        typeof document.body.appendChild !== 'function') return;
+        typeof document.createElement !== 'function') return;
     try {
       const group = document.createElement('div');
       group.className = 'ngl-world-collaborator-controls';
@@ -1409,10 +1428,10 @@ export class PixelWorldView extends WorldView {
       group.setAttribute('aria-label', 'World NPCs and collaborators');
       group.dataset.worldNpcControls = 'true';
       Object.assign(group.style, {
-        position: 'fixed', left: '8px', right: 'auto', top: 'auto', bottom: '8px',
+        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: '8px', zIndex: '2147483647',
         width: '1px', height: '1px', margin: '-1px', padding: '0',
         overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap',
-        border: '0', zIndex: '1000', pointerEvents: 'none'
+        border: '0', pointerEvents: 'none'
       });
       group.addEventListener('focusin', () => this.setNpcControlsVisible(true));
       group.addEventListener('focusout', event => {
@@ -1443,7 +1462,11 @@ export class PixelWorldView extends WorldView {
         group.appendChild(button);
         this.npcControlButtons.set(npc.roleId, button);
       }
-      document.body.appendChild(group);
+      // Keep the controls inside the game's stacking context. A body-level
+      // fixed overlay can be painted beneath the isolated #app canvas on mobile.
+      const app = document.getElementById?.('app');
+      if (!app || typeof app.appendChild !== 'function') return;
+      app.appendChild(group);
       this.npcControlGroup = group;
       this.npcControlsVisible = false;
       this.updateNpcControls(false);
@@ -1460,7 +1483,7 @@ export class PixelWorldView extends WorldView {
     this.npcControlsVisible = visible === true;
     if (this.npcControlsVisible) {
       Object.assign(group.style, {
-        left: '8px', right: 'auto', top: 'auto', bottom: 'calc(120px + env(safe-area-inset-bottom))', transform: 'none',
+        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: 'calc(120px + env(safe-area-inset-bottom))', transform: 'none', zIndex: '2147483647',
         width: 'min(260px, calc(100vw - 112px))', height: 'auto',
         maxHeight: 'calc(100dvh - 260px)', margin: '0', padding: '8px',
         overflow: 'auto', overflowX: 'hidden', overflowY: 'auto', overscrollBehavior: 'contain',
@@ -1471,7 +1494,7 @@ export class PixelWorldView extends WorldView {
       });
     } else {
       Object.assign(group.style, {
-        left: '8px', right: 'auto', top: 'auto', bottom: '8px', transform: 'none',
+        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: '8px', transform: 'none', zIndex: '2147483647',
         width: '1px', height: '1px', maxHeight: 'none', margin: '-1px', padding: '0',
         overflow: 'hidden', overflowX: 'hidden', overflowY: 'hidden', pointerEvents: 'none',
         clipPath: 'inset(50%)', whiteSpace: 'nowrap',
@@ -1532,8 +1555,15 @@ export class PixelWorldView extends WorldView {
     const nearest = this.nearest(id, 'npc');
     if (nearest?.type !== 'npc') return;
     const interactionRadius = Number.isFinite(nearest.interactionRadius) ? nearest.interactionRadius : 160;
-    if (nearest.distance < interactionRadius) this.interact(id, 'npc');
-    else this.goTo(id, 'npc');
+    if (nearest.distance < interactionRadius) {
+      this.interact(id, 'npc');
+      // Once the NPC workbench opens, dismiss the floating control tray so it
+      // cannot remain above and intercept unrelated world/quest controls.
+      this.setNpcControlsVisible(false);
+      this.npcControlButtons?.get?.(nearest.roleId)?.blur?.();
+    } else {
+      this.goTo(id, 'npc');
+    }
   }
 
   resize() {

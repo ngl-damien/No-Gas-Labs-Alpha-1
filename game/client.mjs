@@ -6,7 +6,7 @@ import {COMBAT_OPPONENTS,projectCombatHistory} from './combat.mjs';
 import {getActiveQuest,getQuestTrail,getLocationAction,isQuestObjectiveActionable,findStudyReview,hasStudyReviewRecord} from './quests.mjs';
 import {projectCharacter,createFieldItemSourcePager,FIELD_EQUIPMENT_SLOTS,FIELD_ITEM_SOURCE_PAGE_SIZE} from './character-sheet.mjs';
 import {PixelWorldView, GUILD_NPCS, LOCAL_NPCS} from './pixel-world-view.mjs';
-import {resolveGuildNpcWorkbench, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
+import {ARMOR_BEARER_HANDOFF_GUIDE, projectArmorBearerGuideProgress, resolveGuildNpcWorkbenchDestination, focusGuildCollaborator, focusLocalNpcWorkbench} from './guild-npc-workbench.mjs';
 import {PLACES,institutionSummaryFromState, COMBAT_YARD_ACTION_RADIUS,projectSourceArchiveFailureObjects} from './world-view.mjs';
 import {rehearseLaunch,makeLaunchPage} from './launchpad.mjs';
 import {renderCharterCodex,renderEvidenceArchive,renderInstitution,renderWorldChronicle} from './institution-view.mjs';
@@ -391,14 +391,14 @@ function openInstitutionLocation(id) {
 }
 
 function openGuildNpcInteraction(interaction) {
-  const localNpc = LOCAL_NPCS.find(npc => npc.roleId === interaction.npcRoleId && npc.routeLocation === interaction.id && npc.npcKind === 'fixed-local');
-  if (localNpc?.roleId === 'combat-marshal') return openCombatYard();
-  if (localNpc?.roleId === 'source-analyst') return openMoonshotField(null, null, null, 'source-analyst');
-  const route = resolveGuildNpcWorkbench(interaction);
-  if (!route) throw new Error('The NPC role and owning institution do not match a registered world NPC.');
-  if (route.institutionId === 'evidence_archive') return openEvidenceArchive(route.roleId);
-  if (route.institutionId === 'academy') return openAcademy(route.roleId);
-  if (route.institutionId === 'guild_hall') return openGuildHall(route.roleId);
+  const route = resolveGuildNpcWorkbenchDestination(interaction);
+  if (!route) throw new Error('The NPC role and owning institution do not match a supported world workbench.');
+  if (route.destination === 'combat_yard') return openCombatYard();
+  if (route.destination === 'moonshot_field') return openMoonshotField(null, null, null, route.roleId);
+  if (route.destination === 'forge') return openForge(route.roleId);
+  if (route.destination === 'evidence_archive') return openEvidenceArchive(route.roleId);
+  if (route.destination === 'academy') return openAcademy(route.roleId);
+  if (route.destination === 'guild_hall') return openGuildHall(route.roleId);
   throw new Error('This NPC role has no bounded institutional workbench.');
 }
 
@@ -1054,7 +1054,13 @@ function renderQuestTrail(milestones, list = $('quest-trail')) {
 function render(){view.setWorld(world,mode==='shared'?institution:null,viewer);$('world').setAttribute('data-world-revision',String(world.revision));view.setPresence(presence.filter(p=>p.id!==(viewer.presenceId||viewer.id)));$('creation-count').textContent=world.creations.length;$('xp-count').textContent=world.xp;const character=projectCharacter(world,viewer);$('character-button').querySelector('.character-level').textContent=String(character.level);$('character-button').title='Level '+character.level+' · '+character.xp+' character XP';$('character-button').setAttribute('aria-label','Open character record: level '+character.level+', '+character.xp+' character XP');$('mode-label').textContent=mode==='shared'?`Shared world · ${viewer.role==='founder'?'Founder':'Witness'}`:mode==='private'?'Private world · saved on this device':'A world waiting to happen';$('login-button').hidden=mode!=='shared'||viewer.role==='founder';$('logout-button').hidden=mode!=='shared'||viewer.role!=='founder';$('make-button').textContent=viewer.role==='founder'?'＋ Make something':'◇ Witness & explore';const questTrail=getQuestTrail(world,viewer);const quest=getActiveQuest(world,viewer,questTrail);const nextQuestAction=quest.nextAction||questTrail.find(isQuestObjectiveActionable)?.action||null;view.setQuestTarget(nextQuestAction);$('quest-title').textContent=quest.title;$('quest-copy').textContent=quest.copy;$('quest-button').textContent=quest.button;renderQuestTrail(questTrail);if(activeNoteRenderer&&!$('sheet').hidden)activeNoteRenderer();}
 async function startPrivate(){pendingSourceObservatoryLead=null;stream?.close();stream=null;sharedStreamOpen=false;sharedMovementPaused=false;view.setMovementEnabled(true);mode='private';viewer=privateActor();world=await loadPrivate();const savedPosition=readPrivatePlayerPosition();view.setPlayer({id:viewer.id,...(savedPosition||{x:180,y:640})});presence=[];institution=null;selectedDraft=null;$('doorway').hidden=true;$('play-ui').hidden=false;setConnection(true);render();view.canvas.focus({preventScroll:true})}
 async function startShared(){pendingSourceObservatoryLead=null;const dto=await request('/api/state');stream?.close();stream=null;mode='shared';sharedStreamOpen=false;sharedMovementPaused=true;view.setMovementEnabled(false);acceptState(dto,{forcePosition:true});$('doorway').hidden=true;$('play-ui').hidden=false;selectedDraft=null;stream=new EventSource('/api/events');stream.addEventListener('world',e=>{try{acceptState(JSON.parse(e.data))}catch(error){handleError(error)}});stream.addEventListener('presence',e=>{try{presence=JSON.parse(e.data);view.setPresence(presence.filter(p=>p.id!==(viewer.presenceId||viewer.id)));if($('sheet-content')?.querySelector('[data-field-kit-root]')||$('sheet-content')?.querySelector('[data-field-forge-root]'))refreshForgePanels()}catch{}});stream.onerror=handleSharedDisconnect;stream.onopen=()=>{sharedStreamOpen=true;void recoverSharedConnection().catch(handleError)};toast('You arrived as '+(viewer.role==='founder'?'Founder.':'Witness. Explore, read, contribute.'));await recoverPendingSharedAction();view.canvas.focus({preventScroll:true})}
-function showSheet(title,kicker='FIELD NOTES'){institutionRequestGeneration++;activeNoteRenderer=null;activeWorldChronicleRefresh=null;if($('sheet').hidden)lastFocus=document.activeElement;$('sheet-title').textContent=title;$('sheet-kicker').textContent=kicker;$('sheet-content').replaceChildren();$('sheet-backdrop').hidden=false;$('sheet').hidden=false;document.body.classList.add('modal-open');$('sheet').scrollTop=0;$('sheet-close').focus({preventScroll:true});return $('sheet-content')}
+function showSheet(title,kicker='FIELD NOTES'){institutionRequestGeneration++;activeNoteRenderer=null;activeWorldChronicleRefresh=null;if($('sheet').hidden){
+  const active=document.activeElement;
+  // NPC trays are dismissed when Talk opens an institution. Restoring focus to
+  // that trigger on sheet close would reveal the tray again and let it cover
+  // unrelated world/quest controls. Return focus to the world canvas instead.
+  lastFocus=active?.closest?.('[data-world-npc-controls]')?$('world'):active;
+}$('sheet-title').textContent=title;$('sheet-kicker').textContent=kicker;$('sheet-content').replaceChildren();$('sheet-backdrop').hidden=false;$('sheet').hidden=false;document.body.classList.add('modal-open');$('sheet').scrollTop=0;$('sheet-close').focus({preventScroll:true});return $('sheet-content')}
 function closeSheet(){institutionRequestGeneration++;activeNoteRenderer=null;activeWorldChronicleRefresh=null;$('sheet').hidden=true;$('sheet-backdrop').hidden=true;if($('portal').hidden){document.body.classList.remove('modal-open');(lastFocus?.isConnected?lastFocus:$('world')).focus({preventScroll:true})}}
 function sandboxDocument(html,bootstrap=''){for(const page of globalThis.NGL_ASSETS?.pages||[])if(page.path&&/^\/assets\/comic\/(cover_a|p3|p4|p5|p10|p13)\.jpg$/.test(page.path)&&typeof page.src==='string'&&page.src.startsWith('data:image/jpeg;base64,'))html=html.split(page.path).join(page.src);const localImages=location.protocol==='http:'||location.protocol==='https:'?['cover_a','p3','p4','p5','p10','p13'].map(p=>`${location.origin}/assets/comic/${p}.jpg`).join(' '):'';const policy=`default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: ${localImages}; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`;const trustedHead=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${policy}">${bootstrap}`;const opening=html.match(/^\s*<!doctype html>\s*<html(?:\s[^>]*)?>\s*<head(?:\s[^>]*)?>/i);return opening?trustedHead+html.slice(opening[0].length):`${trustedHead}</head><body>${html}</body></html>`;}
 // Keep the child visible beneath the loading cover while it paints. A parent load
@@ -2970,23 +2976,74 @@ function buildFieldForgeSection(){
   ));
   return section;
 }
-function openForge(){
+function buildArmorBearerGuideSection() {
+  const guide = ARMOR_BEARER_HANDOFF_GUIDE;
+  let progress;
+  try {
+    const milestone = getQuestTrail(world, viewer).find(item =>
+      item.id === viewer.role + '-armor-bearer-delivery'
+    );
+    progress = projectArmorBearerGuideProgress(milestone);
+  } catch {
+    progress = projectArmorBearerGuideProgress(null);
+  }
+  const steps = progress.available
+    ? progress.steps.map((step, index) => node('li', {
+        'data-armor-bearer-step': String(index + 1),
+        'data-step-status': step.status
+      }, [
+        node('strong', { text: (step.status === 'complete' ? 'RECORDED · ' :
+          step.status === 'blocked' ? 'BLOCKED · ' :
+          step.status === 'next' ? 'NEXT · ' : 'PENDING · ') + step.title }),
+        paragraph(step.detail, 'form-help'),
+        ...(step.evidenceEventId ? [button('Inspect retained evidence →',
+          () => openWorldChronicle(step.evidenceEventId), {
+            class: 'list-button', 'data-armor-bearer-evidence-event': step.evidenceEventId
+          })] : [])
+      ]))
+    : [node('li', { 'data-step-status': 'unavailable' }, [
+        node('strong', { text: 'PROGRESS UNAVAILABLE · NOT ASSUMED TO BE ZERO' }),
+        paragraph(progress.reason, 'form-help')
+      ])];
+  return node('article', {
+    class: 'field-card', 'data-local-npc-role': 'armor-bearer',
+    'data-armor-bearer-guide': 'true',
+    'data-armor-bearer-progress': progress.available ? String(progress.progress) : 'unavailable',
+    tabindex: '-1'
+  }, [
+    node('div', { class: 'eyebrow', text: 'FIXED LOCAL GUIDE · ADVISORY ONLY' }),
+    node('h3', { class: 'section-title', text: guide.title }),
+    paragraph(guide.introduction, 'form-help'),
+    paragraph(progress.available
+      ? 'RETAINED QUEST EVIDENCE · ' + progress.progress + '/4 steps' + (progress.complete ? ' · COMPLETE' : '')
+      : 'RETAINED QUEST EVIDENCE · UNAVAILABLE', 'form-help'),
+    node('ol', { class: 'armor-bearer-guide-steps' }, steps),
+    ...(progress.blockedReason ? [paragraph('BLOCKED · ' + progress.blockedReason, 'form-help')] : []),
+    paragraph('This progress is a read-only projection of the accepted world event history. Opening evidence does not advance it.', 'form-help'),
+    paragraph(guide.boundary, 'form-help')
+  ]);
+}
+function openForge(focusRoleId=null){
   if(viewer.role==='founder'){
     openWorkshop();
     $('sheet-title').textContent='Forge';
     $('sheet-kicker').textContent='FOUNDER-GATED MAKING · PLAYER FIELD KIT';
     const content=$('sheet-content');
     if(content){
+      content.append(buildArmorBearerGuideSection());
       content.append(buildFieldForgeSection());
       content.append(buildFieldKitSection({onChange:refreshForgePanels}));
+      if(focusRoleId==='armor-bearer') focusLocalNpcWorkbench(content,focusRoleId);
     }
     return;
   }
   const content=showSheet('Forge','PLAYER FIELD KIT · FOUNDER-GATED PUBLICATION');
   content.append(paragraph('The Forge makes personal field items from your own earlier retained activity. Artifact drafting, repair and publication remain Founder-gated; Witnesses can still forge, equip and unequip their own field items here.'));
+  content.append(buildArmorBearerGuideSection());
   content.append(buildFieldForgeSection());
   content.append(buildFieldKitSection({onChange:refreshForgePanels}));
   content.append(button('Browse published work →',()=>openPublicationHouse(),{class:'list-button'}));
+  if(focusRoleId==='armor-bearer') focusLocalNpcWorkbench(content,focusRoleId);
 }
 function retainedSourceObservatoryTargets(){
   const events=Array.isArray(world.events)?world.events:[];
@@ -3529,7 +3586,7 @@ const collaboratorResponses=events.filter(event=>event?.type==='collaborator-res
   const renderHistory=(kernel,kernelUnavailable=false)=>renderEvidenceArchive(history,{
     world,kernel,kernelUnavailable,shared:mode==='shared',
     onOpenArtifact:(id,version)=>openCreation(id,version),
-    onInspectEvent:id=>openWorldChronicle(id)
+    onInspectEvent:eventId=>openWorldChronicle(eventId)
   });
   if(mode!=='shared'){
     renderHistory(null,false);

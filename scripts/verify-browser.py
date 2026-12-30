@@ -254,6 +254,106 @@ def walk_to_location(page, name, timeout=30000, enter=True, _position_resync_ret
         raise AssertionError(f'Player did not reach the explicit entry prompt for {name}: {diagnostics}') from error
 
 
+def talk_to_local_npc(page, role, institution, timeout=30000):
+    control = page.locator(f'[data-guild-npc-control="{role}"]')
+    page.wait_for_function(
+        "(role) => Array.from(document.querySelectorAll('[data-guild-npc-control]')).some(button => button.dataset.guildNpcControl === role)",
+        arg=role,
+        timeout=timeout
+    )
+    expect(control).to_have_count(1)
+    # The production runtime hides and disables NPC controls while a modal or
+    # pending navigation makes the play surface unavailable. Wait for that
+    # eligibility gate to clear before focusing the real accessible control;
+    # a disabled button cannot receive focus and cannot trigger focusin.
+    page.wait_for_function(
+        """role => {
+            const group = document.querySelector('[data-world-npc-controls]');
+            const button = Array.from(document.querySelectorAll('[data-guild-npc-control]'))
+                .find(candidate => candidate.dataset.guildNpcControl === role);
+            const playUi = document.querySelector('#play-ui');
+            const world = document.querySelector('#world');
+            return !!group && !group.hidden && !!button && !button.disabled &&
+                !!playUi && playUi.hidden === false &&
+                !document.body.classList.contains('modal-open') &&
+                world?.dataset.navigationState !== 'walking';
+        }""",
+        arg=role,
+        timeout=timeout
+    )
+    # The NPC control group is intentionally collapsed until keyboard focus
+    # enters it. Focus the real accessible button first; the production
+    # focusin handler reveals the group. This is not a synthetic DOM click and
+    # keeps the subsequent Approach/Talk actions as real pointer interactions.
+    control.focus()
+    try:
+        page.wait_for_function(
+            """role => {
+                const group = document.querySelector('[data-world-npc-controls]');
+                const button = Array.from(document.querySelectorAll('[data-guild-npc-control]'))
+                    .find(candidate => candidate.dataset.guildNpcControl === role);
+                const playUi = document.querySelector('#play-ui');
+                const world = document.querySelector('#world');
+                return !!group && group.hidden === false && !!button && !button.disabled &&
+                    !!playUi && playUi.hidden === false &&
+                    !document.body.classList.contains('modal-open') &&
+                    world?.dataset.navigationState !== 'walking';
+            }""",
+            arg=role,
+            timeout=timeout
+        )
+    except Exception as error:
+        diagnostics = page.evaluate("""role => {
+            const group = document.querySelector('[data-world-npc-controls]');
+            const button = Array.from(document.querySelectorAll('[data-guild-npc-control]'))
+                .find(candidate => candidate.dataset.guildNpcControl === role);
+            const playUi = document.querySelector('#play-ui');
+            const world = document.querySelector('#world');
+            const sheet = document.querySelector('#sheet');
+            return {
+                groupPresent: !!group,
+                groupHidden: group?.hidden ?? null,
+                groupDisplay: group ? getComputedStyle(group).display : null,
+                groupPointerEvents: group ? getComputedStyle(group).pointerEvents : null,
+                buttonPresent: !!button,
+                buttonDisabled: button?.disabled ?? null,
+                playUiHidden: playUi?.hidden ?? null,
+                modalOpen: document.body.classList.contains('modal-open'),
+                sheetHidden: sheet?.hidden ?? null,
+                navigationState: world?.dataset.navigationState ?? null,
+                activeElement: document.activeElement?.outerHTML?.slice(0, 500) ?? null
+            };
+        }""", role)
+        raise AssertionError(f'NPC control did not become available after focus for {role}: {diagnostics}') from error
+    expect(control).to_be_visible()
+    expect(control).to_be_enabled()
+
+    # Fixed-local NPC controls share the guild-NPC control surface, but their
+    # first activation is a real route request. Do not synthesize a DOM click
+    # or assume arrival: use Playwright's user-facing click and observe the
+    # world navigation/proximity projection before the second Talk action.
+    if control.get_attribute('data-guild-npc-action') != 'talk':
+        control.click()
+        page.wait_for_function(
+            """role => {
+                const world = document.querySelector('#world');
+                const button = Array.from(document.querySelectorAll('[data-guild-npc-control]'))
+                    .find(candidate => candidate.dataset.guildNpcControl === role);
+                return world?.dataset.nearbyNpcRole === role &&
+                    button?.dataset.guildNpcAction === 'talk';
+            }""",
+            arg=role,
+            timeout=timeout
+        )
+    expect(control).to_have_attribute('data-guild-npc-action', 'talk')
+    control.click()
+    page.wait_for_function(
+        "(expected) => document.querySelector('#sheet-title')?.textContent === expected && !document.querySelector('#sheet')?.hidden",
+        arg=institution,
+        timeout=timeout
+    )
+
+
 def install_gate_fixture(page, *, offline_initial=False, advance_head=False):
     state={
         'offline':offline_initial,'advance_head':advance_head,
@@ -323,12 +423,56 @@ def install_gate_fixture(page, *, offline_initial=False, advance_head=False):
 
 
 def close_sheet(page):
+    # An NPC Talk action intentionally dismisses its tray. The sheet must not
+    # restore focus to that dismissed trigger on close, or focusin would reopen
+    # the tray over unrelated world/quest controls. While the sheet is open,
+    # focus is on its close button, so inspect focus after dismissal rather than
+    # trying to infer the original trigger from document.activeElement.
     if page.locator('#sheet').is_visible():
         page.locator('#sheet-close').click()
     # The sheet can be hidden before its backdrop stops intercepting pointer
     # events. Wait for both layers before starting the next world interaction.
     expect(page.locator('#sheet')).to_be_hidden()
     expect(page.locator('#sheet-backdrop')).to_be_hidden()
+    page.wait_for_function(
+        "() => !document.activeElement?.closest('[data-world-npc-controls]')"
+    )
+
+
+def wait_for_local_npc_workbench(page, role, timeout=10000):
+    """Wait for the exact local NPC card and report the live sheet route on failure."""
+    try:
+        page.wait_for_function(
+            """role => {
+                const sheet = document.querySelector('#sheet');
+                const card = document.querySelector('[data-local-npc-role="' + role + '"]');
+                return !!sheet && !sheet.hidden && !!card &&
+                    sheet.contains(card) && document.body.classList.contains('modal-open');
+            }""",
+            arg=role,
+            timeout=timeout
+        )
+    except Exception as error:
+        diagnostics = page.evaluate("""role => {
+            const sheet = document.querySelector('#sheet');
+            const content = document.querySelector('#sheet-content');
+            const card = document.querySelector('[data-local-npc-role="' + role + '"]');
+            return {
+                sheetHidden: sheet?.hidden ?? null,
+                sheetTitle: document.querySelector('#sheet-title')?.textContent ?? null,
+                sheetKicker: document.querySelector('#sheet-kicker')?.textContent ?? null,
+                modalOpen: document.body.classList.contains('modal-open'),
+                requestedRole: role,
+                cardPresent: !!card,
+                localNpcRoles: Array.from(document.querySelectorAll('[data-local-npc-role]'))
+                    .map(element => element.getAttribute('data-local-npc-role')),
+                sheetContentPrefix: content?.textContent?.slice(0, 1600) ?? null,
+                activeElement: document.activeElement?.outerHTML?.slice(0, 400) ?? null
+            };
+        }""", role)
+        raise AssertionError(
+            f'Local NPC workbench card did not render for {role}: {diagnostics}'
+        ) from error
 
 
 def draft(page,kind,title):
@@ -472,8 +616,10 @@ def basic(page,url,out,label):
     expect(page.locator('#contradiction-clerk-npc')).to_have_count(0)
     close_sheet(page)
     page.locator('#places-button').click()
-    walk_to_location(page, "Evidence Archive")
-    page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
+    walk_to_location(page, "Evidence Archive", enter=False)
+    close_sheet(page)
+    talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
+    wait_for_local_npc_workbench(page, 'contradiction-clerk')
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
     expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No AI/provider call occurs')
     page.get_by_role('button',name='Challenge The real comic lives here · v1 →',exact=True).click()
@@ -648,9 +794,11 @@ def institutional_locations(browser,url,out):
         expect(page.locator('#contradiction-clerk-npc')).to_have_count(0)
         close_sheet(page)
         page.locator('#places-button').click()
-        walk_to_location(page, "Evidence Archive")
-        page.wait_for_function("()=>document.querySelector('#sheet-title')?.textContent==='Evidence Archive'")
-        expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
+        walk_to_location(page, "Evidence Archive", enter=False)
+        close_sheet(page)
+        talk_to_local_npc(page, 'contradiction-clerk', 'Evidence Archive')
+        wait_for_local_npc_workbench(page, 'contradiction-clerk')
+    expect(page.locator('#contradiction-clerk-npc')).to_contain_text('BOUNDED ADVERSARY')
         expect(page.locator('#contradiction-clerk-npc')).to_contain_text('No published artifact is available to challenge yet')
         expect(page.locator('#contradiction-clerk-npc button')).to_have_count(0)
         assert page.locator('#creation-count').text_content()=='0', 'The bounded adversary must not invent a published target'
@@ -1844,7 +1992,7 @@ def shared(browser,url,data,out):
             count_phrase(map_notes,'linked Source Observation note','linked Source Observation notes')+', '+
             count_phrase(map_dissent,'linked dissent challenge','linked dissent challenges')+', '+
             count_phrase(map_responses,'linked author response','linked author responses')+', '+
-            '0 pending author responses and 0 retained records requiring review'
+            '0 pending author responses, and 0 retained records requiring review'
         )
         expect(a.locator('#world')).to_have_attribute(
             'aria-label',

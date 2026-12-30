@@ -1372,7 +1372,8 @@ test('institutional NPCs occupy their service locations and retain bounded advis
   const clerk = LOCAL_NPCS.find(npc => npc.roleId === 'contradiction-clerk');
   const marshal = LOCAL_NPCS.find(npc => npc.roleId === 'combat-marshal');
   const analyst = LOCAL_NPCS.find(npc => npc.roleId === 'source-analyst');
-  assert.equal(LOCAL_NPCS.length, 3);
+  const bearer = LOCAL_NPCS.find(npc => npc.roleId === 'armor-bearer');
+  assert.equal(LOCAL_NPCS.length, 4);
   assert.equal(WORLD_NPCS.length, GUILD_NPCS.length + LOCAL_NPCS.length);
   assert.equal(clerk.roleId, 'contradiction-clerk');
   assert.equal(clerk.routeLocation, 'evidence_archive');
@@ -1434,6 +1435,24 @@ test('institutional NPCs occupy their service locations and retain bounded advis
   assert.ok(analystDistance >= 45 && analystDistance <= 160);
   assert.equal(isWalkable(analyst.x, analyst.y, []), true);
   assert.ok(findRoute({ x: 230, y: 220 }, { x: analyst.x, y: analyst.y + 12 }, []).length > 0);
+  assert.ok(bearer);
+  assert.equal(bearer.routeLocation, 'forge');
+  assert.equal(bearer.npcKind, 'fixed-local');
+  assert.equal(bearer.protocol, 'fixed-local');
+  assert.equal(bearer.interactionRadius, 72);
+  assert.equal(bearer.authority, 'advisory-only');
+  assert.equal(bearer.invokesModel, false);
+  assert.equal(bearer.mayWriteCanonicalState, false);
+  assert.equal(bearer.mayGrantAuthority, false);
+  assert.equal(bearer.mayAwardProgress, false);
+  assert.equal(bearer.mayCertifyTruthOrExecution, false);
+  assert.equal(bearer.locationLabel, 'FORGE');
+  assert.ok(Object.isFrozen(bearer));
+  const forge = PLACES.find(place => place.id === 'forge');
+  const bearerDistance = Math.hypot(forge.x - bearer.x, forge.y - bearer.y);
+  assert.ok(bearerDistance >= 45 && bearerDistance <= 160);
+  assert.equal(isWalkable(bearer.x, bearer.y, []), true);
+  assert.ok(findRoute({ x: 230, y: 220 }, { x: bearer.x, y: bearer.y + 12 }, []).length > 0);
 });
 
 test('quest navigation routes to each institutional NPC but does not auto-interact on arrival', () => {
@@ -1821,11 +1840,12 @@ test('accessible world-collaborator controls expose bounded approach/talk action
   }
 
   const body = new FakeElement('body');
+  const app = new FakeElement('div');
   const playUi = { hidden: true };
   const document = {
     body,
     createElement: tagName => new FakeElement(tagName),
-    getElementById: id => id === 'play-ui' ? playUi : null,
+    getElementById: id => id === 'play-ui' ? playUi : id === 'app' ? app : null,
     querySelectorAll: () => body.children
   };
 
@@ -3160,4 +3180,39 @@ test('a server position epoch rotation clears the old route even when the presen
   assert.deepEqual([...view.keys],[]);
   assert.deepEqual(view.input,{x:0,y:0});
   assert.equal(view.moving,false);
+});
+
+test('visible NPC interaction controls stack above the world canvas hit surface', () => {
+  const view = Object.create(PixelWorldView.prototype);
+  const group = { style: {} };
+  view.npcControlGroup = group;
+
+  view.setNpcControlsVisible(true);
+
+  assert.equal(group.style.zIndex, '2147483647',
+    'the player-facing NPC control must not be covered by the world canvas');
+  assert.equal(group.style.pointerEvents, 'auto',
+    'visible NPC controls must accept pointer interaction');
+});
+
+test('Contradiction Clerk is a reachable fixed-local advisory NPC at the Evidence Archive', () => {
+  const archive = PLACES.find(place => place.id === 'evidence_archive');
+  const clerk = LOCAL_NPCS.find(npc => npc.roleId === 'contradiction-clerk');
+  assert.ok(archive, 'Evidence Archive must remain a registered institution');
+  assert.ok(clerk, 'the Contradiction Clerk must remain registered');
+  assert.equal(clerk.routeLocation, 'evidence_archive');
+  assert.equal(clerk.npcKind, 'fixed-local');
+  assert.equal(clerk.protocol, 'fixed-local');
+  assert.equal(clerk.authority, 'advisory-only');
+  assert.equal(clerk.invokesModel, false);
+  assert.equal(clerk.mayWriteCanonicalState, false);
+  assert.equal(clerk.mayGrantAuthority, false);
+  assert.equal(clerk.mayAwardProgress, false);
+  assert.equal(clerk.mayCertifyTruthOrExecution, false);
+  assert.ok(
+    WORLD_NPCS.some(npc => npc.id === clerk.id),
+    'the fixed-local Clerk must participate in the world NPC interaction registry'
+  );
+  const route = findRoute({ x: 180, y: 640 }, { x: clerk.x, y: clerk.y }, []);
+  assert.ok(route.length > 0, 'the registered Clerk must be reachable from the world spawn');
 });
