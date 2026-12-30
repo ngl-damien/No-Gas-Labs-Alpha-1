@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1443Z-12",
+  "addendum": 1,
+  "observed_at": "2026-12-30T14:49:28Z",
+  "worker": "A",
+  "correction_type": "CROSS_WORKER_PR_IDENTITY_RECONCILIATION",
+  "finding": {
+    "actual_worker_b_renderer_pr": 12,
+    "repository": "ngl-damien/Greenfield-Foundation-",
+    "branch": "work/native-institutional-world-chronicle-20261227-run06",
+    "current_proposed_head": "642be5c8601e572f78b0ad2628f00ebb08304b5f",
+    "main_cpp_blob": "6c7eda06b8a48f347096393ff7b312232e63a15f",
+    "source_excerpt": "Surface::rect computes x0=max(0,x), y0=max(0,y), x1=min(width,x+w), y1=min(height,y+h), then calls std::fill. It does not upper-clamp x0/y0 or lower-clamp x1/y1; x+w and y+h are not overflow-safe.",
+    "current_head_workflows": {
+      "world_runtime": {
+        "id": 52180824792,
+        "result": "SUCCESS"
+      },
+      "android_build": {
+        "id": 52180824742,
+        "result": "SUCCESS"
+      },
+      "instrumentation": "NOT SHOWN BY THESE TWO WORKFLOWS"
+    },
+    "prior_related_failure": {
+      "pr": 15,
+      "workflow": 52233613598,
+      "test": "nativeWorkspaceCardTapPersistsThroughJniBridge",
+      "result": "FAILED",
+      "diagnostic": "SIGSEGV in Surface::rect/std::fill on earlier source lineage"
+    },
+    "mistaken_automation_attribution": {
+      "pr": 18,
+      "actual_title": "feat(android): durable objective report inbox with restart recovery",
+      "head": "5fd7aa49cf1142c2d7b8795f4d92f0a3161b976f",
+      "last_commit_effect": "Moves the validated inbox journal snapshot in DurableObjectiveReportInbox::load_pending_unlocked rather than copying it.",
+      "conclusion": "Greenfield PR #18 is not the renderer repair; PR #12 is the actual native renderer branch."
+    }
+  },
+  "ownership": "Worker B owns PR #12 native renderer/main.cpp. Worker A did not modify Worker B-owned source or state.",
+  "next_action": "Worker B should clamp both rectangle endpoints to valid surface bounds with overflow-safe arithmetic, return on empty rectangles, and add host tests for wholly off-screen and partially intersecting rectangles before rerunning JNI tap instrumentation.",
+  "authority": {
+    "merges": 0,
+    "deployments": 0,
+    "trust_enrollment": false,
+    "key_operations": false,
+    "worker_b_paths_modified": 0,
+    "spending_usd": 0
+  }
+}
