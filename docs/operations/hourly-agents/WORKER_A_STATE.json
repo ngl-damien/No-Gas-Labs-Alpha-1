@@ -5,10 +5,10 @@
   "task_id": "6ac6c77de7ac81918e446a49ea330eb6",
   "task_title": "NGL Repository Stutter-Step Loop",
   "role": "Institutional continuity, repository reliability, governance and cross-cutting blockers",
-  "state_revision": 98,
+  "state_revision": 99,
   "state_branch": "state/greenfield-transition-worker-a",
-  "transition_status": "RUN 11 ACTIVE; ICRH MULTI-PROCESS WRITER ACCEPTANCE UNDER INVESTIGATION",
-  "phase": "ACTIVE",
+  "transition_status": "RUN 11 COMPLETE; PR29 EXACT-HEAD 53/53 PASS; WORKER_B_RENDERER_DEFECT IDENTIFIED",
+  "phase": "COMPLETE_WITH_PENDING_WORKER_B_HANDOFF",
   "observed_on": "2026-12-30",
   "source_repository": {
     "full_name": "ngl-damien/No-Gas-Labs-Alpha-1",
@@ -22,11 +22,13 @@
     "target_protocol_status": "GREENFIELD_BOOTSTRAP_COMPLETE; PR6 CHECKPOINT/RELAY READ; MAINLINE CHECKPOINT/RELAY ABSENT",
     "source_inspection": "PR21_ANDROID_PROCESS_RESTART_WORKFLOW; PR18_WORKER_B_RENDERER_OWNERSHIP",
     "last_verified_main_sha": "a3af93c3d77300e418a844014c61de9c30c3c58a",
-    "work_branch": "test/android-report-editor-focus-20261229-run11",
-    "work_pr": 27,
-    "work_head": "c12b637aca350937edb13d19dc625d266ad83742",
-    "work_pr_status": "OPEN_DRAFT_UNMERGED; exact-head workflow 52514494758 IN_PROGRESS at emulator startup; report/movement/position/restart/APK pending",
-    "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a"
+    "work_branch": "test/icrh-multiprocess-writers-20261230-run11",
+    "work_pr": 29,
+    "work_head": "f71db34ff5661815e1982d45e82b7db21152607f",
+    "work_pr_status": "OPEN_DRAFT_UNMERGED; exact-head ICRH Reference Tests 52762144363 SUCCESS 53/53; Worker B renderer handoff pending",
+    "last_verified_head": "a3af93c3d77300e418a844014c61de9c30c3c58a",
+    "latest_workflow_run": 52762144363,
+    "latest_workflow_result": "SUCCESS; 53/53; all three process-level concurrency tests executed and passed"
   },
   "scheduler_observation": {
     "recurrence": "HOURLY",
@@ -38,73 +40,45 @@
     "task_id": "6ac6c77de7ac81918e446a49ea330eb6"
   },
   "lease": {
-    "status": "ACTIVE",
+    "status": "RELEASED",
     "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1336Z-11",
     "claimed_at": "2026-12-30T13:37:00Z",
-    "expires_at": "2026-12-30T14:07:00Z",
-    "note": "Single-writer lease for bounded Run 11; source changes limited to Worker A-owned ICRH reference tests. Worker B-owned renderer paths are excluded."
+    "released_at": "2026-12-30T13:44:00Z",
+    "note": "Run 11 complete. PR #29 exact-head process concurrency tests passed 53/53. Worker B renderer crash is documented; no Worker B-owned source modified."
   },
   "last_run": {
-    "run_id": "NGL-WA-2026-12-29-AUTO-20261229T1135Z-12",
-    "status": "IMPLEMENTED; EXACT-HEAD CI IN PROGRESS; DURABLE HANDOFF COMPLETE",
-    "objective": "Correctly isolate report acceptance from movement, make CI prove the exact report method, preserve report journals across movement/restart stages, and reconcile current Alpha-1 Founder authorization state.",
-    "started_at": "2026-12-29T11:35:11Z",
-    "completed_at": "2026-12-29T11:53:00Z",
-    "work_pr": 27,
-    "pr_head": "c12b637aca350937edb13d19dc625d266ad83742",
+    "run_id": "NGL-WA-2026-12-30-AUTO-20261230T1336Z-11",
+    "status": "COMPLETE_WITH_VERIFIED_ICRH_PROCESS_CONCURRENCY; WORKER_B_RENDERER_DEFECT_IDENTIFIED; NO_MERGES",
+    "objective": "Add independent OS-process concurrency acceptance to the ICRH SQLite reference, inspect the current Android bridge failure and Alpha-1 Founder authorization state, and persist a durable handoff.",
+    "started_at": "2026-12-30T13:36:54Z",
+    "completed_at": "2026-12-30T13:44:00Z",
+    "work_pr": 29,
+    "pr_head": "f71db34ff5661815e1982d45e82b7db21152607f",
     "commits": [
-      "2d8b8620e9ee2b9e94d19b6211a369f7e1a7ba5a",
-      "ee91780ca2477302f139fe32c1a38970c86cf3d7",
-      "5038641f486bca6b38dbf739f2ed4a641302238b",
-      "326d5918dd5bf683edd70286af40fd49f42f7694",
-      "1021ea656a6e0e5f1de33f09ca0c08c19e5bf9f3",
-      "2e181b9b1b2af81248240c2afff44ee7fe62ad76"
+      "5d1abd9e58989b8731f1ce2504b3eeedb6500e04",
+      "f71db34ff5661815e1982d45e82b7db21152607f"
     ],
     "verification": {
-      "previous_workflow": 52474637908,
-      "previous_result": "SUCCESS; embedded report journey and restart verified on prior head.",
-      "failed_split_attempt": 52512962898,
-      "failed_split_attempt_reason": "Helper regression searched wrong output stream; exact log unavailable, cause derived from source.",
-      "superseded_interim_workflow": 52513232026,
-      "current_workflow": 52514494758,
-      "current_status": "IN_PROGRESS at emulator startup",
-      "passed_helpers": [
-        "native symbolization 3/3",
-        "APK install/launch 9/9",
-        "instrumentation runner 11/11",
-        "NGL position record 6/6",
-        "Java",
-        "Gradle",
-        "Android SDK"
-      ],
-      "pending": [
-        "direct report JUnit",
-        "movement fixed-string guard",
-        "exact Evidence Archive position capture",
-        "host process termination",
-        "restart byte equality",
-        "APK smoke/checksum/artifacts"
-      ],
+      "prior_head_workflow": 52762031395,
+      "prior_head_result": "SUCCESS 52/52",
+      "current_workflow": 52762144363,
+      "current_result": "SUCCESS 53/53; logs inspected; all three new process-level tests executed",
       "local_tests": "NOT RUN",
-      "physical_device": "NOT TESTED",
-      "superseded_interim_status": "FAILURE; report-specific JUnit 1/1 pass, movement failed because Gradle package uninstall removed inbox journal (artifact 18140019306).",
-      "superseded_direct_runner_workflow": 52513584839,
-      "superseded_direct_runner_status": "FAILURE at workflow movement-output guard; report and movement tests themselves passed 1/1; guard regex did not match literal parentheses; artifact 18139654704."
+      "physical_device": "NOT TESTED"
     },
-    "alpha1_authority": "PR16 closed/unmerged; PR18 merged. Current authorizationEvent internally loads host trust, verifies, consumes nonce; live server does not invoke it. Trust NOT_ENROLLED; route fail-closed. PR441 22 ahead/1370 behind current main. No key/trust changes."
+    "worker_b_handoff": "PR15 workflow 52233613598 failed nativeWorkspaceCardTapPersistsThroughJniBridge; diagnostics artifact 18025037230 shows SIGSEGV in Surface::rect/std::fill. 1080x1920 emulator, unit 6, 30-character header starts at x=72 and extends beyond width; rect does not upper-clamp x0/y0. Same implementation exists on PR12. Worker B owns main.cpp; no edit made.",
+    "alpha1_authority": "PR16 closed/unmerged and superseded; PR18 merged. Main server blob f7cb11031331a8fafe6ab5a6cb3d93992d880cc6 uses openDecisions and does not call authorizationEvent; trust NOT_ENROLLED. PR441 API head 3bd6db92f69044e3d54932eaf261313d1e94d79b, base 6f1a4aefb87334ddad359af12f754505965e29a5, non-mergeable; PR body claims a different head 66e67a9b5f68a170e1d0c4a97d26eeda41e6f53e."
   },
-  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12.json",
-  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/6",
-  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/27",
+  "last_run_record": "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-30-AUTO-20261230T1336Z-11.json",
+  "last_checkpoint": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/29",
+  "last_handoff": "https://github.com/ngl-damien/Greenfield-Foundation-/pull/29",
   "blockers": [
-    "Corrected exact-head workflow 52514494758 remains IN_PROGRESS at emulator startup; report, movement, position, restart, APK smoke/checksum/artifacts pending.",
-    "Prior head 2e181 report and movement tests passed 1/1 but workflow guard failed on literal parentheses; fix committed as c12b637.",
-    "Local Gradle/Android execution NOT RUN; physical Moto G Play acceptance NOT TESTED.",
-    "Founder trust remains NOT_ENROLLED; live signed Decision route remains fail-closed/not integrated.",
-    "Alpha-1 PR #441 remains 1,370 commits behind current main and is not merge-ready.",
-    "Greenfield PR #27 and continuity PR #6 remain draft/open/unmerged."
+    "Worker B-owned native renderer Surface::rect clipping defect crashes the JNI card-tap acceptance; Worker A did not modify main.cpp.",
+    "PR #15 is based on older shell lineage; reconcile its Android bridge with Worker B PR #12 before integration.",
+    "Founder trust remains NOT_ENROLLED; live server does not invoke authorizationEvent; PR #441 metadata head/base conflicts with its body and remains non-mergeable.",
+    "PR #29 and parent PR #13 remain draft/open/unmerged; no mainline integration."
   ],
-  "next_action": "Next run must poll workflow 52514494758 to terminal. Require report JUnit OK (1 test), movement JUnit accepted by fixed-string guard, Stage 4 exact Evidence Archive NGLPOS2 capture, Stage 5 host force-stop confirms no PID, Stage 6 restart confirms byte-identical journals/position, APK smoke/checksum and artifacts. No merges.",
+  "next_action": "Worker B: fix Surface::rect clipping safely on PR12 lineage and rerun nativeWorkspaceCardTapPersistsThroughJniBridge. Worker A: retain PR29 with 53/53 process-level reference tests; reconcile PR15 ancestry and PR441 exact head/base before further integration.",
   "last_run_addendum": null,
   "last_run_record_addenda": [
     "docs/operations/hourly-agents/run-records/worker-a/NGL-WA-2026-12-29-AUTO-20261229T1135Z-12-ADDENDUM-01.json",
