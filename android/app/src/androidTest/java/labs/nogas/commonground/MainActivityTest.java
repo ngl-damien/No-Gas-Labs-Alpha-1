@@ -1024,7 +1024,7 @@ public final class MainActivityTest {
                 "button.getAttribute('aria-label') === 'Walk to Founder Gate').click(); 'walk'");
 
         // The map route only approaches the institution; entering the Founder Gate is explicit.
-        enterNearbyInstitution(activity, "decision_chamber", "Decision Chamber");
+        enterNearbyInstitution(activity, "decision_chamber", "Founder Gate", "Decision Chamber");
         awaitJavaScript(activity,
                 "document.getElementById('sheet').getAttribute('role') === 'dialog' && " +
                 "document.getElementById('sheet').getAttribute('aria-modal') === 'true' && " +
@@ -1678,19 +1678,30 @@ public final class MainActivityTest {
     }
 
     private void awaitPageLoaded(MainActivity activity) throws Exception {
-        // Hosted Android emulators can expose a usable WebView before Chromium reaches 100%.
-        // Keep the initial-load wait bounded, but align it with the JavaScript readiness ceiling.
+        // WebView progress is a visual loading estimate, not the product's readiness
+        // contract. Hosted emulators can remain at 80% while the appassets document is
+        // already complete and its controls are usable. Wait for the exact game document
+        // and required entry points instead of requiring a progress value of 100.
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(45);
-        AtomicReference<Boolean> ready = new AtomicReference<>(false);
         while (System.nanoTime() < deadline) {
-            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> {
-                WebView current = activity.getGameWebViewForTests();
-                ready.set(current != null && current.getUrl() != null && current.getProgress() == 100);
-            });
-            if (Boolean.TRUE.equals(ready.get())) return;
+            WebView current = activity.getGameWebViewForTests();
+            if (current != null && current.getUrl() != null &&
+                    current.getUrl().startsWith("https://appassets.androidplatform.net/")) {
+                try {
+                    if ("true".equals(evaluate(activity,
+                            "document.readyState === 'complete' && " +
+                            "location.origin === 'https://appassets.androidplatform.net' && " +
+                            "!!document.getElementById('doorway') && " +
+                            "!!document.getElementById('start-private')"))) return;
+                } catch (AssertionError transientEvaluationFailure) {
+                    // Keep polling until the bounded deadline; final diagnostics below
+                    // retain URL, progress, attachment and Activity lifecycle state.
+                }
+            }
             Thread.sleep(100);
         }
-        throw new AssertionError("WebView page did not finish loading: " + describeWebView(activity));
+        throw new AssertionError("Game document did not become JavaScript-ready: " + describeWebView(activity)
+                + "; gameState=" + describeGameState(activity));
     }
 
     private String describeWebView(MainActivity activity) throws Exception {
@@ -1727,12 +1738,12 @@ public final class MainActivityTest {
                 + "; " + describeWebView(activity));
     }
 
-    private void enterNearbyInstitution(MainActivity activity, String placeId, String title) throws Exception {
+    private void enterNearbyInstitution(MainActivity activity, String placeId, String entryLabel, String sheetTitle) throws Exception {
         // Activity recreation may restore the exact workbench. Reuse that visible state rather
         // than requiring a second arrival/entry gesture or treating it as a fresh interaction.
         String alreadyOpen = evaluate(activity,
                 "!document.getElementById('sheet').hidden && " +
-                "document.getElementById('sheet-title').textContent === '" + title + "' ? 'true' : 'false'");
+                "document.getElementById('sheet-title').textContent === '" + sheetTitle + "' ? 'true' : 'false'");
         if ("true".equals(alreadyOpen)) return;
         // aria-labels can be updated before a control is actually rendered or tappable.
         // Wait for the same visibility boundary used by the browser acceptance helper.
@@ -1743,7 +1754,7 @@ public final class MainActivityTest {
                 "getComputedStyle(element).pointerEvents !== 'none'); " +
                 "const separate = document.getElementById('enter-institution-button'); " +
                 "const primary = document.getElementById('interact-button'); " +
-                "const expected = 'Enter " + title + "'; " +
+                "const expected = 'Enter " + entryLabel + "'; " +
                 "return document.getElementById('sheet').hidden === true && " +
                 "document.getElementById('world')?.dataset.nearbyInstitutionId === '" + placeId + "' && " +
                 "((visible(separate) && separate.getAttribute('aria-label') === expected) || " +
@@ -1760,7 +1771,7 @@ public final class MainActivityTest {
         }
         awaitJavaScript(activity,
                 "!document.getElementById('sheet').hidden && " +
-                "document.getElementById('sheet-title').textContent === '" + title + "'");
+                "document.getElementById('sheet-title').textContent === '" + sheetTitle + "'");
     }
 
     private String describeGameState(MainActivity activity) {

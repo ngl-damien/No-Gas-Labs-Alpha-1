@@ -1420,8 +1420,7 @@ export class PixelWorldView extends WorldView {
 
   createNpcControls() {
     if (typeof document === 'undefined' || !document.body ||
-        typeof document.createElement !== 'function' ||
-        typeof document.body.appendChild !== 'function') return;
+        typeof document.createElement !== 'function') return;
     try {
       const group = document.createElement('div');
       group.className = 'ngl-world-collaborator-controls';
@@ -1429,7 +1428,7 @@ export class PixelWorldView extends WorldView {
       group.setAttribute('aria-label', 'World NPCs and collaborators');
       group.dataset.worldNpcControls = 'true';
       Object.assign(group.style, {
-        position: 'fixed', left: '8px', right: 'auto', top: 'auto', bottom: '8px', zIndex: '2147483647',
+        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: '8px', zIndex: '2147483647',
         width: '1px', height: '1px', margin: '-1px', padding: '0',
         overflow: 'hidden', clipPath: 'inset(50%)', whiteSpace: 'nowrap',
         border: '0', pointerEvents: 'none'
@@ -1463,7 +1462,11 @@ export class PixelWorldView extends WorldView {
         group.appendChild(button);
         this.npcControlButtons.set(npc.roleId, button);
       }
-      document.body.appendChild(group);
+      // Keep the controls inside the game's stacking context. A body-level
+      // fixed overlay can be painted beneath the isolated #app canvas on mobile.
+      const app = document.getElementById?.('app');
+      if (!app || typeof app.appendChild !== 'function') return;
+      app.appendChild(group);
       this.npcControlGroup = group;
       this.npcControlsVisible = false;
       this.updateNpcControls(false);
@@ -1480,7 +1483,7 @@ export class PixelWorldView extends WorldView {
     this.npcControlsVisible = visible === true;
     if (this.npcControlsVisible) {
       Object.assign(group.style, {
-        left: '8px', right: 'auto', top: 'auto', bottom: 'calc(120px + env(safe-area-inset-bottom))', transform: 'none', zIndex: '2147483647',
+        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: 'calc(120px + env(safe-area-inset-bottom))', transform: 'none', zIndex: '2147483647',
         width: 'min(260px, calc(100vw - 112px))', height: 'auto',
         maxHeight: 'calc(100dvh - 260px)', margin: '0', padding: '8px',
         overflow: 'auto', overflowX: 'hidden', overflowY: 'auto', overscrollBehavior: 'contain',
@@ -1491,7 +1494,7 @@ export class PixelWorldView extends WorldView {
       });
     } else {
       Object.assign(group.style, {
-        left: '8px', right: 'auto', top: 'auto', bottom: '8px', transform: 'none',
+        position: 'absolute', left: '8px', right: 'auto', top: 'auto', bottom: '8px', transform: 'none', zIndex: '2147483647',
         width: '1px', height: '1px', maxHeight: 'none', margin: '-1px', padding: '0',
         overflow: 'hidden', overflowX: 'hidden', overflowY: 'hidden', pointerEvents: 'none',
         clipPath: 'inset(50%)', whiteSpace: 'nowrap',
@@ -1552,8 +1555,15 @@ export class PixelWorldView extends WorldView {
     const nearest = this.nearest(id, 'npc');
     if (nearest?.type !== 'npc') return;
     const interactionRadius = Number.isFinite(nearest.interactionRadius) ? nearest.interactionRadius : 160;
-    if (nearest.distance < interactionRadius) this.interact(id, 'npc');
-    else this.goTo(id, 'npc');
+    if (nearest.distance < interactionRadius) {
+      this.interact(id, 'npc');
+      // Once the NPC workbench opens, dismiss the floating control tray so it
+      // cannot remain above and intercept unrelated world/quest controls.
+      this.setNpcControlsVisible(false);
+      this.npcControlButtons?.get?.(nearest.roleId)?.blur?.();
+    } else {
+      this.goTo(id, 'npc');
+    }
   }
 
   resize() {
